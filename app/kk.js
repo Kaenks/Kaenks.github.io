@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'3.4.1',
+  VERSION:'3.5.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -91,6 +91,10 @@ window.KK={
     document.body.appendChild(el)}
 };
 
+/* ---------- chosen app icon for the Home Screen (web) ---------- */
+KK.applyIcon=()=>{const k=KK.get('kk_icon','original');if(!['original','lime','ocean','sunset','mono'].includes(k))return;const href=k==='original'?'apple-touch-icon.png':'icons/'+k+'.png';
+  document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(l=>l.href=href);const m=document.querySelector('link[rel="manifest"]');if(m)m.href=k==='original'?'manifest.webmanifest':'manifest-'+k+'.webmanifest'};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',KK.applyIcon);else KK.applyIcon();
 /* ---------- always up to date: service worker + version check ---------- */
 (()=>{if(location.protocol!=='https:')return;
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

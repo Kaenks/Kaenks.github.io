@@ -36,6 +36,8 @@
 .codebox .code{font:900 clamp(46px,16vw,66px)/1.1 Unbounded,"Arial Black",sans-serif;letter-spacing:.12em;margin:6px 0 4px;background:linear-gradient(90deg,var(--acc),#9ffbff,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,224,138,.35))}
 .codebox .acts{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .codebox .acts button{min-height:42px;padding:0 16px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.frb{display:block;width:100%;margin-top:12px;min-height:46px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#8f6bff,#ff4fd8);border:0;box-shadow:0 0 22px rgba(143,107,255,.4)}
+.frs{display:block;margin:14px auto 0;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
 .pl{display:grid;gap:8px}
 .pl .p{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);animation:pIn .35s ease both}
 @keyframes pIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
@@ -75,6 +77,7 @@
     <p class="err" id="err" role="alert"></p>
     <div class="dock" style="position:static;padding-bottom:0"><button class="pri" id="create" data-i="create"></button></div>
     <div class="or" data-i="or"></div>
+    <button class="frs" id="frOpen" data-i="frOpen"></button>
     <div class="grp"><div class="gt" data-i="codeT"></div>
       <input class="codein" id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="····">
       <div class="dock"><button class="pri" id="join" data-i="join" style="background:linear-gradient(90deg,#8f6bff,#ff4fd8);color:#fff;box-shadow:0 0 30px rgba(143,107,255,.45)"></button></div>
@@ -84,7 +87,7 @@
 
 <main class="wrap hide" id="vRoom">
   <div class="codebox glass"><small data-i="codeShow"></small><div class="code" id="rCode"></div><div class="sub" data-i="codeHint"></div>
-    <div class="acts"><button id="share" data-i="share"></button><button id="copy" data-i="copy"></button></div></div>
+    <div class="acts"><button id="share" data-i="share"></button><button id="copy" data-i="copy"></button></div><button class="frb" id="frInv" data-i="frInv"></button></div>
   <div class="grp"><div class="gt" id="plT"></div><div class="pl" id="pl"></div></div>
   <div class="grp" id="gBox"><div class="gt" data-i="gameT"></div><div class="games2" id="games"></div><p class="soon" data-i="soon"></p></div>
   <p class="err" id="err2" role="alert"></p>
@@ -97,6 +100,7 @@
 <script src="art.js"></script>
 <script src="kk-fb.js"></script>
 <script src="kk-online.js"></script>
+<script src="kk-friends.js"></script>
 <script src="lobby.js"></script>
 </body>
 </html>
