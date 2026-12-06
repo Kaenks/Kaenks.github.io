@@ -90,7 +90,7 @@ let ahT=null;KO.autoHost=(code,room)=>{clearTimeout(ahT);if(!room||!room.meta)re
 /* standard wiring for an online game page: join, watch, leave to lobby when the host ends the game */
 KO.boot=(gid,sync)=>{const C=KO.code;const lobby=()=>{location.href=KO.url('lobby.html',C)};
   KO.join(C).then(()=>KO.watch(C,r=>{if(!r||!r.meta){lobby();return}if(r.meta.status!=='play'||r.meta.game!==gid){lobby();return}
-    if(!(r.players&&r.players[KO.uid])){KO.join(C).catch(lobby);return}KO.autoHost(C,r);KO.badge(C,r);KO.reactions(C,r);sync(r)})).catch(lobby);return lobby};
+    if(!(r.players&&r.players[KO.uid])){KO.join(C).catch(lobby);return}KO.autoHost(C,r);KO.badge(C,r);KO.reactions(C,r);KO.penSync(C,r);sync(r)})).catch(lobby);return lobby};
 KO.online=(room,id)=>!!(room&&room.players&&room.players[id]&&room.players[id].on);
 KO.mk=(tag,cls,ref,where)=>{const e=document.createElement(tag);e.className=cls;if(ref)ref[where||'after'](e);return e};
 /* ---------- shared online UI ---------- */
@@ -127,6 +127,28 @@ body:has(.pk-ov) #koRx{display:none}body:has(#play:not(.hide)) #koRx{top:46%}`;d
   for(const k in rx){const r=rx[k];if(!r||k===KO.uid||rxSeen[k]===r.at)continue;rxSeen[k]=r.at;if(KO.now()-r.at<8000)fly(r.e,r.n)}};
 function fly(e,n){if(!RX.includes(e))return;const f=document.createElement('div');f.className='rxF';f.style.left=(12+Math.random()*68)+'vw';f.style.setProperty('--r',((Math.random()-.5)*40).toFixed(0)+'deg');
   f.innerHTML=`<b>${e}</b><small>${String(n||'').replace(/[<>&"']/g,'')}</small>`;document.body.appendChild(f);setTimeout(()=>f.remove(),2700);if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(15)}catch(x){}}
+/* ---------- shared penalty wheel: everyone watches, only the chosen player spins ---------- */
+let penId=null,penO=null,penRoom=null,penCode=null;
+const penPath=()=>'rooms/'+penCode+'/meta/pen';
+KO.penSync=(code,room)=>{penCode=code;penRoom=room;
+  if(KK.penaltyFor&&!KK._penOnline){KK._penOnline=1;KK.penaltyFor=losers=>KO.penStart(losers)}
+  const p=room&&room.meta&&room.meta.pen;
+  if(!p){if(penO){penO.remove();penO=null}document.querySelectorAll('.pk-ov.pk-shared').forEach(x=>x.remove());penId=null;return}
+  if(p.id!==penId){penId=p.id;if(penO){penO.remove();penO=null}openPen(p);return}
+  if(penO&&penO.sync)penO.sync({tier:p.tier,idxs:p.idxs,target:p.wt,sid:p.sid})};
+KO.penStart=async losers=>{const room=penRoom;if(!room)return;const ps=KO.players(room);let pool=(losers||[]).map(n=>{const f=ps.find(p=>p.name===n);return f&&f.id}).filter(Boolean);
+  if(!pool.length)pool=ps.filter(p=>p.on).map(p=>p.id);const tier=KK.penTier?KK.penTier():'f';
+  const d=await KO.db();await d.set(penPath(),{id:KO.now(),by:KO.uid,pool,target:Math.floor(Math.random()*pool.length),tier,idxs:KK.penPick?KK.penPick(tier):[]})};
+async function openPen(p){const myId=p.id,room=penRoom,names=p.pool.map(id=>KO.name(room,id));
+  if(p.pool.length>1&&KK.pick){await KK.pick(names,{mode:'roulette',target:p.target,auto:true});document.querySelectorAll('.pk-ov').forEach(x=>{if(!x.classList.contains('pn-ov'))x.classList.add('pk-shared')})}
+  if(penId!==myId||!KK.penalty)return;const cur=(penRoom&&penRoom.meta&&penRoom.meta.pen)||p;if(!cur||cur.id!==myId)return;
+  const who=cur.pool[cur.target],mine=who===KO.uid;
+  const upd=async fn=>{const d=await KO.db();d.tx(penPath(),x=>{if(!x||x.id!==myId)return;return fn(x)})};
+  penO=KK.penalty({who:names[cur.target],sync:{tier:cur.tier,idxs:cur.idxs,target:cur.wt,sid:cur.sid,ctrl:mine,
+    onTier:(tr,ix)=>upd(x=>{if(x.wt!=null)return;x.tier=tr;x.idxs=ix;return x}),
+    onSpin:i=>upd(x=>{if(x.wt!=null)return;x.wt=i;x.sid=KO.now();return x}),
+    onDone:async()=>{const d=await KO.db();d.set(penPath(),null)}}});
+  if(penO){penO.classList.add('pk-shared');const xb=penO.querySelector('.pk-x');if(xb&&mine)xb.style.display='none';if(xb&&!mine)xb.addEventListener('click',()=>{penO=null})}}
 let lastTurn=null;
 KO.turnPing=isMe=>{if(isMe&&lastTurn!==true){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(e){}}lastTurn=isMe};
 KO.badge=(code,room)=>{let b=document.getElementById('koBadge');if(!b){b=document.createElement('div');b.id='koBadge';document.body.appendChild(b);

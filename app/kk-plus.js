@@ -204,19 +204,18 @@ function burst(n){if(root.classList.contains('rm'))return;let cv=$('#kpConf');if
 KK.confetti=burst;
 
 /* ---------- share card ---------- */
-async function shareCard(){const title=document.title,win=($('#oWin')||$('#wWho')||$('#win')||{}).textContent||'';
+function shareCard(){KK.sharePicker(drawWin,'kaenks-sieg')}
+async function drawWin(TH){const title=document.title,win=($('#oWin')||$('#wWho')||$('#win')||{}).textContent||'';
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#1a0b2e');g.addColorStop(1,'#07040d');x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  [['#8f6bff',200,260],['#ff2d55',900,420],['#00e08a',520,1250]].forEach(([col,px,py])=>{const r=x.createRadialGradient(px,py,0,px,py,520);r.addColorStop(0,col+'88');r.addColorStop(1,col+'00');x.fillStyle=r;x.fillRect(0,0,1080,1350)});
+  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,TH.bg[0]);g.addColorStop(1,TH.bg[2]);x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  [[TH.glow[1],200,260],[TH.glow[0],900,420],[TH.glow[2],520,1250]].forEach(([col,px,py])=>{const r=x.createRadialGradient(px,py,0,px,py,520);r.addColorStop(0,col+'88');r.addColorStop(1,col+'00');x.fillStyle=r;x.fillRect(0,0,1080,1350)});
   if(gameId&&window.KK_ART){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="560" height="560">${KK_ART_G(gameId)}</svg>`;
     await new Promise(r=>{const im=new Image();im.onload=()=>{x.drawImage(im,260,250,560,560);r()};im.onerror=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
-  x.textAlign='center';x.fillStyle='#ff6b9a';x.font='900 46px Unbounded, Arial Black, sans-serif';x.fillText('KÄNKS',540,150);
-  x.fillStyle='#c6ff3d';x.font='800 40px Inter, Arial, sans-serif';x.fillText(t('won',{g:title}).toUpperCase(),540,900);
+  x.textAlign='center';x.fillStyle=TH.acc[0];x.font='900 46px Unbounded, Arial Black, sans-serif';x.fillText('KÄNKS',540,150);
+  x.fillStyle=TH.acc[2];x.font='800 40px Inter, Arial, sans-serif';x.fillText(t('won',{g:title}).toUpperCase(),540,900);
   x.fillStyle='#fff';x.font='900 70px Unbounded, Arial Black, sans-serif';const words=win.split(' ');let line='',y=1000;words.forEach(w=>{const tst=line?line+' '+w:w;if(x.measureText(tst).width>960){x.fillText(line,540,y);line=w;y+=86}else line=tst});x.fillText(line,540,y);
   x.fillStyle='rgba(235,235,245,.7)';x.font='600 34px Inter, Arial, sans-serif';x.fillText(t('made'),540,1270);
-  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'kaenks-sieg.png',{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Känks'});KK.flag('shared');return}}catch(e){if(e&&e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kaenks-sieg.png';document.body.appendChild(a);a.click();a.remove();KK.toast('📸 '+t('copied'));KK.flag('shared')}
+  return c}
 
 /* ---------- end-of-game extras: confetti + share + forfeit wheel ---------- */
 const ends=['#over','#win','#result'].map(s=>$(s)).filter(Boolean);

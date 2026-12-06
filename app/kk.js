@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'3.8.0',
+  VERSION:'3.9.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -93,6 +93,8 @@ window.KK={
     document.body.appendChild(el)}
 };
 
+/* ---------- app feel: no text selection, no grey flashes while scrolling ---------- */
+(()=>{const st=document.createElement('style');st.textContent='html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg{-webkit-user-drag:none}';(document.head||document.documentElement).appendChild(st)})();
 /* ---------- anonymous usage statistics (queued here, sent by kk-stats.js) ---------- */
 KK.day=(d)=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 KK.statsOk=()=>{if(KK.get('kk_anon','1')==='0')return false;const a=+((KK.profile()||{}).age||0);return !(a&&a<14)};
@@ -104,16 +106,15 @@ KK.nightStats=()=>{const n=KK.night(),ev=n.ev,cnt=o=>Object.entries(o).sort((a,b
   ev.forEach(e=>{if(e.t==='g'){games[e.g]=(games[e.g]||0)+1;(e.p||[]).forEach(x=>pl.add(x));(e.w||[]).forEach(x=>{wins[x]=(wins[x]||0)+1})}if(e.t==='dare'&&e.who)dares[e.who]=(dares[e.who]||0)+1;if(e.t==='truth'&&e.who)truths[e.who]=(truths[e.who]||0)+1;if(e.t==='pen')pens.push(e)});
   const pen=pens.filter(p=>p.tier==='b').pop()||pens.filter(p=>p.tier==='f').pop()||pens.pop()||null;
   return {g:ev.filter(e=>e.t==='g').length,mvp:cnt(wins)[0]||null,fav:cnt(games)[0]||null,dare:cnt(dares)[0]||null,truth:cnt(truths)[0]||null,pen,pens:pens.length,players:pl.size,start:ev.length?ev[0].at:n.start,end:n.last}};
-KK.nightCard=async()=>{const L=KK.lang(),s=KK.nightStats();const T={de:{t:'HIGHLIGHT DES ABENDS',g:'Spiele gespielt',p:'Spieler',mvp:'MVP des Abends',w:'{n} Siege',fav:'Lieblingsspiel',dare:'Pflicht-Held',d:'{n}× Pflicht',pen:'Strafe des Abends',for:'für {n}',none:'Noch keine Highlights – spielt erst ein paar Runden!',foot:'Gespielt mit Känks · kaenks.github.io'},
+KK._nightDraw=async(TH)=>{const L=KK.lang(),s=KK.nightStats();const T={de:{t:'HIGHLIGHT DES ABENDS',g:'Spiele gespielt',p:'Spieler',mvp:'MVP des Abends',w:'{n} Siege',fav:'Lieblingsspiel',dare:'Pflicht-Held',d:'{n}× Pflicht',pen:'Strafe des Abends',for:'für {n}',none:'Noch keine Highlights – spielt erst ein paar Runden!',foot:'Gespielt mit Känks · kaenks.github.io'},
     tr:{t:'GECENİN ÖZETİ',g:'Oynanan oyun',p:'Oyuncu',mvp:'Gecenin MVP’si',w:'{n} galibiyet',fav:'Favori oyun',dare:'Cesaret kahramanı',d:'{n}× cesaret',pen:'Gecenin cezası',for:'{n} için',none:'Henüz özet yok – önce birkaç tur oynayın!',foot:'Känks ile oynandı · kaenks.github.io'},
     en:{t:'HIGHLIGHT OF THE NIGHT',g:'Games played',p:'Players',mvp:'MVP of the night',w:'{n} wins',fav:'Favourite game',dare:'Dare hero',d:'{n}× dare',pen:'Forfeit of the night',for:'for {n}',none:'No highlights yet – play a few rounds first!',foot:'Played with Känks · kaenks.github.io'}}[L]||{};
   const f=(k,o)=>{let v=T[k]||k;for(const x in o||{})v=v.split('{'+x+'}').join(o[x]);return v};
-  if(!s.g){KK.toast(T.none);return}
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
-  let g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1d0b36');g.addColorStop(.55,'#0b0618');g.addColorStop(1,'#050309');x.fillStyle=g;x.fillRect(0,0,1080,1920);
-  [['#ff2d8f',160,260,620],['#8f6bff',960,520,600],['#22d3ff',220,1300,640],['#c6ff3d',900,1700,520]].forEach(([col,px,py,r])=>{const rg=x.createRadialGradient(px,py,0,px,py,r);rg.addColorStop(0,col+'66');rg.addColorStop(1,col+'00');x.fillStyle=rg;x.fillRect(0,0,1080,1920)});
+  let g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,TH.bg[0]);g.addColorStop(.55,TH.bg[1]);g.addColorStop(1,TH.bg[2]);x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  [[TH.glow[0],160,260,620],[TH.glow[1],960,520,600],[TH.glow[2],220,1300,640],[TH.glow[3],900,1700,520]].forEach(([col,px,py,r])=>{const rg=x.createRadialGradient(px,py,0,px,py,r);rg.addColorStop(0,col+'66');rg.addColorStop(1,col+'00');x.fillStyle=rg;x.fillRect(0,0,1080,1920)});
   for(let i=0;i<70;i++){x.fillStyle=`rgba(255,255,255,${(Math.random()*.5).toFixed(2)})`;x.beginPath();x.arc(Math.random()*1080,Math.random()*1920,Math.random()*2.4,0,7);x.fill()}
-  x.textAlign='center';const grad=(y0,y1)=>{const q=x.createLinearGradient(140,0,940,0);q.addColorStop(0,'#ff4fd8');q.addColorStop(.5,'#ffb020');q.addColorStop(1,'#c6ff3d');return q};
+  x.textAlign='center';const grad=(y0,y1)=>{const q=x.createLinearGradient(140,0,940,0);q.addColorStop(0,TH.acc[0]);q.addColorStop(.5,TH.acc[1]);q.addColorStop(1,TH.acc[2]);return q};
   x.font='900 84px Unbounded, Arial Black, sans-serif';x.fillStyle=grad();x.fillText('KÄNKS',540,190);
   x.fillStyle='#fff';x.font='900 52px Unbounded, Arial Black, sans-serif';x.fillText('🌙 '+T.t,540,290);
   const d=new Date(s.start);x.fillStyle='rgba(235,235,245,.7)';x.font='600 34px Inter, Arial, sans-serif';x.fillText(d.toLocaleDateString(L==='tr'?'tr-TR':L==='en'?'en-GB':'de-AT',{weekday:'long',day:'numeric',month:'long'}),540,350);
@@ -130,9 +131,35 @@ KK.nightCard=async()=>{const L=KK.lang(),s=KK.nightStats();const T={de:{t:'HIGHL
   if(s.dare)card(T.dare,s.dare[0],f('d',{n:s.dare[1]}),'#ff7a00','🔥');
   if(s.pen&&y<1560)card(T.pen,(s.pen.e||'💀')+' '+(s.pen.sh||''),s.pen.who?f('for',{n:s.pen.who}):'','#ff2d55','💀');
   x.font='700 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.65)';x.fillText(T.foot,540,1850);
-  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'kaenks-abend.png',{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Känks'});KK.flag&&KK.flag('shared');return}}catch(e){if(e&&e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kaenks-abend.png';document.body.appendChild(a);a.click();a.remove()};
+  return c};
+KK.nightCard=()=>{if(!KK.nightStats().g){KK.toast({de:'Noch keine Highlights – spielt erst ein paar Runden!',tr:'Henüz özet yok – önce birkaç tur oynayın!',en:'No highlights yet – play a few rounds first!'}[KK.lang()]);return}KK.sharePicker(KK._nightDraw,'kaenks-abend')};
+/* ---------- share picker: big swipeable previews in several designs ---------- */
+KK.SHT={neon:{n:'Neon',bg:['#1d0b36','#0b0618','#050309'],glow:['#ff2d8f','#8f6bff','#22d3ff','#c6ff3d'],acc:['#ff4fd8','#ffb020','#c6ff3d']},
+  sunset:{n:'Sunset',bg:['#3a0d1e','#1a0710','#090306'],glow:['#ff7a00','#ff2d55','#ffd400','#ff4fd8'],acc:['#ffd400','#ff7a00','#ff2d55']},
+  ocean:{n:'Ocean',bg:['#04203a','#06101f','#02060c'],glow:['#22d3ff','#5a7dff','#00e08a','#9ffbff'],acc:['#9ffbff','#22d3ff','#5a7dff']},
+  gold:{n:'Gold',bg:['#241b06','#110d04','#060402'],glow:['#ffd400','#ffb020','#fff1a8','#ff9500'],acc:['#fff1a8','#ffd400','#ff9500']}};
+KK.sharePicker=async(draw,fname)=>{const L=KK.lang(),T={de:{t:'Wähle dein Design',s:'Wische nach links oder rechts',share:'Teilen',load:'Bilder werden erstellt …'},tr:{t:'Tasarımını seç',s:'Sola veya sağa kaydır',share:'Paylaş',load:'Görseller hazırlanıyor …'},en:{t:'Pick your design',s:'Swipe left or right',share:'Share',load:'Creating images …'}}[L]||{};
+  if(!document.getElementById('spkCss')){const st=document.createElement('style');st.id='spkCss';st.textContent=`.spk{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:rgba(6,4,12,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;font-family:Inter,system-ui,sans-serif;animation:spkIn .3s ease}
+@keyframes spkIn{from{opacity:0}}.spk .spt{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 18px 4px}
+.spk .spb{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.spk h2{margin:0;font:900 22px/1.15 Unbounded,"Arial Black",sans-serif}.spk .sps{color:rgba(235,235,245,.65);font-size:13px;font-weight:600;margin-top:2px}
+.spk .spr{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:center;padding:10px 0}.spk .spr::-webkit-scrollbar{display:none}
+.spk .spi{flex:0 0 78%;scroll-snap-align:center;display:grid;justify-items:center;gap:10px;padding:0 3%;transition:transform .3s,opacity .3s;opacity:.55;transform:scale(.92)}.spk .spi:first-child{margin-left:11%}.spk .spi:last-child{margin-right:11%}
+.spk .spi.on{opacity:1;transform:none}.spk .spi img{max-width:100%;max-height:calc(100svh - 250px);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:block}
+.spk .spi span{font-weight:800;font-size:14px}.spk .spd{display:flex;justify-content:center;gap:6px;margin-bottom:12px}.spk .spd i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.3);transition:width .3s}.spk .spd i.on{width:22px;background:#fff}
+.spk .spf{padding:0 22px calc(env(safe-area-inset-bottom) + 18px)}.spk .spg{width:100%;min-height:58px;border-radius:999px;border:0;font:800 17px Inter,system-ui,sans-serif;color:#000;background:#c6ff3d;box-shadow:0 0 30px rgba(198,255,61,.35)}
+.spk .spl{flex:1;display:grid;place-items:center;color:rgba(235,235,245,.7);font-weight:700}`;document.head.appendChild(st)}
+  const o=document.createElement('div');o.className='spk';o.innerHTML=`<div class="spt"><button class="spb" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2>${T.t}</h2><div class="sps">${T.s}</div></div></div><div class="spl">${T.load}</div><div class="spf"><button class="spg" type="button" disabled>📤 ${T.share}</button></div>`;
+  document.body.appendChild(o);const close=()=>{o.remove()};o.querySelector('.spb').onclick=close;
+  try{await Promise.all(['900 60px Unbounded','800 40px Inter','600 30px Inter'].map(f=>document.fonts.load(f)));await document.fonts.ready}catch(e){}
+  const keys=Object.keys(KK.SHT),items=[];
+  for(const k of keys){try{const c=await draw(KK.SHT[k]);if(!c)continue;const blob=await new Promise(r=>c.toBlob(r,'image/png'));items.push({k,url:URL.createObjectURL(blob),file:new File([blob],(fname||'kaenks')+'-'+k+'.png',{type:'image/png'}),blob})}catch(e){console.warn(e)}}
+  if(!o.isConnected)return;if(!items.length){close();return}
+  const row=document.createElement('div');row.className='spr';row.innerHTML=items.map((it,i)=>`<div class="spi${i?'':' on'}"><img src="${it.url}" alt=""><span>${KK.SHT[it.k].n}</span></div>`).join('');o.querySelector('.spl').replaceWith(row);
+  const dots=document.createElement('div');dots.className='spd';dots.innerHTML=items.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');row.after(dots);
+  let idx=0;row.addEventListener('scroll',()=>{const cs=[...row.children];const mid=row.scrollLeft+row.clientWidth/2;let best=0,bd=1e9;cs.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});if(best!==idx){idx=best;cs.forEach((c,i)=>c.classList.toggle('on',i===idx));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));try{KK.vib()&&navigator.vibrate&&navigator.vibrate(8)}catch(e){}}},{passive:true});
+  const btn=o.querySelector('.spg');btn.disabled=false;btn.onclick=async()=>{const it=items[idx];try{if(navigator.canShare&&navigator.canShare({files:[it.file]})){await navigator.share({files:[it.file],title:'Känks'});KK.flag&&KK.flag('shared');return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=it.url;a.download=it.file.name;document.body.appendChild(a);a.click();a.remove();KK.flag&&KK.flag('shared')}};
 /* ---------- vibration everywhere: Android = Vibration API, iPhone (iOS 18+) = system haptic via a hidden switch ---------- */
 (()=>{const orig=typeof navigator.vibrate==='function'?navigator.vibrate.bind(navigator):null;let lab=null;
   const tap=()=>{try{if(!lab){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='kkHap';i.tabIndex=-1;i.setAttribute('aria-hidden','true');

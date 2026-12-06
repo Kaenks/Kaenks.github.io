@@ -122,7 +122,7 @@ function online(){
   let prevSt=null;
   function sync(){if(!room||!room.meta){lobby();return}if(room.meta.status!=='play'||room.meta.game!=='tod'){lobby();return}
     if(!(room.players&&room.players[KO.uid])){KO.join(C).catch(lobby);return}
-    KO.autoHost(C,room);KO.badge(C,room);KO.reactions(C,room);st=room.st&&room.st.g==='tod'?room.st:null;
+    KO.autoHost(C,room);KO.badge(C,room);KO.reactions(C,room);KO.penSync(C,room);st=room.st&&room.st.g==='tod'?room.st:null;
     if(st&&prevSt&&prevSt.phase==='card'&&st.seq!==prevSt.seq&&st.phase==='choose'&&((st.sc||{})[prevSt.cur]||0)>((prevSt.sc||{})[prevSt.cur]||0)&&KK.nightLog)KK.nightLog(prevSt.k==='t'?'truth':'dare',{who:nm(prevSt.cur)});prevSt=st;
     if(!st){if(penO){penO.remove();penO=null}document.querySelectorAll('.pk-ov').forEach(o=>o.remove());spinning=false;$('choose').style.visibility='';paintSetup();first=false;return}
     render();first=false}
