@@ -116,7 +116,7 @@ function overlay(html,cls){const o=document.createElement('div');o.className='pk
 const easeOut=p=>1-Math.pow(1-p,4);
 
 /* ---------- spinning bottle ---------- */
-function bottle(names,title){return new Promise(res=>{
+function bottle(names,title,O){O=O||{};return new Promise(res=>{
   const n=names.length,R=41;
   const nm=names.map((x,i)=>{const a=(-90+i*360/n)*Math.PI/180;return `<div class="pk-nm" data-i="${i}" style="left:${(50+R*Math.cos(a)).toFixed(2)}%;top:${(50+R*Math.sin(a)).toFixed(2)}%;--c:${colOf(x)}"><i>${esc((x[0]||'?').toUpperCase())}</i><b>${esc(x)}</b></div>`}).join('');
   const o=overlay(`<h3 class="pk-t">${esc(title||t('who'))}</h3><div class="pk-stage"><div class="pk-table"></div>${nm}<div class="pk-bot"><img src="img/bottle.webp" alt="" draggable="false"></div></div><div class="pk-hint">${esc(t('tap'))}</div><div class="pk-res" aria-live="polite"></div><button class="pk-btn">${esc(t('spin'))}</button>`);
@@ -126,7 +126,7 @@ function bottle(names,title){return new Promise(res=>{
   const idxAt=a=>{const rel=((a+90)%360+360)%360;return Math.round(rel/(360/n))%n};
   const close=v=>{o.remove();res(v)};o.querySelector('.pk-x').onclick=()=>close(picked);
   function spin(){if(busy)return;busy=true;btn.disabled=true;hint.textContent='';resEl.textContent='';resEl.classList.remove('show');stage.classList.remove('done');nodes.forEach(x=>x.classList.remove('win'));
-    const target=Math.floor(Math.random()*n),seg=360/n,jit=(Math.random()-.5)*seg*.5;
+    const target=O.target!=null?O.target%n:Math.floor(Math.random()*n),seg=360/n,jit=(Math.random()-.5)*seg*.5;
     let end=-90+target*seg+jit;while(end<ang+360*(reduce()?1:5))end+=360;
     const a0=ang,d=reduce()?900:4600+Math.random()*700,t0=performance.now();let last=idxAt(a0);
     tone(220,.5,.06,'sine',0,520);noise(.25,.25,2400);vib(20);
@@ -135,14 +135,14 @@ function bottle(names,title){return new Promise(res=>{
       if(p<1)requestAnimationFrame(step);else{busy=false;picked=names[target];stage.classList.add('done');nodes[target].classList.add('win');
         resEl.textContent=t('turn',{n:picked});resEl.classList.add('show');resEl.style.color=colOf(picked);
         [523,659,784,1047].forEach((f,k)=>tone(f,.22,.08,'sine',k*.09));vib([40,40,90]);KK.confetti&&KK.confetti(60);
-        btn.disabled=false;btn.textContent=t('go');btn.onclick=()=>close(picked)}};
+        btn.disabled=false;btn.textContent=t('go');btn.onclick=()=>close(picked);if(O.auto)setTimeout(()=>{if(o.isConnected)close(picked)},1700)}};
     requestAnimationFrame(step)}
-  btn.onclick=spin;stage.onclick=()=>{if(!picked)spin()};
+  if(O.auto){btn.style.visibility='hidden';hint.textContent='';setTimeout(spin,350)}else{btn.onclick=spin;stage.onclick=()=>{if(!picked)spin()}}
 })}
 
 /* ---------- name roulette (slot reel) ---------- */
-function roulette(names,title){return new Promise(res=>{
-  const n=names.length,H=72,loops=reduce()?2:9,target=Math.floor(Math.random()*n),total=loops*n+target;
+function roulette(names,title,O){O=O||{};return new Promise(res=>{
+  const n=names.length,H=72,loops=reduce()?2:9,target=O.target!=null?O.target%n:Math.floor(Math.random()*n),total=loops*n+target;
   const seq=[];for(let i=0;i<=total+2;i++)seq.push(names[i%n]);
   const o=overlay(`<h3 class="pk-t">${esc(title||t('who'))}</h3><div class="pk-slot"><div class="pk-win"><div class="pk-line"></div><div class="pk-reel">${seq.map(x=>`<div style="--c:${colOf(x)}"><em>${esc((x[0]||'?').toUpperCase())}</em><span>${esc(x)}</span></div>`).join('')}</div></div></div><div class="pk-res" aria-live="polite"></div><button class="pk-btn" disabled>${esc(t('go'))}</button>`);
   const reel=o.querySelector('.pk-reel'),btn=o.querySelector('.pk-btn'),resEl=o.querySelector('.pk-res'),rows=reel.children;
@@ -154,11 +154,11 @@ function roulette(names,title){return new Promise(res=>{
     const i=Math.round(f);if(i!==last){last=i;tone(500+(1-p)*900,.03,.05,'square');if(p>.6)vib(6)}
     if(p<1)requestAnimationFrame(step);else{reel.style.filter='none';const r=rows[total];r.classList.add('on');const nm=names[target];
       resEl.textContent=t('turn',{n:nm});resEl.style.color=colOf(nm);resEl.classList.add('show');
-      [587,740,880,1175].forEach((f,k)=>tone(f,.2,.08,'sine',k*.08));vib([40,40,90]);KK.confetti&&KK.confetti(50);btn.disabled=false;btn.onclick=()=>close(nm)}};
+      [587,740,880,1175].forEach((f,k)=>tone(f,.2,.08,'sine',k*.08));vib([40,40,90]);KK.confetti&&KK.confetti(50);btn.disabled=false;btn.onclick=()=>close(nm);if(O.auto){btn.style.visibility='hidden';setTimeout(()=>{if(o.isConnected)close(nm)},1700)}}};
   setTimeout(()=>requestAnimationFrame(step),250)})}
 
-KK.pick=(names,opt)=>{opt=opt||{};names=(names||[]).filter(Boolean);if(!names.length)return Promise.resolve(null);if(names.length===1)return Promise.resolve(names[0]);
-  const mode=opt.mode||KK.pickMode();return mode==='roulette'?roulette(names,opt.title):bottle(names,opt.title)};
+KK.pick=(names,opt)=>{opt=opt||{};names=(names||[]).filter(Boolean);if(!names.length)return Promise.resolve(null);if(names.length===1&&opt.target==null)return Promise.resolve(names[0]);
+  const mode=opt.mode||KK.pickMode();return mode==='roulette'?roulette(names,opt.title,opt):bottle(names,opt.title,opt)};
 KK.pickMode=()=>{try{return localStorage.getItem('kk_pickmode')||'bottle'}catch(e){return 'bottle'}};
 
 /* ---------- timer for timed tasks ("20 Sekunden", "1 Minute", "10 saniye", "30 seconds") ---------- */
@@ -188,14 +188,16 @@ KK.handoff=(name,sub)=>new Promise(res=>{const c=colOf(name);const o=overlay(`<d
 /* ---------- penalty wheel ---------- */
 const TIERS=['h','f','b'];
 function penPool(tier){const P=window.KK_PEN&&window.KK_PEN[L]||{};return (P[tier]||'').trim().split('\n').filter(Boolean).map(l=>{const [e,sh,lo]=l.split('|');return {e,sh,lo}})}
-KK.penalty=(opt)=>{opt=opt||{};let tier;try{tier=localStorage.getItem('kk_pentier')||'f'}catch(e){tier='f'}if(!TIERS.includes(tier))tier='f';
+KK.penPick=tier=>{const n=penPool(tier).length,a=[...Array(n).keys()].sort(()=>Math.random()-.5).slice(0,8);return a};
+KK.penTier=()=>{let tr;try{tr=localStorage.getItem('kk_pentier')||'f'}catch(e){tr='f'}return TIERS.includes(tr)?tr:'f'};
+KK.penalty=(opt)=>{opt=opt||{};const SY=opt.sync||null;let tier=SY?SY.tier:KK.penTier();
   const icons={h:'😇',f:'😈',b:'💀'};
   const o=overlay(`<h3 class="pk-t">${esc(opt.who?t('penFor',{n:opt.who}):t('penAny'))}</h3><div class="pn-tiers">${TIERS.map(k=>`<button data-t="${k}" class="${k===tier?'on':''}">${icons[k]} ${esc(t(k))}</button>`).join('')}</div>
    <div class="pn-wrap"><svg class="pn-ptr" viewBox="0 0 44 64" aria-hidden="true"><defs><linearGradient id="pnB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a5f6b"/><stop offset=".45" stop-color="#f2f4f8"/><stop offset=".55" stop-color="#c4c8d0"/><stop offset="1" stop-color="#3a3e48"/></linearGradient><linearGradient id="pnR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4b5c"/><stop offset="1" stop-color="#7d0715"/></linearGradient></defs><path d="M22 62L6 18Q22 10 38 18Z" fill="url(#pnB)" stroke="#20232a" stroke-width="1.5"/><path d="M22 62L22 16" stroke="#fff" stroke-width="1" opacity=".6"/><circle cx="22" cy="14" r="12" fill="url(#pnR)" stroke="#2a0005" stroke-width="2"/><circle cx="18" cy="10" r="3.5" fill="#fff" opacity=".6"/></svg><canvas width="720" height="720"></canvas></div>
    <div class="pk-res" style="width:100%"></div><button class="pk-btn">${esc(t('spinPen'))}</button>`,'pn-ov');
   const cv=o.querySelector('canvas'),cx=cv.getContext('2d'),btn=o.querySelector('.pk-btn'),resEl=o.querySelector('.pk-res'),ptr=o.querySelector('.pn-ptr');
   let items=[],ang=0,busy=false;const S=720,C=360;
-  const pick8=()=>{items=penPool(tier).sort(()=>Math.random()-.5).slice(0,8)};
+  const pick8=()=>{if(SY){const P=penPool(tier);items=(SY.idxs||[]).map(i=>P[i]).filter(Boolean);if(!items.length)items=P.slice(0,8);return}items=penPool(tier).sort(()=>Math.random()-.5).slice(0,8)};
   function draw(){const n=items.length,seg=Math.PI*2/n;cx.clearRect(0,0,S,S);
     /* steel bezel */
     let g=cx.createRadialGradient(C,C-60,40,C,C,C);g.addColorStop(0,'#3a3d46');g.addColorStop(.85,'#16171c');g.addColorStop(1,'#050506');cx.beginPath();cx.arc(C,C,C,0,Math.PI*2);cx.fillStyle=g;cx.fill();
@@ -222,9 +224,9 @@ KK.penalty=(opt)=>{opt=opt||{};let tier;try{tier=localStorage.getItem('kk_pentie
     cx.beginPath();cx.arc(C,C,76,0,Math.PI*2);cx.strokeStyle='#ff2d45';cx.lineWidth=4;cx.shadowColor='#ff2d45';cx.shadowBlur=20;cx.stroke();cx.shadowBlur=0;
     cx.font='70px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('💀',C,C+4)}
   pick8();draw();
-  o.querySelector('.pn-tiers').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||busy)return;tier=b.dataset.t;try{localStorage.setItem('kk_pentier',tier)}catch(x){}o.querySelectorAll('.pn-tiers button').forEach(x=>x.classList.toggle('on',x===b));pick8();resEl.innerHTML='';draw();tone(tier==='b'?110:tier==='f'?160:300,.25,.1,'sawtooth')};
+  o.querySelector('.pn-tiers').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||busy)return;if(SY){if(SY.ctrl&&SY.onTier&&!o._spun){try{localStorage.setItem('kk_pentier',b.dataset.t)}catch(x){}SY.onTier(b.dataset.t,KK.penPick(b.dataset.t))}return}tier=b.dataset.t;try{localStorage.setItem('kk_pentier',tier)}catch(x){}o.querySelectorAll('.pn-tiers button').forEach(x=>x.classList.toggle('on',x===b));pick8();resEl.innerHTML='';draw();tone(tier==='b'?110:tier==='f'?160:300,.25,.1,'sawtooth')};
   const close=()=>o.remove();o.querySelector('.pk-x').onclick=close;
-  function spin(){if(busy)return;busy=true;btn.disabled=true;resEl.innerHTML='';const n=items.length,seg=Math.PI*2/n,target=Math.floor(Math.random()*n);
+  function spin(forced){if(busy)return;busy=true;o._spun=1;btn.disabled=true;resEl.innerHTML='';const n=items.length,seg=Math.PI*2/n,target=forced!=null?forced%n:Math.floor(Math.random()*n);
     /* segment i centre sits under the pointer (top) when ang = -(i+.5)*seg (mod 2π) */
     const jit=(Math.random()-.5)*seg*.6;let end=-(target+.5)*seg+jit;while(end<ang+Math.PI*2*(reduce()?1:7))end+=Math.PI*2;
     const a0=ang,d=reduce()?1000:5600,t0=performance.now();let last=-1,beat=0;noise(.4,.35,600);tone(80,.6,.15,'sine',0,40);vib(30);
@@ -237,11 +239,15 @@ KK.penalty=(opt)=>{opt=opt||{};let tier;try{tier=localStorage.getItem('kk_pentie
         const fl=document.createElement('div');fl.className='pn-flash';document.body.appendChild(fl);setTimeout(()=>fl.remove(),800);
         o.querySelector('.pk-in').classList.remove('pk-shake');void o.offsetWidth;o.querySelector('.pk-in').classList.add('pk-shake');
         resEl.innerHTML=`<div class="pn-card"><span class="pn-stamp">${esc(t('pen'))}</span><div class="e">${esc(it.e)}</div><b>${esc(it.sh)}</b><p>${esc(it.lo)}</p></div>`;KK.attachTimer(resEl.querySelector('.pn-card'),it.lo);
+        if(SY){if(SY.ctrl){btn.disabled=false;btn.textContent=t('done');btn.onclick=()=>{SY.onDone&&SY.onDone()}}else btn.style.display='none';KK.flag&&KK.flag('wheel');return}
         btn.disabled=false;btn.textContent=t('done');btn.onclick=close;
         let ag=o.querySelector('.pk-again');if(!ag){ag=document.createElement('button');ag.className='pk-btn sec pk-again';ag.textContent=t('again');btn.after(ag);ag.onclick=()=>{pick8();draw();btn.textContent=t('spinPen');btn.onclick=spin;spin()}}
         KK.flag&&KK.flag('wheel')}};
     requestAnimationFrame(step)}
-  btn.onclick=spin;
+  if(SY){o.classList.add('pn-sync');if(!SY.ctrl){btn.style.display='none';o.querySelectorAll('.pn-tiers button').forEach(b=>b.disabled=true)}else btn.onclick=()=>{if(!busy&&!o._spun&&SY.onSpin)SY.onSpin(Math.floor(Math.random()*items.length))};
+    let lastSid=null;o.sync=s=>{if(s.tier!==tier||JSON.stringify(s.idxs)!==JSON.stringify(SY.idxs)){if(!busy&&!o._spun){tier=s.tier;SY.idxs=s.idxs;o.querySelectorAll('.pn-tiers button').forEach(x=>x.classList.toggle('on',x.dataset.t===tier));pick8();draw();tone(tier==='b'?110:tier==='f'?160:300,.25,.1,'sawtooth')}}
+      if(s.target!=null&&s.sid!==lastSid&&!o._spun){lastSid=s.sid;spin(s.target)}};if(SY.target!=null)o.sync(SY)}
+  else btn.onclick=()=>spin();
   return o};
 /* choose a loser first (roulette), then spin the penalty */
 KK.penaltyFor=async losers=>{losers=(losers||[]).filter(Boolean);let who=losers.length===1?losers[0]:null;

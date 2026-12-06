@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Känks Online</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07050d">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#00e08a;--acc2:#7dffc4;--accInk:#00241a;--glow:rgba(0,224,138,.45)}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(0,224,138,.28),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(90,61,255,.3),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,45,143,.2),transparent 70%)}
+.hide{display:none!important}
+.lhero{text-align:center;padding:8px 4px 0}
+.lhero .globe{font-size:58px;line-height:1;filter:drop-shadow(0 0 24px var(--glow))}
+.lhero h1{font-size:clamp(28px,8.5vw,38px);font-weight:800;margin:10px 0 6px;line-height:1.08}
+.lhero p{margin:0 auto;max-width:400px;color:var(--mut);font-weight:600;font-size:15px;line-height:1.45}
+.me{display:flex;align-items:center;gap:12px}
+.me .av{width:54px;height:54px;flex:none;border-radius:18px;background:rgba(255,255,255,.08);display:grid;place-items:center;overflow:hidden}
+.me .av svg{width:50px;height:50px}
+.me input{flex:1;min-width:0;font:700 17px Inter,system-ui,sans-serif;color:#fff;background:transparent;border:0;outline:0;padding:10px 0}
+.avs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.avs button{flex:none;width:52px;height:52px;padding:0;border-radius:16px;background:rgba(255,255,255,.06);border:2px solid transparent;display:grid;place-items:center}
+.avs button.on{border-color:var(--acc);box-shadow:0 0 14px var(--glow)}
+.avs svg{width:44px;height:44px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-weight:700;font-size:13px;margin:22px 8px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid rgba(255,255,255,.15)}
+.codein{width:100%;font:900 34px/1 Unbounded,"Arial Black",sans-serif;letter-spacing:.35em;text-align:center;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:16px 0 16px .35em;outline:0}
+.codein:focus{border-color:var(--acc);box-shadow:0 0 18px var(--glow)}
+.codebox{margin-top:10px;text-align:center;border-radius:30px;padding:18px 16px}
+.codebox small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.codebox .code{font:900 clamp(46px,16vw,66px)/1.1 Unbounded,"Arial Black",sans-serif;letter-spacing:.12em;margin:6px 0 4px;background:linear-gradient(90deg,var(--acc),#9ffbff,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,224,138,.35))}
+.codebox .acts{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.codebox .acts button{min-height:42px;padding:0 16px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.pl{display:grid;gap:8px}
+.pl .p{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);animation:pIn .35s ease both}
+@keyframes pIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.pl .p .av{width:46px;height:46px;flex:none;border-radius:15px;background:rgba(255,255,255,.08);display:grid;place-items:center;overflow:hidden;position:relative}
+.pl .p .av svg{width:42px;height:42px}
+.pl .p .av i{position:absolute;right:3px;bottom:3px;width:10px;height:10px;border-radius:50%;background:#00e08a;box-shadow:0 0 0 2px #120c1e}
+.pl .p.off{opacity:.5}.pl .p.off .av i{background:#666}
+.pl .p b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .p .tg{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(255,212,0,.16);color:#ffd400}
+.pl .p .tg.you{background:rgba(0,224,138,.16);color:var(--acc)}
+.games2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.games2 button{position:relative;display:grid;justify-items:center;gap:6px;padding:12px 8px 14px;border-radius:24px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:14px;line-height:1.2}
+.games2 button svg{width:72px;height:72px}
+.games2 button.on{border-color:var(--acc);background:rgba(0,224,138,.1);box-shadow:0 0 22px var(--glow)}
+.games2 button:disabled{opacity:.6}
+.waitb{text-align:center;color:var(--mut);font-weight:700;padding:18px 10px;font-size:15px}
+.waitb .dots i{display:inline-block;width:7px;height:7px;margin:0 3px;border-radius:50%;background:var(--acc);animation:dt 1.2s infinite}.waitb .dots i:nth-child(2){animation-delay:.2s}.waitb .dots i:nth-child(3){animation-delay:.4s}
+@keyframes dt{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.soon{font-size:13px;color:var(--mut);text-align:center;margin:10px 6px 0;font-weight:600}
+.leave{display:block;margin:18px auto 0;min-height:40px;padding:0 18px;border-radius:999px;color:var(--mut);font-weight:700;font-size:14px}
+.note{border-radius:24px;padding:18px;text-align:center;font-weight:600;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+
+<main class="wrap" id="vStart">
+  <div class="lhero"><div class="globe">🌐</div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="note glass hide" id="notReady" data-i="notReady"></div>
+  <div id="startUi">
+    <div class="grp"><div class="gt" data-i="youT"></div>
+      <div class="box glass"><div class="li col"><div class="me"><div class="av" id="meAv"></div><input id="meName" maxlength="20" autocomplete="off" data-ip="namePh"></div><div class="avs" id="avs"></div></div></div></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="dock" style="position:static;padding-bottom:0"><button class="pri" id="create" data-i="create"></button></div>
+    <div class="or" data-i="or"></div>
+    <div class="grp"><div class="gt" data-i="codeT"></div>
+      <input class="codein" id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="····">
+      <div class="dock"><button class="pri" id="join" data-i="join" style="background:linear-gradient(90deg,#8f6bff,#ff4fd8);color:#fff;box-shadow:0 0 30px rgba(143,107,255,.45)"></button></div>
+    </div>
+  </div>
+</main>
+
+<main class="wrap hide" id="vRoom">
+  <div class="codebox glass"><small data-i="codeShow"></small><div class="code" id="rCode"></div><div class="sub" data-i="codeHint"></div>
+    <div class="acts"><button id="share" data-i="share"></button><button id="copy" data-i="copy"></button></div></div>
+  <div class="grp"><div class="gt" id="plT"></div><div class="pl" id="pl"></div></div>
+  <div class="grp" id="gBox"><div class="gt" data-i="gameT"></div><div class="games2" id="games"></div><p class="soon" data-i="soon"></p></div>
+  <p class="err" id="err2" role="alert"></p>
+  <div class="dock" id="hostDock"><button class="pri" id="startG" data-i="startG"></button></div>
+  <div class="waitb hide" id="waitB"><div class="dots"><i></i><i></i><i></i></div><div id="waitT" style="margin-top:8px"></div></div>
+  <button class="leave" id="leave" data-i="leave"></button>
+</main>
+
+<script src="kk.js"></script>
+<script src="art.js"></script>
+<script src="kk-fb.js"></script>
+<script src="kk-online.js"></script>
+<script src="lobby.js"></script>
+</body>
+</html>
