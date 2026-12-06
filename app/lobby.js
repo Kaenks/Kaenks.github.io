@@ -3,15 +3,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
 de:{title:'Online spielen',tag:'Jeder spielt am eigenen Handy mit. Nur wer dran ist, kann tippen – und alle sehen live, was passiert.',youT:'DU',namePh:'Dein Name…',create:'Lobby erstellen',or:'ODER',codeT:'CODE EINGEBEN',join:'Beitreten',
-  notReady:'Der Online-Modus wird gerade eingerichtet und ist bald verfügbar. 🛠️',errName:'Gib zuerst deinen Namen ein.',errCode:'Der Code hat 4 Zeichen.',errNF:'Keine Lobby mit diesem Code gefunden.',errNet:'Keine Verbindung. Prüf dein Internet und versuch es nochmal.',errFull:'Die Lobby ist voll (max. 16).',
+  notReady:'Der Online-Modus wird gerade eingerichtet und ist bald verfügbar. 🛠️',errName:'Gib zuerst deinen Namen ein.',errCode:'Der Code hat 4 Zeichen.',errNF:'Keine Lobby mit diesem Code gefunden.',errNet:'Keine Verbindung. Prüf dein Internet und versuch es nochmal.',errPerm:'Der Server lehnt den Zugriff ab (Firebase-Regeln fehlen).',errTO:'Der Server antwortet nicht (Datenbank nicht erreichbar).',errFull:'Die Lobby ist voll (max. 16).',
   codeShow:'LOBBY-CODE',codeHint:'Freunde geben diesen Code in Känks ein – oder du schickst ihnen den Link.',share:'📤 Link teilen',copy:'📋 Kopieren',copied:'Kopiert ✓',plT:'SPIELER · {n}',host:'👑 Host',you:'Du',
   gameT:'SPIEL',soon:'Weitere Spiele folgen bald online.',startG:'Spiel starten',errMin:'Ihr braucht mindestens 2 Spieler.',waitT:'Warte, bis {n} ein Spiel startet …',leave:'Lobby verlassen',shareT:'Komm in meine Känks-Lobby! Code: {c}',gone:'Diese Lobby gibt es nicht mehr.'},
 tr:{title:'Online oyna',tag:'Herkes kendi telefonundan katılır. Sadece sırası gelen dokunabilir – herkes canlı olarak görür.',youT:'SEN',namePh:'Adın…',create:'Lobi oluştur',or:'VEYA',codeT:'KODU GİR',join:'Katıl',
-  notReady:'Online mod şu anda hazırlanıyor ve yakında kullanılabilir. 🛠️',errName:'Önce adını yaz.',errCode:'Kod 4 karakter.',errNF:'Bu kodla bir lobi bulunamadı.',errNet:'Bağlantı yok. İnternetini kontrol edip tekrar dene.',errFull:'Lobi dolu (en fazla 16).',
+  notReady:'Online mod şu anda hazırlanıyor ve yakında kullanılabilir. 🛠️',errName:'Önce adını yaz.',errCode:'Kod 4 karakter.',errNF:'Bu kodla bir lobi bulunamadı.',errNet:'Bağlantı yok. İnternetini kontrol edip tekrar dene.',errPerm:'Sunucu erişimi reddediyor (Firebase kuralları eksik).',errTO:'Sunucu yanıt vermiyor (veritabanına ulaşılamıyor).',errFull:'Lobi dolu (en fazla 16).',
   codeShow:'LOBİ KODU',codeHint:'Arkadaşların bu kodu Känks’e girer – ya da onlara bağlantıyı gönder.',share:'📤 Bağlantıyı paylaş',copy:'📋 Kopyala',copied:'Kopyalandı ✓',plT:'OYUNCULAR · {n}',host:'👑 Host',you:'Sen',
   gameT:'OYUN',soon:'Daha fazla oyun yakında online.',startG:'Oyunu başlat',errMin:'En az 2 oyuncu gerekli.',waitT:'{n} bir oyun başlatana kadar bekle …',leave:'Lobiden çık',shareT:'Känks lobime gel! Kod: {c}',gone:'Bu lobi artık yok.'},
 en:{title:'Play online',tag:'Everyone plays on their own phone. Only the player whose turn it is can tap – and everyone sees it live.',youT:'YOU',namePh:'Your name…',create:'Create lobby',or:'OR',codeT:'ENTER CODE',join:'Join',
-  notReady:'Online mode is being set up and will be available soon. 🛠️',errName:'Enter your name first.',errCode:'The code has 4 characters.',errNF:'No lobby found with this code.',errNet:'No connection. Check your internet and try again.',errFull:'The lobby is full (max. 16).',
+  notReady:'Online mode is being set up and will be available soon. 🛠️',errName:'Enter your name first.',errCode:'The code has 4 characters.',errNF:'No lobby found with this code.',errNet:'No connection. Check your internet and try again.',errPerm:'The server refuses access (Firebase rules missing).',errTO:'The server does not respond (database not reachable).',errFull:'The lobby is full (max. 16).',
   codeShow:'LOBBY CODE',codeHint:'Friends enter this code in Känks – or send them the link.',share:'📤 Share link',copy:'📋 Copy',copied:'Copied ✓',plT:'PLAYERS · {n}',host:'👑 Host',you:'You',
   gameT:'GAME',soon:'More games are coming online soon.',startG:'Start game',errMin:'You need at least 2 players.',waitT:'Waiting for {n} to start a game …',leave:'Leave lobby',shareT:'Join my Känks lobby! Code: {c}',gone:'This lobby no longer exists.'}};
 const L=KK.lang(),t=(k,o)=>{let s=T[L][k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
@@ -26,14 +26,15 @@ $('meName').value=me.name;paintMe();
 $('avs').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;me.av=b.dataset.av;paintMe()};
 $('codeIn').oninput=()=>{const v=KO.clean($('codeIn').value);if($('codeIn').value!==v)$('codeIn').value=v};
 const TO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms||9000))]);
+const why=e=>{const m=String(e&&(e.code||e.message)||e);return /permission/i.test(m)?t('errPerm'):/timeout/i.test(m)?t('errTO'):t('errNet')+' ('+m.slice(0,80)+')'};
 const busy=(b,on)=>{b.disabled=on;b.style.opacity=on?.6:''};
 function needName(){me.name=$('meName').value.trim().slice(0,20);if(!me.name){$('err').textContent=t('errName');$('meName').focus();return false}KO.saveMe(me.name,me.av);return true}
 if(!KO.ok()){$('notReady').classList.remove('hide');$('startUi').classList.add('hide')}
 $('create').onclick=async()=>{if(!needName())return;$('err').textContent='';busy($('create'),true);
-  try{code=await TO(KO.create());enter()}catch(e){console.error(e);$('err').textContent=t('errNet')+(e&&e.message&&!/timeout|net/.test(e.message)?' ('+e.message+')':'')}busy($('create'),false)};
+  try{code=await TO(KO.create());enter()}catch(e){console.error(e);$('err').textContent=why(e)}busy($('create'),false)};
 async function doJoin(c){$('err').textContent='';if(!needName())return;if(!c||c.length!==4){$('err').textContent=t('errCode');return}busy($('join'),true);
   try{const d=await TO(KO.db());const r=await TO(d.get('rooms/'+c));if(!r||!r.meta)throw new Error('notfound');if(!(r.players&&r.players[KO.uid])&&KO.players(r).length>=16){$('err').textContent=t('errFull');busy($('join'),false);return}
-    await TO(KO.join(c));code=c;enter()}catch(e){$('err').textContent=e.message==='notfound'?t('errNF'):t('errNet');code=null}busy($('join'),false)}
+    await TO(KO.join(c));code=c;enter()}catch(e){$('err').textContent=e.message==='notfound'?t('errNF'):why(e);code=null}busy($('join'),false)}
 $('join').onclick=()=>doJoin(KO.clean($('codeIn').value));
 $('codeIn').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
 function enter(){$('vStart').classList.add('hide');$('vRoom').classList.remove('hide');$('rCode').textContent=code;

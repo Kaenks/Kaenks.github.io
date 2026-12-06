@@ -45,7 +45,7 @@ async function fbDB(){const V='10.12.2';
     tx:async(p,fn)=>{let aborted=false;const r=await db.ref(p).transaction(c=>{if(c===null)return null;const nv=fn(c);if(nv===undefined){aborted=true;return}aborted=false;return nv});return {committed:r.committed&&!aborted,v:r.snapshot.val()}},
     onDisc(p,v){db.ref(p).onDisconnect().set(v)},offset:()=>off,onConn(cb){db.ref('.info/connected').on('value',s=>cb(!!s.val()))}}}
 let dbP=null,D=null;
-KO.db=()=>dbP||(dbP=(KO.mock?Promise.resolve(mockDB()):fbDB()).then(d=>(D=d)));
+KO.db=()=>dbP||(dbP=(KO.mock?Promise.resolve(mockDB()):fbDB()).then(d=>(D=d)).catch(e=>{dbP=null;throw e}));
 KO.now=()=>Date.now()+(D?D.offset():0);
 const R=c=>'rooms/'+c;
 

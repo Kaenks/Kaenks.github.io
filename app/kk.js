@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'3.4.0',
+  VERSION:'3.4.1',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -90,3 +90,16 @@ window.KK={
     if(!document.getElementById('kkUpKf')){const st=document.createElement('style');st.id='kkUpKf';st.textContent='@keyframes kkUp{from{transform:translateY(140%)}}';document.head.appendChild(st)}
     document.body.appendChild(el)}
 };
+
+/* ---------- always up to date: service worker + version check ---------- */
+(()=>{if(location.protocol!=='https:')return;
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const newer=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false};
+  KK.hardReload=async()=>{try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+    try{const rs=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];await Promise.all(rs.map(r=>r.update().catch(()=>{})))}catch(e){}
+    const u=new URL(location.href);u.searchParams.set('u',Date.now());location.replace(u.href)};
+  const check=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!newer(j.v,KK.VERSION))return;
+    let done='';try{done=sessionStorage.getItem('kk_upd')||''}catch(e){}if(done===j.v)return;try{sessionStorage.setItem('kk_upd',j.v)}catch(e){}
+    const L=KK.lang();KK.toast({de:'⚡ Update auf '+j.v+' wird geladen …',tr:'⚡ '+j.v+' güncellemesi yükleniyor …',en:'⚡ Loading update '+j.v+' …'}[L]);setTimeout(KK.hardReload,900)}).catch(()=>{});
+  check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+})();
