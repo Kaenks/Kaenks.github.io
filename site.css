@@ -86,3 +86,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .btn.ig .lg{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55)}
 .btn.ig .lg:has(img){background:#fff;border:0;padding:5px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .btn.tt .lg:has(img){background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.4)}
+
+.hplay{font-weight:800;font-size:14px;text-decoration:none;color:#fff;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#8f6bff,#ff2d55);margin-right:8px;white-space:nowrap}
+.btn.soon{opacity:.75}
+a.g{text-decoration:none;color:inherit;display:block;transition:transform .2s}
+a.g:active{transform:scale(.97)}
+@media(max-width:480px){a.g{display:grid}.hplay{padding:7px 11px;font-size:13px}}

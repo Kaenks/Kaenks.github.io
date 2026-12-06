@@ -18,6 +18,7 @@
 <header><div class="wrap">
   <a class="logo disp" href="#"><img src="icon.png" alt=""><span>Känks</span></a>
   <div class="sp"></div>
+  <a class="hplay" href="app/" data-t="hplay"></a>
   <div class="lang" id="lang"><button data-l="de">DE</button><button data-l="tr">TR</button><button data-l="en">EN</button></div>
 </div></header>
 
@@ -28,8 +29,9 @@
       <h1 class="disp" data-h="h1"></h1>
       <p class="lead" data-t="lead"></p>
       <div class="cta">
-        <span class="btn pri" aria-disabled="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small data-t="soonS"></small><span data-t="soon"></span></span></span>
-        <a class="btn ghost" href="#games" data-t="see"></a>
+        <a class="btn pri" href="app/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span><small data-t="playS"></small><span data-t="play"></span></span></a>
+        <span class="btn ghost soon" aria-disabled="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small data-t="soonS"></small><span data-t="soon"></span></span></span>
+        
       </div>
       <div class="chips"><span data-t="c1"></span><span data-t="c2"></span><span data-t="c3"></span><span data-t="c4"></span></div>
     </div>
@@ -79,19 +81,19 @@
 <script src="site.js"></script>
 <script>
 const T={
-de:{kick:'PARTYSPIELE · JEDE WOCHE NEU',h1:'Heute wird <em>gespielt.</em>',lead:'Viele Partyspiele in einer App – und die neuesten TikTok-Trends spielt ihr bei uns zuerst. Ohne Werbung, ohne Abo, ohne Internet.',soonS:'Bald im',soon:'App Store',see:'Spiele ansehen',c1:'Keine Werbung',c2:'Kein Abo',c3:'Offline spielbar',c4:'Purer Spaß',
+de:{kick:'PARTYSPIELE · JEDE WOCHE NEU',h1:'Heute wird <em>gespielt.</em>',lead:'Viele Partyspiele in einer App – und die neuesten TikTok-Trends spielt ihr bei uns zuerst. Ohne Werbung, ohne Abo, ohne Internet.',soonS:'Bald im',playS:'Kostenlos im Browser',play:'Jetzt spielen',hplay:'▶ Spielen',soon:'App Store',see:'Spiele ansehen',c1:'Keine Werbung',c2:'Kein Abo',c3:'Offline spielbar',c4:'Purer Spaß',
 gH:'Die Spiele',gS:'Für Hauspartys, Spieleabende, Familienfeiern oder einfach so. Und jede Woche kommt was Neues dazu.',
 wH:'Warum Känks?',wS:'Wir hatten keinen Bock mehr auf Apps, die nach jeder Runde Werbung zeigen.',
 f1:'0 % Werbung',f1d:'Keine Videos, keine Banner, nichts unterbricht euer Spiel.',f2:'Offline',f2d:'Kein WLAN auf der Party? Egal, alles läuft direkt auf dem Handy.',f3:'Jede Woche neu',f3d:'Neue Spiele und Wörter, inspiriert von aktuellen TikTok-Trends.',f4:'3 Sprachen',f4d:'Deutsch, Türkçe und English, umschaltbar in den Einstellungen.',
 bH:'<span class="fun">100 % Spaß.</span><br><span class="ads">0 % Werbung.</span>',bS:'Folg uns, damit du kein neues Spiel verpasst.',imp:'Impressum',ds:'Datenschutz',
 NEW:'NEU',g:{who:['Wer bin ich?','Handy an die Stirn, die anderen geben Tipps'],bomb:['Bombe','Wort sagen, Handy schnell weitergeben – bevor’s knallt'],imp:['Impostor','Alle kennen das Wort – bis auf einen'],pan:['Quiet Cinema','Pantomime, Erklären, Zeichnen im Team'],tabu:['Psst!','Erklären ohne verbotene Wörter'],tod:['Wahrheit oder Pflicht','Die Geheimnisse der Gruppe'],hot:['Heißer Stuhl','Einer sitzt, alle fragen'],guess:['Schätz mal!','Wer schätzt am nächsten dran?'],emoji:['Emoji-Rätsel','Errate das Wort hinter den Emojis'],lie:['Lügendetektor','Wahr oder gelogen? Alle tippen mit'],chain:['Kategorien-Kette','Reihum nennen, die Zeit läuft'],wave:['Gedankenwelle','Ein Hinweis, ein Zeiger, zwei Teams: Wer ist auf einer Wellenlänge?'],bolt:['Wortblitz','Thema, Buchstabe, zack – wer ist am schnellsten?'],rather:['Wer würde eher…?','Zählen, zeigen, erwischt'],never:['Ich hab noch nie…','Beichten und Leben verlieren']}},
-tr:{kick:'PARTİ OYUNLARI · HER HAFTA YENİ',h1:'Bugün <em>oynanıyor.</em>',lead:'Tek uygulamada birçok parti oyunu – en yeni TikTok trendlerini ilk bizde oynarsınız. Reklamsız, aboneliksiz, internetsiz.',soonS:'Yakında',soon:'App Store’da',see:'Oyunlara bak',c1:'Reklam yok',c2:'Abonelik yok',c3:'Çevrimdışı',c4:'Saf eğlence',
+tr:{kick:'PARTİ OYUNLARI · HER HAFTA YENİ',h1:'Bugün <em>oynanıyor.</em>',lead:'Tek uygulamada birçok parti oyunu – en yeni TikTok trendlerini ilk bizde oynarsınız. Reklamsız, aboneliksiz, internetsiz.',soonS:'Yakında',playS:'Tarayıcıda ücretsiz',play:'Hemen oyna',hplay:'▶ Oyna',soon:'App Store’da',see:'Oyunlara bak',c1:'Reklam yok',c2:'Abonelik yok',c3:'Çevrimdışı',c4:'Saf eğlence',
 gH:'Oyunlar',gS:'Ev partileri, oyun geceleri, aile toplantıları için. Her hafta yeni bir şey geliyor.',
 wH:'Neden Känks?',wS:'Her turdan sonra reklam gösteren uygulamalardan bıktık.',
 f1:'%0 reklam',f1d:'Video yok, banner yok, oyununuzu hiçbir şey bölmez.',f2:'Çevrimdışı',f2d:'Partide internet yok mu? Sorun değil, her şey telefonda çalışır.',f3:'Her hafta yeni',f3d:'TikTok trendlerinden ilham alan yeni oyunlar ve kelimeler.',f4:'3 dil',f4d:'Türkçe, Deutsch ve English, ayarlardan değiştirilebilir.',
 bH:'<span class="fun">%100 eğlence.</span><br><span class="ads">%0 reklam.</span>',bS:'Yeni oyunları kaçırmamak için bizi takip et.',imp:'Künye',ds:'Gizlilik',
 NEW:'YENİ',g:{who:['Ben kimim?','Telefon alnında, diğerleri ipucu verir'],bomb:['Bomba','Kelimeyi söyle, telefonu çabuk ver – patlamadan önce'],imp:['Impostor','Herkes kelimeyi biliyor – biri hariç'],pan:['Quiet Cinema','Takımla pantomim, anlatma, çizme'],tabu:['Psst!','Yasak kelimeler olmadan anlat'],tod:['Doğruluk mu cesaret mi','Grubun sırları'],hot:['Sıcak Koltuk','Koltuktakine sorular yağıyor'],guess:['Tahmin Et!','Kim en yakın tahmin eder?'],emoji:['Emoji Bilmecesi','Emojilerden kelimeyi bul'],lie:['Yalan Makinesi','Doğru mu yalan mı? Herkes tahmin eder'],chain:['Kategori Zinciri','Sırayla söyle, süre doluyor'],wave:['Aynı Dalga','Bir ipucu, bir ibre, iki takım: Kim aynı dalga boyunda?'],bolt:['Kelime Şimşeği','Konu, harf, şak – en hızlı kazanır'],rather:['Kim daha çok…?','Say, göster, yakalandın'],never:['Daha önce hiç…','İtiraf et, can kaybet']}},
-en:{kick:'PARTY GAMES · NEW EVERY WEEK',h1:'Game night <em>starts now.</em>',lead:'Tons of party games in one app – and you play the latest TikTok trends here first. No ads, no subscription, no internet needed.',soonS:'Coming soon to the',soon:'App Store',see:'See the games',c1:'No ads',c2:'No subscription',c3:'Works offline',c4:'Pure fun',
+en:{kick:'PARTY GAMES · NEW EVERY WEEK',h1:'Game night <em>starts now.</em>',lead:'Tons of party games in one app – and you play the latest TikTok trends here first. No ads, no subscription, no internet needed.',soonS:'Coming soon to the',playS:'Free in your browser',play:'Play now',hplay:'▶ Play',soon:'App Store',see:'See the games',c1:'No ads',c2:'No subscription',c3:'Works offline',c4:'Pure fun',
 gH:'The games',gS:'For house parties, game nights, family get-togethers or just because. Something new drops every week.',
 wH:'Why Känks?',wS:'We were done with apps that show an ad after every round.',
 f1:'0 % ads',f1d:'No videos, no banners, nothing interrupts your game.',f2:'Offline',f2d:'No Wi-Fi at the party? No problem, it all runs on the phone.',f3:'New every week',f3d:'New games and words inspired by current TikTok trends.',f4:'3 languages',f4d:'English, Deutsch and Türkçe, switchable in settings.',
@@ -105,7 +107,7 @@ function render(){
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);
   document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
-  document.getElementById('grid').innerHTML=GAMES.map(([id,c,n])=>`<div class="g" style="--c:${c}">${n?`<span class="new">${t.NEW}</span>`:''}${KK_ART(id,'normal','')}<h3>${t.g[id][0]}</h3><p>${t.g[id][1]}</p></div>`).join('');
+  document.getElementById('grid').innerHTML=GAMES.map(([id,c,n])=>`<a class="g" href="app/${({bolt:'blitz',imp:'impostor',pan:'pantomime',tabu:'psst'})[id]||id}.html" style="--c:${c}">${n?`<span class="new">${t.NEW}</span>`:''}${KK_ART(id,'normal','')}<h3>${t.g[id][0]}</h3><p>${t.g[id][1]}</p></a>`).join('');
 }
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('site_lang',L)}catch(e){}render()});
 render();
