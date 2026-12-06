@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'3.5.1',
+  VERSION:'3.6.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -36,6 +36,7 @@ window.KK={
     ws.forEach(n=>{const p=s.players[n]||(s.players[n]={g:0,w:0});p.w++});
     KK.set('kk_stats',JSON.stringify(s));
     KK.partyStep(game,ps,ws);KK.dailyWeekly(game);
+    try{KK.nightLog('g',{g:game,p:ps,w:ws});const me=(KK.profile()||{}).name;if(me&&ps.includes(me)){const wk=KK._week();let m=KK.json('kk_mywk',{});if(m.w!==wk)m={w:wk,g:0,win:0,gm:{}};m.g++;if(ws.includes(me))m.win++;m.gm[game]=(m.gm[game]||0)+1;KK.set('kk_mywk',JSON.stringify(m))}}catch(e){}
     KK.checkAch();
   },
   /* ---------- achievements ---------- */
@@ -91,6 +92,42 @@ window.KK={
     document.body.appendChild(el)}
 };
 
+/* ---------- tonight's highlights (games, wins, dares, penalties) ---------- */
+KK.night=()=>{const n=KK.json('kk_night',null);if(!n||!Array.isArray(n.ev)||Date.now()-(n.last||0)>8*3600e3)return {start:Date.now(),last:Date.now(),ev:[]};return n};
+KK.nightLog=(type,d)=>{const n=KK.night();n.ev.push(Object.assign({t:type,at:Date.now()},d||{}));n.ev=n.ev.slice(-400);n.last=Date.now();KK.set('kk_night',JSON.stringify(n))};
+KK.nightStats=()=>{const n=KK.night(),ev=n.ev,cnt=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);const wins={},games={},dares={},truths={},pl=new Set();let pens=[];
+  ev.forEach(e=>{if(e.t==='g'){games[e.g]=(games[e.g]||0)+1;(e.p||[]).forEach(x=>pl.add(x));(e.w||[]).forEach(x=>{wins[x]=(wins[x]||0)+1})}if(e.t==='dare'&&e.who)dares[e.who]=(dares[e.who]||0)+1;if(e.t==='truth'&&e.who)truths[e.who]=(truths[e.who]||0)+1;if(e.t==='pen')pens.push(e)});
+  const pen=pens.filter(p=>p.tier==='b').pop()||pens.filter(p=>p.tier==='f').pop()||pens.pop()||null;
+  return {g:ev.filter(e=>e.t==='g').length,mvp:cnt(wins)[0]||null,fav:cnt(games)[0]||null,dare:cnt(dares)[0]||null,truth:cnt(truths)[0]||null,pen,pens:pens.length,players:pl.size,start:ev.length?ev[0].at:n.start,end:n.last}};
+KK.nightCard=async()=>{const L=KK.lang(),s=KK.nightStats();const T={de:{t:'HIGHLIGHT DES ABENDS',g:'Spiele gespielt',p:'Spieler',mvp:'MVP des Abends',w:'{n} Siege',fav:'Lieblingsspiel',dare:'Pflicht-Held',d:'{n}× Pflicht',pen:'Strafe des Abends',for:'für {n}',none:'Noch keine Highlights – spielt erst ein paar Runden!',foot:'Gespielt mit Känks · kaenks.github.io'},
+    tr:{t:'GECENİN ÖZETİ',g:'Oynanan oyun',p:'Oyuncu',mvp:'Gecenin MVP’si',w:'{n} galibiyet',fav:'Favori oyun',dare:'Cesaret kahramanı',d:'{n}× cesaret',pen:'Gecenin cezası',for:'{n} için',none:'Henüz özet yok – önce birkaç tur oynayın!',foot:'Känks ile oynandı · kaenks.github.io'},
+    en:{t:'HIGHLIGHT OF THE NIGHT',g:'Games played',p:'Players',mvp:'MVP of the night',w:'{n} wins',fav:'Favourite game',dare:'Dare hero',d:'{n}× dare',pen:'Forfeit of the night',for:'for {n}',none:'No highlights yet – play a few rounds first!',foot:'Played with Känks · kaenks.github.io'}}[L]||{};
+  const f=(k,o)=>{let v=T[k]||k;for(const x in o||{})v=v.split('{'+x+'}').join(o[x]);return v};
+  if(!s.g){KK.toast(T.none);return}
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1d0b36');g.addColorStop(.55,'#0b0618');g.addColorStop(1,'#050309');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  [['#ff2d8f',160,260,620],['#8f6bff',960,520,600],['#22d3ff',220,1300,640],['#c6ff3d',900,1700,520]].forEach(([col,px,py,r])=>{const rg=x.createRadialGradient(px,py,0,px,py,r);rg.addColorStop(0,col+'66');rg.addColorStop(1,col+'00');x.fillStyle=rg;x.fillRect(0,0,1080,1920)});
+  for(let i=0;i<70;i++){x.fillStyle=`rgba(255,255,255,${(Math.random()*.5).toFixed(2)})`;x.beginPath();x.arc(Math.random()*1080,Math.random()*1920,Math.random()*2.4,0,7);x.fill()}
+  x.textAlign='center';const grad=(y0,y1)=>{const q=x.createLinearGradient(140,0,940,0);q.addColorStop(0,'#ff4fd8');q.addColorStop(.5,'#ffb020');q.addColorStop(1,'#c6ff3d');return q};
+  x.font='900 84px Unbounded, Arial Black, sans-serif';x.fillStyle=grad();x.fillText('KÄNKS',540,190);
+  x.fillStyle='#fff';x.font='900 52px Unbounded, Arial Black, sans-serif';x.fillText('🌙 '+T.t,540,290);
+  const d=new Date(s.start);x.fillStyle='rgba(235,235,245,.7)';x.font='600 34px Inter, Arial, sans-serif';x.fillText(d.toLocaleDateString(L==='tr'?'tr-TR':L==='en'?'en-GB':'de-AT',{weekday:'long',day:'numeric',month:'long'}),540,350);
+  const box=(y,h,col)=>{x.save();x.beginPath();x.roundRect(90,y,900,h,46);x.fillStyle='rgba(255,255,255,.07)';x.fill();x.lineWidth=3;x.strokeStyle=col+'aa';x.stroke();x.restore()};
+  /* numbers */
+  box(410,200,'#22d3ff');x.font='900 92px Unbounded, Arial Black, sans-serif';x.fillStyle='#22d3ff';x.fillText(String(s.g),330,520);x.fillStyle='#c6ff3d';x.fillText(String(s.players||'–'),750,520);
+  x.font='700 32px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.8)';x.fillText(T.g,330,572);x.fillText(T.p,750,572);
+  let y=650;const card=(label,big,small,col,emo)=>{box(y,250,col);x.font='800 30px Inter, Arial, sans-serif';x.fillStyle=col;x.fillText(label.toUpperCase(),540,y+62);
+    x.font='96px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(emo,180,y+170);
+    x.fillStyle='#fff';let fs=64;x.font=`900 ${fs}px Unbounded, Arial Black, sans-serif`;let b=String(big);while(x.measureText(b).width>640&&fs>30){fs-=2;x.font=`900 ${fs}px Unbounded, Arial Black, sans-serif`}x.fillText(b,570,y+150);
+    x.font='600 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.75)';let sm=String(small||'');while(x.measureText(sm).width>760&&sm.length>4)sm=sm.slice(0,-2)+'…';x.fillText(sm,570,y+206);y+=285};
+  if(s.mvp)card(T.mvp,'👑 '+s.mvp[0],f('w',{n:s.mvp[1]}),'#ffd400','🏆');
+  if(s.fav){const names={de:{hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},tr:{hot:'Sıcak Koltuk',guess:'Tahmin et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',rather:'Kim daha çok…?',never:'Ben hiç…',imp:'Impostor',bomb:'Bomba',who:'Ben kimim?',pan:'Sessiz Sinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},en:{hot:'Hot Seat',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',wave:'Same Wave',bolt:'Word Flash',rather:'Who would rather…?',never:'Never have I ever',imp:'Impostor',bomb:'Bomb',who:'Who am I?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}}[L]||{};card(T.fav,names[s.fav[0]]||s.fav[0],s.fav[1]+'×','#ff4fd8','🎮')}
+  if(s.dare)card(T.dare,s.dare[0],f('d',{n:s.dare[1]}),'#ff7a00','🔥');
+  if(s.pen&&y<1560)card(T.pen,(s.pen.e||'💀')+' '+(s.pen.sh||''),s.pen.who?f('for',{n:s.pen.who}):'','#ff2d55','💀');
+  x.font='700 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.65)';x.fillText(T.foot,540,1850);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'kaenks-abend.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Känks'});KK.flag&&KK.flag('shared');return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kaenks-abend.png';document.body.appendChild(a);a.click();a.remove()};
 /* ---------- vibration everywhere: Android = Vibration API, iPhone (iOS 18+) = system haptic via a hidden switch ---------- */
 (()=>{const orig=typeof navigator.vibrate==='function'?navigator.vibrate.bind(navigator):null;let lab=null;
   const tap=()=>{try{if(!lab){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='kkHap';i.tabIndex=-1;i.setAttribute('aria-hidden','true');

@@ -112,7 +112,7 @@ function online(){
     $('toSetup').textContent=KO.t('lobby');document.querySelector('#over .row2').classList.toggle('hide',!host);wO.textContent=host?'':KO.t('wait',{n:nm(room.meta.host)});N.show('over')}
   function sync(){if(!room||!room.meta){lobby();return}if(room.meta.status!=='play'||room.meta.game!=='chain'){lobby();return}
     if(!(room.players&&room.players[KO.uid])){KO.join(C).catch(lobby);return}
-    KO.autoHost(C,room);KO.badge(C,room);st=room.st&&room.st.g==='chain'?room.st:null;
+    KO.autoHost(C,room);KO.badge(C,room);KO.reactions(C,room);st=room.st&&room.st.g==='chain'?room.st:null;
     if(!st){cancelAnimationFrame(raf2);paintSetup();first=false;return}render();first=false}
   KO.join(C).then(()=>KO.watch(C,r=>{room=r;sync()})).catch(lobby);
 }

@@ -111,5 +111,80 @@ function over(){if(G.solo){const list=Object.entries(G.ps2).sort((a,b)=>b[1]-a[1
   N.show('over');N.fanfare()}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{N.renderSetup();N.show('setup')};
 $('hm').innerHTML=KK_ART('wave','','art hm');
-N.renderSetup();N.show('setup');
+if(window.KO&&KO.code)online();else{N.renderSetup();N.show('setup')}
+
+/* ================= online: psychic sees the target alone, the team turns the needle live ================= */
+function online(){
+  const OT={de:{thinks:'{n} überlegt sich einen Hinweis …',thinksB:'Gleich sagt {n} den Hinweis laut. Danach dreht {t} den Zeiger.',youPsy:'Du gibst den Hinweis!',yourTeam:'Euer Team stellt den Zeiger ein – jeder kann ziehen!',watch:'{t} stellt den Zeiger ein …',sideWait:'{t} tippt links oder rechts …',sideYou:'Euer Team tippt: links oder rechts?',errMin:'Für Teams braucht ihr mindestens 4 Spieler (Solo ab 3).'},
+    tr:{thinks:'{n} bir ipucu düşünüyor …',thinksB:'Birazdan {n} ipucunu yüksek sesle söyleyecek. Sonra {t} ibreyi çevirir.',youPsy:'İpucunu sen veriyorsun!',yourTeam:'Takımınız ibreyi ayarlıyor – herkes çekebilir!',watch:'{t} ibreyi ayarlıyor …',sideWait:'{t} sol mu sağ mı tahmin ediyor …',sideYou:'Takımınız tahmin ediyor: sol mu sağ mı?',errMin:'Takımlar için en az 4 oyuncu gerekli (Solo 3+).'},
+    en:{thinks:'{n} is thinking of a clue …',thinksB:'{n} will say the clue out loud. Then {t} turns the needle.',youPsy:'You give the clue!',yourTeam:'Your team sets the needle – anyone can drag!',watch:'{t} is setting the needle …',sideWait:'{t} is calling left or right …',sideYou:'Your team calls it: left or right?',errMin:'Teams need at least 4 players (solo 3+).'}};
+  const o=(k,x)=>{let v=(OT[N.L]||OT.de)[k]||k;if(x)for(const y in x)v=v.split('{'+y+'}').join(x[y]);return v};
+  const C=KO.code;let room=null,st=null,lastPh=null,lastSeq=null,drag=false,svgG=null,lastW=0,revK=null,recK=null,dialK=null;
+  const nm=id=>KO.name(room,id),host=()=>KO.isHost(room);
+  const wS=KO.mk('div','kowait',$('go')),wT=KO.mk('div','kowait',document.querySelector('#turn .acts')),wG=KO.mk('div','kowait',$('gDone')),wSd=KO.mk('div','kowait',document.querySelector('#side .lr')),wR=KO.mk('div','kowait',$('rNext')),wO=KO.mk('div','kowait',document.querySelector('#over .row2'));
+  $('toSetup').removeAttribute('data-i');
+  const act=fn=>KO.act(C,x=>{if(!x||x.g!=='wave')return;return fn(x)});
+  const lobby=KO.boot('wave',r=>{room=r;sync()});$('back').onclick=lobby;
+  const card=x=>{const c=(WAVE[N.L]||WAVE.de).trim().split('\n').map(l=>l.split('|'));return c[x.card]||c[0]};
+  function pickC(x){const n=WAVE.de.trim().split('\n').length;let u=(x.used||[]).slice();let pool=[...Array(n).keys()].filter(i=>!u.includes(i));if(!pool.length){u=[];pool=[...Array(n).keys()]}const i=pool[Math.floor(Math.random()*pool.length)];u.push(i);x.used=u;x.card=i;x.target=.06+Math.random()*.88}
+  const teamOf=(x,id)=>x.solo?-1:x.tm[0].includes(id)?0:x.tm[1].includes(id)?1:-1;
+  const guessers=x=>x.solo?x.order.filter(id=>id!==x.psy):x.tm[x.team].filter(id=>id!==x.psy);
+  const callers=x=>x.solo?[]:x.tm[1-x.team];
+  function turnX(x){if(x.solo){x.psy=x.order[x.i%x.order.length]}else{const list=x.tm[x.team];x.psy=list[x.ps[x.team]%list.length]}pickC(x);x.needle=.5;x.side=null;x.res=null;x.phase='secret';x.seq=(x.seq||0)+1;return x}
+  document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{mode:S.mode,goal:S.goal}});paintSetup()});
+  $('shuf').classList.add('hide');
+  function newGame(){const ids=KK.ordered(KO.players(room).filter(p=>p.on).map(p=>p.id));const solo=S.mode==='solo';if(ids.length<(solo?3:4)){$('err').textContent=o('errMin');return}$('err').textContent='';
+    const x={g:'wave',solo,goal:S.goal,sc:[0,0],ps:[0,0],team:Math.random()<.5?0:1,used:[]};if(solo){x.order=ids;x.i=0;x.ps2={};ids.forEach(id=>x.ps2[id]=0)}else x.tm=[ids.filter((_,i)=>i%2===0),ids.filter((_,i)=>i%2===1)];
+    KO.setSt(C,turnX(x))}
+  $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('tEnd').onclick=()=>{if(host())act(x=>{x.phase='over';x.seq++;return x})};
+  $('sNew').onclick=()=>{if(st&&st.psy===KO.uid)act(x=>{if(x.phase!=='secret'||x.psy!==KO.uid)return;pickC(x);x.seq++;return x})};
+  $('sHide').onclick=()=>{if(st&&st.psy===KO.uid)act(x=>{if(x.phase!=='secret')return;x.phase='guess';x.needle=.5;x.seq++;return x})};
+  $('gDone').onclick=()=>{if(!st||!guessers(st).includes(KO.uid))return;const v=st._local!=null?st._local:st.needle;act(x=>{if(x.phase!=='guess')return;x.needle=v;if(x.solo)return score(x,null);x.phase='side';x.seq++;return x})};
+  const side=v=>{if(!st||!callers(st).includes(KO.uid))return;act(x=>{if(x.phase!=='side')return;return score(x,v)})};
+  $('sL').onclick=()=>side('L');$('sR').onclick=()=>side('R');
+  function score(x,sd){const t=x.team,d=Math.abs(x.needle-x.target),p=d<=.03?4:d<=.08?3:d<=.13?2:0;const ok=sd==='L'?x.target<x.needle:x.target>x.needle;const sp=!x.solo&&p<4&&ok?1:0;
+    if(x.solo){x.ps2[x.psy]=(x.ps2[x.psy]||0)+p;x.i++}else{x.sc[t]+=p;x.sc[1-t]+=sp;x.ps[t]++}x.res={p,sp};x.side=sd;x.phase='reveal';x.seq++;return x}
+  $('rNext').onclick=()=>{if(!st||!(host()||st.psy===KO.uid))return;act(x=>{if(x.phase!=='reveal')return;
+    if(x.solo){const v=Object.values(x.ps2),mx=Math.max(...v);if(mx>=x.goal&&v.filter(y=>y===mx).length===1&&x.i%x.order.length===0){x.phase='over';x.seq++;return x}return turnX(x)}
+    if(Math.max(...x.sc)>=x.goal&&x.sc[0]!==x.sc[1]){x.phase='over';x.seq++;return x}x.team=1-x.team;return turnX(x)})};
+  function bar(id){const x=st;if(x.solo){$(id).innerHTML=Object.entries(x.ps2).sort((a,b)=>b[1]-a[1]).map(([i,v])=>`<span class="p${i===x.psy?' on':''}"><i>${esc(nm(i))}</i><b>${v}</b></span>`).join('');$(id).classList.add('solo');return}
+    $(id).classList.remove('solo');$(id).innerHTML=`<span class="a${x.team===0?' on':''}"><i>${esc(tName(0))}</i><b>${x.sc[0]}</b></span><span class="b${x.team===1?' on':''}"><i>${esc(tName(1))}</i><b>${x.sc[1]}</b></span>`}
+  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.mode=c.mode||S.mode;S.goal=+c.goal||S.goal}N.applyLang();
+    const ps=KO.players(room).filter(p=>p.on);$('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
+    $('tAL').innerHTML=ps.filter((_,i)=>i%2===0).map(p=>`<li>${esc(p.name)}</li>`).join('')||'<li>–</li>';$('tBL').innerHTML=ps.filter((_,i)=>i%2===1).map(p=>`<li>${esc(p.name)}</li>`).join('')||'<li>–</li>';
+    $('teamsG').classList.toggle('hide',S.mode==='solo');$('soloG').classList.toggle('hide',S.mode!=='solo');
+    document.querySelectorAll('#setup .seg button').forEach(b=>{b.disabled=!h;const g=b.parentNode.dataset.k;b.classList.toggle('on',String(S[g])===b.dataset.v)});$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
+  const gName=x=>x.solo?nm(x.psy):tName(x.team);
+  function render(){const x=st,me=KO.uid,psy=x.psy===me,c=card(x);
+    $('tEnd').classList.toggle('hide',!host());
+    if(x.phase==='secret'){if(psy){bar('sc1');const k=x.seq+':'+x.card;if(dialK!==k){dialK=k;dial($('dw1'),{target:x.target,open:true,needle:null});ends('en1',c)}N.show('secret');if(lastPh!=='secret')N.buzz(30)}
+      else{bar('sc1');$('tTeam').textContent=x.solo?N.t('clueBy'):N.t('turnTeam',{t:tName(x.team)});$('tWho').textContent=nm(x.psy);$('tWho').className='who '+(x.solo||x.team?'b':'a');
+        document.querySelector('#turn .note').textContent=o('thinksB',{n:nm(x.psy),t:gName(x)})+'  „'+c[0]+'“ ↔ „'+c[1]+'“';$('tGo').classList.add('hide');$('tArt').innerHTML=KK_ART('wave','','art');wT.textContent=o('thinks',{n:nm(x.psy)});N.show('turn')}
+      KO.turnPing(psy);return}
+    if(x.phase==='guess'){const can=guessers(x).includes(me);bar('sc2');$('gE').textContent=x.solo?N.t('soloGuess',{n:nm(x.psy)}):N.t('guessE',{t:tName(x.team)});$('gN').textContent=N.t('guessN',{n:nm(x.psy)});
+      if(lastPh!=='guess'||!svgG||!svgG.isConnected){svgG=dial($('dw2'),{target:null,needle:x.needle});ends('en2',c);x._local=null;
+        if(can)draggable(svgG,v=>{drag=true;st._local=v;setNeedle(svgG,v);const now=Date.now();if(now-lastW>110){lastW=now;KO.db().then(d=>d.set('rooms/'+C+'/st/needle',v)).catch(()=>{})}clearTimeout(render._d);render._d=setTimeout(()=>{drag=false;KO.db().then(d=>d.set('rooms/'+C+'/st/needle',st._local))},400)});
+        if(lastPh!=='guess')N.noise(.2,.25)}
+      else if(!drag)setNeedle(svgG,x.needle);
+      svgG.style.pointerEvents=can?'':'none';$('gDone').classList.toggle('hide',!can);wG.textContent=can?o('yourTeam'):psy?'':o('watch',{t:gName(x)});N.show('guess');KO.turnPing(can);return}
+    if(x.phase==='side'){const can=callers(x).includes(me);bar('sc3');$('sE').textContent=N.t('sideE',{t:tName(1-x.team)});$('sN').textContent=N.t('sideN');
+      if(lastPh!=='side'){dial($('dw3'),{target:null,needle:x.needle});ends('en3',c);N.tone(440,.1,.08)}
+      $('sL').disabled=$('sR').disabled=!can;wSd.textContent=can?o('sideYou'):o('sideWait',{t:tName(1-x.team)});N.show('side');KO.turnPing(can);return}
+    if(x.phase==='reveal'){if(revK!==x.seq){revK=x.seq;bar('sc4');const svg=dial($('dw4'),{target:x.target,open:false,needle:x.needle});ends('en4',c);$('rPts').textContent='';$('rN').textContent='';N.show('reveal');N.noise(.3,.3);
+        requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add('open')));const r=x.res||{p:0,sp:0},t=x.team,ot=1-t;
+        setTimeout(()=>{const el=$('rPts');el.textContent=r.p?`${N.t(r.p===4?'bull':'near')}`:N.t('miss');el.className='pts pop'+(r.p?'':' zero');
+          const ls=[];if(r.p)ls.push(N.t('ptsFor',{p:r.p,t:x.solo?nm(x.psy):tName(t)}));if(!x.solo&&r.p<4)ls.push(r.sp?N.t('sideOk',{t:tName(ot)}):N.t('sideNo',{t:tName(ot)}));$('rN').textContent=ls.join(' · ');
+          if(r.p===4){N.fanfare();KK.confetti&&KK.confetti()}else if(r.p){N.tone(660,.15,.1);N.tone(880,.2,.1,'sine',.12)}else N.tone(200,.3,.1,'sawtooth');N.buzz(r.p?[40,30,40]:80)},950)}
+      const can=host()||psy;$('rNext').classList.toggle('hide',!can);wR.textContent=can?'':KO.t('wait',{n:nm(x.psy)});N.show('reveal');return}
+    if(x.phase==='over'){let top,players,winners;if(x.solo){const list=Object.entries(x.ps2).sort((a,b)=>b[1]-a[1]);top=list.filter(y=>y[1]===list[0][1]).map(y=>nm(y[0]));$('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{t:top[0]});
+        const sc={};list.forEach(([i,v])=>sc[nm(i)]=v);$('sb').innerHTML=N.board(sc);players=Object.keys(sc);winners=top}
+      else{const s=x.sc,w=s[0]===s[1]?-1:(s[0]>s[1]?0:1);$('oWin').textContent=w<0?N.t('tie'):N.t('won',{t:tName(w)});
+        $('sb').innerHTML=[0,1].sort((a,b)=>s[b]-s[a]).map((t,i)=>`<li><span class="r">${i+1}</span><span class="nm" style="color:var(--t${t?'B':'A'})">${esc(tName(t))}<small style="display:block;color:var(--mut);font-weight:600;font-size:12px">${x.tm[t].map(nm).map(esc).join(', ')}</small></span><b>${s[t]}</b></li>`).join('');
+        players=[...x.tm[0],...x.tm[1]].map(nm);winners=(w<0?[...x.tm[0],...x.tm[1]]:x.tm[w]).map(nm)}
+      if(recK!==x.seq){recK=x.seq;KK.record('wave',{players,winners});N.fanfare()}
+      $('oArt').innerHTML=KK_ART('wave','win','art');$('toSetup').textContent=KO.t('lobby');document.querySelector('#over .row2').classList.toggle('hide',!host());wO.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});N.show('over')}}
+  function sync(){const prev=st;st=room.st&&room.st.g==='wave'?room.st:null;if(st&&prev&&prev._local!=null&&st.phase==='guess'&&drag)st._local=prev._local;if(!st){lastPh=null;dialK=null;paintSetup();return}render();lastPh=st.phase;lastSeq=st.seq}
+}
 })();

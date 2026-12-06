@@ -238,7 +238,7 @@ KK.penalty=(opt)=>{opt=opt||{};const SY=opt.sync||null;let tier=SY?SY.tier:KK.pe
         tone(70,.9,.4,'sawtooth',0,30);noise(.9,.5,500);vib([80,40,160]);
         const fl=document.createElement('div');fl.className='pn-flash';document.body.appendChild(fl);setTimeout(()=>fl.remove(),800);
         o.querySelector('.pk-in').classList.remove('pk-shake');void o.offsetWidth;o.querySelector('.pk-in').classList.add('pk-shake');
-        resEl.innerHTML=`<div class="pn-card"><span class="pn-stamp">${esc(t('pen'))}</span><div class="e">${esc(it.e)}</div><b>${esc(it.sh)}</b><p>${esc(it.lo)}</p></div>`;KK.attachTimer(resEl.querySelector('.pn-card'),it.lo);
+        try{KK.nightLog&&KK.nightLog('pen',{who:opt.who||'',e:it.e,sh:it.sh,tier})}catch(x){}resEl.innerHTML=`<div class="pn-card"><span class="pn-stamp">${esc(t('pen'))}</span><div class="e">${esc(it.e)}</div><b>${esc(it.sh)}</b><p>${esc(it.lo)}</p></div>`;KK.attachTimer(resEl.querySelector('.pn-card'),it.lo);
         if(SY){if(SY.ctrl){btn.disabled=false;btn.textContent=t('done');btn.onclick=()=>{SY.onDone&&SY.onDone()}}else btn.style.display='none';KK.flag&&KK.flag('wheel');return}
         btn.disabled=false;btn.textContent=t('done');btn.onclick=close;
         let ag=o.querySelector('.pk-again');if(!ag){ag=document.createElement('button');ag.className='pk-btn sec pk-again';ag.textContent=t('again');btn.after(ag);ag.onclick=()=>{pick8();draw();btn.textContent=t('spinPen');btn.onclick=spin;spin()}}

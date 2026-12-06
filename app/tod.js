@@ -44,7 +44,7 @@ function paintCard(){const k=G.k;$('k3').className='card3 '+(k==='t'?'t':'d');$(
 function pick(k){G.k=k;G.ci=draw(k==='t'?'t':'p');paintCard();show('card');tone(k==='t'?660:880,.15,.1);buzz(25);const el=$('k3');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
 $('pT').onclick=()=>pick('t');$('pD').onclick=()=>pick('d');
 $('kNew').onclick=()=>{if(!G.re)return;G.re=false;G.ci=draw(G.k==='t'?'t':'p');paintCard();const el=$('k3');el.style.animation='none';void el.offsetWidth;el.style.animation='';tone(500,.1,.08)};
-$('kDone').onclick=()=>{const w=who(),snap={i:G.i,cur:G.cur,last:G.last,k:G.k,ci:G.ci,re:G.re};G.sc[w]=(G.sc[w]||0)+1;tone(988,.08);tone(1319,.14,.1,'sine',.07);buzz(40);G.i++;
+$('kDone').onclick=()=>{const w=who(),snap={i:G.i,cur:G.cur,last:G.last,k:G.k,ci:G.ci,re:G.re};KK.nightLog&&KK.nightLog(G.k==='t'?'truth':'dare',{who:w});G.sc[w]=(G.sc[w]||0)+1;tone(988,.08);tone(1319,.14,.1,'sine',.07);buzz(40);G.i++;
   if(KK.undo)KK.undo(()=>{document.querySelectorAll('.pk-ov').forEach(o=>o.remove());G.sc[w]--;Object.assign(G,snap);$('choose').style.visibility='';paintCard();show('card')});next()};
 $('kSkip').onclick=()=>{tone(300,.2,.1,'triangle');buzz([20,30,20]);const w=who();G.i++;if(KK.penalty){const o=KK.penalty({who:w});const done=()=>next();const mo=new MutationObserver(()=>{if(!document.body.contains(o)){mo.disconnect();done()}});mo.observe(document.body,{childList:true})}else next()};
 $('endG').onclick=over;
@@ -119,9 +119,11 @@ function online(){
             onDone:()=>act(x=>{if(x.phase!=='pen')return;x.i=(x.i||0)+1;return nextTurn(x)})}});
           const xb=penO.querySelector('.pk-x');if(xb){if(mine)xb.style.display='none';else xb.addEventListener('click',()=>{penClosed=P.k;penO=null})}}
         else if(penO&&penO.sync)penO.sync(s.pen)}}}
+  let prevSt=null;
   function sync(){if(!room||!room.meta){lobby();return}if(room.meta.status!=='play'||room.meta.game!=='tod'){lobby();return}
     if(!(room.players&&room.players[KO.uid])){KO.join(C).catch(lobby);return}
-    KO.autoHost(C,room);KO.badge(C,room);st=room.st&&room.st.g==='tod'?room.st:null;
+    KO.autoHost(C,room);KO.badge(C,room);KO.reactions(C,room);st=room.st&&room.st.g==='tod'?room.st:null;
+    if(st&&prevSt&&prevSt.phase==='card'&&st.seq!==prevSt.seq&&st.phase==='choose'&&((st.sc||{})[prevSt.cur]||0)>((prevSt.sc||{})[prevSt.cur]||0)&&KK.nightLog)KK.nightLog(prevSt.k==='t'?'truth':'dare',{who:nm(prevSt.cur)});prevSt=st;
     if(!st){if(penO){penO.remove();penO=null}document.querySelectorAll('.pk-ov').forEach(o=>o.remove());spinning=false;$('choose').style.visibility='';paintSetup();first=false;return}
     render();first=false}
   KO.join(C).then(()=>KO.watch(C,r=>{room=r;sync()})).catch(lobby);

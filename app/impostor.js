@@ -78,7 +78,7 @@ function showPass(){
 function fitWord(){const el=$('secret').querySelector('.wd');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>12){f-=1;el.style.fontSize=f+'px'}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(VIEW==='pass')fitWord()});
 addEventListener('resize',()=>{if(VIEW==='pass')fitWord()});
-const open=e=>{if(e)e.preventDefault();$('vault').classList.add('open');if(!R.seen){R.seen=true;buzz(25)}$('nextP').disabled=false};
+const open=e=>{if(e)e.preventDefault();if(!R)return;$('vault').classList.add('open');if(!R.seen){R.seen=true;buzz(25)}if(!R.done)$('nextP').disabled=false};
 const close=()=>$('vault').classList.remove('open');
 $('vault').addEventListener('pointerdown',open);['pointerup','pointerleave','pointercancel'].forEach(ev=>$('vault').addEventListener(ev,close));
 $('vault').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')open(e)});$('vault').addEventListener('keyup',close);
@@ -114,5 +114,75 @@ $('toSetup').onclick=()=>{renderSetup();show('setup')};
 $('back').onclick=()=>{clearInterval(timer);if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
 function rerender(){if(!R)return;if(VIEW==='pass')showPass();else if(VIEW==='talk')paintTalk();else if(VIEW==='vote')paintVote();else if(VIEW==='result')paintResult()}
 $('hm').innerHTML=KK_ART('imp','','art hm');$('lockM').innerHTML=KK_ART('imp');
-renderSetup();show('setup');
+if(window.KO&&KO.code)online();else{renderSetup();show('setup')}
+
+/* ================= online: everyone sees their own secret role ================= */
+function online(){
+  const OT={de:{role:'Deine geheime Rolle',seen:'Gesehen ✓',seenOk:'Rolle gesehen ✓',seenN:'{a}/{b} haben ihre Rolle gesehen',vote:'Abstimmen',voted:'Abgestimmt ✓',votedN:'{a}/{b} haben abgestimmt',force:'Jetzt auflösen',self:'Du kannst nicht für dich selbst stimmen',tieT:'Gleichstand – der Impostor entkommt!',votesFor:'{n} Stimmen'},
+    tr:{role:'Gizli rolün',seen:'Gördüm ✓',seenOk:'Rol görüldü ✓',seenN:'{a}/{b} rolünü gördü',vote:'Oy ver',voted:'Oy verildi ✓',votedN:'{a}/{b} oy verdi',force:'Şimdi açıkla',self:'Kendine oy veremezsin',tieT:'Beraberlik – Impostor kaçtı!',votesFor:'{n} oy'},
+    en:{role:'Your secret role',seen:'Seen it ✓',seenOk:'Role seen ✓',seenN:'{a}/{b} have seen their role',vote:'Vote',voted:'Voted ✓',votedN:'{a}/{b} have voted',force:'Reveal now',self:'You can’t vote for yourself',tieT:'Tie – the impostor got away!',votesFor:'{n} votes'}};
+  const o=(k,x)=>{let v=(OT[L]||OT.de)[k]||k;if(x)for(const y in x)v=v.split('{'+y+'}').join(x[y]);return v};
+  const C=KO.code;let room=null,st=null,myVote=null,lastPh=null,resK=null,tmr=null;
+  const nm=id=>KO.name(room,id),on=id=>KO.online(room,id),host=()=>KO.isHost(room);
+  const wS=KO.mk('div','kowait',$('go')),wP=KO.mk('div','kowait',$('nextP')),wT=KO.mk('div','kowait',document.querySelector('#talk .row2')),wV=KO.mk('div','kowait',$('reveal')),wR=KO.mk('div','kowait',document.querySelector('#result .row2'));
+  const force=document.createElement('button');force.className='koskip hide';wV.after(force);force.textContent=o('force');
+  $('toSetup').removeAttribute('data-i');
+  const act=fn=>KO.act(C,x=>{if(!x||x.g!=='imp')return;return fn(x)});
+  const lobby=KO.boot('imp',r=>{room=r;sync()});$('back').onclick=lobby;
+  /* setup (host only) */
+  document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;S[g.dataset.k]=+b.dataset.v;cfg()});
+  $('hint').onchange=e=>{if(!host()){e.target.checked=S.hint;return}S.hint=e.target.checked;cfg()};
+  $('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b||!host())return;const c=b.dataset.cat;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];cfg()};
+  function cfg(){try{localStorage.setItem('kk_imp',JSON.stringify(S))}catch(e){}KO.setMeta(C,{cfg:{imp:S.imp,time:S.time,hint:S.hint,cats:S.cats}});paintSetup()}
+  function newRound(keep){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);
+    if(ids.length<3){$('err').textContent=t('errP');return}if(ids.length-S.imp<2){$('err').textContent=t('errI');return}if(!S.cats.length){$('err').textContent=t('errC');return}$('err').textContent='';
+    const sc=keep&&st&&st.sc?st.sc:{};ids.forEach(id=>{if(sc[id]==null)sc[id]=0});
+    KO.setSt(C,{g:'imp',seq:1,order:ids,imps:shuffle(ids.slice()).slice(0,S.imp),w:pickWord(),hint:!!S.hint,time:S.time,phase:'role',seen:{},votes:{},sc,starter:ids[Math.floor(Math.random()*ids.length)]})}
+  $('go').onclick=()=>{if(host())newRound(false)};$('again').onclick=()=>{if(host())newRound(true)};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  /* role: hold to look at your own secret */
+  $('nextP').onclick=()=>{close();act(x=>{x.seen=x.seen||{};if(x.phase!=='role'||x.seen[KO.uid])return;x.seen[KO.uid]=true;const need=x.order.filter(id=>on(id));if(need.every(id=>x.seen[id])){x.phase='talk';x.t0=KO.now()}x.seq++;return x})};
+  $('toVote').onclick=()=>{if(host())act(x=>{if(x.phase!=='talk')return;x.phase='vote';x.seq++;return x})};
+  $('tPause').classList.add('hide');
+  $('vgrid').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!st||st.phase!=='vote'||(st.votes||{})[KO.uid])return;if(b.dataset.v===KO.uid){wV.textContent=o('self');return}myVote=b.dataset.v;paintVote()};
+  function tally(x){const c={};Object.values(x.votes||{}).forEach(v=>{c[v]=(c[v]||0)+1});const mx=Math.max(0,...Object.values(c));const top=Object.keys(c).filter(k=>c[k]===mx);return {c,top}}
+  function finish(x){const {c,top}=tally(x);const caught=top.length===1&&x.imps.includes(top[0]);x.res={caught,top:top.length===1?top[0]:null,c,tie:top.length>1};x.gain={};
+    x.sc=x.sc||{};if(caught)x.order.forEach(id=>{if(!x.imps.includes(id)){x.sc[id]=(x.sc[id]||0)+1;x.gain[id]=1}});else x.imps.forEach(id=>{x.sc[id]=(x.sc[id]||0)+2;x.gain[id]=2});x.phase='result';x.seq++;return x}
+  $('reveal').onclick=()=>{if(!myVote||!st||st.phase!=='vote')return;const v=myVote;act(x=>{if(x.phase!=='vote')return;x.votes=x.votes||{};if(x.votes[KO.uid])return;x.votes[KO.uid]=v;const need=x.order.filter(id=>on(id));if(need.every(id=>x.votes[id]))return finish(x);x.seq++;return x})};
+  force.onclick=()=>{if(host())act(x=>{if(x.phase!=='vote'||!Object.keys(x.votes||{}).length)return;return finish(x)})};
+  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.imp=c.imp||S.imp;S.time=c.time!=null?c.time:S.time;S.hint=!!c.hint;S.cats=c.cats||S.cats}
+    applyLang();document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',String(S[g.dataset.k])===b.dataset.v);b.disabled=!h}));
+    $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');$('hint').checked=S.hint;$('hint').disabled=!h;
+    $('cats').innerHTML=CATS.map(c=>`<button class="pill" data-cat="${c}" aria-pressed="${S.cats.includes(c)}" ${h?'':'disabled'}>${esc(cname(c))}</button>`).join('');
+    $('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});show('setup')}
+  function paintRole(){const imp=st.imps.includes(KO.uid),word=st.w[L]||st.w.de||st.w.tr,seen=!!(st.seen||{})[KO.uid];
+    document.querySelector('#pass .eyebrow')&&(document.querySelector('#pass .eyebrow').textContent='');$('passName').textContent=o('role');
+    {$('secret').className='secret'+(imp?' imp':'');$('secret').innerHTML=imp?`<div class="wd">IMPOSTOR</div>${st.hint?`<div class="hn">${esc(t('impHint',{c:cname(st.w.c)}))}</div>`:''}`:`<div class="cat">${esc(cname(st.w.c))}</div><div class="wd">${esc(word)}</div>`}
+    const need=st.order.filter(id=>on(id)),n=need.filter(id=>(st.seen||{})[id]).length;
+    $('dots').innerHTML=st.order.map(id=>`<i class="${(st.seen||{})[id]?'on':''}"></i>`).join('');
+    if(R)R.done=seen;$('nextP').textContent=seen?o('seenOk'):o('seen');$('nextP').disabled=seen||!(R&&R.seen);
+    wP.textContent=o('seenN',{a:n,b:need.length});show('pass');fitWord()}
+  function paintTalk2(){clearInterval(tmr);const tick=()=>{const left=st.time?Math.max(0,Math.ceil((st.t0+st.time*1000-KO.now())/1000)):0;
+      $('starter').textContent=t('starts',{n:nm(st.starter)});$('tm').textContent=st.time?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'∞';$('arc').setAttribute('stroke-dashoffset',st.time?289*(1-left/st.time):0);
+      if(st.time&&left<=10&&left>0)tone(900,.06,.06);
+      if(st.time&&left<=0){clearInterval(tmr);const q=st.seq;act(x=>{if(x.phase!=='talk'||x.seq!==q)return;x.phase='vote';x.seq++;return x})}};
+    tick();if(st.time)tmr=setInterval(tick,1000);$('toVote').classList.toggle('hide',!host());wT.textContent=host()?'':'';show('talk')}
+  function paintVote(){const voted=(st.votes||{})[KO.uid];if(voted)myVote=voted;
+    $('vgrid').innerHTML=st.order.map(id=>`<button class="glass${myVote===id?' on':''}" data-v="${id}" ${voted||id===KO.uid?'disabled':''}>${esc(nm(id))}${(st.votes||{})[id]?' ✓':''}</button>`).join('');
+    const need=st.order.filter(id=>on(id)),n=need.filter(id=>(st.votes||{})[id]).length;
+    $('reveal').textContent=voted?o('voted'):o('vote');$('reveal').disabled=!!voted||!myVote;wV.textContent=o('votedN',{a:n,b:need.length});
+    force.classList.toggle('hide',!(host()&&n>0&&n<st.order.length));show('vote')}
+  function paintRes(){const r=st.res||{},c=r.caught;$('rM').innerHTML=KK_ART('imp',c?'caught':'');$('rTitle').textContent=t(c?'caught':'escaped');$('rTitle').style.color=c?'var(--grn)':'var(--red)';
+    const imps=st.imps.map(nm).join(', ');$('rText').textContent=r.tie?o('tieT')+' Impostor: '+imps:c?t('caughtT',{n:nm(r.top)}):t('escT',{n:nm(r.top),i:imps});$('rWord').textContent=st.w[L]||st.w.de||st.w.tr;
+    const list=st.order.map(id=>[id,(st.sc||{})[id]||0]).sort((a,b)=>b[1]-a[1]);
+    $('sb').innerHTML=list.map(([id,v],i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(nm(id))} <small style="opacity:.55">${esc(o('votesFor',{n:(r.c||{})[id]||0}))}</small></span>${(st.gain||{})[id]?`<span class="plus">+${st.gain[id]}</span>`:''}<b>${v}</b></li>`).join('');
+    if(resK!==st.seq){resK=st.seq;KK.record('imp',{players:st.order.map(nm),winners:(c?st.order.filter(id=>!st.imps.includes(id)):st.imps).map(nm)});if(lastPh&&lastPh!=='result'){if(c){[660,880,1175].forEach((f,i)=>tone(f,.2,.1,i*.12));buzz(60)}else{tone(330,.3,.12);tone(220,.5,.12,.25);buzz([80,50,80])}}}
+    $('toSetup').textContent=KO.t('lobby');document.querySelector('#result .row2').classList.toggle('hide',!host());wR.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});show('result')}
+  function sync(){st=room.st&&room.st.g==='imp'?room.st:null;if(!st){clearInterval(tmr);lastPh=null;myVote=null;R=null;paintSetup();return}
+    if(st.phase==='role'){if(lastPh!=='role'){R={seen:false};st.seq0=st.seq;myVote=null}paintRole();if(lastPh!=='role')KO.turnPing(true)}
+    else if(st.phase==='talk'){if(lastPh!=='talk'){tone(880,.2)}paintTalk2()}
+    else if(st.phase==='vote'){clearInterval(tmr);if(lastPh!=='vote'){myVote=null;buzz([80,60,80])}paintVote()}
+    else if(st.phase==='result'){clearInterval(tmr);paintRes()}
+    lastPh=st.phase}
+}
 })();

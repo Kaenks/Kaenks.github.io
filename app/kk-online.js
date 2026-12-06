@@ -34,16 +34,22 @@ function mockDB(){const K='kk_mockdb',bc='BroadcastChannel' in window?new Broadc
     set:async(p,v)=>{const d=load();setAt(d,p,clone(v));commit(d)},
     update:async(p,o)=>{const d=load();for(const k in o)setAt(d,p+'/'+k,clone(o[k]));commit(d)},
     tx:async(p,fn)=>{const d=load(),cur=getAt(d,p);if(cur==null)return {committed:false,v:null};const nv=fn(clone(cur));if(nv===undefined)return {committed:false,v:clone(cur)};setAt(d,p,clone(nv));commit(d);return {committed:true,v:clone(nv)}},
-    onDisc(p,v){disc.push([p,v])},offset:()=>0,onConn(cb){cb(true)}}}
+    onDisc(p,v){disc.push([p,v])},offset:()=>0,onConn(cb){cb(true)},
+    old:async(path,child,before,n)=>{const o=getAt(load(),path)||{};return Object.keys(o).filter(k=>(getAt(o[k],child)||0)<=before).slice(0,n)}}}
 const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
 async function fbDB(){const V='10.12.2';
-  if(!window.firebase||!firebase.database){await loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`);await loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-database-compat.js`)}
-  const app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG),db=firebase.database(app);let off=0;db.ref('.info/serverTimeOffset').on('value',s=>{off=s.val()||0});
+  if(!window.firebase||!firebase.database){await loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`);await Promise.all([loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-database-compat.js`),loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`).catch(()=>{})])}
+  const app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG);
+  /* invisible sign-in: every phone gets its own protected id (falls back to the local id if Anonymous Auth is off) */
+  if(firebase.auth){try{const au=firebase.auth(app);const u=await new Promise(res=>{const un=au.onAuthStateChanged(x=>{un();res(x)})})||(await Promise.race([au.signInAnonymously(),new Promise((_,r)=>setTimeout(()=>r(new Error('authTO')),6000))])).user;
+    if(u&&u.uid){KO.uid=u.uid;KO.authed=true}}catch(e){console.warn('anon auth off',e&&e.code)}}
+  const db=firebase.database(app);let off=0;db.ref('.info/serverTimeOffset').on('value',s=>{off=s.val()||0});
   return {watch(p,cb){const r=db.ref(p),h=s=>cb(s.val());r.on('value',h);return()=>r.off('value',h)},
     get:async p=>(await db.ref(p).get()).val(),
     set:(p,v)=>db.ref(p).set(v),update:(p,o)=>db.ref(p).update(o),
     tx:async(p,fn)=>{let aborted=false;const r=await db.ref(p).transaction(c=>{if(c===null)return null;const nv=fn(c);if(nv===undefined){aborted=true;return}aborted=false;return nv});return {committed:r.committed&&!aborted,v:r.snapshot.val()}},
-    onDisc(p,v){db.ref(p).onDisconnect().set(v)},offset:()=>off,onConn(cb){db.ref('.info/connected').on('value',s=>cb(!!s.val()))}}}
+    onDisc(p,v){db.ref(p).onDisconnect().set(v)},offset:()=>off,onConn(cb){db.ref('.info/connected').on('value',s=>cb(!!s.val()))},
+    old:async(path,child,before,n)=>{try{const s=await db.ref(path).orderByChild(child).endAt(before).limitToFirst(n).get();return Object.keys(s.val()||{})}catch(e){return []}}}}
 let dbP=null,D=null;
 KO.db=()=>dbP||(dbP=(KO.mock?Promise.resolve(mockDB()):fbDB()).then(d=>(D=d)).catch(e=>{dbP=null;throw e}));
 KO.now=()=>Date.now()+(D?D.offset():0);
@@ -53,7 +59,9 @@ const R=c=>'rooms/'+c;
 KO.create=async()=>{const d=await KO.db(),me=KO.me();let code='';
   for(let k=0;k<8;k++){code=rnd(4,ALPH);if(!(await d.get(R(code)+'/meta')))break}
   await d.set(R(code),{meta:{host:KO.uid,created:KO.now(),status:'lobby',game:''},players:{[KO.uid]:{name:me.name,av:me.av,on:true,j:KO.now()}}});
-  await KO.presence(code);return code};
+  await KO.presence(code);KO.cleanup();return code};
+/* remove lobbies older than a day so the database stays small */
+KO.cleanup=async()=>{try{const d=await KO.db();const ks=await d.old('rooms','meta/created',KO.now()-864e5,25);for(const k of ks)await d.set(R(k),null).catch(()=>{})}catch(e){}};
 KO.join=async code=>{const d=await KO.db(),meta=await d.get(R(code)+'/meta');if(!meta)throw new Error('notfound');
   const me=KO.me(),old=await d.get(R(code)+'/players/'+KO.uid);
   await d.update(R(code)+'/players/'+KO.uid,{name:me.name,av:me.av,on:true,j:old&&old.j||KO.now()});await KO.presence(code);return meta};
@@ -61,7 +69,7 @@ let presDone={};
 KO.presence=async code=>{if(presDone[code])return;presDone[code]=1;const d=await KO.db(),p=R(code)+'/players/'+KO.uid+'/on';d.onDisc(p,false);d.onConn(c=>{if(c){d.set(p,true);d.onDisc(p,false)}})};
 KO.leave=async code=>{const d=await KO.db();const room=await d.get(R(code));if(!room)return;
   const others=KO.players(room).filter(p=>p.id!==KO.uid);
-  if(!others.length){await d.set(R(code),null);return}
+  if(!others.length){try{await d.set(R(code),null);return}catch(e){}}
   await d.set(R(code)+'/players/'+KO.uid,null);
   if(room.meta&&room.meta.host===KO.uid){const nh=others.find(p=>p.on)||others[0];await d.set(R(code)+'/meta/host',nh.id)}};
 KO.watch=async(code,cb)=>{const d=await KO.db();return d.watch(R(code),cb)};
@@ -77,21 +85,49 @@ let ahT=null;KO.autoHost=(code,room)=>{clearTimeout(ahT);if(!room||!room.meta)re
   if(h&&h.on)return;const first=ps.find(p=>p.on);if(!first||first.id!==KO.uid)return;
   ahT=setTimeout(async()=>{const d=await KO.db();d.tx(R(code)+'/meta',m=>{const hp=room.players[m.host];if(hp&&hp.on)return;m.host=KO.uid;return m})},h?6000:500)};
 
+/* standard wiring for an online game page: join, watch, leave to lobby when the host ends the game */
+KO.boot=(gid,sync)=>{const C=KO.code;const lobby=()=>{location.href=KO.url('lobby.html',C)};
+  KO.join(C).then(()=>KO.watch(C,r=>{if(!r||!r.meta){lobby();return}if(r.meta.status!=='play'||r.meta.game!==gid){lobby();return}
+    if(!(r.players&&r.players[KO.uid])){KO.join(C).catch(lobby);return}KO.autoHost(C,r);KO.badge(C,r);KO.reactions(C,r);sync(r)})).catch(lobby);return lobby};
+KO.online=(room,id)=>!!(room&&room.players&&room.players[id]&&room.players[id].on);
+KO.mk=(tag,cls,ref,where)=>{const e=document.createElement(tag);e.className=cls;if(ref)ref[where||'after'](e);return e};
 /* ---------- shared online UI ---------- */
 const L=KK.lang();
-const TT={de:{you:'Du bist dran!',wait:'Warte auf {n} …',host:'Host',off:'offline',skip:'⏭ {n} überspringen',lobby:'Zur Lobby',hostOnly:'Nur der Host kann das',online:'Online',gone:'Diese Lobby gibt es nicht mehr.'},
-  tr:{you:'Sıra sende!',wait:'{n} bekleniyor …',host:'Host',off:'çevrimdışı',skip:'⏭ {n} atla',lobby:'Lobiye dön',hostOnly:'Bunu sadece host yapabilir',online:'Online',gone:'Bu lobi artık yok.'},
-  en:{you:'Your turn!',wait:'Waiting for {n} …',host:'Host',off:'offline',skip:'⏭ Skip {n}',lobby:'To the lobby',hostOnly:'Only the host can do that',online:'Online',gone:'This lobby no longer exists.'}};
+const TT={de:{you:'Du bist dran!',wait:'Warte auf {n} …',host:'Host',off:'offline',skip:'⏭ {n} überspringen',lobby:'Zur Lobby',hostOnly:'Nur der Host kann das',online:'Online',gone:'Diese Lobby gibt es nicht mehr.',youS:'Du'},
+  tr:{you:'Sıra sende!',wait:'{n} bekleniyor …',host:'Host',off:'çevrimdışı',skip:'⏭ {n} atla',lobby:'Lobiye dön',hostOnly:'Bunu sadece host yapabilir',online:'Online',gone:'Bu lobi artık yok.',youS:'Sen'},
+  en:{you:'Your turn!',wait:'Waiting for {n} …',host:'Host',off:'offline',skip:'⏭ Skip {n}',lobby:'To the lobby',hostOnly:'Only the host can do that',online:'Online',gone:'This lobby no longer exists.',youS:'You'}};
 KO.t=(k,o)=>{let s=(TT[L]||TT.de)[k]||k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
 if(KO.code){document.documentElement.classList.add('ko');const st=document.createElement('style');st.textContent=`html.ko .kp-row,html.ko .kp-ohint,html.ko #addF,html.ko .chip .x,html.ko .kp-drag-hint{display:none!important}
 .kowait{min-height:22px;margin:12px auto 0;text-align:center;font-weight:800;font-size:15px;color:var(--mut,#aaa)}.kowait:empty{display:none}
 .kowait.me{color:#c6ff3d;text-shadow:0 0 16px rgba(198,255,61,.5)}
 html.ko button:disabled{opacity:.42;filter:saturate(.5)}
+
 .koskip{display:block;margin:12px auto 0;min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:rgba(255,45,85,.22);border:1px solid rgba(255,45,85,.55)}
 .chipsb span.koff,.lv span.koff{opacity:.45}.chipsb span.koff::after,.lv span.koff::after{content:" · offline";font-size:11px}`;document.head.appendChild(st)}
+/* ---------- emoji reactions flying over every phone ---------- */
+const RX=['😂','🔥','😱','👏','😈','💀','❤️','🤯'];let rxSeen=null,rxCode=null,rxLast=0;
+KO.reactions=(code,room)=>{rxCode=code;
+  if(!document.getElementById('koRx')){const st=document.createElement('style');st.textContent=`#koRx{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 50px);z-index:45;display:flex;flex-direction:row-reverse;align-items:center;gap:6px;pointer-events:none}
+#koRx>button{pointer-events:auto;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;font-size:21px;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#koRx .rxs{pointer-events:auto;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(24,16,38,.88);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 10px 26px rgba(0,0,0,.45);transform-origin:right center;animation:rxIn .22s cubic-bezier(.2,.9,.3,1.3)}
+#koRx .rxs.hide{display:none}#koRx .rxs button{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;font-size:23px;background:none;border:0}#koRx .rxs button:active{transform:scale(1.3)}
+@keyframes rxIn{from{opacity:0;transform:scale(.6)}}
+.rxF{position:fixed;bottom:80px;z-index:46;pointer-events:none;display:grid;justify-items:center;animation:rxUp 2.6s cubic-bezier(.2,.6,.4,1) forwards}
+.rxF b{font-size:46px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}.rxF small{margin-top:2px;padding:2px 8px;border-radius:999px;font:800 11px Inter,system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45)}
+@keyframes rxUp{0%{opacity:0;transform:translateY(20px) scale(.5)}12%{opacity:1;transform:translateY(0) scale(1.15)}80%{opacity:1}100%{opacity:0;transform:translateY(-62vh) scale(.95) rotate(var(--r))}}
+body:has(.pk-ov) #koRx{display:none}body:has(#play:not(.hide)) #koRx{top:46%}`;document.head.appendChild(st);
+    const w=document.createElement('div');w.id='koRx';w.innerHTML=`<button type="button" aria-label="Reaction">😀</button><div class="rxs hide">${RX.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}</div>`;document.body.appendChild(w);
+    const bar=w.querySelector('.rxs');w.firstChild.onclick=()=>bar.classList.toggle('hide');
+    bar.onclick=async e=>{const b=e.target.closest('[data-e]');if(!b)return;const now=Date.now();if(now-rxLast<700)return;rxLast=now;bar.classList.add('hide');
+      fly(b.dataset.e,KO.t('youS'));const d=await KO.db();d.set(R(rxCode)+'/rx/'+KO.uid,{e:b.dataset.e,at:KO.now(),n:KO.me().name||'?'}).catch(()=>{})}}
+  const rx=(room&&room.rx)||{};
+  if(rxSeen===null){rxSeen={};for(const k in rx)rxSeen[k]=rx[k].at;return}
+  for(const k in rx){const r=rx[k];if(!r||k===KO.uid||rxSeen[k]===r.at)continue;rxSeen[k]=r.at;if(KO.now()-r.at<8000)fly(r.e,r.n)}};
+function fly(e,n){if(!RX.includes(e))return;const f=document.createElement('div');f.className='rxF';f.style.left=(12+Math.random()*68)+'vw';f.style.setProperty('--r',((Math.random()-.5)*40).toFixed(0)+'deg');
+  f.innerHTML=`<b>${e}</b><small>${String(n||'').replace(/[<>&"']/g,'')}</small>`;document.body.appendChild(f);setTimeout(()=>f.remove(),2700);if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(15)}catch(x){}}
 let lastTurn=null;
 KO.turnPing=isMe=>{if(isMe&&lastTurn!==true){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(e){}}lastTurn=isMe};
 KO.badge=(code,room)=>{let b=document.getElementById('koBadge');if(!b){b=document.createElement('div');b.id='koBadge';document.body.appendChild(b);
-    const st=document.createElement('style');st.textContent='#koBadge{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 16px);z-index:40;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;font:800 12px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(20,14,34,.8);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none}#koBadge i{width:8px;height:8px;border-radius:50%;background:#00e08a;box-shadow:0 0 8px #00e08a}body:has(#play:not(.hide)) #koBadge,body:has(.pk-ov) #koBadge{display:none}#koBadge.off i{background:#ff2d55;box-shadow:0 0 8px #ff2d55}';document.head.appendChild(st)}
+    const st=document.createElement('style');st.textContent='#koBadge{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 16px);z-index:40;display:flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;font:800 12px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(20,14,34,.8);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none}#koBadge i{width:8px;height:8px;border-radius:50%;background:#00e08a;box-shadow:0 0 8px #00e08a}body:has(.pk-ov) #koBadge{display:none}body:has(#play:not(.hide)) #koBadge{display:none}#koBadge.off i{background:#ff2d55;box-shadow:0 0 8px #ff2d55}';document.head.appendChild(st)}
   const ps=KO.players(room),on=ps.filter(p=>p.on).length;b.innerHTML=`<i></i>${code} · ${on}/${ps.length}`};
 })();

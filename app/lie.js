@@ -1,5 +1,6 @@
 (()=>{
-KK.injectOwn('lie',LIE,['story','list']);
+const BASE=JSON.parse(JSON.stringify(window.LIE));
+if(!(window.KO&&KO.code))KK.injectOwn('lie',LIE,['story','list']);
 const T={
 de:{title:'Lügendetektor',tag:'Wahr oder gelogen? Wer durchschaut dich?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',roundsT:'Runden pro Spieler',modeT:'Modus',mQuick:'⚡ Schnell',mClassic:'🤥 Klassisch',
 howT:'So geht’s',howB:'Schnell: Du bekommst eine konkrete Frage und das Handy sagt dir heimlich, ob du ehrlich antwortest oder dir etwas ausdenkst. Alle anderen tippen: Wahr oder gelogen? Klassisch: Du nennst 3 Antworten zu einem Thema, eine davon ist gelogen. Du tippst sie heimlich ein, dann stehen sie groß auf dem Bildschirm und alle stimmen ab. Wer richtig liegt, bekommt einen Punkt. Für jeden, den du reinlegst, bekommst du einen.',start:'Spiel starten',errP:'Füge mindestens 3 Spieler hinzu.',
@@ -73,5 +74,75 @@ function over(){const list=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=list.
   $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(G.sc,' ★');N.show('over');N.fanfare()}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{N.renderSetup();N.show('setup')};
 $('hm').innerHTML=KK_ART('lie','','art hm');$('oArt').innerHTML=KK_ART('cup');
-N.renderSetup();N.show('setup');
+if(window.KO&&KO.code)online();else{N.renderSetup();N.show('setup')}
+
+/* ================= online: the teller sees the secret, everyone votes on their own phone ================= */
+function online(){
+  const OT={de:{prep:'{n} bereitet sich vor …',prepB:'Gleich erzählt {n}. Du stimmst dann hier ab.',yourVote:'Deine Stimme',votedN:'{a}/{b} haben abgestimmt',force:'Jetzt aufdecken',youTell:'Du erzählst!',tellNow:'Erzähl jetzt – die anderen stimmen auf ihren Handys ab.'},
+    tr:{prep:'{n} hazırlanıyor …',prepB:'Birazdan {n} anlatacak. Sonra burada oy verirsin.',yourVote:'Senin oyun',votedN:'{a}/{b} oy verdi',force:'Şimdi açıkla',youTell:'Sen anlatıyorsun!',tellNow:'Şimdi anlat – diğerleri telefonlarından oy veriyor.'},
+    en:{prep:'{n} is getting ready …',prepB:'{n} will tell soon. You vote right here.',yourVote:'Your vote',votedN:'{a}/{b} have voted',force:'Reveal now',youTell:'You’re telling!',tellNow:'Tell your story now – everyone votes on their phone.'}};
+  const o=(k,x)=>{let v=(OT[N.L]||OT.de)[k]||k;if(x)for(const y in x)v=v.split('{'+y+'}').join(x[y]);return v};
+  const C=KO.code;let room=null,st=null,lastSeq=null,prepK=null,revK=null,recK=null;
+  const nm=id=>KO.name(room,id),on=id=>KO.online(room,id),host=()=>KO.isHost(room);
+  const wS=KO.mk('div','kowait',$('go')),wV=KO.mk('div','kowait',$('vRows')),wO=KO.mk('div','kowait',document.querySelector('#over .row2'));
+  const force=document.createElement('button');force.className='koskip hide';force.textContent=o('force');$('vGo').after(force);
+  $('toSetup').removeAttribute('data-i');
+  const act=fn=>KO.act(C,x=>{if(!x||x.g!=='lie')return;return fn(x)});
+  const lobby=KO.boot('lie',r=>{room=r;sync()});$('back').onclick=lobby;
+  const topic=(x)=>{const k=x.mode==='quick'?'story':'list',L2=BASE[N.L]?N.L:'de';return (BASE[L2][k].trim().split('\n')[x.tp]||'').trim()};
+  function pickTp(x){const k=x.mode==='quick'?'story':'list',n=BASE.de[k].trim().split('\n').length;x.used=x.used||{};let u=(x.used[k]||[]).slice();let pool=[...Array(n).keys()].filter(i=>!u.includes(i));if(!pool.length){u=[];pool=[...Array(n).keys()]}const i=pool[Math.floor(Math.random()*pool.length)];u.push(i);x.used[k]=u;x.tp=i;x.truth=Math.random()<.5}
+  const teller=x=>x.order[x.i%x.order.length];
+  function prep(x){x.teller=teller(x);pickTp(x);x.ans=null;x.lie=-1;x.votes={};x.res=null;x.phase='prep';x.seq=(x.seq||0)+1;return x}
+  document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{mode:S.mode,rounds:S.rounds}});N.applyLang()});
+  function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
+    const x={g:'lie',order:KK.ordered(ids),sc:{},i:0,rounds:S.rounds,mode:S.mode,used:{}};ids.forEach(id=>x.sc[id]=0);KO.setSt(C,prep(x))}
+  $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  const isT=()=>st&&st.teller===KO.uid;
+  $('tNew').onclick=()=>{if(isT())act(x=>{if(x.phase!=='prep'||x.teller!==KO.uid)return;pickTp(x);x.seq++;return x})};
+  $('wr').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-lie]');if(!b||!isT()||!prepK)return;prepK.lie=+b.dataset.lie;$('wr').querySelectorAll('label').forEach((l,i)=>l.classList.toggle('lie',i===prepK.lie));$('tErr').textContent=''},true);
+  $('tGo').onclick=()=>{if(!isT())return;let ans=null,lie=-1;if(st.mode==='classic'){lie=prepK.lie;if(lie<0){$('tErr').textContent=N.t('needLie');N.buzz([30,30,30]);return}ans=[...$('wr').querySelectorAll('input')].map(x=>x.value.trim().slice(0,80))}
+    act(x=>{if(x.phase!=='prep'||x.teller!==KO.uid)return;x.ans=ans;x.lie=lie;x.phase='vote';x.seq++;return x})};
+  $('tEnd').onclick=()=>{if(host())act(x=>{x.phase='over';x.seq++;return x})};
+  const voters=x=>x.order.filter(id=>id!==x.teller&&room.players[id]);
+  function finish(x){const q=x.mode==='quick',vs=voters(x).filter(id=>(x.votes||{})[id]!=null);const right=vs.filter(id=>q?(x.votes[id]==='t')===x.truth:+x.votes[id]===x.lie),fooled=vs.length-right.length;
+    x.sc=x.sc||{};right.forEach(id=>{x.sc[id]=(x.sc[id]||0)+1});x.sc[x.teller]=(x.sc[x.teller]||0)+fooled;x.res={right,fooled};x.phase='res';x.seq++;return x}
+  $('vRows').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!st||st.phase!=='vote'||isT()||(st.votes||{})[KO.uid]!=null)return;const v=b.dataset.v;N.tone(820,.05,.06);N.buzz(10);
+    act(x=>{if(x.phase!=='vote')return;x.votes=x.votes||{};if(x.votes[KO.uid]!=null)return;x.votes[KO.uid]=v;if(voters(x).filter(on).every(id=>x.votes[id]!=null))return finish(x);x.seq++;return x})};
+  force.onclick=()=>{if(host()||isT())act(x=>{if(x.phase!=='vote'||!Object.keys(x.votes||{}).length)return;return finish(x)})};
+  $('vGo').onclick=()=>{if(!st||st.phase!=='res'||!(isT()||host()))return;act(x=>{if(x.phase!=='res')return;x.i++;if(x.i>=x.order.length*x.rounds){x.phase='over';x.seq++;return x}return prep(x)})};
+  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.mode=c.mode||S.mode;S.rounds=+c.rounds||S.rounds}N.applyLang();
+    $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
+    document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
+  function paintPrep(){const me=isT(),q=st.mode==='quick',w=nm(st.teller);$('tNo').textContent=N.t('no',{n:Math.floor(st.i/st.order.length)+1,r:st.rounds});$('tWho').textContent=me?o('youTell'):w;
+    $('tK').textContent=N.t(q?'qK':'lK');$('tTopic').textContent=topic(st);$('tErr').textContent='';$('tEnd').classList.toggle('hide',!host());
+    if(me){$('tHint').textContent=N.t(q?'quickHint':'classicHint');$('tGo').textContent=N.t(q?'hideQ':'hideC');$('tGo').classList.remove('hide');$('tNew').classList.remove('hide');
+      $('tSecret').innerHTML=q?`<div class="secret ${st.truth?'true':'lie'}">${esc(N.t(st.truth?'sTrue':'sLie'))}<small>${esc(N.t(st.truth?'sTrueB':'sLieB'))}</small></div>`:'';
+      const k=st.seq+':'+st.tp;if(!q&&(!prepK||prepK.k!==k)){const keep=prepK&&prepK.tl===st.teller+st.i?[...$('wr').querySelectorAll('input')].map(x=>x.value):null;prepK={k,lie:prepK&&keep?prepK.lie:-1,tl:st.teller+st.i};
+        $('wr').innerHTML=LET.map((l,i)=>`<label data-i="${i}" class="${prepK.lie===i?'lie':''}"><b>${l}</b><input maxlength="80" autocomplete="off" placeholder="${esc(N.t('aPh',{n:l}))}" value="${esc(keep?keep[i]:'')}"><button type="button" data-lie="${i}">${esc(N.t('lieBtn'))}</button></label>`).join('')}
+      if(!prepK)prepK={k:'',lie:-1};$('wr').classList.toggle('hide',q)}
+    else{$('tHint').textContent=o('prepB',{n:w});$('tSecret').innerHTML=`<div class="kowait">${esc(o('prep',{n:w}))}</div>`;$('wr').classList.add('hide');$('tGo').classList.add('hide');$('tNew').classList.add('hide')}
+    if(lastSeq!==st.seq)pop($('tc'));KO.turnPing(me);N.show('turn')}
+  function paintVote(done){const q=st.mode==='quick',w=nm(st.teller),me=isT();$('vE').textContent=me?o('youTell'):N.t('tells',{n:w});$('vK').textContent=N.t(q?'qK':'lK');$('vTopic').textContent=topic(st);
+    if(!done||revK!==st.seq){$('vSt').className='st';$('vSt').innerHTML=q?'':(st.ans||[]).map((a,i)=>`<div class="s"><b>${LET[i]}</b><span>${esc(a||N.t('ans',{n:LET[i]}))}</span><em></em></div>`).join('');$('vStamp').className='stamp hide'}
+    $('vHint').textContent=me&&!done?o('tellNow'):N.t(q?'quickVote':'classicVote',{n:w});
+    const vs=voters(st),V=st.votes||{};
+    $('vRows').innerHTML=vs.map(id=>{const v=V[id],mine=id===KO.uid;let cls='',res='';if(done){const ok=q?(v==='t')===st.truth:v!=null&&+v===st.lie;cls=v==null?'':ok?' ok':' no';res=`<span class="res">${v==null?'–':ok?'✓':'✗'}</span>`}
+      const dis=!mine||v!=null?'disabled':'';const opts=q?`<button data-v="t" class="t${v==='t'&&mine?' on':''}" ${dis}>${esc(N.t('vTrue'))}</button><button data-v="l" class="${v==='l'&&mine?' on':''}" ${dis}>${esc(N.t('vLie'))}</button>`:LET.map((l,i)=>`<button data-v="${i}" class="${mine&&v===String(i)?'on':''}" ${dis}>${l}</button>`).join('');
+      return `<div class="vr${cls}" data-n="${id}"><span class="nm">${esc(mine?o('yourVote'):nm(id))} <small style="opacity:.6">· ${(st.sc||{})[id]||0}★${!mine&&v!=null&&!done?' · ✓':''}</small></span>${done?res:mine?`<div class="opts">${opts}</div>`:`<span class="res" style="opacity:.6">${v!=null?'✓':'…'}</span>`}</div>`}).join('');
+    const need=vs.filter(on),n=need.filter(id=>V[id]!=null).length;
+    if(done){if(revK!==st.seq){revK=st.seq;if(q){const sp=$('vStamp');sp.textContent=N.t(st.truth?'wasTrue':'wasLie');sp.className='stamp '+(st.truth?'t':'l')}
+        else{$('vSt').classList.add('rev');[...$('vSt').children].forEach((s,i)=>{s.classList.add(i===st.lie?'lie':'tru');s.querySelector('em').textContent=N.t(i===st.lie?'stLie':'stTrue')})}
+        if(lastSeq!==null){for(let k=0;k<6;k++)N.tone(90+k*6,.06,.12,'square',k*.08);N.buzz([60,40,90])}}
+      const r=st.res||{right:[],fooled:0};$('vGain').textContent=[r.right.length?N.t('gainR',{n:r.right.map(nm).join(', ')}):N.t('gainNone'),r.fooled?N.t('gainT',{n:w,k:r.fooled}):''].filter(Boolean).join(' · ');
+      wV.textContent='';$('vGo').textContent=N.t('next');$('vGo').classList.toggle('hide',!(isT()||host()));$('vGo').disabled=false;force.classList.add('hide')}
+    else{$('vGain').textContent='';wV.textContent=o('votedN',{a:n,b:need.length});$('vGo').classList.add('hide');force.classList.toggle('hide',!((host()||me)&&n>0&&n<need.length))}
+    N.show('vote')}
+  function paintOver(){const sc={};st.order.filter(id=>room.players[id]).forEach(id=>sc[nm(id)]=(st.sc||{})[id]||0);const list=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);
+    if(recK!==st.seq){recK=st.seq;KK.record('lie',{players:Object.keys(sc),winners:top.map(x=>x[0])});N.fanfare()}
+    $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(sc,' ★');$('toSetup').textContent=KO.t('lobby');
+    document.querySelector('#over .row2').classList.toggle('hide',!host());wO.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});N.show('over')}
+  function sync(){st=room.st&&room.st.g==='lie'?room.st:null;if(!st){prepK=null;paintSetup();lastSeq=null;return}
+    if(st.phase==='prep')paintPrep();else if(st.phase==='vote')paintVote(false);else if(st.phase==='res')paintVote(true);else if(st.phase==='over')paintOver();lastSeq=st.seq}
+}
 })();
