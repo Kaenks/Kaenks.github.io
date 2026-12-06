@@ -14,6 +14,9 @@ catT:'Topic',turnT:'Your turn',nextT:'Next: {n}',undo:'↩ Undo',sure:'Really en
 overE:'Game over',won:'{n} holds the chain!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_chain',T,def:{players:[],lives:2,time:8,snd:'tick'},views:['setup','play','over']});
 const {$,esc,S}=N;let G=null,raf=null;
+/* preview the timer sound when choosing it */
+{const sg=document.querySelector('.seg[data-k="snd"]');if(sg)sg.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;
+  [0,1,2].forEach(i=>setTimeout(()=>{const hi=i===2;if(v==='heart'){N.tone(hi?70:55,.12,.25,'sine');N.tone(hi?65:50,.1,.18,'sine',.16)}else if(v==='beat'){N.tone(hi?160:110,.1,.22,'square');N.noise(.05,.15,.25)}else N.tone(hi?1200:900,.04,.06,'square')},i*420))})}
 const CIRC=276.5;
 const catText=()=>BLITZ.cats[N.L].trim().split('\n')[G.c].trim();
 function newCat(){G.c=N.draw('kk_chain_used',BLITZ.cats.de.trim().split('\n').length);$('cCat').textContent=catText()}

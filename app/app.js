@@ -156,6 +156,8 @@ const SFX={start(){tone(880,.22)},count(){tone(520,.12)},ok(){tone(988,.08);tone
   sec(s){if(S.snd==='beep'&&s<=5)tone(880,.08);else if(S.snd==='tick'&&s<=10)tone(s<=3?1600:1200,.03,'square',.05);else if(S.snd==='drum'&&s<=10)thump(s<=3?.7:.4)},
   end(){if(S.snd==='drum'){thump(.8);thump(.8,.15);thump(.9,.3)}else if(S.snd==='tick')tone(440,.6,'triangle',.15);else tone(220,.5)},
   win(){[660,880,1175,1568].forEach((f,i)=>tone(f,.25,'sine',.12,i*.13))},joker(){[700,1000,1400].forEach((f,i)=>tone(f,.1,'sine',.1,i*.06))}};
+/* preview the countdown sound when choosing it */
+{const sg=document.querySelector('.seg[data-k="snd"]');if(sg)sg.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;setTimeout(()=>{if(S.snd==='off')return;[3,2,1].forEach((x,k)=>setTimeout(()=>SFX.sec(x),k*450));setTimeout(()=>SFX.end(),1400)},30)})}
 
 /* ---------- achievements ---------- */
 const toastQ=[];let toasting=false;

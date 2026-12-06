@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'3.5.0',
+  VERSION:'3.5.1',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -91,6 +91,18 @@ window.KK={
     document.body.appendChild(el)}
 };
 
+/* ---------- vibration everywhere: Android = Vibration API, iPhone (iOS 18+) = system haptic via a hidden switch ---------- */
+(()=>{const orig=typeof navigator.vibrate==='function'?navigator.vibrate.bind(navigator):null;let lab=null;
+  const tap=()=>{try{if(!lab){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='kkHap';i.tabIndex=-1;i.setAttribute('aria-hidden','true');
+      i.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';lab=document.createElement('label');lab.htmlFor='kkHap';lab.setAttribute('aria-hidden','true');
+      lab.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';(document.body||document.documentElement).append(i,lab)}lab.click()}catch(e){}};
+  KK.vibLevel=()=>{const v=+KK.get('kk_vibs','2');return v>=1&&v<=3?v:2};
+  const fn=p=>{const a=(Array.isArray(p)?p:[p]).map(x=>Math.max(0,+x||0));if(!a.some(Boolean))return orig?orig(0):true;const lv=KK.vibLevel();
+    if(orig)return orig(a.map((x,i)=>i%2?x:Math.max(8,Math.round(x*[0,.45,1,1.9][lv]))));
+    let t=0;a.forEach((d,i)=>{if(i%2===0&&d>0){const at=t;if(at===0)tap();else setTimeout(tap,at);if(lv===3||(lv===2&&d>=90))setTimeout(tap,at+55)}t+=d;if(lv===1)t=1e9});return true};
+  try{Object.defineProperty(navigator,'vibrate',{value:fn,configurable:true,writable:true})}catch(e){try{navigator.vibrate=fn}catch(x){}}
+  KK.buzz=p=>{if(KK.vib())navigator.vibrate(p)};
+})();
 /* ---------- chosen app icon for the Home Screen (web) ---------- */
 KK.applyIcon=()=>{const k=KK.get('kk_icon','original');if(!['original','lime','ocean','sunset','mono'].includes(k))return;const href=k==='original'?'apple-touch-icon.png':'icons/'+k+'.png';
   document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(l=>l.href=href);const m=document.querySelector('link[rel="manifest"]');if(m)m.href=k==='original'?'manifest.webmanifest':'manifest-'+k+'.webmanifest'};
