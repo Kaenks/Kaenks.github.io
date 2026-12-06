@@ -1,0 +1,110 @@
+/* Psst! cards: "TERM|forbidden1|forbidden2|forbidden3|forbidden4" */
+window.PSST_CARDS={
+de:`Pizza|Italien|Käse|Teig|Ofen
+Handy|Telefon|anrufen|Smartphone|Display
+Fußball|Tor|Ball|Spiel|Mannschaft
+Kaffee|Bohne|trinken|Koffein|Tasse
+Strand|Sand|Meer|Urlaub|Sonne
+Geburtstag|Kuchen|Feier|Geschenk|Alter
+Schule|Lehrer|Klasse|lernen|Unterricht
+Hund|bellen|Haustier|Gassi|Katze
+Kino|Film|Leinwand|Popcorn|Ticket
+Weihnachten|Dezember|Baum|Geschenke|Christkind
+Zahnarzt|Zähne|Bohrer|Praxis|Schmerzen
+Flugzeug|fliegen|Pilot|Flughafen|Himmel
+Kühlschrank|kalt|Küche|Essen|Tür
+Instagram|Foto|App|Follower|posten
+Döner|Fleisch|Brot|Kebab|Soße
+Hochzeit|heiraten|Braut|Ring|Kleid
+Regenschirm|Regen|nass|aufspannen|Wetter
+Polizei|Verbrecher|Blaulicht|Uniform|Gesetz
+Bett|schlafen|Kissen|Decke|Schlafzimmer
+Fahrrad|treten|Räder|Pedale|fahren
+Spiegel|Bild|sehen|Glas|reflektieren
+Bibliothek|Bücher|lesen|leise|ausleihen
+Feuerwehr|Brand|löschen|Wasser|rot
+Kaugummi|kauen|Mund|kleben|Minze
+Sonnenbrille|Sonne|Augen|dunkel|Sommer
+Wecker|aufwachen|Uhr|klingeln|morgens
+Tattoo|Haut|Nadel|Farbe|stechen
+Fitnessstudio|trainieren|Gewichte|Muskeln|Sport
+Supermarkt|einkaufen|Kasse|Lebensmittel|Wagen
+Netflix|Serie|Film|streamen|Abo
+Hausaufgaben|Schule|Lehrer|machen|Heft
+Schnee|weiß|kalt|Winter|Flocke
+Zug|Bahn|Gleis|Schienen|Bahnhof
+Party|feiern|Musik|tanzen|Gäste
+Vampir|Blut|Zähne|Nacht|Dracula
+Selfie|Foto|Handy|selbst|Kamera`,
+tr:`Pizza|İtalya|peynir|hamur|fırın
+Telefon|aramak|ekran|mesaj|akıllı
+Futbol|gol|top|maç|takım
+Çay|bardak|demlik|içmek|şeker
+Plaj|kum|deniz|tatil|güneş
+Doğum günü|pasta|parti|hediye|yaş
+Okul|öğretmen|sınıf|ders|öğrenci
+Köpek|havlamak|evcil|kedi|kuyruk
+Sinema|film|perde|mısır|bilet
+Bayram|şeker|el öpmek|tatil|harçlık
+Diş hekimi|diş|ağrı|muayene|dolgu
+Uçak|uçmak|pilot|havalimanı|gökyüzü
+Buzdolabı|soğuk|mutfak|yemek|kapak
+Instagram|fotoğraf|uygulama|takipçi|paylaşmak
+Döner|et|ekmek|kebap|sos
+Düğün|evlenmek|gelin|yüzük|damat
+Şemsiye|yağmur|ıslak|açmak|hava
+Polis|suç|siren|üniforma|hırsız
+Yatak|uyumak|yastık|yorgan|oda
+Bisiklet|pedal|tekerlek|sürmek|kask
+Ayna|yansıma|bakmak|cam|yüz
+Kütüphane|kitap|okumak|sessiz|ödünç
+İtfaiye|yangın|söndürmek|su|kırmızı
+Sakız|çiğnemek|ağız|yapışkan|nane
+Güneş gözlüğü|güneş|göz|karanlık|yaz
+Çalar saat|uyanmak|saat|çalmak|sabah
+Dövme|deri|iğne|mürekkep|kol
+Spor salonu|antrenman|ağırlık|kas|spor
+Market|alışveriş|kasa|yiyecek|sepet
+Netflix|dizi|film|izlemek|abonelik
+Ödev|okul|öğretmen|yapmak|defter
+Kar|beyaz|soğuk|kış|tane
+Tren|ray|istasyon|vagon|yolculuk
+Parti|eğlence|müzik|dans|misafir
+Vampir|kan|diş|gece|Drakula
+Selfie|fotoğraf|telefon|kendi|kamera`,
+en:`Pizza|Italy|cheese|dough|oven
+Phone|call|screen|text|smart
+Football|goal|ball|match|team
+Coffee|bean|drink|caffeine|cup
+Beach|sand|sea|holiday|sun
+Birthday|cake|party|present|age
+School|teacher|class|learn|lesson
+Dog|bark|pet|walk|cat
+Cinema|film|screen|popcorn|ticket
+Christmas|December|tree|presents|Santa
+Dentist|teeth|drill|pain|appointment
+Plane|fly|pilot|airport|sky
+Fridge|cold|kitchen|food|door
+Instagram|photo|app|followers|post
+Burger|beef|bun|fast food|cheese
+Wedding|marry|bride|ring|dress
+Umbrella|rain|wet|open|weather
+Police|crime|siren|uniform|arrest
+Bed|sleep|pillow|blanket|bedroom
+Bicycle|pedal|wheels|ride|helmet
+Mirror|reflection|look|glass|face
+Library|books|read|quiet|borrow
+Firefighter|fire|water|truck|rescue
+Chewing gum|chew|mouth|sticky|mint
+Sunglasses|sun|eyes|dark|summer
+Alarm clock|wake|ring|morning|time
+Tattoo|skin|needle|ink|arm
+Gym|workout|weights|muscles|exercise
+Supermarket|shopping|checkout|food|trolley
+Netflix|series|film|stream|subscription
+Homework|school|teacher|do|notebook
+Snow|white|cold|winter|flake
+Train|rail|track|station|carriage
+Party|celebrate|music|dance|guests
+Vampire|blood|teeth|night|Dracula
+Selfie|photo|phone|yourself|camera`};

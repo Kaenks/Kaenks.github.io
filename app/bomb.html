@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bombe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<style>
+/* VOICE: pure adrenaline — ticking, glowing, then a bang
+   IDEA: a live bomb passed hand to hand under a hot orange spotlight
+   PICTURE: the glossy bomb fills the screen and pulses faster as the hidden fuse burns down
+   COLOUR and TYPE: near-black, molten orange and yellow glow, lime for actions; Unbounded + Inter
+   LAYOUT: setup list, then one giant bomb with the holder's name and a full-width pass button */
+:root,:root[data-theme],:root[data-theme=light]{color-scheme:dark;--acc:#ff7a00;--lime:#c6ff3d;--ink:#fff;--mut:rgba(235,235,245,.62);--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.12);--fill:rgba(255,255,255,.1);--sep:rgba(255,255,255,.1);--hl:inset 0 1px 0 rgba(255,255,255,.14),0 20px 40px rgba(0,0,0,.45)}
+body{background:#0a0503;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif}
+.bg{inset:-10%;opacity:1;background:radial-gradient(45% 30% at 80% 8%,rgba(255,122,0,.45),transparent 70%),radial-gradient(40% 30% at 10% 40%,rgba(255,45,85,.25),transparent 70%),radial-gradient(45% 32% at 70% 90%,rgba(255,196,0,.22),transparent 70%);filter:blur(10px)}
+h1,h2,.hold,.prompt b,.boom{font-family:Unbounded,"Arial Black",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.lang{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}.lang button{color:rgba(255,255,255,.6)}.lang button.on{background:#fff;color:#000}
+.pri{background:linear-gradient(90deg,#ff7a00,#ffb020);color:#160800;border:0;box-shadow:0 0 30px rgba(255,140,0,.45)}
+.pri:disabled{opacity:.4;box-shadow:none}
+.seg button.on,.pill[aria-pressed=true]{background:#fff;color:#000}
+.add .plus{background:var(--acc)}
+.sw:checked{background:var(--acc)}
+.big{padding:6px 4px 0}
+.big h1{font-size:clamp(30px,9vw,40px);font-weight:800}
+.big p{margin:6px 0 0;color:#fff;font-weight:700}
+.hm{width:150px;height:auto;margin:-6px 0 -6px -12px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.hearts{display:inline-flex;gap:2px;margin-left:4px;vertical-align:middle}
+.hearts svg{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){.bombx{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="setT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="livesT"></span><div class="seg" data-k="lives"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="5">5</button></div></div>
+      <div class="li col"><span class="lab" data-i="fuseT"></span><div class="seg" data-k="fuse"><button data-v="s" data-i="f_s"></button><button data-v="n" data-i="f_n"></button><button data-v="l" data-i="f_l"></button></div></div>
+    </div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="taskT"></div>
+    <div class="box glass">
+      <div class="li"><label class="lab" for="ty_cat"><span data-i="ty_cat"></span><span class="sub" data-i="ty_catS"></span></label><input type="checkbox" class="sw" id="ty_cat" data-ty="cat"></div>
+      <div class="li"><label class="lab" for="ty_start"><span data-i="ty_start"></span><span class="sub" data-i="ty_startS"></span></label><input type="checkbox" class="sw" id="ty_start" data-ty="start"></div>
+      <div class="li"><label class="lab" for="ty_sit"><span data-i="ty_sit"></span><span class="sub" data-i="ty_sitS"></span></label><input type="checkbox" class="sw" id="ty_sit" data-ty="sit"></div>
+      <div class="li"><label class="lab" for="ty_syl"><span data-i="ty_syl"></span><span class="sub" data-i="ty_sylS"></span></label><input type="checkbox" class="sw" id="ty_syl" data-ty="syl"></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+
+<style>
+.prompt{border-radius:28px;padding:18px 20px;margin:16px auto 0;max-width:420px}
+.prompt small{display:block;color:var(--mut);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.prompt b{display:block;font-size:clamp(20px,6.2vw,28px);font-weight:800;margin-top:6px;line-height:1.15;color:#ffcf6b}
+.lives{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.lives>span{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.lives>span.out{opacity:.35;text-decoration:line-through}
+.lives>span.now{border-color:#ffb020;box-shadow:0 0 14px rgba(255,176,32,.4)}
+</style>
+<section class="stage hide" id="ready">
+  <div class="eyebrow" id="rRound"></div>
+  <div class="prompt glass"><small data-i="task"></small><b id="rPrompt"></b></div>
+  <div style="width:min(62vw,240px);margin:10px auto 0" id="rArt"></div>
+  <h2 class="tname" id="rWho"></h2>
+  <button class="pri" id="light" style="max-width:420px;margin-top:16px" data-i="light"></button>
+  <div class="lives" id="rLives"></div>
+</section>
+
+<style>
+#tick{padding-top:10px}
+.bombx{-webkit-touch-callout:none;width:min(80vw,330px);margin:4px auto 0;cursor:pointer;animation:pulse var(--spd,.8s) ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,120,0,.45));-webkit-user-select:none;user-select:none;touch-action:manipulation}
+@keyframes pulse{50%{transform:scale(1.06) rotate(-2deg)}}
+.hold{font-size:clamp(30px,10vw,48px);font-weight:800;margin-top:2px;line-height:1.05}
+.holdl{color:var(--mut);font-weight:700;font-size:14px;margin-top:10px}
+.passb{width:100%;max-width:420px;min-height:84px;border-radius:999px;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:22px;background:var(--lime);color:#000;margin-top:18px;box-shadow:0 0 34px rgba(198,255,61,.4)}
+</style>
+<section class="stage hide" id="tick">
+  <div class="prompt glass" style="margin-top:4px"><small data-i="task"></small><b id="tPrompt"></b></div>
+  <div class="holdl" data-i="holds"></div>
+  <div class="hold" id="tWho"></div>
+  <div class="bombx" id="bombx"></div>
+  <button class="passb" id="pass" data-i="pass"></button>
+</section>
+
+<style>
+.flash{position:fixed;inset:0;z-index:20;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff 0%,#ffd35c 25%,#ff6a00 50%,transparent 75%);opacity:0}
+.flash.go{animation:flash 1s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translate(-10px,6px)}40%{transform:translate(9px,-7px)}60%{transform:translate(-7px,4px)}80%{transform:translate(5px,-3px)}}
+.boom{font-size:clamp(48px,15vw,92px);white-space:nowrap;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff3b0,#ff9500 55%,#ff2d55);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(255,120,0,.6));margin-top:30px}
+.lost{font-size:20px;font-weight:700;margin-top:10px}
+.burst{width:min(60vw,220px);margin:10px auto 0}
+.row2 button{font-size:15px;padding:0 8px}
+#boom{overflow-x:clip}
+</style>
+<div class="flash" id="flash"></div>
+<section class="stage hide" id="boom">
+  <div class="boom">BOOM!</div>
+  <div class="burst" id="burst"></div>
+  <div class="lost" id="lost"></div>
+  <div class="lives" id="bLives"></div>
+  <button class="pri" id="nextR" style="max-width:420px;margin-top:24px" data-i="nextR"></button>
+</section>
+
+<section class="stage hide" id="win">
+  <div class="eyebrow" data-i="winE"></div>
+  <div style="width:min(60vw,220px);margin:14px auto 0" id="wArt"></div>
+  <h2 class="tname" id="wWho" style="color:var(--lime);text-shadow:0 0 30px rgba(198,255,61,.45)"></h2>
+  <p class="eyebrow" data-i="winB"></p>
+  <div class="row2" style="display:grid;grid-template-columns:1fr 1.4fr;gap:12px;max-width:420px;margin:26px auto 0"><button class="glass" id="toSetup" data-i="settings" style="min-height:60px"></button><button class="pri" id="again" data-i="again" style="min-height:60px"></button></div>
+</section>
+
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="bomb.js"></script>
+</body>
+</html>

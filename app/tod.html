@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wahrheit oder Pflicht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<style>
+/* VOICE: late-night confessions, nervous laughter
+   IDEA: two glowing cards on a dark table — blue truth, pink dare
+   PICTURE: the chosen card flips up big with the challenge written on it
+   COLOUR and TYPE: near-black, violet-blue for truth, hot pink for dare; Unbounded + Inter
+   LAYOUT: setup list; whose turn + two huge card buttons; then one card with three actions */
+:root,:root[data-theme],:root[data-theme=light]{color-scheme:dark;--acc:#ff3dc8;--lime:#c6ff3d;--ink:#fff;--mut:rgba(235,235,245,.62);--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.12);--fill:rgba(255,255,255,.1);--sep:rgba(255,255,255,.1);--hl:inset 0 1px 0 rgba(255,255,255,.14),0 20px 40px rgba(0,0,0,.45)}
+body{background:#08030b;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif}
+.bg{inset:-10%;opacity:1;background:radial-gradient(45% 30% at 15% 10%,rgba(106,92,255,.42),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,61,200,.38),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,122,0,.2),transparent 70%);filter:blur(10px)}
+h1,h2,.tname,.ctx,.pick b{font-family:Unbounded,"Arial Black",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.lang{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}.lang button{color:rgba(255,255,255,.6)}.lang button.on{background:#fff;color:#000}
+.pri{background:linear-gradient(90deg,#ff3dc8,#ff9ae6);color:#2a0020;border:0;box-shadow:0 0 30px rgba(255,61,200,.45)}
+.add .plus{background:var(--acc)}
+.big{padding:6px 4px 0}.big h1{font-size:clamp(26px,8vw,36px);font-weight:800;line-height:1.08}.big p{margin:6px 0 0;color:#fff;font-weight:700}
+.hm{width:150px;height:auto;margin:-6px 0 -6px -12px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:22px auto 0}
+.pick{min-height:200px;border-radius:30px;display:grid;place-items:center;align-content:center;gap:10px;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 18px 40px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.pick:active{transform:scale(.95) rotate(-1.5deg)}
+.pick.t{background:linear-gradient(150deg,#8f8bff,#3b2fd6)}.pick.d{background:linear-gradient(150deg,#ff7ad9,#c3179a)}
+.pick span{font-size:56px;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;line-height:1}
+.pick b{font-size:16px}
+.card3{border-radius:34px;padding:28px 22px;margin:18px auto 0;max-width:440px;min-height:300px;display:grid;align-content:center;gap:14px;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 24px 50px rgba(0,0,0,.45);animation:flip .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes flip{from{transform:rotateY(70deg) scale(.9);opacity:0}}
+.card3.t{background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(150deg,#6a5cff,#2a1fa8)}
+.card3.d{background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(150deg,#ff3dc8,#a3127e)}
+.card3 small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.ctx{font-size:clamp(20px,6vw,27px);font-weight:700;line-height:1.25;text-wrap:balance}
+.acts3{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:14px auto 0}
+.acts3 .done{grid-column:1/-1;min-height:62px;background:var(--lime);color:#000;font-weight:800;font-size:17px;box-shadow:0 0 24px rgba(198,255,61,.35)}
+.acts3 button{min-height:52px;font-size:15px}
+.chipsb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:440px;margin:20px auto 0}
+.chipsb span{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.chipsb span.now{border-color:var(--acc);box-shadow:0 0 12px rgba(255,61,200,.4)}
+.sb{list-style:none;padding:0;margin:18px auto 0;max-width:420px;border-radius:24px;overflow:hidden;text-align:start}
+.sb li{display:flex;align-items:center;gap:12px;padding:12px 18px}.sb li+li{border-top:1px solid var(--sep)}
+.sb .r{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-weight:800;font-size:14px;flex:none}
+.sb li:first-child .r{background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000}
+.sb .nm{flex:1;font-weight:600}.sb b{font-size:20px}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;max-width:420px;margin:24px auto 0}.row2 button{min-height:60px;font-size:15px;padding:0 8px}
+.endb{display:block;margin:18px auto 0;color:var(--mut);font-size:15px;padding:0 18px}
+.cnext{text-align:center;color:var(--mut);font-size:14px;font-weight:700;margin-top:6px;min-height:18px}
+.seg button{font-size:13px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="pickT"></span><div class="seg" data-k="pick"><button data-v="bottle" data-i="pkB"></button><button data-v="roulette" data-i="pkR"></button><button data-v="order" data-i="pkO"></button></div></div>
+      <div class="li col"><span class="lab" data-i="spiceT"></span><div class="seg" data-k="spice"><button data-v="mild" data-i="spM"></button><button data-v="frech" data-i="spF"></button></div></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+
+<section class="stage hide" id="choose">
+  <div class="eyebrow" data-i="turn"></div>
+  <h2 class="tname" id="cWho"></h2>
+  <div class="cnext" id="cNext"></div>
+  <div class="picks"><button class="pick t" id="pT"><span>?</span><b data-i="truth"></b></button><button class="pick d" id="pD"><span>!</span><b data-i="dare"></b></button></div>
+  <div class="chipsb" id="chips"></div>
+  <button class="endb" id="endG" data-i="end"></button>
+</section>
+
+<section class="stage hide" id="card">
+  <div class="eyebrow" id="kWho"></div>
+  <div class="card3" id="k3"><small id="kType"></small><div class="ctx" id="kTxt"></div></div>
+  <div class="acts3"><button class="done" id="kDone" data-i="done"></button><button class="glass" id="kNew" data-i="other"></button><button class="glass" id="kSkip" data-i="chicken"></button></div>
+</section>
+
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname" id="oWin" style="color:var(--lime);text-shadow:0 0 30px rgba(198,255,61,.4)"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="tod-cards.js"></script>
+<script src="tod.js"></script>
+</body>
+</html>

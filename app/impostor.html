@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Impostor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<style>
+/* VOICE: tense, playful whisper game — calm glass with a warm red-orange threat
+   IDEA: a sealed envelope you press to peek into, then pass on
+   PICTURE: one large glass card that reveals the secret only while held
+   COLOUR and TYPE: shared wallpaper tinted coral/amber, accent coral; SF Pro / Inter
+   LAYOUT: one column; setup list, then single focused card per phase */
+:root,:root[data-theme],:root[data-theme=light]{color-scheme:dark;--acc:#ff2d55;--lime:#c6ff3d;--ink:#fff;--mut:rgba(235,235,245,.62);--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.12);--fill:rgba(255,255,255,.1);--sep:rgba(255,255,255,.1);--hl:inset 0 1px 0 rgba(255,255,255,.14),0 20px 40px rgba(0,0,0,.45)}
+body{background:#0a0306;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif}
+.bg{inset:-10%;opacity:1;background:radial-gradient(45% 30% at 20% 10%,rgba(255,45,85,.45),transparent 70%),radial-gradient(40% 30% at 90% 35%,rgba(255,122,0,.28),transparent 70%),radial-gradient(45% 32% at 15% 85%,rgba(124,77,255,.3),transparent 70%);filter:blur(10px)}
+h1,h2,.who,.tname,.big2,.tm,.secret .wd{font-family:Unbounded,"Arial Black",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.lang{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}.lang button{color:rgba(255,255,255,.6)}.lang button.on{background:#fff;color:#000}
+.pri{background:var(--acc);color:#fff;border:0;box-shadow:0 0 30px rgba(255,45,85,.4)}
+.pri:disabled{opacity:.4;box-shadow:none}
+.seg button.on{background:#fff;color:#000}
+.pill[aria-pressed=true]{background:#fff;color:#000}
+.add .plus{background:var(--acc)}
+.sw:checked{background:var(--acc)}
+.hm{width:150px;height:auto;margin:-10px 0 -6px -14px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.big{padding:14px 4px 0}
+.big h1{font-size:clamp(30px,9vw,40px);font-weight:800}
+.big p{margin:6px 0 0;color:#fff;font-weight:700}
+.badge{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#ff5f6d,#ffc371);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 24px rgba(255,120,90,.4);margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1>Impostor</h1><p data-i="tag"></p></div>
+
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass">
+      <div class="li col"><div class="chips" id="pList"></div>
+        <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="gt" data-i="setT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="impN"></span><div class="seg" data-k="imp"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+      <div class="li col"><span class="lab" data-i="timeT"></span><div class="seg" data-k="time"><button data-v="120">2 min</button><button data-v="180">3 min</button><button data-v="300">5 min</button><button data-v="0">∞</button></div></div>
+      <div class="li"><label class="lab" for="hint"><span data-i="hint"></span><span class="sub" data-i="hintS"></span></label><input type="checkbox" class="sw" id="hint"></div>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="gt" data-i="catsT"></div>
+    <div class="box glass"><div class="pills" id="cats" style="padding-top:14px"></div></div>
+  </div>
+
+  <div class="grp box glass">
+    <div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div>
+  </div>
+
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+
+<style>
+.vault{-webkit-touch-callout:none;position:relative;max-width:400px;margin:22px auto 0;aspect-ratio:4/5;border-radius:36px;display:grid;place-items:center;padding:28px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.vault .cover,.vault .secret{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;padding:28px;transition:opacity .25s,filter .25s,transform .35s cubic-bezier(.2,1.2,.4,1)}
+.vault .secret{opacity:0;filter:blur(14px);transform:scale(.94)}
+.vault.open .secret{opacity:1;filter:none;transform:none}
+.vault.open .cover{opacity:0;filter:blur(14px);transform:scale(1.05)}
+.lock{width:160px;height:auto}.lock svg{width:100%;height:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.cover b{font-size:20px}.cover span{color:var(--mut);font-size:15px}
+.secret .cat{font-size:14px;color:var(--mut);font-weight:700}
+.secret .wd{font-size:clamp(30px,9vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;max-width:100%;overflow:visible;justify-self:stretch;text-align:center}
+.secret .wd{color:#4da3ff;text-shadow:0 0 24px rgba(77,163,255,.45)}
+.secret.imp .wd{color:#ff2d55;text-shadow:0 0 28px rgba(255,45,85,.6);font-size:clamp(38px,12vw,56px);letter-spacing:0}
+.secret .hn{font-size:16px;color:var(--mut)}
+.hold{margin-top:18px}
+.who{font-size:clamp(30px,9vw,42px);font-weight:800;margin:6px 0 0}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--fill)}
+.dots i.on{background:var(--acc)}
+</style>
+<section class="stage hide" id="pass">
+  <div class="eyebrow" data-i="passTo"></div>
+  <h2 class="who" id="passName"></h2>
+  <div class="dots" id="dots"></div>
+  <div class="vault glass" id="vault" role="button" tabindex="0" data-ia="holdA">
+    <div class="cover"><div class="lock" id="lockM"></div><b data-i="hold"></b><span data-i="holdS"></span></div>
+    <div class="secret" id="secret"></div>
+  </div>
+  <button class="pri hold" id="nextP" disabled data-i="nextP"></button>
+</section>
+
+<style>
+.ring{position:relative;width:min(76vw,300px);aspect-ratio:1;margin:20px auto 0}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{transition:stroke-dashoffset .3s linear}
+.ring .in{position:absolute;inset:9%;border-radius:50%;display:grid;place-items:center;align-content:center;gap:4px}
+.ring .tm{font-size:clamp(44px,13vw,60px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.ring .lb{color:var(--mut);font-weight:600;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:24px}
+.row2 button{min-height:60px;font-size:15px;padding:0 8px}
+.tips{text-align:start;border-radius:24px;padding:16px 18px;margin-top:18px;font-size:15px;color:var(--mut)}
+.tips b{color:var(--ink)}
+</style>
+<section class="stage hide" id="talk">
+  <div class="eyebrow" data-i="talkT"></div>
+  <h2 class="tname" id="starter"></h2>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--fill)" stroke-width="4"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+    <div class="in glass"><div class="tm" id="tm"></div><div class="lb" data-i="disc"></div></div></div>
+  <div class="row2"><button class="glass" id="tPause" data-i="pause"></button><button class="pri" id="toVote" data-i="toVote" style="min-height:60px"></button></div>
+  <div class="tips glass"><b data-i="tipT"></b><br><span data-i="tipB"></span></div>
+</section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.vgrid button{min-height:64px;border-radius:22px;font-size:17px;font-weight:700}
+.vgrid button.on{background:var(--acc);color:#fff;border-color:transparent;box-shadow:0 10px 26px color-mix(in srgb,var(--acc) 45%,transparent)}
+</style>
+<section class="stage hide" id="vote">
+  <div class="eyebrow" data-i="voteE"></div>
+  <h2 class="tname" data-i="voteT"></h2>
+  <div class="vgrid" id="vgrid"></div>
+  <button class="pri" id="reveal" style="margin-top:22px" disabled data-i="reveal"></button>
+</section>
+
+<style>
+.res{border-radius:34px;padding:26px 22px;margin:20px auto 0;max-width:420px}
+.res .big2{font-size:clamp(36px,11vw,52px);font-weight:800;letter-spacing:-.03em}
+.res p{margin:8px 0 0;color:var(--mut);font-size:17px}
+.res .w{margin-top:16px;border-radius:20px;padding:12px;background:var(--fill)}
+.res .w small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.res .w b{font-size:24px}
+.sb{list-style:none;padding:0;margin:18px auto 0;max-width:420px;border-radius:26px;overflow:hidden;text-align:start}
+.sb li{display:flex;align-items:center;gap:12px;padding:12px 18px}
+.sb li+li{border-top:1px solid var(--sep)}
+.sb .r{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-weight:800;font-size:14px;flex:none}
+.sb li:first-child .r{background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#fff}
+.sb .nm{flex:1;font-weight:600}.sb b{font-size:20px;font-variant-numeric:tabular-nums}
+.sb .plus{color:var(--grn);font-size:13px;font-weight:700;margin-right:6px}
+</style>
+<section class="stage hide" id="result">
+  <div class="res glass"><div id="rM" style="width:140px;margin:-10px auto 0"></div><div class="big2" id="rTitle"></div><p id="rText"></p><div class="w"><small data-i="wordWas"></small><b id="rWord"></b></div></div>
+  <div class="gt" style="margin:22px 0 0;text-align:center" data-i="scoreT"></div>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2" style="max-width:420px;margin-inline:auto"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again" style="min-height:60px"></button></div>
+</section>
+
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="packs.js"></script>
+<script src="impostor.js"></script>
+</body>
+</html>

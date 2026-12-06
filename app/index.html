@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Känks</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Känks">
+<meta name="application-name" content="Känks">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07050d">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<style>
+/* VOICE: late-night club flyer — confident, a bit dangerous, made for 16–25
+   IDEA: a neon-lit lineup poster where each game is an act with its own glowing object
+   PICTURE: the hero card holds the four glossy objects floating together under neon light
+   COLOUR and TYPE: near-black night, neon magenta / violet / cyan / orange glows, lime accent; Unbounded + Inter
+   LAYOUT: wordmark header, hero lineup card, two-column game cards, coming-soon row */
+:root,:root[data-theme],:root[data-theme=light]{color-scheme:dark;--lime:#c6ff3d;--ink:#fff;--mut:rgba(235,235,245,.62)}
+body{background:#07040d;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif}
+.bg{inset:-10%;opacity:1;background:radial-gradient(40% 28% at 15% 8%,rgba(255,45,149,.45),transparent 70%),radial-gradient(38% 30% at 90% 22%,rgba(124,77,255,.5),transparent 70%),radial-gradient(40% 30% at 20% 62%,rgba(0,224,255,.22),transparent 70%),radial-gradient(45% 32% at 85% 92%,rgba(255,122,0,.3),transparent 70%);filter:blur(10px)}
+.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,b.t,.wm{font-family:Unbounded,"Arial Black",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.hdr{position:sticky;top:0;z-index:30;padding:calc(10px + env(safe-area-inset-top)) 0 12px}
+.hdr::before{content:"";position:absolute;inset:0 0 -26px 0;z-index:-1;opacity:0;transition:opacity .35s;pointer-events:none;background:linear-gradient(180deg,rgba(7,4,13,.92) 0%,rgba(7,4,13,.6) 55%,rgba(7,4,13,0) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+.hdr.glassy::before{opacity:1}
+.hdr .wrap{position:relative}
+.hdr .wm{transition:opacity .3s,transform .3s}
+.hdr .ttl{position:absolute;left:calc((100% - 104px) / 2);top:50%;transform:translate(-50%,-30%);white-space:nowrap;opacity:0;pointer-events:none;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em;color:#fff;transition:opacity .3s,transform .3s;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hdr.glassy .wm{opacity:0;transform:translateY(-6px)}
+.hdr.glassy .ttl{opacity:1;transform:translate(-50%,-50%)}
+.cap{display:flex;align-items:center;gap:0;padding:3px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.cb{position:relative;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:none;border:0;flex:none;transition:background .2s,transform .2s}
+.cb:active{transform:scale(.9);background:rgba(255,255,255,.12)}
+.cb.pav{background:radial-gradient(circle at 35% 30%,#3a2a5a,#120b1c);box-shadow:0 0 0 1.5px rgba(255,255,255,.3);overflow:hidden;margin-left:3px}
+.cb::before{content:"";position:absolute;inset:-7px -3px}
+.cb svg{width:17px;height:17px}.cb.pav svg{width:120%;height:120%}
+.cb.pav svg{width:120%;height:120%}
+.cb .dot{position:absolute;top:3px;right:4px;width:7px;height:7px}
+#bell{transition:width .3s,opacity .2s,margin .3s}
+.hdr.glassy #bell{width:0;opacity:0;margin:0;pointer-events:none;overflow:hidden}
+.hdr.news #gear::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#ff2d55;box-shadow:0 0 0 2px #1a1026;opacity:0;transition:opacity .3s}
+.hdr.glassy.news #gear::after{opacity:1}
+/* search */
+.srch{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:rgba(7,4,13,.78);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);padding:calc(12px + env(safe-area-inset-top)) 16px 20px;animation:fade .2s}
+.sbar{display:flex;align-items:center;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.sfield{flex:1;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.sfield svg{flex:none;color:rgba(235,235,245,.6)}
+.sfield input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font-size:17px;min-height:46px;padding:0}
+.sfield input::placeholder{color:rgba(235,235,245,.45)}
+.scancel{background:none;border:0;color:#fff;font-weight:700;font-size:16px;padding:0 4px;min-height:44px}
+.sres{list-style:none;margin:16px auto 0;padding:0;max-width:560px;width:100%;display:grid;gap:10px;overflow-y:auto}
+.sres a{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none}
+.sres a:active{background:rgba(255,255,255,.12)}
+.sres .si{width:58px;height:58px;flex:none;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 40%,transparent),transparent 70%),rgba(255,255,255,.04)}
+.sres .si svg{width:64px;height:64px}
+.sres b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-size:16px;font-weight:800}
+.sres small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.sres .sx{flex:1;min-width:0}
+.t-icon{background:#000;padding:0}.t-icon img{width:100%;height:100%;object-fit:cover}.t-icon::after{display:none}
+.isub{color:var(--mut);font-size:14px;margin:-4px 2px 16px}
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+.igrid button{display:grid;justify-items:center;gap:8px;padding:12px 6px 10px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:13px;min-height:0}
+.igrid img{width:68px;height:68px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.igrid button.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 22px rgba(198,255,61,.25)}
+.igrid button.on span::after{content:" ✓";color:var(--lime)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.qk{position:relative;overflow:hidden;display:grid;justify-items:start;align-content:end;gap:2px;min-height:118px;padding:14px;border-radius:26px;text-align:start;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 30px rgba(0,0,0,.35)}
+.qk:active{transform:scale(.97)}
+.qp{background:radial-gradient(90% 90% at 100% 0%,rgba(255,176,32,.55),transparent 60%),linear-gradient(140deg,#8f6bff,#ff2d55)}
+.qs{background:radial-gradient(90% 90% at 100% 0%,rgba(198,255,61,.35),transparent 60%),linear-gradient(140deg,#1d6f5a,#0e2a3a)}
+.qk .qi{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.qk b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:16px;line-height:1.15}
+.qk small{font-size:12.5px;font-weight:600;opacity:.85;line-height:1.3}
+.t-gold{background:linear-gradient(160deg,#ffe36b,#e08a00);color:#3a2600}.t-mint{background:linear-gradient(160deg,#7dffb8,#00a86b)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{border-radius:22px;padding:14px 10px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.kpi b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-size:26px;font-weight:900;color:var(--lime)}
+.kpi small{font-size:12px;color:var(--mut);font-weight:700}
+.lrow{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:54px}.lrow+.lrow{border-top:1px solid rgba(255,255,255,.08)}
+.lrow .r{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:rgba(255,255,255,.1);flex:none}
+.lrow:first-child .r{background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000}
+.lrow .nm{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow small{color:var(--mut);font-size:12px;font-weight:600;display:block}
+.lrow b{font-family:Unbounded,"Arial Black",sans-serif;font-size:18px}
+.grow{display:flex;align-items:center;gap:12px;padding:8px 16px}.grow+.grow{border-top:1px solid rgba(255,255,255,.08)}
+.grow .ga{width:40px;height:40px;flex:none}.grow .ga svg{width:100%;height:100%}
+.grow .gn{flex:1;min-width:0}.grow .gn b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}.grow .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c),#fff)}
+.grow em{font-style:normal;font-weight:800;font-size:15px}
+.empty{padding:16px;color:var(--mut);font-size:14px;text-align:center}
+.achs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ach{border-radius:20px;padding:12px 8px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12)}
+.ach .ai{font-size:30px;line-height:1.1;display:block}
+.ach b{display:block;font-size:12.5px;margin-top:6px;line-height:1.2}
+.ach small{display:block;font-size:11px;color:var(--mut);margin-top:3px;line-height:1.25}
+.ach.on{border-color:rgba(198,255,61,.5);box-shadow:0 0 18px rgba(198,255,61,.15),inset 0 1px 0 rgba(255,255,255,.2)}
+.ach:not(.on){opacity:.42}.ach:not(.on) .ai{filter:grayscale(1)}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wchips span{display:inline-flex;align-items:center;gap:6px;padding:7px 8px 7px 13px;border-radius:999px;font-weight:700;font-size:14px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.16)}
+.wchips button{width:22px;height:22px;min-height:22px;border-radius:50%;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:13px}
+@media(max-width:350px){.kpi b{font-size:21px}.achs{grid-template-columns:repeat(2,1fr)}.qk b{font-size:14px}}
+.fav{position:absolute;top:9px;left:9px;z-index:3;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(120% 90% at 30% 15%,rgba(255,255,255,.28),rgba(255,255,255,.06) 55%,rgba(0,0,0,.25));border:1px solid rgba(255,255,255,.28);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 14px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);transition:transform .2s,background .3s,box-shadow .3s}
+.fav svg{width:19px;height:19px;overflow:visible;transition:transform .25s}
+.fav .hf{fill:none;stroke:rgba(255,255,255,.92);stroke-width:2;stroke-linejoin:round}
+.fav .hs{opacity:0}
+.fav.on{background:radial-gradient(120% 90% at 30% 15%,rgba(255,170,200,.4),rgba(255,45,120,.18) 60%,rgba(60,0,20,.3));border-color:rgba(255,120,170,.6);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 18px rgba(255,45,120,.55),0 6px 14px rgba(0,0,0,.35)}
+.fav.on .hf{fill:url(#kkHeart);stroke:#ff8fb8;stroke-width:1}
+.fav.on .hs{opacity:.85}
+.fav:active{transform:scale(.88)}
+.fav.pop svg{animation:hpop .45s cubic-bezier(.2,1.8,.4,1)}@keyframes hpop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.fav.pop::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #ff4d8d;animation:hring .5s ease-out forwards;pointer-events:none}@keyframes hring{from{transform:scale(.8);opacity:1}to{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fav.pop svg,.fav.pop::after{animation:none}}
+.fchips{display:flex;gap:8px;overflow-x:auto;margin:-4px -20px 14px;padding:2px 20px;scrollbar-width:none}.fchips::-webkit-scrollbar{display:none}
+.fchips button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:700;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.fchips button.on{background:#fff;color:#000}
+.fempty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px 10px}
+.hscroll{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}
+.mini{flex:none;width:104px;display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:22px;text-decoration:none;color:#fff;text-align:center;font-size:12px;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12)}
+.mini svg{width:64px;height:64px}.mini span{line-height:1.2;overflow-wrap:anywhere}
+.dw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.dcard,.wcard{position:relative;overflow:hidden;min-height:132px;border-radius:24px;padding:12px 14px;color:#fff;text-decoration:none;display:grid;align-content:end;gap:2px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.dcard svg{position:absolute;right:-8px;top:-8px;width:70px;height:70px;opacity:.95}
+.dcard,.wcard{padding-top:40px}
+.dcard small,.wcard small{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--lime);text-transform:uppercase}
+.dcard b,.wcard b{font-family:Unbounded,"Arial Black",sans-serif;font-size:14.5px;line-height:1.2;position:relative}
+.dcard span,.wcard span{font-size:12px;color:var(--mut);font-weight:600;position:relative}
+.wbar{height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}.wbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c6ff3d,#00e08a)}
+.themes2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.themes2 button{min-height:76px;border-radius:20px;display:grid;place-items:center;align-content:center;gap:6px;font-size:13px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.themes2 i{width:44px;height:22px;border-radius:999px;display:block}
+.themes2 button.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.sseg2{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.sseg2 button{min-height:40px;border-radius:12px;font-size:14px;font-weight:700;color:var(--mut)}.sseg2 button.on{background:#fff;color:#000}
+.dbox{width:100%;margin-top:14px;border-radius:18px;padding:12px;font:13px/1.4 ui-monospace,Menlo,monospace;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16)}
+.faq details{border-radius:18px;margin-top:10px;padding:2px 16px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12)}
+.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--mut);font-weight:800}.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;color:var(--mut);font-size:14.5px;line-height:1.45}
+.about{display:grid;justify-items:center;gap:4px;text-align:center;margin:4px 0 6px}
+.about img{width:84px;height:84px;border-radius:22px;box-shadow:0 12px 30px rgba(143,107,255,.4)}
+.about b{font-family:Unbounded,"Arial Black",sans-serif;font-size:24px;margin-top:8px}.about span{color:var(--mut);font-weight:700;font-size:13px;letter-spacing:.06em}
+.about p{color:var(--mut);font-size:14.5px;line-height:1.45;margin:10px 4px 0}
+.kpis.k4{grid-template-columns:repeat(2,1fr)}
+@media(max-width:350px){.dcard b,.wcard b{font-size:13px}}
+.sempty{text-align:center;color:var(--mut);margin-top:40px;font-size:15px}
+.sh2{max-width:560px;width:100%;margin:22px auto 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.wm{font-weight:800;font-size:28px;line-height:1;background:linear-gradient(90deg,#ff2d95,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,45,149,.45))}
+.hdr .wrap{gap:6px}
+.dot{position:absolute;top:8px;right:9px;width:10px;height:10px;border-radius:50%;background:#ff2d55;box-shadow:0 0 0 2px #07040d,0 0 10px #ff2d55}
+#bell{position:relative}
+.pav{padding:0;overflow:hidden}.pav svg{width:100%;height:100%}
+.newsban{display:flex;align-items:center;gap:10px;margin-top:14px;border-radius:999px;padding:8px 14px 8px 8px;background:rgba(198,255,61,.1);border:1px solid rgba(198,255,61,.35);color:#fff;font-weight:700;font-size:14px}
+.newsban b{background:var(--lime);color:#000;border-radius:999px;padding:4px 10px;font-size:11px;font-family:Unbounded,"Arial Black",sans-serif;flex:none}
+.newsban span{flex:1}
+.trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.trust>span{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.trust svg{color:var(--lime);flex:none}
+.pure{text-align:center;margin-top:30px;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(20px,6vw,26px);line-height:1.15}
+.pure em{font-style:normal;background:linear-gradient(90deg,#c6ff3d,#18d987);-webkit-background-clip:text;background-clip:text;color:transparent}
+.social{border-radius:26px;padding:18px;margin-top:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.social b{font-family:Unbounded,"Arial Black",sans-serif;font-size:16px}.social p{margin:4px 0 14px;color:var(--mut);font-size:14px}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbtns a{display:flex;align-items:center;gap:10px;min-height:60px;padding:0 12px;border-radius:20px;font-weight:800;font-size:15px;color:#fff;text-decoration:none;min-width:0;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.sbtns a:active{transform:scale(.96)}
+.sbtns .tx{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.sbtns a small{display:block;font-weight:600;font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbtns .lg{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;overflow:hidden}
+.sbtns .lg img{width:100%;height:100%;object-fit:contain}.sbtns .lg img+svg{display:none}
+.sbtns .gi{width:20px;height:20px}
+.tt{background:#000;border:1px solid rgba(255,255,255,.14);box-shadow:-3px -3px 0 #25f4ee,3px 3px 0 #fe2c55,0 12px 30px rgba(254,44,85,.22)}
+.tt .lg{background:#fff;color:#000;box-shadow:-2px -2px 0 #25f4ee,2px 2px 0 #fe2c55}
+.ig{background:radial-gradient(circle at 20% 110%,#feda75 0%,#fa7e1e 24%,#d62976 50%,#962fbf 74%,#4f5bd5 100%);box-shadow:0 12px 30px rgba(214,41,118,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.ig .lg{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55)}
+.tt .lg:has(img){background:#000;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.4)}
+.ig .lg:has(img){background:#fff;border:0;padding:6px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:reduce){.fl{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kkHeart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fc0"/><stop offset=".55" stop-color="#ff2d78"/><stop offset="1" stop-color="#c3104a"/></linearGradient></defs></svg>
+<div class="bg" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap"><span class="wm">Känks</span><span class="ttl">Känks</span><span style="flex:1"></span><div class="cap"><button class="cb" id="srch" data-ia="s_search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="cb" id="bell" data-ia="newsT"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="dot hide" id="bellDot"></i></button><button class="cb" id="gear" data-ia="setT"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="cb pav" id="profB" data-ia="profT"></button></div></div></header>
+
+<main class="wrap">
+  <a class="newsban hide" id="newsBan" href="#news"><b>NEU</b><span id="newsBanT"></span><span aria-hidden="true">›</span></a>
+<style>
+.hero{position:relative;margin-top:18px;border-radius:34px;padding:22px 20px 20px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.5);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(130deg,#ff2d95,transparent 35%,transparent 65%,#7c4dff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero .hi{font-size:13px;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.hero .hi::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(28px,8.4vw,40px);font-weight:800;line-height:1.05;margin-top:8px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff2d95,#ffb020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stagez{position:relative;height:200px;margin:6px -8px 4px}
+.stagez .o{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.stagez .o svg{width:100%;height:100%}
+.fl{animation:fl 3.4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-10px) rotate(var(--r,3deg))}}
+.go{width:100%;min-height:58px;border-radius:999px;background:var(--lime);color:#000;font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;font-size:16px;box-shadow:0 0 30px rgba(198,255,61,.35)}
+</style>
+  <section class="hero">
+    <div class="hi" id="hi"></div>
+    <h1 id="heroT"></h1>
+    <div class="stagez" id="stagez" aria-hidden="true"></div>
+    <button class="go" id="rand" data-i="rand"></button>
+    <div class="trust"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-i="c1"></span></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-i="c2"></span></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-i="c3"></span></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-i="c4"></span></span></div>
+  </section>
+  <div class="quick"><a class="qk qp" href="party.html"><span class="qi">🪩</span><b data-i="q_party"></b><small data-i="q_partyB"></small></a><button class="qk qs" id="qStats"><span class="qi">🏆</span><b data-i="q_stats"></b><small id="qStatsB"></small></button></div>
+
+<style>
+.sh2{font-size:20px;font-weight:700;margin:32px 4px 14px;display:flex;align-items:center;gap:10px}
+.sh2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),transparent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{position:relative;margin:0;border-radius:28px;padding:14px 14px 16px;min-height:236px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,1.3,.4,1)}
+.card::before{content:"";position:absolute;left:-30%;bottom:-40%;width:130%;height:90%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.55;z-index:-1;filter:blur(6px)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid transparent;background:linear-gradient(150deg,var(--c),transparent 45%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8}
+a.card:active{transform:scale(.97)}
+.card .art{position:absolute;right:-14px;top:-8px;width:72%;height:auto}
+.card b.t{font-weight:700;font-size:16px;line-height:1.15;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.card span{font-size:13.5px;color:var(--mut);line-height:1.3;margin-top:5px;font-weight:500}
+.card .meta{margin-top:10px;align-self:flex-start;font-size:11.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px}
+.tag{position:absolute;top:17px;left:52px;z-index:3;font-family:Unbounded,"Arial Black",sans-serif;font-size:10px;font-weight:800;border-radius:999px;padding:5px 9px;background:var(--lime);color:#000;letter-spacing:.04em;box-shadow:0 0 16px rgba(198,255,61,.45)}
+.card span.tag{color:#000;font-size:10px;margin:0;line-height:1.2;font-weight:800}
+.card.off span.tag{color:#fff}
+.card.off{min-height:210px}
+.card.off .art{filter:grayscale(1) brightness(.75);opacity:.55;width:62%}
+.card.off::before{opacity:.18}
+.card.off .tag{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;display:flex;align-items:center;gap:5px}
+.note{display:flex;gap:14px;align-items:center;border-radius:24px;padding:16px 18px;margin-top:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.note .ni{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--lime);flex:none}
+.note b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;font-size:15px}.note p{margin:3px 0 0;font-size:14px;color:var(--mut)}
+.foot{color:rgba(255,255,255,.4);font-size:12px;text-align:center;margin:26px 0 calc(26px + env(safe-area-inset-bottom));font-weight:600;letter-spacing:.06em}
+</style>
+  <div class="dw"><a class="dcard" id="daily"></a><div class="wcard" id="weekly"></div></div>
+  <div id="recentW" class="hide"><h2 class="sh2" data-i="recentT"></h2><div class="hscroll" id="recent"></div></div>
+  <h2 class="sh2" data-i="all"></h2>
+  <div class="fchips" id="fchips"></div>
+  <div class="grid" id="grid"></div>
+  <h2 class="sh2" data-i="soonT"></h2>
+  <div class="grid" id="soon"></div>
+  <div class="note"><span class="ni"><svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg></span><div><b data-i="noteT"></b><p data-i="noteB"></p></div></div>
+  <div class="pure" id="pure"></div>
+  <div class="social"><b data-i="followT"></b><p data-i="followB"></p>
+    <div class="sbtns"><a class="tt" id="lTT" href="#" target="_blank" rel="noopener"><span class="lg"><img src="brand/tiktok.png" alt="" onerror="this.remove()"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg></span><span class="tx">TikTok<small id="hTT"></small></span></a>
+    <a class="ig" id="lIG" href="#" target="_blank" rel="noopener"><span class="lg"><img src="brand/instagram.png" alt="" onerror="this.remove()"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="tx">Instagram<small id="hIG"></small></span></a></div></div>
+  <p class="foot" id="ver"></p>
+</main>
+
+<style>
+.gear{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff}
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .25s}
+.sh{width:100%;max-width:560px;max-height:90svh;overflow-y:auto;border-radius:32px 32px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(30,20,46,.82),rgba(14,9,22,.9));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,.16);border-bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -20px 60px rgba(0,0,0,.5);animation:up .35s cubic-bezier(.2,1,.3,1)}
+.grab{width:38px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 14px}
+.sh h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.sbox{border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-top:12px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:54px}
+.srow+.srow{border-top:1px solid rgba(255,255,255,.08)}
+.srow .lab{flex:1;font-weight:600}
+.sseg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08)}
+.sseg button{min-height:34px;padding:0 12px;font-size:14px;color:rgba(255,255,255,.7)}.sseg button.on{background:#fff;color:#000}
+.sw2{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:999px;background:rgba(255,255,255,.15);position:relative;cursor:pointer;flex:none;margin:0;transition:background .25s}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw2:checked{background:var(--lime)}.sw2:checked::after{transform:translateX(22px)}
+.lbtn{width:100%;text-align:start;padding:0 16px;min-height:54px;border-radius:0;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:space-between}
+.lbtn.red{color:#ff4d6d}
+.verl{text-align:center;color:rgba(255,255,255,.4);font-size:12px;font-weight:600;letter-spacing:.06em;margin:16px 0 6px}
+.closeb{width:100%;min-height:54px;margin-top:10px;background:#fff;color:#000;font-weight:700}
+@keyframes up{from{transform:translateY(60px);opacity:0}}@keyframes fade{from{opacity:0}}
+.intro{position:fixed;inset:0;z-index:50;background:#07040d;display:flex;flex-direction:column}
+.intro .bg2{position:absolute;inset:-10%;background:radial-gradient(40% 30% at 20% 12%,rgba(255,45,149,.45),transparent 70%),radial-gradient(40% 30% at 85% 35%,rgba(124,77,255,.5),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,122,0,.3),transparent 70%);filter:blur(10px);pointer-events:none}
+.slides{position:relative;flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(40px + env(safe-area-inset-top)) 28px 20px}
+.slide .ar{width:min(64vw,250px);height:min(64vw,250px);display:flex;align-items:center;justify-content:center;gap:0}
+.slide .ar svg{width:100%;height:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.slide .ar.two svg{width:58%;height:58%}
+.slide h2{font-size:clamp(26px,8vw,36px);font-weight:800;margin-top:18px;line-height:1.08}
+.slide h2 em{font-style:normal;background:linear-gradient(90deg,#ff2d95,#ffb020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide p{color:rgba(235,235,245,.7);font-size:17px;max-width:340px;margin:12px 0 0;line-height:1.45}
+.ifoot{position:relative;padding:12px 24px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
+.dots i.on{width:26px;background:var(--lime)}
+.inext{min-height:58px;border-radius:999px;background:var(--lime);color:#000;font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;font-size:16px}
+.iskip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:2;color:rgba(255,255,255,.6);font-size:15px;padding:0 14px}
+</style>
+<div class="sheet hide" id="sets" role="dialog" aria-modal="true"><div class="sh st">
+  <div class="sthd"><h2 data-i="setT"></h2><button class="xb" id="sClose" data-ia="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button class="shero" id="sHero"><span class="hchip">KÄNKS</span><b data-i="s_hero"></b><span class="hsub" data-i="s_heroB"></span><span class="hbtn" data-i="s_share"></span></button>
+  <button class="pcard" id="sProf"><span class="spav" id="sAv"></span><span class="pt2"><b id="sName"></b><small data-i="s_prof"></small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="glist">
+    <button class="row" id="sLangR"><span class="tile t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg></span><span class="rl" data-i="langT"></span><span class="rv" id="sLangV"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="lchoose hide" id="sLang"><button data-l="de">Deutsch</button><button data-l="tr">Türkçe</button><button data-l="en">English</button></div>
+    <button class="row" id="sLookR"><span class="tile t-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2.5-1.5H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg></span><span class="rl" data-i="look"></span><span class="rv" id="sLookV"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sStatsR"><span class="tile t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span><span class="rl" data-i="q_stats"></span><span class="rv" id="sStatsV"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sWordsR"><span class="tile t-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="rl" data-i="w_title"></span><span class="rv" id="sWordsV"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sIconR"><span class="tile t-icon"><img id="sIconImg" src="icons/original.png" alt=""></span><span class="rl" data-i="s_icon"></span><span class="rv" id="sIconV"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sNewsR"><span class="tile t-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span class="rl" data-i="s_news"></span><span class="rdot hide" id="sNewsDot"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <label class="row" id="sSndR" for="sSnd"><span class="tile t-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="rl" data-i="sndT"></span><input type="checkbox" class="sw2" id="sSnd"></label>
+    <label class="row" id="sVibR" for="sVib"><span class="tile t-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 9v6M20 9v6"/></svg></span><span class="rl" data-i="vibT"></span><input type="checkbox" class="sw2" id="sVib"></label>
+  </div>
+  <div class="glist">
+    <button class="row" id="sInvite"><span class="tile t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><span class="rl" data-i="s_invite"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sFb"><span class="tile t-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></span><span class="rl" data-i="s_fb"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sRate"><span class="tile t-yellow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></span><span class="rl" data-i="s_rate"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sIntro"><span class="tile t-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><span class="rl" data-i="introT"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="glist">
+    <button class="row" id="sDataR"><span class="tile t-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="rl" data-i="dataT"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sHelpR"><span class="tile t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span><span class="rl" data-i="helpT"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sAboutR"><span class="tile t-slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><span class="rl" data-i="aboutT"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sPriv"><span class="tile t-slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="rl" data-i="s_priv"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="row" id="sImp"><span class="tile t-slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="rl" data-i="s_imp"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="gT" data-i="followT"></div>
+  <div class="glist">
+    <a class="row" id="sTT" target="_blank" rel="noopener"><span class="tile t-tt"><img src="brand/tiktok.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg></span><span class="rl" id="sTTh"></span><span class="rv" id="sTTv"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="row" id="sIG" target="_blank" rel="noopener"><span class="tile t-ig"><img src="brand/instagram.png" alt="" onerror="this.remove()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="rl" id="sIGh"></span><span class="rv" id="sIGv"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="glist"><button class="row danger" id="sReset"><span class="tile t-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="rl" id="sResetL"></span></button></div>
+  <div class="sfoot"><img src="icon.png" alt=""><b>Känks</b><span id="sVer"></span><small data-i="s_made"></small></div>
+</div></div>
+<div class="sheet hide" id="lookS" role="dialog" aria-modal="true"><div class="sh st">
+  <div class="sthd"><h2 data-i="look"></h2><button class="xb" data-close="lookS" data-ia="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="gT" data-i="themeT"></div><div class="themes2" id="themes2"></div>
+  <div class="gT" data-i="fsT"></div><div class="sseg2" id="fsSeg"><button data-v="0" data-i="fs0"></button><button data-v="1" data-i="fs1"></button><button data-v="2" data-i="fs2"></button></div>
+  <div class="gT" data-i="hapT"></div><div class="sseg2" id="hapSeg"><button data-v="0" data-i="hap0"></button><button data-v="1" data-i="hap1"></button><button data-v="2" data-i="hap2"></button></div>
+  <div class="glist"><label class="row" for="hcSw"><span class="tile t-slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span><span class="rl" data-i="hcT"></span><input type="checkbox" class="sw2" id="hcSw"></label>
+    <label class="row" for="rmSw"><span class="tile t-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="rl" data-i="rmT"></span><input type="checkbox" class="sw2" id="rmSw"></label></div>
+</div></div>
+<div class="sheet hide" id="dataS" role="dialog" aria-modal="true"><div class="sh st">
+  <div class="sthd"><h2 data-i="dataT"></h2><button class="xb" data-close="dataS" data-ia="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="isub" data-i="dataSub"></p>
+  <div class="glist"><button class="row" id="dExp"><span class="tile t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><span class="rl" data-i="dExp"></span></button>
+    <button class="row" id="dImp"><span class="tile t-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></svg></span><span class="rl" data-i="dImp"></span></button>
+    <button class="row danger" id="dStats"><span class="tile t-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="rl" id="dStatsL"></span></button></div>
+  <textarea id="dBox" class="dbox hide" rows="6" spellcheck="false"></textarea>
+  <button class="closeb hide" id="dApply" data-i="dApply"></button>
+</div></div>
+<div class="sheet hide" id="helpS" role="dialog" aria-modal="true"><div class="sh st">
+  <div class="sthd"><h2 data-i="helpT"></h2><button class="xb" data-close="helpS" data-ia="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="faq" id="faq"></div>
+</div></div>
+<div class="sheet hide" id="aboutS" role="dialog" aria-modal="true"><div class="sh st">
+  <div class="sthd"><h2 data-i="aboutT"></h2><button class="xb" data-close="aboutS" data-ia="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="about"><img src="icon.png" alt=""><b>Känks</b><span id="abV"></span><p data-i="aboutB"></p></div>
+  <div class="glist" id="abList"></div>
+</div></div>
+<div class="sheet hide" id="statS" role="dialog" aria-modal="true"><div class="sh st">
+  <div class="sthd"><h2 data-i="q_stats"></h2><button class="xb" data-close="statS" data-ia="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="gT" data-i="st_lead"></div><div class="glist" id="stLead"></div>
+  <div class="gT" data-i="st_games"></div><div class="glist" id="stGames"></div>
+  <div class="gT" id="stAchT"></div><div class="achs" id="stAch"></div>
+</div></div>
+<div class="sheet hide" id="wordS" role="dialog" aria-modal="true"><div class="sh st">
+  <div class="sthd"><h2 data-i="w_title"></h2><button class="xb" data-close="wordS" data-ia="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="isub" data-i="w_sub"></p>
+  <form class="add" id="wAdd"><input id="wIn" maxlength="300" autocomplete="off" data-ip="w_ph"><button class="plus" type="submit" data-ia="add">+</button></form>
+  <div class="wchips" id="wList"></div>
+  <p class="isub" id="wInfo" style="margin-top:14px"></p>
+</div></div>
+<div class="sheet hide" id="iconS" role="dialog" aria-modal="true"><div class="sh st">
+  <div class="sthd"><h2 data-i="s_icon"></h2><button class="xb" id="iClose" data-ia="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="isub" data-i="s_iconB"></p>
+  <div class="igrid" id="iGrid"></div>
+</div></div>
+<div class="srch hide" id="sOv" role="dialog" aria-modal="true"><div class="sbar"><label class="sfield"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sQ" type="search" autocomplete="off" enterkeyhint="search" data-ip="s_searchPh"></label><button class="scancel" id="sCan" data-i="s_cancel"></button></div><div class="sh2" id="sHead"></div><ul class="sres" id="sRes"></ul></div>
+<div class="toast hide" id="toast"></div>
+<style>
+.st{padding-top:16px}
+.sthd{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 14px}
+.sthd h2{font-size:30px!important;margin:0!important;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;letter-spacing:-.02em}
+.xb{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);color:#fff}.xb svg{width:18px;height:18px}
+.shero{position:relative;overflow:hidden;width:100%;display:grid;justify-items:start;gap:6px;text-align:start;padding:20px 20px 18px;border-radius:28px;color:#fff;border:1px solid rgba(255,255,255,.2);background:radial-gradient(90% 120% at 100% 0%,rgba(255,176,32,.55),transparent 55%),radial-gradient(80% 120% at 0% 100%,rgba(0,224,138,.35),transparent 60%),linear-gradient(135deg,#8f6bff,#ff2d55);box-shadow:0 18px 40px rgba(255,45,85,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.shero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hchip{font-size:11px;font-weight:900;letter-spacing:.14em;padding:5px 10px;border-radius:999px;background:#fff;color:#1a0b26}
+.shero b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(21px,6.4vw,27px);line-height:1.1;letter-spacing:-.02em;position:relative;z-index:1}
+.hsub{font-size:14px;font-weight:600;opacity:.9;position:relative;z-index:1}
+.hbtn{margin-top:8px;width:100%;min-height:50px;border-radius:999px;display:grid;place-items:center;background:var(--lime);color:#000;font-weight:800;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.25);position:relative;z-index:1}
+.pcard{width:100%;display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;min-height:76px;border-radius:24px;text-align:start;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.spav{width:54px;height:54px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a2a5a,#120b1c);border:2px solid rgba(255,255,255,.18);display:grid;place-items:center;overflow:hidden}.spav svg{width:118%;height:118%}
+.pt2{flex:1;min-width:0;display:grid}.pt2 b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pt2 small{font-size:13px;color:var(--mut)}
+.glist{margin-top:14px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);overflow:hidden}
+.row{position:relative;width:100%;display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 16px;border-radius:0;text-align:start;color:#fff;font-weight:600;font-size:16px;background:none;border:0;text-decoration:none;cursor:pointer}
+.row:active{background:rgba(255,255,255,.06)}
+.glist>.row+.row::before,.glist>.lchoose+.row::before{content:"";position:absolute;top:0;left:62px;right:0;height:1px;background:rgba(255,255,255,.08)}
+.rl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv{color:var(--mut);font-weight:500;font-size:15px}
+.chev{width:16px;height:16px;flex:none;color:rgba(235,235,245,.35)}
+.tile{position:relative;width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.3)}
+.tile::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);pointer-events:none}
+.tile svg{width:19px;height:19px;position:relative}.tile img{width:100%;height:100%;object-fit:cover}.tile img+svg{display:none}
+.t-blue{background:linear-gradient(160deg,#5aa8ff,#1d5fe0)}.t-pink{background:linear-gradient(160deg,#ff7ac6,#e0157a)}.t-orange{background:linear-gradient(160deg,#ffb347,#ff6a00)}.t-violet{background:linear-gradient(160deg,#b18cff,#6a3df0)}
+.t-green{background:linear-gradient(160deg,#5ef0a0,#00a85a)}.t-sky{background:linear-gradient(160deg,#6fd8ff,#0a8fd6)}.t-yellow{background:linear-gradient(160deg,#ffe36b,#ffb000);color:#3a2600}.t-cyan{background:linear-gradient(160deg,#7ff7ff,#00a9c7)}
+.t-slate{background:linear-gradient(160deg,#8a94b8,#454d6e)}.t-red{background:linear-gradient(160deg,#ff6b7d,#d9143a)}.t-tt{background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.2)}.t-ig{background:#fff;padding:3px}.t-ig::after,.t-tt::after{display:none}
+.t-ig svg{color:#d62976}
+.rdot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(198,255,61,.7)}
+.lchoose{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 16px 14px 64px}
+.lchoose button{min-height:42px;border-radius:14px;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:0 4px}
+.lchoose button.on{background:#fff;color:#000}
+.row.danger .rl{color:#ff5a6e}
+@media(max-width:360px){.row{font-size:15px;gap:12px;padding:8px 14px}.rv{font-size:13px}.glist>.row+.row::before{left:58px}.lchoose{padding-left:14px}}
+.gT{margin:20px 6px -4px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.sfoot{display:grid;justify-items:center;gap:2px;margin:24px 0 6px;color:var(--mut);font-size:12px;text-align:center}
+.sfoot img{width:44px;height:44px;border-radius:12px;margin-bottom:6px;box-shadow:0 8px 20px rgba(143,107,255,.35)}
+.sfoot b{color:#fff;font-family:Unbounded,"Arial Black",sans-serif;font-size:15px}
+.sfoot span{font-weight:700;letter-spacing:.08em}
+.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:90vw;padding:12px 18px;border-radius:999px;background:rgba(30,22,44,.95);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);animation:up .3s cubic-bezier(.2,1,.3,1)}
+</style>
+<style>
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.avs button{aspect-ratio:1;min-height:0;border-radius:18px;padding:4px;background:rgba(255,255,255,.06);border:2px solid transparent}
+.avs button.on{border-color:var(--lime);background:rgba(198,255,61,.12)}
+.avs svg{width:100%;height:100%}
+.pin{width:100%;background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:0 18px;min-height:52px;font-size:17px;font-weight:700;color:#fff;margin-top:10px}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin-top:16px;letter-spacing:.04em}
+.loc{font-size:13px;color:var(--mut);text-align:center;margin:14px 8px 0}
+.pbig{width:96px;height:96px;margin:4px auto 0}.pbig svg{width:100%;height:100%}
+.nlist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.nlist li{border-radius:20px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.nlist li.new{border-color:rgba(198,255,61,.5);background:rgba(198,255,61,.07)}
+.nlist small{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.06em}
+.nlist b{display:block;margin-top:4px;font-size:16px}.nlist p{margin:4px 0 0;color:var(--mut);font-size:14px}
+</style>
+<div class="sheet hide" id="prof" role="dialog" aria-modal="true"><div class="sh">
+  <div class="grab"></div><h2 data-i="profT"></h2>
+  <div class="pbig" id="pBig"></div>
+  <div class="lbl" data-i="profName"></div><input class="pin" id="pName" maxlength="20" autocomplete="off">
+  <div class="lbl" data-i="profAv"></div><div class="avs" id="pAvs"></div>
+  <div class="sbox"><div class="srow"><label class="lab" for="pNotif"><span data-i="profNotif"></span><span style="display:block;font-size:13px;color:var(--mut);font-weight:400" data-i="profNotifS"></span></label><input type="checkbox" class="sw2" id="pNotif"></div></div>
+  <p class="loc" data-i="profLocal"></p>
+  <button class="closeb" id="pSave" data-i="save"></button>
+</div></div>
+<div class="sheet hide" id="news" role="dialog" aria-modal="true"><div class="sh">
+  <div class="grab"></div><h2 data-i="newsT"></h2>
+  <ul class="nlist" id="nList"></ul>
+  <button class="closeb" id="nClose" data-i="close"></button>
+</div></div>
+<div class="intro hide" id="intro" role="dialog" aria-modal="true">
+  <div class="bg2"></div>
+  <button class="iskip" id="iSkip" data-i="skip"></button>
+  <div class="slides" id="slides">
+    <section class="slide"><div class="ar" id="ia1"></div><h2 id="it1"></h2><p data-i="ib1"></p></section>
+    <section class="slide"><div class="ar two" id="ia2"></div><h2 id="it2"></h2><p data-i="ib2"></p></section>
+    <section class="slide"><div class="ar" id="ia3"></div><h2 id="it3"></h2><p data-i="ib3"></p></section>
+  </div>
+  <div class="ifoot"><div class="dots" id="idots"><i class="on"></i><i></i><i></i></div><button class="inext" id="iNext"></button></div>
+</div>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="art.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+tr:{f_all:'Hepsi',f_fav:'♥ Favoriler',f_new:'Yeni',f_two:'İki kişilik',f_group:'Gruplar',f_teams:'Takımlar',f_empty:'Henüz favori yok – bir oyun kartındaki kalbe dokun.',recentT:'Son oynananlar',dailyT:'Günün oyunu',dailyB:'Oyna ve rozet kazan',dailyDone:'Bugün oynandı ✓',weekT:'Haftalık görev',weekB:'{n} kez {g} oyna',weekP:'{a}/{b} tamamlandı',weekDone:'Tamamlandı! 🎉',look:'Görünüm',themeT:'RENK TEMASI',th_neon:'Neon',th_gold:'Altın Gece',th_ice:'Buz Mavisi',th_sunset:'Gün Batımı',th_forest:'Orman',th_mono:'Mono',fsT:'YAZI BOYUTU',fs0:'Normal',fs1:'Büyük',fs2:'Çok büyük',hapT:'TİTREŞİM',hap0:'Kapalı',hap1:'Normal',hap2:'Güçlü',hcT:'Yüksek kontrast',rmT:'Hareketi azalt',dataT:'Veri ve yedek',dataSub:'Oyuncularını, istatistiklerini, rozetlerini ve ayarlarını yedekle – mesela telefon değiştirmeden önce.',dExp:'Yedek oluştur (kopyala)',dImp:'Yedeği yapıştır',dApply:'Yedeği yükle',dPaste:'Yedek metnini buraya yapıştır …',dCopied:'Yedek kopyalandı ✓',dShown:'Aşağıdaki yedeği seçip kopyala',dOk:'Yedek yüklendi ✓',dBad:'Bu geçerli bir Känks yedeği değil',dStats:'Sadece istatistik ve rozetleri sıfırla',dStats2:'Emin misin? Tekrar dokun',dStatsOk:'Sıfırlandı ✓',helpT:'Yardım ve SSS',aboutT:'Känks hakkında',aboutG:'OYUN',aboutB:'Känks reklamsız ve aboneliksiz parti uygulamasıdır. Arkadaşlar ve aile ile geceler için yapıldı – her hafta yeni bir şey geliyor.',ab1:'Tek uygulamada {n} parti oyunu',ab2:'Reklam yok, abonelik yok, takip yok',ab3:'Tamamen çevrimdışı çalışır',ab4:'Türkçe, Deutsch ve English',ab5:'Avusturya’da yapıldı',st_time:'Oyun süresi',q1:'Känks ücretli mi?',a1:'Hayır. Tüm oyunlar ücretsiz, reklamsız ve aboneliksiz.',q2:'İnternet gerekiyor mu?',a2:'Hayır. Känks tamamen çevrimdışı çalışır – parti, tatil ya da tren yolculuğu için ideal.',q3:'Kaç kişi gerekiyor?',a3:'Çoğu oyun 2 kişiden başlar, bazıları 3 ya da 4 kişiden. Oyuncu sayısı her oyun kartında yazar.',q4:'Verilerim toplanıyor mu?',a4:'Hayır. İsimler, istatistikler ve ayarlar sadece telefonunda kalır.',q5:'Parti modu nasıl çalışır?',a5:'2 ile 6 arası oyun seçin, sırayla oynayın ve parti puanı toplayın. Sonunda genel sıralama çıkar.',q6:'Rozetleri nasıl kazanırım?',a6:'Sadece oyna! Birçok rozet otomatik gelir, mesela günün oyunu ya da haftalık görev için.',q7:'Kendi kelimelerimi kullanabilir miyim?',a7:'Evet. Ayarlar → Kendi kelimelerin. 3 kelimeden sonra Impostor ve „Ben kimim?“de kategori olarak görünür.',q8:'Yeni oyunlar ne sıklıkla geliyor?',a8:'Her hafta yeni bir şey var – hiçbir şeyi kaçırmamak için Känks’i TikTok ve Instagram’da takip et.',q_party:'Parti modu',q_partyB:'Birden fazla oyun, tek puan tablosu',q_stats:'İstatistik ve rozetler',q_statsB:'{n} oyun · {a}/{b} rozet',st_total:'Oyun',st_kinds:'Farklı oyun',st_players:'Oyuncu',st_lead:'En çok kazananlar',st_games:'En çok oynananlar',st_ach:'Rozetler · {a}/{b}',st_none:'Henüz oyun yok – hadi başla!',st_gp:'{g} oyun · %{q} kazanma',w_title:'Kendi kelimelerin',w_sub:'Arkadaş grubunuzun özel kelimeleri – Impostor ve „Ben kimim?“de kategori olarak çıkar.',w_ph:'Kelime yaz…',w_need:'En az {n} kelime daha ekle, sonra kategori olarak görünür.',w_ok:'{n} kelime – Impostor ve „Ben kimim?“de „Kendi kelimelerin“ kategorisini seç.',s_icon:'Uygulama simgesi',s_iconB:'Ana ekranında Känks nasıl görünsün?',ic_original:'Orijinal',ic_lime:'Lime',ic_ocean:'Okyanus',ic_sunset:'Gün batımı',ic_mono:'Mono',ic_web:'Uygulamada ana ekran simgesi değişir',ic_err:'Simge değiştirilemedi',s_search:'Ara',s_searchPh:'Oyun ara…',s_cancel:'Vazgeç',s_all:'Tüm oyunlar',s_results:'{n} sonuç',s_none:'Oyun bulunamadı',s_hero:'%100 eğlence. %0 reklam.',s_heroB:'Arkadaşlarına Känks’i gönder – herkes ücretsiz oynar.',s_share:'Känks’i paylaş',s_prof:'Känks profilin',s_profNew:'Profil oluştur',s_news:'Yenilikler',s_invite:'Arkadaşlarını davet et',s_fb:'Geri bildirim gönder',s_rate:'Känks’i değerlendir',s_rateSoon:'Yakında App Store’da ⭐',s_priv:'Gizlilik',s_imp:'Künye',s_made:'Avusturya’da sevgiyle yapıldı',s_shareTxt:'Känks – reklamsız parti oyunları 🎉',s_copied:'Link kopyalandı ✓',c1:'Reklam yok',c2:'Abonelik yok',c3:'İnternetsiz',c4:'Saf eğlence',pure:['%100 eğlence.','%0 reklam.'],followT:'Känks’i takip et',followB:'Yeni oyunları, trendleri ve videoları ilk sen gör.',newsT:'Yenilikler',newsBan:'Sürüm {v}’de yeni – hemen bak',profT:'Profilin',profName:'ADIN',profAv:'SİMGENİ SEÇ',profNotif:'Yeni oyunlar ve haberler',profNotifS:'Yeni bir şey gelince uygulamada haber verelim.',profLocal:'Profilin sadece bu telefonda kalır – hesap yok, bize veri gitmez.',save:'Kaydet',hey:'Selam {n}',setT:'Ayarlar',langT:'Dil',sndT:'Ses',vibT:'Titreşim',introT:'Tanıtımı tekrar göster',reset:'Tüm verileri sıfırla',reset2:'Emin misin? Tekrar dokun',resetOk:'Sıfırlandı',close:'Kapat',skip:'Geç',next:'Devam',go:'Hadi başlayalım',it1:['Känks’e','hoş geldin.'],ib1:'Arkadaşlar ve aile için parti oyunları – Türkçe, Almanca ve İngilizce.',it2:['Tek telefon,','herkes oynar.'],ib2:'Hesap yok, internet yok. Telefonu elden ele ver, yeter.',it3:['Her hafta','yeni sürprizler.'],ib3:'Yeni oyunlar, kelime paketleri ve güncel TikTok trendleri – her hafta.',hi:'Parti modu açık',hero:['Bu gece','oyun','gecesi.'],rand:'Rastgele oyun',all:'Tüm oyunlar',soonT:'Yakında',new:'YENİ',soon:'YAKINDA',noteT:'Her hafta yeni oyunlar',noteB:'Her hafta yeni oyunlar, kelime paketleri ve güncel TikTok trendleri.',
+ g_pan:'Quiet Cinema',g_pan_d:'Pantomim, anlatma, çizme',g_imp:'Impostor',g_imp_d:'Herkes kelimeyi biliyor – biri hariç',g_who:'Ben kimim?',g_who_d:'Telefon alnında, diğerleri ipucu verir',g_bomb:'Bomba',g_bomb_d:'Kelimeyi söyle, telefonu çabuk ver',g_tabu:'Psst!',g_tabu_d:'Yasak kelimeler olmadan anlat',g_tod:'Doğruluk mu cesaret mi',g_tod_d:'Grubun sırları',g_bolt:'Kelime Şimşeği',g_bolt_d:'Konu, harf, şak – en hızlı kazanır',g_rather:'Kim daha çok…?',g_rather_d:'Say, göster, yakalandın',g_never:'Daha önce hiç…',g_never_d:'İtiraf et, can kaybet',g_hot:'Sıcak Koltuk',g_hot_d:'Koltuktakine sorular yağıyor',g_guess:'Tahmin Et!',g_guess_d:'Kim en yakın tahmin eder?',g_emoji:'Emoji Bilmecesi',g_emoji_d:'Emojilerden kelimeyi bul',g_lie:'Yalan Makinesi',g_lie_d:'Doğru mu yalan mı? Herkes tahmin eder',g_chain:'Kategori Zinciri',g_chain_d:'Sırayla söyle, süre doluyor',g_wave:'Aynı Dalga',g_wave_d:'Bir ipucu, bir ibre: takımın seninle aynı dalgada mı?',p_teams:'2–4 takım',p_3:'3–12 kişi',p_2:'2+ kişi',p_4:'4+ kişi'},
+de:{f_all:'Alle',f_fav:'♥ Favoriten',f_new:'Neu',f_two:'Zu zweit',f_group:'Gruppen',f_teams:'Teams',f_empty:'Noch keine Favoriten – tipp aufs Herz einer Spielkarte.',recentT:'Zuletzt gespielt',dailyT:'Spiel des Tages',dailyB:'Spielen & Abzeichen holen',dailyDone:'Heute schon gespielt ✓',weekT:'Wochen-Challenge',weekB:'Spiele {n}× {g}',weekP:'{a} von {b} geschafft',weekDone:'Geschafft! 🎉',look:'Darstellung',themeT:'FARBTHEMA',th_neon:'Neon',th_gold:'Gold Night',th_ice:'Ice Blue',th_sunset:'Sunset',th_forest:'Forest',th_mono:'Mono',fsT:'TEXTGRÖSSE',fs0:'Normal',fs1:'Groß',fs2:'Sehr groß',hapT:'VIBRATION',hap0:'Aus',hap1:'Normal',hap2:'Stark',hcT:'Hoher Kontrast',rmT:'Bewegung reduzieren',dataT:'Daten & Backup',dataSub:'Sichere deine Spieler, Stats, Abzeichen und Einstellungen – z. B. bevor du das Handy wechselst.',dExp:'Backup erstellen (kopieren)',dImp:'Backup einfügen',dApply:'Backup laden',dPaste:'Backup-Text hier einfügen …',dCopied:'Backup kopiert ✓',dShown:'Backup unten markieren und kopieren',dOk:'Backup geladen ✓',dBad:'Das ist kein gültiges Känks-Backup',dStats:'Nur Stats & Abzeichen zurücksetzen',dStats2:'Wirklich? Nochmal tippen',dStatsOk:'Zurückgesetzt ✓',helpT:'Hilfe & FAQ',aboutT:'Über Känks',aboutG:'SPIELE',aboutB:'Känks ist die Party-App ohne Werbung und ohne Abo. Gemacht für Abende mit Freunden und Familie – jede Woche kommt etwas Neues dazu.',ab1:'{n} Partyspiele in einer App',ab2:'Keine Werbung, kein Abo, kein Tracking',ab3:'Funktioniert komplett offline',ab4:'Deutsch, Türkçe und English',ab5:'Gemacht in Österreich',st_time:'Spielzeit',q1:'Kostet Känks etwas?',a1:'Nein. Alle Spiele sind kostenlos, ohne Werbung und ohne Abo.',q2:'Brauche ich Internet?',a2:'Nein. Känks funktioniert komplett offline – perfekt für Partys, Urlaub oder Zugfahrten.',q3:'Wie viele Leute brauche ich?',a3:'Die meisten Spiele gehen ab 2 Personen, manche ab 3 oder 4. Die Spieleranzahl steht auf jeder Spielkarte.',q4:'Werden meine Daten gesammelt?',a4:'Nein. Namen, Stats und Einstellungen bleiben nur auf deinem Handy.',q5:'Wie funktioniert der Party-Modus?',a5:'Wählt 2 bis 6 Spiele, spielt sie nacheinander und sammelt Party-Punkte. Am Ende gibt es eine Gesamtwertung.',q6:'Wie bekomme ich Abzeichen?',a6:'Einfach spielen! Viele Abzeichen kommen automatisch, z. B. für das Spiel des Tages oder die Wochen-Challenge.',q7:'Kann ich eigene Wörter benutzen?',a7:'Ja. Unter Einstellungen → Eigene Wörter. Ab 3 Wörtern erscheinen sie als Kategorie in Impostor und „Wer bin ich?“.',q8:'Wie oft kommen neue Spiele?',a8:'Jede Woche gibt es etwas Neues – folge Känks auf TikTok und Instagram, um nichts zu verpassen.',q_party:'Party-Modus',q_partyB:'Mehrere Spiele, eine Gesamtwertung',q_stats:'Stats & Abzeichen',q_statsB:'{n} Spiele · {a}/{b} Abzeichen',st_total:'Spiele',st_kinds:'Verschiedene',st_players:'Spieler',st_lead:'Meiste Siege',st_games:'Meistgespielt',st_ach:'Abzeichen · {a}/{b}',st_none:'Noch keine Spiele – leg los!',st_gp:'{g} Spiele · {q} % Siege',w_title:'Eigene Wörter',w_sub:'Insider-Wörter aus eurer Gruppe – erscheinen als Kategorie in Impostor und „Wer bin ich?“.',w_ph:'Wort eingeben…',w_need:'Noch mindestens {n} Wörter, dann erscheint die Kategorie.',w_ok:'{n} Wörter – wähle in Impostor und „Wer bin ich?“ die Kategorie „Eigene Wörter“.',s_icon:'App-Symbol',s_iconB:'Wie soll Känks auf deinem Home-Bildschirm aussehen?',ic_original:'Original',ic_lime:'Lime',ic_ocean:'Ozean',ic_sunset:'Sunset',ic_mono:'Mono',ic_web:'In der App ändert sich das Symbol auf dem Home-Bildschirm',ic_err:'Symbol konnte nicht geändert werden',s_search:'Suchen',s_searchPh:'Spiel suchen…',s_cancel:'Abbrechen',s_all:'Alle Spiele',s_results:'{n} Treffer',s_none:'Kein Spiel gefunden',s_hero:'100 % Spaß. 0 % Werbung.',s_heroB:'Schick Känks deinen Freunden – spielen ist für alle kostenlos.',s_share:'Känks teilen',s_prof:'Dein Känks-Profil',s_profNew:'Profil anlegen',s_news:'Neuigkeiten',s_invite:'Freunde einladen',s_fb:'Feedback senden',s_rate:'Känks bewerten',s_rateSoon:'Bald im App Store ⭐',s_priv:'Datenschutz',s_imp:'Impressum',s_made:'Mit Liebe gemacht in Österreich',s_shareTxt:'Känks – Partyspiele ohne Werbung 🎉',s_copied:'Link kopiert ✓',c1:'Keine Werbung',c2:'Kein Abo',c3:'Offline spielbar',c4:'Purer Spaß',pure:['100 % Spaß.','0 % Werbung.'],followT:'Folge Känks',followB:'Neue Spiele, Trends und Clips als Erste sehen.',newsT:'Neuigkeiten',newsBan:'Neu in Version {v} – jetzt ansehen',profT:'Dein Profil',profName:'DEIN NAME',profAv:'WÄHLE DEIN SYMBOL',profNotif:'Neue Spiele & News',profNotifS:'Wir zeigen dir in der App, sobald etwas Neues da ist.',profLocal:'Dein Profil bleibt nur auf diesem Handy – kein Konto, keine Daten an uns.',save:'Speichern',hey:'Hey {n}',setT:'Einstellungen',langT:'Sprache',sndT:'Ton',vibT:'Vibration',introT:'Intro nochmal ansehen',reset:'Alle Daten zurücksetzen',reset2:'Sicher? Nochmal tippen',resetOk:'Zurückgesetzt',close:'Schließen',skip:'Überspringen',next:'Weiter',go:'Los geht’s',it1:['Willkommen','bei Känks.'],ib1:'Partyspiele für Freunde und Familie – auf Deutsch, Türkisch und Englisch.',it2:['Ein Handy,','alle spielen.'],ib2:'Kein Konto, kein Internet. Einfach das Handy weitergeben.',it3:['Jede Woche','neue Drops.'],ib3:'Neue Spiele, Wortpakete und die aktuellen TikTok-Trends – jede Woche.',hi:'Party-Modus an',hero:['Heute','wird','gespielt.'],rand:'Zufallsspiel',all:'Alle Spiele',soonT:'Demnächst',new:'NEU',soon:'BALD',noteT:'Jede Woche neue Spiele',noteB:'Jede Woche frische Spiele, Wortpakete und die aktuellen TikTok-Trends.',
+ g_pan:'Quiet Cinema',g_pan_d:'Pantomime, Erklären, Zeichnen',g_imp:'Impostor',g_imp_d:'Alle kennen das Wort – bis auf einen',g_who:'Wer bin ich?',g_who_d:'Handy an die Stirn, die anderen geben Tipps',g_bomb:'Bombe',g_bomb_d:'Wort sagen, Handy schnell weitergeben',g_tabu:'Psst!',g_tabu_d:'Erklären ohne verbotene Wörter',g_tod:'Wahrheit oder Pflicht',g_tod_d:'Die Geheimnisse der Gruppe',g_bolt:'Wortblitz',g_bolt_d:'Thema, Buchstabe, zack – wer ist am schnellsten?',g_rather:'Wer würde eher…?',g_rather_d:'Zählen, zeigen, erwischt',g_never:'Ich hab noch nie…',g_never_d:'Beichten und Leben verlieren',g_hot:'Heißer Stuhl',g_hot_d:'Einer sitzt, alle fragen',g_guess:'Schätz mal!',g_guess_d:'Wer schätzt am nächsten dran?',g_emoji:'Emoji-Rätsel',g_emoji_d:'Errate das Wort hinter den Emojis',g_lie:'Lügendetektor',g_lie_d:'Wahr oder gelogen? Alle tippen mit',g_chain:'Kategorien-Kette',g_chain_d:'Reihum nennen, die Zeit läuft',g_wave:'Gedankenwelle',g_wave_d:'Ein Hinweis, ein Zeiger: Ist dein Team auf deiner Wellenlänge?',p_teams:'2–4 Teams',p_3:'3–12 Spieler',p_2:'ab 2 Spielern',p_4:'ab 4 Spielern'},
+en:{f_all:'All',f_fav:'♥ Favourites',f_new:'New',f_two:'For two',f_group:'Groups',f_teams:'Teams',f_empty:'No favourites yet – tap the heart on a game card.',recentT:'Recently played',dailyT:'Game of the day',dailyB:'Play & earn a badge',dailyDone:'Played today ✓',weekT:'Weekly challenge',weekB:'Play {g} {n}×',weekP:'{a} of {b} done',weekDone:'Done! 🎉',look:'Appearance',themeT:'COLOUR THEME',th_neon:'Neon',th_gold:'Gold Night',th_ice:'Ice Blue',th_sunset:'Sunset',th_forest:'Forest',th_mono:'Mono',fsT:'TEXT SIZE',fs0:'Normal',fs1:'Large',fs2:'Extra large',hapT:'VIBRATION',hap0:'Off',hap1:'Normal',hap2:'Strong',hcT:'High contrast',rmT:'Reduce motion',dataT:'Data & backup',dataSub:'Back up your players, stats, badges and settings – e.g. before switching phones.',dExp:'Create backup (copy)',dImp:'Paste backup',dApply:'Load backup',dPaste:'Paste the backup text here …',dCopied:'Backup copied ✓',dShown:'Select and copy the backup below',dOk:'Backup loaded ✓',dBad:'That’s not a valid Känks backup',dStats:'Reset stats & badges only',dStats2:'Sure? Tap again',dStatsOk:'Reset ✓',helpT:'Help & FAQ',aboutT:'About Känks',aboutG:'GAMES',aboutB:'Känks is the party app with no ads and no subscription. Made for nights with friends and family – something new every week.',ab1:'{n} party games in one app',ab2:'No ads, no subscription, no tracking',ab3:'Works completely offline',ab4:'Deutsch, Türkçe and English',ab5:'Made in Austria',st_time:'Play time',q1:'Does Känks cost anything?',a1:'No. All games are free, with no ads and no subscription.',q2:'Do I need internet?',a2:'No. Känks works completely offline – perfect for parties, holidays or train rides.',q3:'How many people do I need?',a3:'Most games start at 2 people, some at 3 or 4. The player count is shown on every game card.',q4:'Is my data collected?',a4:'No. Names, stats and settings stay on your phone only.',q5:'How does party mode work?',a5:'Pick 2 to 6 games, play them in a row and collect party points. There’s an overall ranking at the end.',q6:'How do I get badges?',a6:'Just play! Many badges come automatically, e.g. for the game of the day or the weekly challenge.',q7:'Can I use my own words?',a7:'Yes. Settings → Your own words. Once you have 3, they appear as a category in Impostor and “Who am I?”.',q8:'How often are new games added?',a8:'Something new every week – follow Känks on TikTok and Instagram so you don’t miss anything.',q_party:'Party mode',q_partyB:'Several games, one overall score',q_stats:'Stats & badges',q_statsB:'{n} games · {a}/{b} badges',st_total:'Games',st_kinds:'Different',st_players:'Players',st_lead:'Most wins',st_games:'Most played',st_ach:'Badges · {a}/{b}',st_none:'No games yet – get started!',st_gp:'{g} games · {q}% wins',w_title:'Your own words',w_sub:'Inside jokes from your group – they show up as a category in Impostor and “Who am I?”.',w_ph:'Enter a word…',w_need:'Add at least {n} more words to unlock the category.',w_ok:'{n} words – pick the “Your words” category in Impostor and “Who am I?”.',s_icon:'App icon',s_iconB:'How should Känks look on your home screen?',ic_original:'Original',ic_lime:'Lime',ic_ocean:'Ocean',ic_sunset:'Sunset',ic_mono:'Mono',ic_web:'In the app this changes your home-screen icon',ic_err:'Couldn’t change the icon',s_search:'Search',s_searchPh:'Search games…',s_cancel:'Cancel',s_all:'All games',s_results:'{n} results',s_none:'No games found',s_hero:'100% fun. 0% ads.',s_heroB:'Send Känks to your friends – it’s free for everyone.',s_share:'Share Känks',s_prof:'Your Känks profile',s_profNew:'Create profile',s_news:'What’s new',s_invite:'Invite friends',s_fb:'Send feedback',s_rate:'Rate Känks',s_rateSoon:'Coming soon to the App Store ⭐',s_priv:'Privacy',s_imp:'Legal notice',s_made:'Made with love in Austria',s_shareTxt:'Känks – party games without ads 🎉',s_copied:'Link copied ✓',c1:'No ads',c2:'No subscription',c3:'Plays offline',c4:'Pure fun',pure:['100% fun.','0% ads.'],followT:'Follow Känks',followB:'Be first to see new games, trends and clips.',newsT:'What’s new',newsBan:'New in version {v} – take a look',profT:'Your profile',profName:'YOUR NAME',profAv:'PICK YOUR ICON',profNotif:'New games & news',profNotifS:'We’ll show you in the app whenever something new drops.',profLocal:'Your profile stays on this phone only – no account, no data sent to us.',save:'Save',hey:'Hey {n}',setT:'Settings',langT:'Language',sndT:'Sound',vibT:'Vibration',introT:'Show intro again',reset:'Reset all data',reset2:'Sure? Tap again',resetOk:'Reset done',close:'Close',skip:'Skip',next:'Next',go:'Let’s go',it1:['Welcome','to Känks.'],ib1:'Party games for friends and family – in English, German and Turkish.',it2:['One phone,','everyone plays.'],ib2:'No account, no internet. Just pass the phone around.',it3:['Every week,','new drops.'],ib3:'New games, word packs and the latest TikTok trends – every week.',hi:'Party mode on',hero:['Tonight','is','game night.'],rand:'Random game',all:'All games',soonT:'Coming soon',new:'NEW',soon:'SOON',noteT:'New games every week',noteB:'Fresh games, word packs and the latest TikTok trends – every week.',
+ g_pan:'Quiet Cinema',g_pan_d:'Mime, explain, draw',g_imp:'Impostor',g_imp_d:'Everyone knows the word – except one',g_who:'Who am I?',g_who_d:'Phone on your forehead, others give clues',g_bomb:'Bomb',g_bomb_d:'Say a word, pass the phone fast',g_tabu:'Psst!',g_tabu_d:'Explain without forbidden words',g_tod:'Truth or dare',g_tod_d:'The group’s secrets',g_bolt:'Word Blitz',g_bolt_d:'Topic, letter, bam – fastest wins',g_rather:'Who would rather…?',g_rather_d:'Count, point, caught',g_never:'Never have I ever',g_never_d:'Confess and lose lives',g_hot:'Hot Seat',g_hot_d:'One sits, everyone asks',g_guess:'Guess it!',g_guess_d:'Who guesses closest?',g_emoji:'Emoji Riddles',g_emoji_d:'Find the word behind the emojis',g_lie:'Lie Detector',g_lie_d:'True or made up? Everyone guesses',g_chain:'Category Chain',g_chain_d:'Take turns, the clock is ticking',g_wave:'Same Wave',g_wave_d:'One clue, one needle: is your team on your wavelength?',p_teams:'2–4 teams',p_3:'3–12 players',p_2:'2+ players',p_4:'4+ players'}};
+const GAMES=[{id:'hot',href:'hot.html',c:'#ff5a1f',p:'p_2',isNew:true},{id:'guess',href:'guess.html',c:'#ffd400',p:'p_2',isNew:true},{id:'emoji',href:'emoji.html',c:'#ffb020',p:'p_2',isNew:true},{id:'lie',href:'lie.html',c:'#ff2d55',p:'p_3',isNew:true},{id:'chain',href:'chain.html',c:'#22d3ff',p:'p_2',isNew:true},{id:'wave',href:'wave.html',c:'#22d3ff',p:'p_4',isNew:true},{id:'bolt',href:'blitz.html',c:'#ffd400',p:'p_2'},{id:'rather',href:'rather.html',c:'#22d3ff',p:'p_3'},{id:'never',href:'never.html',c:'#ff2d8f',p:'p_2'},{id:'who',href:'who.html',c:'#ffb020',p:'p_2'},{id:'bomb',href:'bomb.html',c:'#ff7a00',p:'p_2'},{id:'imp',href:'impostor.html',c:'#ff2d55',p:'p_3'},{id:'pan',href:'pantomime.html',c:'#8f6bff',p:'p_teams'},{id:'tabu',href:'psst.html',c:'#00e08a',p:'p_4'},{id:'tod',href:'tod.html',c:'#ff4fd8',p:'p_2'}];
+const SOON=[];
+let L='de';try{const k=localStorage.getItem('kk_lang');if(T[k])L=k;else{const n=(navigator.language||'de').slice(0,2);L=T[n]?n:'en'}}catch(e){}
+const t=(k,o)=>{let v=T[L][k]??k;if(o&&typeof v==='string')for(const x in o)v=v.split('{'+x+'}').join(o[x]);return v};
+const lineup=[['pan',0,46,33,-4,.2],['imp',29,4,42,4,0],['bomb',66,50,33,6,.5]];
+$('stagez').innerHTML=lineup.map(([id,x,y,w,r,d])=>`<div class="o fl" style="left:${x}%;top:${y}px;width:${w}%;aspect-ratio:1;--r:${r}deg;animation-delay:-${d*3}s">${KK_ART(id)}</div>`).join('');
+function render(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  const PR=KK.profile();const stk=KK._streak(KK.stats().days);$('hi').textContent=(PR&&PR.name?t('hey',{n:PR.name})+' · '+t('hi'):t('hi'))+(stk>=2?' · 🔥 '+stk:'');
+  const pu=t('pure');$('pure').innerHTML=`${esc(pu[0])}<br><em>${esc(pu[1])}</em>`;$('profB').innerHTML=KK_ART((PR&&PR.av)||'imp');paintNews();paintQuick();
+  const hr=t('hero');$('heroT').innerHTML=`${esc(hr[0])} ${esc(hr[1])} <em>${esc(hr[2])}</em>`;
+  const card=(g,on)=>`<${on?`a href="${g.href}"`:'div'} class="card${on?'':' off'}" style="--c:${g.c}">${on&&g.isNew?`<span class="tag">${esc(t('new'))}</span>`:''}${on?'':`<span class="tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>${esc(t('soon'))}</span>`}${on?`<button class="fav${FAV().includes(g.id)?' on':''}" data-fav="${g.id}" aria-label="♥"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="hf" d="M12 20.5c-.3 0-.6-.1-.8-.3C8.6 18 3.5 14 3.5 9.2 3.5 6.6 5.5 4.5 8 4.5c1.6 0 3 .8 4 2.1 1-1.3 2.4-2.1 4-2.1 2.5 0 4.5 2.1 4.5 4.7 0 4.8-5.1 8.8-7.7 11-.2.2-.5.3-.8.3z"/><path class="hs" d="M7.2 7.6c.6-.9 1.6-1.2 2.4-1" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button>`:''}${KK_ART(g.id)}<b class="t">${esc(t('g_'+g.id))}</b><span>${esc(t('g_'+g.id+'_d'))}</span><em class="meta" style="font-style:normal">${esc(t(g.p))}</em></${on?'a':'div'}>`;
+  if(!$('intro').classList.contains('hide'))paintIntro();if(!$('sets').classList.contains('hide'))paintSets();
+  paintChips();const list=filtered();$('grid').innerHTML=list.length?list.map(g=>card(g,true)).join(''):`<p class="fempty">${esc(t('f_empty'))}</p>`;paintExtras();
+  $('soon').innerHTML=SOON.map(g=>card(g,false)).join('');
+  $('soon').classList.toggle('hide',!SOON.length);document.querySelector('[data-i="soonT"]').classList.toggle('hide',!SOON.length);
+}
+const setLang=l=>{L=l;try{localStorage.setItem('kk_lang',L)}catch(e){}render()};
+if(document.querySelector('.lang'))document.querySelector('.lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)};
+/* sticky glass header */
+{const H=document.querySelector('.hdr');const on=()=>H.classList.toggle('glassy',window.scrollY>8);window.addEventListener('scroll',on,{passive:true});on()}
+/* search */
+const norm=x=>String(x).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function paintSearch(){const q=norm($('sQ').value.trim());const list=GAMES.filter(g=>!q||norm(t('g_'+g.id)+' '+t('g_'+g.id+'_d')).includes(q));
+  $('sHead').textContent=q?t('s_results',{n:list.length}):t('s_all');
+  $('sRes').innerHTML=list.length?list.map(g=>`<li><a href="${g.href}" style="--c:${g.c}"><span class="si">${KK_ART(g.id)}</span><span class="sx"><b>${esc(t('g_'+g.id))}</b><small>${esc(t('g_'+g.id+'_d'))}</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(235,235,245,.4)" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></li>`).join(''):`<li class="sempty">${esc(t('s_none'))}</li>`}
+$('srch').onclick=()=>{$('sQ').value='';$('sQ').placeholder=t('s_searchPh');$('sCan').textContent=t('s_cancel');paintSearch();$('sOv').classList.remove('hide');setTimeout(()=>$('sQ').focus(),60)};
+$('sQ').oninput=paintSearch;$('sCan').onclick=()=>$('sOv').classList.add('hide');
+/* app icon */
+const ICONS=['original','lime','ocean','sunset','mono'];
+const iconName=()=>KK.get('kk_icon','original');
+function paintIcon(){const n=iconName();$('sIconImg').src='icons/'+n+'.png';$('sIconV').textContent=t('ic_'+n);
+  $('iGrid').innerHTML=ICONS.map(k=>`<button data-ic="${k}" class="${k===n?'on':''}"><img src="icons/${k}.png" alt=""><span>${esc(t('ic_'+k))}</span></button>`).join('')}
+$('sIconR').onclick=()=>{paintIcon();$('iconS').classList.remove('hide')};
+$('iClose').onclick=()=>$('iconS').classList.add('hide');
+$('iconS').addEventListener('click',e=>{if(e.target.id==='iconS')$('iconS').classList.add('hide')});
+$('iGrid').onclick=async e=>{const b=e.target.closest('[data-ic]');if(!b)return;const k=b.dataset.ic;
+  const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.KaenksIcon;
+  if(P){try{await P.set({name:k==='original'?'original':'Icon'+k[0].toUpperCase()+k.slice(1)})}catch(err){toast(t('ic_err'));return}}
+  else toast(t('ic_web'));
+  KK.set('kk_icon',k);paintIcon();paintSets()};
+/* favourites, filters, recent, daily, weekly */
+const FAV=()=>KK.json('kk_fav',[]);let FIL=KK.get('kk_fil','all');
+const FILS=[['all',g=>true],['fav',g=>FAV().includes(g.id)],['new',g=>g.isNew],['two',g=>g.p==='p_2'],['group',g=>g.p==='p_3'||g.p==='p_4'],['teams',g=>g.p==='p_teams'||g.id==='tabu']];
+function filtered(){const f=(FILS.find(x=>x[0]===FIL)||FILS[0])[1];return GAMES.filter(f)}
+function paintChips(){$('fchips').innerHTML=FILS.map(([k])=>`<button data-f="${k}" class="${k===FIL?'on':''}">${esc(t('f_'+k))}</button>`).join('')}
+$('fchips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;FIL=b.dataset.f;KK.set('kk_fil',FIL);render()};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.fav;let f=FAV();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];KK.set('kk_fav',JSON.stringify(f));b.classList.toggle('on',f.includes(id));b.classList.remove('pop');void b.offsetWidth;if(f.includes(id))b.classList.add('pop');try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(FIL==='fav')render()},true);
+function paintExtras(){const R=KK.json('kk_recent',[]).map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);
+  $('recentW').classList.toggle('hide',!R.length);$('recent').innerHTML=R.map(g=>`<a class="mini" href="${g.href}">${KK_ART(g.id)}<span>${esc(t('g_'+g.id))}</span></a>`).join('');
+  const d=GAMES.find(g=>g.id===KK.daily())||GAMES[0];$('daily').href=d.href;$('daily').style.setProperty('--c',d.c);$('daily').innerHTML=`${KK_ART(d.id)}<small>${esc(t('dailyT'))}</small><b>${esc(t('g_'+d.id))}</b><span>${esc(t(KK.stats().daily?'dailyDone':'dailyB'))}</span>`;
+  const w=KK.weekly(),wg=GAMES.find(g=>g.id===w.g)||GAMES[0],n=Math.min(w.n,w.goal);$('weekly').innerHTML=`<small>${esc(t('weekT'))}</small><b>${esc(t('weekB',{n:w.goal,g:t('g_'+wg.id)}))}</b><span>${esc(n>=w.goal?t('weekDone'):t('weekP',{a:n,b:w.goal}))}</span><div class="wbar"><i style="width:${n/w.goal*100}%"></i></div>`;
+  $('weekly').onclick=()=>{location.href=wg.href}}
+/* appearance */
+const THEMES=[['neon','#8f6bff,#ff2d55'],['gold','#ffb020,#ff6a00'],['ice','#22d3ff,#5a7dff'],['sunset','#ff2d55,#ffb020'],['forest','#00e08a,#22d3ff'],['mono','#888,#eee']];
+function paintLook(){const th=KK.get('kk_theme','neon');$('themes2').innerHTML=THEMES.map(([k,c])=>`<button data-th="${k}" class="${k===th?'on':''}"><i style="background:linear-gradient(90deg,${c})"></i>${esc(t('th_'+k))}</button>`).join('');
+  document.querySelectorAll('#fsSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===KK.get('kk_fs','0')));document.querySelectorAll('#hapSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===KK.get('kk_hap','1')));
+  $('hcSw').checked=KK.get('kk_hc','0')==='1';$('rmSw').checked=KK.get('kk_rm','0')==='1'}
+const applyLook=()=>{const r=document.documentElement;r.dataset.th=KK.get('kk_theme','neon');r.dataset.fs=KK.get('kk_fs','0');r.classList.toggle('hc',KK.get('kk_hc','0')==='1');r.classList.toggle('rm',KK.get('kk_rm','0')==='1');paintLook();if($('sLookV'))$('sLookV').textContent=t('th_'+KK.get('kk_theme','neon'))};
+$('themes2').onclick=e=>{const b=e.target.closest('[data-th]');if(b){KK.set('kk_theme',b.dataset.th);applyLook()}};
+$('fsSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(b){KK.set('kk_fs',b.dataset.v);applyLook()}};
+$('hapSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(b){KK.set('kk_hap',b.dataset.v);applyLook();try{navigator.vibrate&&navigator.vibrate(40)}catch(_){}}};
+$('hcSw').onchange=e=>{KK.set('kk_hc',e.target.checked?'1':'0');applyLook()};$('rmSw').onchange=e=>{KK.set('kk_rm',e.target.checked?'1':'0');applyLook()};
+/* data & backup */
+let dArm=false,dMode='';
+$('dExp').onclick=async()=>{const o={};Object.keys(localStorage).filter(k=>/^(kk_|qc_)/.test(k)).forEach(k=>o[k]=localStorage.getItem(k));const txt=JSON.stringify({kaenks:KK.VERSION,date:new Date().toISOString(),data:o});
+  $('dBox').value=txt;$('dBox').classList.remove('hide');$('dApply').classList.add('hide');dMode='exp';try{await navigator.clipboard.writeText(txt);toast(t('dCopied'))}catch(_){toast(t('dShown'))}};
+$('dImp').onclick=()=>{$('dBox').value='';$('dBox').placeholder=t('dPaste');$('dBox').classList.remove('hide');$('dApply').classList.remove('hide');dMode='imp';$('dBox').focus()};
+$('dApply').onclick=()=>{try{const j=JSON.parse($('dBox').value);if(!j||!j.data)throw 0;Object.entries(j.data).forEach(([k,v])=>{if(/^(kk_|qc_)/.test(k))localStorage.setItem(k,v)});toast(t('dOk'));setTimeout(()=>location.reload(),900)}catch(_){toast(t('dBad'))}};
+$('dStats').onclick=()=>{if(!dArm){dArm=true;$('dStatsL').textContent=t('dStats2');return}dArm=false;['kk_stats','kk_ach','kk_wk','kk_recent'].forEach(k=>localStorage.removeItem(k));$('dStatsL').textContent=t('dStatsOk');paintQuick();render()};
+/* help + about */
+function paintHelp(){$('faq').innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('')}
+function paintAbout(){$('abV').textContent='VERSION '+KK.VERSION+' · '+GAMES.length+' '+t('aboutG');
+  $('abList').innerHTML=[['🎮',t('ab1',{n:GAMES.length})],['🚫',t('ab2')],['📴',t('ab3')],['🌍',t('ab4')],['🇦🇹',t('ab5')]].map(([i,x])=>`<div class="row" style="cursor:default"><span class="tile t-slate" style="font-size:17px">${i}</span><span class="rl" style="white-space:normal">${esc(x)}</span></div>`).join('')}
+const openS=(id,fn)=>()=>{$('sets').classList.add('hide');fn&&fn();$(id).classList.remove('hide')};
+$('sLookR').onclick=openS('lookS',paintLook);$('sDataR').onclick=openS('dataS',()=>{dArm=false;$('dStatsL').textContent=t('dStats');$('dBox').classList.add('hide');$('dApply').classList.add('hide')});
+$('sHelpR').onclick=openS('helpS',paintHelp);$('sAboutR').onclick=openS('aboutS',paintAbout);
+['lookS','dataS','helpS','aboutS'].forEach(id=>{$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.add('hide')});const b=$(id).querySelector('[data-close]');if(b)b.onclick=()=>$(id).classList.add('hide')});
+/* stats + achievements */
+function openStats(){const st=KK.stats(),L2=KK.lang(),A=KK.ACHT[L2],have=KK.achieved();
+  const nPl=Object.keys(st.players).length,nG=Object.keys(st.games).length;
+  $('kpis').classList.add('k4');const mins=Math.round((st.time||0)/60);$('kpis').innerHTML=[[st.total,t('st_total')],[nG+'/'+GAMES.length,t('st_kinds')],[nPl,t('st_players')],[mins>=60?Math.floor(mins/60)+'h '+(mins%60)+'m':mins+'m',t('st_time')]].map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('');
+  const lead=Object.entries(st.players).sort((a,b)=>b[1].w-a[1].w||b[1].g-a[1].g).slice(0,10);
+  $('stLead').innerHTML=lead.length?lead.map(([n,p],i)=>`<div class="lrow"><span class="r">${i+1}</span><span class="nm">${esc(n)}<small>${esc(t('st_gp',{g:p.g,q:p.g?Math.round(p.w/p.g*100):0}))}</small></span><b>${p.w} 🏆</b></div>`).join(''):`<div class="empty">${esc(t('st_none'))}</div>`;
+  const RT=KK.json('kk_rate',{});const gl=Object.entries(st.games).filter(([g])=>GAMES.some(x=>x.id===g)).sort((a,b)=>b[1]-a[1]),mx=gl.length?gl[0][1]:1;
+  $('stGames').innerHTML=gl.length?gl.map(([g,c])=>{const G2=GAMES.find(x=>x.id===g)||{c:'#8f6bff'};return `<div class="grow" style="--c:${G2.c}"><span class="ga">${KK_ART(g)}</span><span class="gn"><b>${esc(t('g_'+g))}${RT[g]?` <small style="font-weight:700;opacity:.75;font-size:12px">👍 ${RT[g].u} · 👎 ${RT[g].d}</small>`:''}</b><span class="bar"><i style="width:${Math.max(6,c/mx*100)}%"></i></span></span><em>${c}×</em></div>`}).join(''):`<div class="empty">${esc(t('st_none'))}</div>`;
+  const got=KK.ACH.filter(a=>have[a[0]]).length;$('stAchT').textContent=t('st_ach',{a:got,b:KK.ACH.length});
+  $('stAch').innerHTML=KK.ACH.map(([id,ic])=>`<div class="ach${have[id]?' on':''}"><span class="ai">${ic}</span><b>${esc(A[id][0])}</b><small>${esc(A[id][1])}</small></div>`).join('');
+  $('statS').classList.remove('hide')}
+function paintQuick(){const st=KK.stats(),got=KK.ACH.filter(a=>KK.achieved()[a[0]]).length;$('qStatsB').textContent=t('q_statsB',{n:st.total,a:got,b:KK.ACH.length});
+  if($('sStatsV'))$('sStatsV').textContent=got+'/'+KK.ACH.length;if($('sWordsV'))$('sWordsV').textContent=KK.custom().length||''}
+$('qStats').onclick=openStats;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.add('hide'));
+['statS','wordS'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.add('hide')}));
+/* custom words */
+function paintWords(){const w=KK.custom();$('wList').innerHTML=w.map((x,i)=>`<span>${esc(x)}<button data-wd="${i}" aria-label="×">×</button></span>`).join('');
+  $('wInfo').textContent=w.length>=3?t('w_ok',{n:w.length}):t('w_need',{n:3-w.length});$('wIn').placeholder=t('w_ph');paintQuick()}
+$('wAdd').onsubmit=e=>{e.preventDefault();const w=KK.custom();$('wIn').value.split(',').map(x=>x.trim().slice(0,40)).filter(Boolean).forEach(v=>{if(!w.some(x=>x.toLowerCase()===v.toLowerCase()))w.push(v)});KK.setCustom(w);$('wIn').value='';paintWords();KK.checkAch();$('wIn').focus()};
+$('wList').onclick=e=>{const b=e.target.closest('[data-wd]');if(!b)return;const w=KK.custom();w.splice(+b.dataset.wd,1);KK.setCustom(w);paintWords()};
+/* settings */
+let resetArm=false;const LN={de:'Deutsch',tr:'Türkçe',en:'English'};
+const SITE='https://kaenks.github.io';
+function toast(m){const e=$('toast');e.textContent=m;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2200)}
+function paintSets(){const pr=KK.profile();$('sAv').innerHTML=KK_ART((pr&&pr.av)||'imp');$('sName').textContent=(pr&&pr.name)||t('s_profNew');
+  $('sLangV').textContent=LN[L];document.querySelectorAll('#sLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  $('sNewsDot').classList.toggle('hide',!unseen());paintQuick();if($('sLookV'))$('sLookV').textContent=t('th_'+KK.get('kk_theme','neon'));$('sIconImg').src='icons/'+iconName()+'.png';$('sIconV').textContent=t('ic_'+iconName());$('sSnd').checked=KK.snd();$('sVib').checked=KK.vib();
+  $('sTT').href=KK.SOCIAL.tiktok;$('sIG').href=KK.SOCIAL.instagram;$('sTTh').textContent='TikTok';$('sIGh').textContent='Instagram';$('sTTv').textContent=KK.SOCIAL.tiktokH;$('sIGv').textContent=KK.SOCIAL.instagramH;
+  $('sResetL').textContent=t(resetArm?'reset2':'reset');$('sVer').textContent='VERSION '+KK.VERSION}
+$('gear').onclick=()=>{resetArm=false;$('sLang').classList.add('hide');paintSets();$('sets').classList.remove('hide')};
+$('sClose').onclick=()=>$('sets').classList.add('hide');
+$('sets').addEventListener('click',e=>{if(e.target.id==='sets')$('sets').classList.add('hide')});
+$('sLangR').onclick=()=>$('sLang').classList.toggle('hide');
+$('sLang').onclick=e=>{const b=e.target.closest('[data-l]');if(b){setLang(b.dataset.l);paintSets()}};
+$('sSnd').onchange=e=>KK.set('kk_sound',e.target.checked?'1':'0');
+$('sVib').onchange=e=>KK.set('kk_vib',e.target.checked?'1':'0');
+$('sNewsR').onclick=()=>{$('sets').classList.add('hide');openNews()};
+$('sStatsR').onclick=()=>{$('sets').classList.add('hide');openStats()};
+$('sWordsR').onclick=()=>{$('sets').classList.add('hide');paintWords();$('wordS').classList.remove('hide')};
+$('sProf').onclick=()=>{$('sets').classList.add('hide');$('profB').click()};
+async function share(){const d={title:'Känks',text:t('s_shareTxt'),url:SITE};try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(d.text+' '+d.url);toast(t('s_copied'))}catch(e){toast(SITE)}}
+$('sHero').onclick=share;$('sInvite').onclick=share;
+$('sFb').onclick=()=>{location.href='mailto:kaenks@proton.me?subject='+encodeURIComponent('Känks Feedback · v'+KK.VERSION)};
+$('sRate').onclick=()=>toast(t('s_rateSoon'));
+$('sPriv').onclick=()=>{location.href='datenschutz.html'};
+$('sImp').onclick=()=>{location.href='impressum.html'};
+$('sIntro').onclick=()=>{$('sets').classList.add('hide');openIntro()};
+$('sReset').onclick=()=>{if(!resetArm){resetArm=true;paintSets();return}
+  try{Object.keys(localStorage).filter(k=>/^(kk_|qc_|ss_)/.test(k)&&k!=='kk_lang').forEach(k=>localStorage.removeItem(k));localStorage.setItem('kk_intro','1')}catch(e){}
+  resetArm=false;$('sResetL').textContent=t('resetOk');setTimeout(()=>{paintSets();render()},1500)};
+/* intro */
+const sl=$('slides');let IP=0;
+function paintIntro(){[1,2,3].forEach(i=>{const h=t('it'+i);$('it'+i).innerHTML=`${esc(h[0])} <em>${esc(h[1])}</em>`});$('iNext').textContent=t(IP===2?'go':'next');document.querySelectorAll('#idots i').forEach((d,i)=>d.classList.toggle('on',i===IP))}
+function openIntro(){IP=0;$('ia1').innerHTML=KK_ART('imp');$('ia2').innerHTML=KK_ART('pan')+KK_ART('bomb');$('ia3').innerHTML=KK_ART('who');paintIntro();$('intro').classList.remove('hide');sl.scrollTo({left:0})}
+function closeIntro(){KK.set('kk_intro','1');$('intro').classList.add('hide')}
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==IP){IP=i;paintIntro()}},{passive:true});
+$('iNext').onclick=()=>{if(IP>=2)return closeIntro();sl.scrollTo({left:sl.clientWidth*(IP+1),behavior:'smooth'})};
+$('iSkip').onclick=closeIntro;
+addEventListener('keydown',e=>{if($('intro').classList.contains('hide'))return;if(e.key==='ArrowRight')$('iNext').click();if(e.key==='ArrowLeft'&&IP>0)sl.scrollTo({left:sl.clientWidth*(IP-1),behavior:'smooth'})});
+$('rand').onclick=()=>{const l=filtered().length?filtered():GAMES;location.href=l[Math.floor(Math.random()*l.length)].href};
+$('lTT').href=KK.SOCIAL.tiktok;$('lIG').href=KK.SOCIAL.instagram;$('hTT').textContent=KK.SOCIAL.tiktokH;$('hIG').textContent=KK.SOCIAL.instagramH;
+/* news */
+const NEWS=[{v:'3.3.1',t:{tr:'Ana ekrana ekle',de:'Auf den Home-Bildschirm',en:'Add to Home Screen'},b:{tr:'Känks artık Safari’de „Ana Ekrana Ekle“ ile gerçek Känks simgesiyle ve tam ekran açılıyor.',de:'Känks lässt sich jetzt in Safari über „Zum Home-Bildschirm“ mit echtem Känks-Symbol installieren und startet im Vollbild.',en:'Känks can now be added to your Home Screen in Safari with the real Känks icon and opens full screen.'}},{v:'3.3.0',t:{tr:'Büyük güncelleme: şişe çevirme, ceza çarkı ve daha fazlası',de:'Großes Update: Flasche drehen, Strafen-Rad & mehr',en:'Big update: spin the bottle, penalty wheel & more'},b:{tr:'Doğruluk mu cesaret mi’de sırayı gerçek bir şişe ya da isim ruleti belirler, iki kat daha fazla kart ve yeni „Cüretkâr“ seviye var. Yeni ceza çarkı: Zararsız, Kötü ya da Acımasız – ve kaybedeni otomatik bulur. Süre geçen görevlerde zamanlayıcı butonu. Yalan Makinesi tamamen yenilendi: hızlı mod, somut sorular, cevaplar ekranda. Oyuncu sırası artık sabit ve sürükleyerek ayarlanabilir. Kategori Zinciri’nde geri alma. Takım oyunlarında Solo modu. Kendi kartların, parti ödülleri, 15 saniyede kurallar, oyun puanlama ve daha fazlası.',de:'In Wahrheit oder Pflicht entscheidet jetzt eine echte Flasche oder ein Namens-Roulette, wer dran ist – mit doppelt so vielen Karten und der neuen Stufe „Frech“. Neues Strafen-Rad: Harmlos, Fies oder Brutal – und es findet die Verlierer automatisch. Bei Aufgaben mit Sekunden gibt es einen Timer-Knopf. Lügendetektor komplett neu: Schnell-Modus, konkrete Fragen, Antworten groß auf dem Bildschirm. Die Spieler-Reihenfolge ist jetzt fest und per Ziehen sortierbar. Rückgängig in der Kategorien-Kette. Solo-Modus in Teamspielen. Eigene Karten, Party-Awards, Regeln in 15 Sekunden, Spiele bewerten und mehr.',en:'In Truth or Dare a real spinning bottle or a name roulette now picks who’s up – with twice as many cards and the new “Cheeky” level. New penalty wheel: Harmless, Mean or Brutal – and it finds the losers automatically. Tasks with seconds get a timer button. Lie Detector rebuilt: quick mode, concrete questions, answers shown big on screen. Player order is now fixed and can be sorted by dragging. Undo in Category Chain. Solo mode in team games. Your own cards, party awards, rules in 15 seconds, game ratings and more.'}},{v:'3.2.0',t:{tr:'Yeni oyun: Aynı Dalga',de:'Neues Spiel: Gedankenwelle',en:'New game: Same Wave'},b:{tr:'4+ kişi için yeni takım oyunu: Biri gizli hedefi görür ve bir ipucu verir, takımı ibreyi çevirir, diğer takım sol mu sağ mı diye tahmin eder. 60 kart, üç dilde. Teklif Savaşı uygulamadan kaldırıldı. Favori kalpleri artık solda ve daha güzel.',de:'Neues Teamspiel ab 4 Personen: Einer sieht das geheime Ziel und gibt einen Hinweis, sein Team dreht den Zeiger, das andere Team tippt links oder rechts. 60 Karten in drei Sprachen. „Wer bietet mehr?“ ist raus. Die Favoriten-Herzen sind jetzt links und schöner.',en:'A new team game for 4+ people: one player sees the secret target and gives a clue, their team turns the needle, the other team calls left or right. 60 cards in three languages. Bid Battle has been removed. Favourite hearts are now on the left and look nicer.'}},{v:'3.1.2',t:{tr:'Fotoğraf gibi dönerler',de:'Döner in Foto-Qualität',en:'Photo-real kebabs'},b:{tr:'Teklif Savaşı’ndaki dönerler artık gerçek fotoğraflardan oluşuyor: taze ekmek, döner eti, domates dilimleri, salatalık, kırmızı soğan, soslar ve daha fazlası, hepsi kat kat ekmeğin içine giriyor. Açık artırmada her malzeme gerçek bir kase, döner şişi ya da Ayran bardağı olarak görünüyor.',de:'Die Döner in „Wer bietet mehr?“ bestehen jetzt aus echten Fotos: Fladenbrot, Dönerfleisch, Tomatenscheiben, Gurken, rote Zwiebeln, Saucen und mehr landen Schicht für Schicht im Brot. Versteigert wird jede Zutat als echte Schüssel, als Dönerspieß oder als Ayran-Becher.',en:'The kebabs in Bid Battle are now made from real photos: flatbread, kebab meat, tomato slices, cucumber, red onion, sauces and more land in the bread layer by layer. Every ingredient is auctioned as a real bowl, a kebab spit or an ayran cup.'}},{v:'3.1.1',t:{tr:'Gerçek gibi dönerler',de:'Döner wie echt',en:'Kebabs that look real'},b:{tr:'Teklif Savaşı’nda dönerler artık TikTok trendindeki gibi: kağıt üstünde açık bir pide, içine dilim domatesler, salatalık, kırmızı soğan halkaları, döner eti ve sos dalgaları giriyor. Her malzeme açık artırmada gerçek bir kase ya da döner şişi olarak görünüyor. Taze ekmek susamlı gelir. Emoji Bilmecesi’nin yeni simgesi gerçek emojilerden oluşuyor.',de:'In „Wer bietet mehr?“ sehen die Döner jetzt aus wie im TikTok-Trend: offenes Fladenbrot auf Papier, rein kommen Tomatenscheiben, Gurkenscheiben, rote Zwiebelringe, echtes Dönerfleisch und Saucen-Wellen. Jede Zutat wird als echte Schüssel oder als Dönerspieß versteigert, frisches Brot kommt mit Sesam. Das Emoji-Rätsel hat ein neues Symbol aus echten Emojis.',en:'In Bid Battle the kebabs now look like the TikTok trend: an open flatbread on paper, filled with tomato slices, cucumber slices, red onion rings, real kebab meat and waves of sauce. Every ingredient is auctioned as a real bowl or a kebab spit, and fresh bread comes with sesame. Emoji Riddles has a new icon made of real emojis.'}},{v:'3.1.0',t:{tr:'Yeni Teklif Savaşı, şarkılı emoji bilmeceleri',de:'Neues „Wer bietet mehr?“ + Song-Emoji-Rätsel',en:'New Bid Battle + song emoji riddles'},b:{tr:'Teklif Savaşı tamamen yenilendi: birden fazla tema seç, adının yanındaki + ile doğrudan teklif ver ve satın aldığın her şey dönerine, adana ya da villana uçar. Yeni döner malzemeleri: beyaz peynir, kırmızı lahana, döner sosu, köri sosu, taze ekmek ve daha fazlası. Emoji Bilmecesi artık herkesin bildiği şarkılar ve filmlerle. Ceza çarkı artık her zaman tam gösterilen cezada duruyor ve 28 ceza var.',de:'„Wer bietet mehr?“ komplett neu: mehrere Themen auf einmal wählen, direkt mit „+“ neben deinem Namen bieten, und jede ersteigerte Sache fliegt in deinen Döner, auf deine Insel oder in deine Villa. Neue Döner-Zutaten wie Schafskäse, Rotkraut, Dönersauce, Currysauce und frisch gebackenes Brot. Emoji-Rätsel jetzt mit Songs und Filmen, die wirklich jeder kennt. Das Strafen-Rad bleibt jetzt immer genau bei der angezeigten Strafe stehen und hat 28 Strafen.',en:'Bid Battle rebuilt: pick several themes at once, bid straight away with “+” next to your name, and everything you win flies into your kebab, onto your island or into your mansion. New kebab fillings like feta, red cabbage, kebab sauce, curry sauce and freshly baked bread. Emoji Riddles now with songs and films everyone knows. The forfeit wheel now always stops exactly on the forfeit it shows, with 28 forfeits.'}},{v:'3.0.0',t:{tr:'Känks 3.0: Mega güncelleme',de:'Känks 3.0: Das Mega-Update',en:'Känks 3.0: The mega update'},b:{tr:'Yeni oyun Sıcak Koltuk, favoriler ve filtreler, günün oyunu, haftalık görev, konfeti, zafer kartı paylaşma, ceza ve başlangıç çarkı, sesli okuma, 6 renk teması, büyük yazı, yüksek kontrast, gruplar, kelime paketleri, yedekleme, SSS ve daha fazlası.',de:'Neues Spiel Heißer Stuhl, Favoriten & Filter, Spiel des Tages, Wochen-Challenge, Konfetti, Siegerkarte teilen, Strafen- & Startspieler-Rad, Vorlesen, 6 Farbthemen, große Schrift, hoher Kontrast, Gruppen, Wortpakete, Backup, FAQ und vieles mehr.',en:'New game Hot Seat, favourites & filters, game of the day, weekly challenge, confetti, share winner card, forfeit & start wheel, read aloud, 6 colour themes, large text, high contrast, groups, word packs, backup, FAQ and much more.'}},
+ {v:'2.0.0',t:{tr:'Känks 2.0: 4 yeni oyun, parti modu, istatistikler',de:'Känks 2.0: 4 neue Spiele, Party-Modus, Stats',en:'Känks 2.0: 4 new games, party mode, stats'},b:{tr:'Yeni: Tahmin Et!, Emoji Bilmecesi, Yalan Makinesi ve Kategori Zinciri. Parti modunda birden fazla oyunu tek puan tablosuyla oynayın. İstatistikler, 12 rozet ve kendi kelimeleriniz.',de:'Neu: Schätz mal!, Emoji-Rätsel, Lügendetektor und Kategorien-Kette. Im Party-Modus mehrere Spiele mit Gesamtwertung spielen. Dazu Stats, 12 Abzeichen und eigene Wörter.',en:'New: Guess it!, Emoji Riddles, Lie Detector and Category Chain. Play several games with one overall score in party mode. Plus stats, 12 badges and your own words.'}},
+ {v:'1.7.0',t:{tr:'Uygulama simgesi seç + cam görünüm',de:'App-Symbol wählen + Liquid Glass',en:'Choose your app icon + liquid glass'},b:{tr:'Ayarlarda 5 farklı Känks simgesi. Butonlar, menüler ve oyunlar şimdi zarif cam efektinde. Üstteki kapsül daha kompakt.',de:'In den Einstellungen 5 Känks-Symbole zur Wahl. Knöpfe, Menüs und Spiele jetzt im feinen Glas-Look. Die Kapsel oben ist kompakter.',en:'Pick from 5 Känks icons in settings. Buttons, menus and games now in a refined glass look. The top capsule is more compact.'}},
+ {v:'1.6.0',t:{tr:'Arama ve yeni üst bar',de:'Suche und neuer Header',en:'Search and new header'},b:{tr:'Oyunları hızlıca ara. Üstte cam kapsül: arama, haberler, ayarlar ve profil.',de:'Spiele blitzschnell suchen. Oben eine Glas-Kapsel mit Suche, News, Einstellungen und Profil.',en:'Search games in a flash. A glass capsule on top with search, news, settings and profile.'}},
+ {v:'1.5.3',t:{tr:'Cam efektli üst bar',de:'Header im Glas-Look',en:'Glass-look header'},b:{tr:'Kaydırınca Känks logosu, profil ve ayarlar üstte cam efektiyle kalır.',de:'Beim Scrollen bleiben Känks-Logo, Profil und Einstellungen oben – im Liquid-Glass-Look.',en:'When you scroll, the Känks logo, profile and settings stay on top in a liquid-glass look.'}},
+ {v:'1.5.2',t:{tr:'Ana sayfa toparlandı',de:'Startseite aufgeräumt',en:'Home screen tidied up'},b:{tr:'Ana sayfanın altındaki eski ayar kalıntıları kaldırıldı.',de:'Alte Einstellungs-Reste unten auf der Startseite entfernt.',en:'Removed leftover old settings at the bottom of the home screen.'}},
+ {v:'1.5.1',t:{tr:'Hata düzeltmesi',de:'Fehlerbehebung',en:'Bug fix'},b:{tr:'Ana sayfadaki figürler yeniden süzülüyor.',de:'Die Figuren auf der Startseite schweben wieder.',en:'The figures on the home screen float again.'}},
+ {v:'1.5.0',t:{tr:'Yepyeni ayarlar',de:'Komplett neue Einstellungen',en:'All-new settings'},b:{tr:'Profil, dil, ses, paylaşma, geri bildirim, gizlilik ve sosyal medya – hepsi tek bir şık listede.',de:'Profil, Sprache, Ton, Teilen, Feedback, Datenschutz und Social Media – alles in einer neuen, übersichtlichen Liste.',en:'Profile, language, sound, sharing, feedback, privacy and socials – all in one clean new list.'}},
+ {v:'1.4.4',t:{tr:'Resmî TikTok logosu',de:'Offizielles TikTok-Logo',en:'Official TikTok logo'},b:{tr:'TikTok butonu artık resmî logoyu gösteriyor.',de:'Der TikTok-Button zeigt jetzt das offizielle Logo.',en:'The TikTok button now shows the official logo.'}},
+ {v:'1.4.3',t:{tr:'Resmî Instagram logosu',de:'Offizielles Instagram-Logo',en:'Official Instagram logo'},b:{tr:'Instagram butonu artık resmî logoyu gösteriyor.',de:'Der Instagram-Button zeigt jetzt das offizielle Logo.',en:'The Instagram button now shows the official logo.'}},
+ {v:'1.4.2',t:{tr:'Daha şık isim girişi',de:'Schönere Namenseingabe',en:'Nicer name input'},b:{tr:'Yeni isim alanı ve tam ortalanmış artı butonu – tüm oyunlarda. TikTok ve Instagram butonları yenilendi.',de:'Neues Namensfeld und perfekt mittiger Plus-Knopf in allen Spielen. Neue TikTok- und Instagram-Buttons.',en:'New name field and a perfectly centred plus button in every game. New TikTok and Instagram buttons.'}},
+ {v:'1.4.1',t:{tr:'Yeni 3D görünüm',de:'Neuer 3D-Look',en:'New 3D look'},b:{tr:'Tüm figürler artık parlak 3D modeller gibi görünüyor. Ben kimim?, Teklif Savaşı ve Kelime Şimşeği yeni tasarımlar aldı. Ayrıca küçük hata düzeltmeleri.',de:'Alle Figuren sehen jetzt wie glänzende 3D-Modelle aus. Wer bin ich?, Wer bietet mehr? und Wortblitz haben ein neues Design. Dazu kleine Fehlerbehebungen.',en:'All figures now look like glossy 3D models. Who am I?, Bid Battle and Word Blitz got a new design. Plus small bug fixes.'}},
+ {v:'1.4.0',t:{tr:'Yeni: Teklif Savaşı + yenilenmiş Kelime Şimşeği',de:'Neu: Wer bietet mehr? + neuer Wortblitz',en:'New: Bid Battle + a new Word Blitz'},b:{tr:'TikTok trendi uygulamada: Bütçeyle teklif ver, en iyi döneri, adayı, villayı ya da yolculuğu kur. Kelime Şimşeği artık tam ekran fırtına ve tüm harflerle. „Kim daha çok…?“ için tur sayısı.',de:'Der TikTok-Trend in der App: Mit Budget bieten und den besten Döner, die beste Insel, Villa oder den besten Roadtrip bauen. Wortblitz jetzt mit Vollbild-Gewitter und allen Buchstaben. Und Runden für „Wer würde eher…?“.',en:'The TikTok trend in the app: bid with a budget and build the best kebab, island, mansion or road trip. Word Blitz now with a full-screen storm and every letter. Plus rounds for “Who would rather…?”.'}},
+ {v:'1.3.0',t:{tr:'3 yeni oyun: Kelime Şimşeği, Kim daha çok…? ve Daha önce hiç…',de:'3 neue Spiele: Wortblitz, Wer würde eher…? und Ich hab noch nie…',en:'3 new games: Word Blitz, Who would rather…? and Never have I ever'},b:{tr:'Şimşek bir harfe çarpar – en hızlı kelimeyi bul. Ayrıca aile ve parti modlu iki yeni grup oyunu.',de:'Der Blitz schlägt in einen Buchstaben ein – find am schnellsten ein Wort. Dazu zwei neue Gruppenspiele mit Familien- und Party-Modus.',en:'Lightning strikes a letter – be the fastest to find a word. Plus two new group games with family and party modes.'}},
+ {v:'1.2.0',t:{tr:'Profil, haberler ve haftalık yenilikler',de:'Profil, News & wöchentliche Drops',en:'Profile, news & weekly drops'},b:{tr:'Profil oluştur, hiçbir yeniliği kaçırma. Dil artık ayarlarda. Känks’i TikTok ve Instagram’da takip et.',de:'Leg ein Profil an und verpass keine Neuheit mehr. Die Sprache stellst du jetzt in den Einstellungen ein. Folge Känks auf TikTok und Instagram.',en:'Create a profile and never miss a drop. Language now lives in settings. Follow Känks on TikTok and Instagram.'}},
+ {v:'1.1.0',t:{tr:'2 yeni oyun: Psst! ve Doğruluk mu cesaret mi',de:'2 neue Spiele: Psst! und Wahrheit oder Pflicht',en:'2 new games: Psst! and Truth or dare'},b:{tr:'Ayrıca: „Ben kimim?“de eğerek oyna, yeni kategoriler ve tüm oyunlar için ortak oyuncu listesi.',de:'Außerdem: Kippen bei „Wer bin ich?“, neue Kategorien und eine Spielerliste für alle Spiele.',en:'Plus: tilt controls in “Who am I?”, new categories and one player list for every game.'}},
+ {v:'1.0.0',t:{tr:'Känks yayında',de:'Känks ist da',en:'Känks is here'},b:{tr:'Impostor, Bomba, Ben kimim? ve Quiet Cinema.',de:'Impostor, Bombe, Wer bin ich? und Quiet Cinema.',en:'Impostor, Bomb, Who am I? and Quiet Cinema.'}}];
+function unseen(){const pr=KK.profile();return (!pr||pr.notif!==false)&&KK.get('kk_news_seen','')!==NEWS[0].v}
+function paintNews(){const u=unseen();document.querySelector('.hdr').classList.toggle('news',u);$('bellDot').classList.toggle('hide',!u);$('newsBan').classList.toggle('hide',!u);$('newsBanT').textContent=t('newsBan',{v:NEWS[0].v});
+  const seen=KK.get('kk_news_seen','');$('nList').innerHTML=NEWS.map((n,i)=>`<li class="${i===0&&seen!==n.v?'new':''}"><small>VERSION ${n.v}</small><b>${esc(n.t[L])}</b><p>${esc(n.b[L])}</p></li>`).join('')}
+function openNews(){paintNews();$('news').classList.remove('hide');KK.set('kk_news_seen',NEWS[0].v);setTimeout(paintNews,1200)}
+$('bell').onclick=openNews;$('newsBan').onclick=e=>{e.preventDefault();openNews()};
+$('nClose').onclick=()=>$('news').classList.add('hide');
+/* profile */
+const AVS=['imp','pan','who','bomb','tabu','tod'];let PD=null;
+function paintProf(){$('pBig').innerHTML=KK_ART(PD.av);$('pAvs').innerHTML=AVS.map(a=>`<button data-av="${a}" class="${a===PD.av?'on':''}" aria-label="${a}">${KK_ART(a)}</button>`).join('');$('pNotif').checked=PD.notif!==false}
+$('profB').onclick=()=>{const pr=KK.profile()||{};PD={name:pr.name||'',av:pr.av||'imp',notif:pr.notif!==false};$('pName').value=PD.name;paintProf();$('prof').classList.remove('hide')};
+$('pAvs').onclick=e=>{const b=e.target.closest('[data-av]');if(b){PD.av=b.dataset.av;paintProf()}};
+$('pNotif').onchange=e=>{PD.notif=e.target.checked};
+$('pSave').onclick=()=>{PD.name=$('pName').value.trim().slice(0,20);KK.setProfile(PD);
+  if(PD.name){const pl=KK.players()||[];if(!pl.some(n=>n.toLowerCase()===PD.name.toLowerCase())){pl.unshift(PD.name);KK.setPlayers(pl)}}
+  $('prof').classList.add('hide');render()};
+['prof','news'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.add('hide')}));
+render();$('ver').textContent='KÄNKS · VERSION '+KK.VERSION;
+if(KK.get('kk_intro','')!=='1')openIntro();
+}
+</script>
+</body>
+</html>

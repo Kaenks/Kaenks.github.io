@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wortblitz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#ffd400;--acc2:#fff36b;--accInk:#231a00;--glow:rgba(255,212,0,.45);--c1:#3c3756;--c2:#120f20}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(143,107,255,.35),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,212,0,.25),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(34,211,255,.18),transparent 70%)}
+/* full-screen play */
+#play{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 14px);background:radial-gradient(120% 70% at 50% 40%,#1a1530 0%,#07040d 70%);overflow:hidden}
+#play.hide{display:none}
+.ptop{display:flex;align-items:center;gap:10px;position:relative;z-index:3}
+.ptop .ib{flex:none}
+.cat{flex:1;min-width:0;border-radius:22px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cat div{flex:1;min-width:0}.cat small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.cat b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(16px,5vw,22px);line-height:1.2;overflow-wrap:anywhere}
+.rnd{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.08em;text-align:center;margin-top:8px;position:relative;z-index:3}
+.storm{position:relative;flex:1;min-height:0}
+.spark{position:absolute;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;line-height:1;color:#fff;pointer-events:none;text-shadow:0 0 18px rgba(255,212,0,.9),0 0 40px rgba(143,107,255,.8);animation:spark .5s ease-out forwards}
+@keyframes spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(var(--r))}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25) rotate(var(--r))}}
+.boltsvg{position:absolute;left:0;top:-14%;width:100%;height:64%;pointer-events:none;overflow:visible}
+.boltsvg path{fill:none;stroke:#fff8c0;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 10px #ffd400) drop-shadow(0 0 26px #ffb000);stroke-dasharray:900;stroke-dashoffset:900;opacity:0}
+.boltsvg.go path{animation:draw .22s ease-in forwards,fade .5s .35s forwards}
+@keyframes draw{0%{opacity:1;stroke-dashoffset:900}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes fade{to{opacity:0}}
+.final{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;line-height:1;font-size:min(62vw,46vh);color:#fff;opacity:0;text-shadow:0 0 30px #ffd400,0 0 80px rgba(255,212,0,.8),0 0 140px rgba(255,140,0,.6)}
+.final.show{animation:land .6s cubic-bezier(.2,1.6,.4,1) forwards,glowp 1.6s .6s ease-in-out infinite}
+@keyframes land{0%{opacity:0;transform:translate(-50%,-50%) scale(3)}40%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes glowp{0%,100%{opacity:1;text-shadow:0 0 30px #ffd400,0 0 80px rgba(255,212,0,.8),0 0 140px rgba(255,140,0,.6)}50%{opacity:1;text-shadow:0 0 20px #ffd400,0 0 50px rgba(255,212,0,.5),0 0 90px rgba(255,140,0,.3)}}
+.ring{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;border:3px solid #ffe14a;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.ring.go{animation:ring .7s ease-out forwards}
+@keyframes ring{0%{opacity:1;width:10px;height:10px}100%{opacity:0;width:150vmin;height:150vmin}}
+#play.shake{animation:shk .4s}
+@keyframes shk{20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,4px)}}
+#play.flash::after{content:"";position:absolute;inset:0;background:#fff;z-index:5;pointer-events:none;animation:fl .45s forwards}
+@keyframes fl{0%{opacity:.95}25%{opacity:.1}40%{opacity:.7}100%{opacity:0}}
+#play.dim::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:flick 2.2s steps(1) infinite;z-index:0}
+@keyframes flick{0%,100%{opacity:0}31%{opacity:.07}33%{opacity:0}72%{opacity:.1}73%{opacity:0}}
+.pbot{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pbot .main{grid-column:1/-1;min-height:64px;font-size:18px}
+.pbot button{min-height:52px;font-size:15px;padding:0 10px}
+.pbot button:disabled{opacity:.4}
+.endb2{grid-column:1/-1;color:var(--mut);font-size:14px;min-height:34px!important;background:none;border:0}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="goalT"></span><div class="seg" data-k="goal"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>
+      <div class="li col"><span class="lab" data-i="lvT"></span><div class="seg" data-k="lv"><button data-v="all" data-i="lvAll"></button><button data-v="easy" data-i="lvEasy"></button></div></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="hide" id="play">
+  <div class="ptop"><button class="ib glass" id="bBack" data-ia="end"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="cat"><div><small data-i="catT"></small><b id="bCat"></b></div></div></div>
+  <div class="rnd" id="bNo"></div>
+  <div class="storm" id="storm">
+    <svg class="boltsvg" id="bBolt" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="bPath" d=""/></svg>
+    <div class="ring" id="bRing"></div>
+    <div class="final" id="bL"></div>
+  </div>
+  <div class="pbot">
+    <button class="main limeb" id="bOk" data-i="gotIt"></button>
+    <button class="glass" id="bRe" data-i="newL"></button>
+    <button class="glass" id="bCatSkip" data-i="newCat"></button>
+    <button class="endb2" id="bEnd" data-i="end"></button>
+  </div>
+</section>
+<section class="stage hide" id="score">
+  <div class="eyebrow" id="sNo"></div>
+  <h2 class="tname" data-i="whoH" style="font-size:clamp(22px,6.4vw,30px)"></h2>
+  <p class="hint" id="sInfo" style="margin-top:6px"></p>
+  <div class="pgrid" id="bGridP"></div>
+  <div class="acts"><button class="glass main" id="sNone" data-i="none" style="min-height:52px;font-size:15px;font-weight:600"></button></div>
+  <ul class="sb glass" id="sNow"></ul>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script src="blitz-cats.js"></script>
+<script src="blitz.js"></script>
+</body>
+</html>

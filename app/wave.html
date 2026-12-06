@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gedankenwelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+/* IDEA: a glowing radio dial in a dark club – one secret frequency, two teams tuning in
+   COLOUR: near-black, cyan team vs pink team, lime for points; Unbounded + Inter */
+:root{--acc:#22d3ff;--acc2:#8af0ff;--accInk:#00222b;--glow:rgba(34,211,255,.5);--c1:#22d3ff;--c2:#0a4a7a;--tA:#ff2d8f;--tB:#22d3ff}
+.bg{background:radial-gradient(45% 30% at 12% 10%,rgba(255,45,143,.32),transparent 70%),radial-gradient(42% 30% at 90% 22%,rgba(34,211,255,.3),transparent 70%),radial-gradient(45% 32% at 50% 96%,rgba(198,255,61,.14),transparent 70%)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm{border-radius:20px;padding:10px 12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.tm h4{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.tm.a h4{color:var(--tA)}.tm.b h4{color:var(--tB)}
+.tm ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-weight:700;font-size:14px}
+.tm li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shuf{margin-top:10px;width:100%}
+.score{display:flex;gap:8px;justify-content:center;margin:6px auto 0;max-width:440px}
+.score span{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);min-width:0}
+.score span i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score span b{font-family:Unbounded,"Arial Black",sans-serif;font-size:18px}
+.score .a{color:var(--tA)}.score .b{color:var(--tB)}
+.score.solo{flex-wrap:wrap;gap:6px}.score.solo span{flex:0 1 auto;padding:6px 12px;font-size:13px;color:#fff}.score.solo span b{font-size:15px}.score.solo span.on{color:var(--lime)}
+.score .on{border-color:currentColor;box-shadow:0 0 16px currentColor inset}
+.dialw{max-width:440px;margin:14px auto 0;position:relative}
+.dial{width:100%;height:auto;display:block;overflow:visible;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dial .lid{transform-origin:150px 155px;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.dial.open .lid{transform:rotate(-182deg)}
+.dial .needle{transition:transform .08s}
+.dial.drag{cursor:grabbing}
+.ends{display:flex;justify-content:space-between;gap:12px;max-width:440px;margin:8px auto 0}
+.ends b{flex:1;min-width:0;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(14px,4.4vw,18px);line-height:1.2;text-wrap:balance;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.ends b:first-child{text-align:start;box-shadow:inset 4px 0 0 #8a7dff}
+.ends b:last-child{text-align:end;box-shadow:inset -4px 0 0 #ffb020}
+.who{font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(26px,8.4vw,38px);line-height:1.15;margin:6px 0 0;text-align:center;text-wrap:balance}
+.who.a{color:var(--tA);text-shadow:0 0 24px rgba(255,45,143,.5)}.who.b{color:var(--tB);text-shadow:0 0 24px rgba(34,211,255,.5)}
+.note{max-width:400px;margin:8px auto 0;text-align:center;color:var(--mut);font-size:15px;line-height:1.45}
+.lr{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:14px auto 0}
+.lr button{height:64px;border-radius:22px;font-weight:900;font-size:18px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.lr button:active{transform:scale(.96)}
+.pts{font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(40px,14vw,64px);text-align:center;color:var(--lime);text-shadow:0 0 30px rgba(198,255,61,.5);margin:6px 0 0;line-height:1}
+.pts.zero{color:var(--mut);text-shadow:none}
+.pop{animation:popin .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes popin{from{transform:scale(.4);opacity:0}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="modeT"></div>
+    <div class="box glass"><div class="li col"><div class="seg" data-k="mode"><button data-v="teams" data-i="mTeams"></button><button data-v="solo" data-i="mSolo"></button></div>
+      <div class="sub hide" id="soloG" style="margin-top:8px"><b data-i="soloT"></b> – <span data-i="soloB"></span></div></div></div>
+  </div>
+  <div class="grp" id="teamsG">
+    <div class="gt" data-i="teamsT"></div>
+    <div class="box glass"><div class="li col"><div class="teams"><div class="tm a"><h4 data-i="tA"></h4><ul id="tAL"></ul></div><div class="tm b"><h4 data-i="tB"></h4><ul id="tBL"></ul></div></div>
+      <button class="glass shuf" id="shuf" data-i="shuf"></button></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass"><div class="li col"><span class="lab" data-i="goalT"></span><div class="seg" data-k="goal"><button data-v="8">8</button><button data-v="10">10</button><button data-v="15">15</button></div></div></div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+
+<section class="stage hide" id="turn">
+  <div class="score" id="sc1"></div>
+  <div style="width:min(44vw,170px);margin:12px auto 0" id="tArt"></div>
+  <div class="eyebrow" id="tTeam" style="text-align:center"></div>
+  <h2 class="who" id="tWho"></h2>
+  <p class="note" data-i="turnB"></p>
+  <div class="acts"><button class="main pri" id="tGo"></button><button class="glass" id="tEnd" data-i="end"></button></div>
+</section>
+
+<section class="stage hide" id="secret">
+  <div class="eyebrow" style="text-align:center" data-i="secretE"></div>
+  <div class="dialw" id="dw1"></div>
+  <div class="ends" id="en1"></div>
+  <p class="note" data-i="secretB"></p>
+  <div class="acts"><button class="main pri" id="sHide" data-i="hideB"></button><button class="glass" id="sNew" data-i="newCard"></button></div>
+</section>
+
+<section class="stage hide" id="guess">
+  <div class="score" id="sc2"></div>
+  <div class="eyebrow" id="gE" style="text-align:center;margin-top:10px"></div>
+  <div class="dialw" id="dw2"></div>
+  <div class="ends" id="en2"></div>
+  <p class="note" id="gN"></p>
+  <div class="acts"><button class="main pri" id="gDone" data-i="lockB"></button></div>
+</section>
+
+<section class="stage hide" id="side">
+  <div class="score" id="sc3"></div>
+  <div class="eyebrow" id="sE" style="text-align:center;margin-top:10px"></div>
+  <div class="dialw" id="dw3"></div>
+  <div class="ends" id="en3"></div>
+  <p class="note" id="sN"></p>
+  <div class="lr"><button id="sL">← <span data-i="left"></span></button><button id="sR"><span data-i="right"></span> →</button></div>
+</section>
+
+<section class="stage hide" id="reveal">
+  <div class="score" id="sc4"></div>
+  <div class="dialw" id="dw4"></div>
+  <div class="ends" id="en4"></div>
+  <div class="pts" id="rPts"></div>
+  <p class="note" id="rN"></p>
+  <div class="acts"><button class="main pri" id="rNext" data-i="next"></button></div>
+</section>
+
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script src="wave-data.js"></script>
+<script src="wave.js"></script>
+</body>
+</html>

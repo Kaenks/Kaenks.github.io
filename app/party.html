@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Party-Modus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#ff2d55;--acc2:#8f6bff;--accInk:#fff;--plusInk:#fff;--glow:rgba(255,45,85,.45);--c1:#8f6bff;--c2:#ff2d55}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(143,107,255,.45),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,45,85,.35),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,176,32,.25),transparent 70%)}
+.ball{font-size:84px;line-height:1;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5));animation:spin 6s linear infinite;display:inline-block;margin-bottom:4px}
+@keyframes spin{50%{transform:rotate(12deg) translateY(-6px)}}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gp{position:relative;display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 12px 8px 8px;border-radius:20px;text-align:start;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12)}
+.gp svg{width:44px;height:44px;flex:none}
+.gp span{min-width:0;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:350px){.gp{font-size:12.5px;gap:6px;padding-right:8px}.gp svg{width:36px;height:36px}}
+.gp.on{border-color:var(--lime);background:linear-gradient(180deg,rgba(198,255,61,.16),rgba(198,255,61,.04));box-shadow:0 0 16px rgba(198,255,61,.18)}
+.gp.on::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--lime);font-weight:900}
+.quickp{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.quickp button{flex:1;min-height:42px;font-size:14px;padding:0 10px}
+.steps{list-style:none;padding:0;margin:16px auto 0;max-width:440px;display:grid;gap:8px}
+.steps li{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-weight:700}
+.steps li svg{width:40px;height:40px;flex:none}
+.steps li span{flex:1;min-width:0}.steps li small{color:var(--mut);font-weight:600}
+.steps li.now{border-color:var(--lime);background:rgba(198,255,61,.08)}.steps li.done{opacity:.5}
+.nextc{width:100%;max-width:440px;margin:14px auto 0;border-radius:32px;padding:20px;display:grid;justify-items:center;gap:6px;text-align:center;background:radial-gradient(80% 60% at 30% 15%,rgba(255,255,255,.16),transparent 60%),linear-gradient(150deg,#8f6bff,#ff2d55);border:1px solid rgba(255,255,255,.25);box-shadow:0 20px 50px rgba(255,45,85,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.nextc svg{width:150px;height:150px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+.nextc b{font-family:Unbounded,"Arial Black",sans-serif;font-size:clamp(22px,7vw,30px);font-weight:900}
+.nextc small{font-weight:700;opacity:.85}
+.endp{display:block;margin:16px auto 0;color:var(--mut);font-size:14px}
+.aw{max-width:440px;margin:16px auto 0;display:grid;gap:8px}
+.awT{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lime);text-align:center;margin-bottom:2px}
+.awc{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:start;border-radius:20px;padding:12px 14px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);animation:awIn .5s cubic-bezier(.2,1.5,.4,1) both}
+.awe{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),rgba(255,255,255,.06))}
+.awc small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.awc b{font-family:Unbounded,"Arial Black",sans-serif;font-size:17px;line-height:1.25;word-break:break-word}
+@keyframes awIn{from{opacity:0;transform:translateY(14px) scale(.95)}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><span class="ball">🪩</span><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" id="gT"></div>
+    <div class="pick" id="pick"></div>
+    <div class="quickp"><button class="glass" data-rnd="3" data-i="r3"></button><button class="glass" data-rnd="4" data-i="r4"></button><button class="glass" data-rnd="5" data-i="r5"></button></div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="stage hide" id="next">
+  <div class="eyebrow" id="nNo"></div>
+  <div class="nextc"><span id="nArt"></span><small data-i="upNext"></small><b id="nName"></b></div>
+  <div class="acts"><button class="main limeb" id="nGo" data-i="letsgo"></button></div>
+  <ul class="steps" id="steps"></ul>
+  <div class="gT" data-i="standT" style="margin:22px auto 0;max-width:440px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mut)"></div>
+  <ul class="sb glass" id="nSb"></ul>
+  <button class="endp" id="nStop" data-i="stop"></button>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="aw" id="oAw"></div>
+  <ul class="steps" id="oSteps"></ul>
+  <div class="row2"><button class="glass" id="toHub" data-i="home"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script>
+(()=>{
+const NAMES={
+de:{hot:'Heißer Stuhl',wave:'Gedankenwelle',bolt:'Wortblitz',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',rather:'Wer würde eher…?',never:'Ich hab noch nie…',who:'Wer bin ich?',bomb:'Bombe',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},
+tr:{hot:'Sıcak Koltuk',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',guess:'Tahmin Et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',rather:'Kim daha çok…?',never:'Daha önce hiç…',who:'Ben kimim?',bomb:'Bomba',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},
+en:{hot:'Hot Seat',wave:'Same Wave',bolt:'Word Blitz',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',rather:'Who would rather…?',never:'Never have I ever',who:'Who am I?',bomb:'Bomb',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}};
+const T={
+de:{title:'Party-Modus',tag:'Mehrere Spiele hintereinander – am Ende gibt’s eine Gesamtwertung.',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',gT:'SPIELE WÄHLEN · {n} AUSGEWÄHLT',r3:'Zufällig 3',r4:'Zufällig 4',r5:'Zufällig 5',
+howT:'So geht’s',howB:'Wählt 2 bis 6 Spiele. Ihr spielt sie nacheinander. Wer ein Spiel gewinnt, bekommt 3 Party-Punkte. Nach jedem Spiel erscheint unten „Weiter“ – damit geht’s zum nächsten Spiel.',start:'Party starten',errP:'Füge mindestens 3 Spieler hinzu.',errG:'Wähle mindestens 2 Spiele.',
+no:'SPIEL {a} VON {b}',upNext:'Als Nächstes',letsgo:'Los geht’s!',standT:'ZWISCHENSTAND',stop:'Party abbrechen',pts:' Pkt.',
+overE:'Party vorbei',won:'{n} ist Party-König!',tie:'Gleichstand an der Spitze!',home:'Startseite',again:'Neue Party',winOf:'Gewinner: {n}',noWin:'kein Gewinner'},
+tr:{title:'Parti Modu',tag:'Arka arkaya birden fazla oyun – sonunda genel sıralama.',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',dup:'zaten var.',gT:'OYUN SEÇ · {n} SEÇİLDİ',r3:'Rastgele 3',r4:'Rastgele 4',r5:'Rastgele 5',
+howT:'Nasıl oynanır?',howB:'2 ile 6 arası oyun seçin. Sırayla oynayın. Bir oyunu kazanan 3 parti puanı alır. Her oyundan sonra altta „Devam“ çıkar – sıradaki oyuna geçersiniz.',start:'Partiyi başlat',errP:'En az 3 oyuncu ekle.',errG:'En az 2 oyun seç.',
+no:'OYUN {a} / {b}',upNext:'Sıradaki',letsgo:'Başlayalım!',standT:'ARA SONUÇ',stop:'Partiyi iptal et',pts:' puan',
+overE:'Parti bitti',won:'Parti kralı: {n}!',tie:'Zirvede beraberlik!',home:'Ana sayfa',again:'Yeni parti',winOf:'Kazanan: {n}',noWin:'kazanan yok'},
+en:{title:'Party mode',tag:'Several games in a row – with an overall ranking at the end.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',gT:'PICK GAMES · {n} SELECTED',r3:'Random 3',r4:'Random 4',r5:'Random 5',
+howT:'How to play',howB:'Pick 2 to 6 games. Play them one after another. Win a game and you get 3 party points. After each game, “Next” appears at the bottom – it takes you to the next game.',start:'Start party',errP:'Add at least 3 players.',errG:'Pick at least 2 games.',
+no:'GAME {a} OF {b}',upNext:'Up next',letsgo:'Let’s go!',standT:'STANDINGS',stop:'Cancel party',pts:' pts',
+overE:'Party over',won:'{n} is the party king!',tie:'Tie at the top!',home:'Home',again:'New party',winOf:'Winner: {n}',noWin:'no winner'}};
+const N=NG({key:'kk_partyset',T,def:{players:[],sel:['imp','bomb','guess']},views:['setup','next','over']});
+const {$,esc,S}=N;const IDS=Object.keys(KK.GAMES);
+S.sel=(S.sel||[]).filter(x=>IDS.includes(x));
+const gname=id=>NAMES[N.L][id]||id;
+function paintPick(){$('gT').textContent=N.t('gT',{n:S.sel.length});$('pick').innerHTML=IDS.map(id=>`<button class="gp${S.sel.includes(id)?' on':''}" data-g="${id}">${KK_ART(id)}<span>${esc(gname(id))}</span></button>`).join('');N.save()}
+const rs=N.renderSetup;N.renderSetup=()=>{rs();paintPick()};
+$('pick').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const id=b.dataset.g;if(S.sel.includes(id))S.sel=S.sel.filter(x=>x!==id);else if(S.sel.length<6)S.sel.push(id);paintPick();N.tone(700,.05,.06)};
+document.querySelectorAll('[data-rnd]').forEach(b=>b.onclick=()=>{S.sel=N.shuffle(IDS.slice()).slice(0,+b.dataset.rnd);paintPick();N.tone(900,.08,.06)});
+$('go').onclick=()=>{if(S.players.length<3){$('err').textContent=N.t('errP');return}if(S.sel.length<2){$('err').textContent=N.t('errG');return}$('err').textContent='';
+  KK.setPlayers(S.players);KK.set('kk_party',JSON.stringify({list:S.sel.slice(),i:0,players:S.players.slice(),pts:Object.fromEntries(S.players.map(n=>[n,0])),done:[]}));showNext()};
+function steps(el,p){el.innerHTML=p.list.map((g,i)=>{const d=(p.done||[])[i];return `<li class="${i<p.i?'done':i===p.i?'now':''}">${KK_ART(g)}<span>${esc(gname(g))}${d?`<small><br>${esc(d.w.length?N.t('winOf',{n:d.w.join(', ')}):N.t('noWin'))}</small>`:''}</span><b>${i+1}</b></li>`}).join('')}
+function board(p){return Object.entries(p.pts).sort((a,b)=>b[1]-a[1]).map(([n,s],i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(n)}</span><b>${s}${esc(N.t('pts'))}</b></li>`).join('')}
+function showNext(){const p=KK.json('kk_party',null);if(!p){N.renderSetup();N.show('setup');return}
+  if(p.i>=p.list.length){finish(p);return}
+  const g=p.list[p.i];$('nNo').textContent=N.t('no',{a:p.i+1,b:p.list.length});$('nArt').innerHTML=KK_ART(g);$('nName').textContent=gname(g);steps($('steps'),p);$('nSb').innerHTML=board(p);N.show('next')}
+$('nGo').onclick=()=>{const p=KK.party();if(!p)return;KK.setPlayers(p.players);location.href=KK.GAMES[p.list[p.i]]};
+$('nStop').onclick=()=>{KK.set('kk_party','null');N.renderSetup();N.show('setup')};
+const AW={
+de:{t:'🏆 AWARDS DES ABENDS',mvp:['👑','Party-MVP'],all:['🏅','Allrounder'],last:['🍀','Dabei sein ist alles'],lie:['🤥','Lügen-König'],chain:['⚡','Schnellster Kopf'],tod:['🦁','Mutigster Spieler'],pan:['🎭','Beste Schauspielkunst'],tabu:['🗣️','Erklär-Profi'],wave:['🌊','Gedankenleser'],emoji:['🧩','Emoji-Genie'],guess:['🎯','Schätz-Meister'],bolt:['⚡','Blitzmerker'],imp:['🕵️','Meisterdetektiv'],who:['🤔','Ratefuchs'],bomb:['💣','Nerven aus Stahl'],hot:['🔥','Heißester Stuhl'],never:['🎉','Partylöwe'],rather:['😏','Menschenkenner']},
+tr:{t:'🏆 GECENİN ÖDÜLLERİ',mvp:['👑','Parti MVP’si'],all:['🏅','Her işin ustası'],last:['🍀','Önemli olan katılmak'],lie:['🤥','Yalan Kralı'],chain:['⚡','En hızlı kafa'],tod:['🦁','En cesur oyuncu'],pan:['🎭','En iyi oyunculuk'],tabu:['🗣️','Anlatım ustası'],wave:['🌊','Akıl okuyucu'],emoji:['🧩','Emoji dehası'],guess:['🎯','Tahmin ustası'],bolt:['⚡','Şimşek beyin'],imp:['🕵️','Usta dedektif'],who:['🤔','Tahmin tilkisi'],bomb:['💣','Çelik sinirler'],hot:['🔥','En sıcak koltuk'],never:['🎉','Parti aslanı'],rather:['😏','İnsan sarrafı']},
+en:{t:'🏆 AWARDS OF THE NIGHT',mvp:['👑','Party MVP'],all:['🏅','All-rounder'],last:['🍀','Taking part is what counts'],lie:['🤥','King of Lies'],chain:['⚡','Quickest mind'],tod:['🦁','Bravest player'],pan:['🎭','Best acting'],tabu:['🗣️','Explaining pro'],wave:['🌊','Mind reader'],emoji:['🧩','Emoji genius'],guess:['🎯','Guessing master'],bolt:['⚡','Lightning brain'],imp:['🕵️','Master detective'],who:['🤔','Clever fox'],bomb:['💣','Nerves of steel'],hot:['🔥','Hottest seat'],never:['🎉','Party animal'],rather:['😏','People reader']}};
+function awards(p){const A=AW[N.L]||AW.de,out=[],pts=p.pts||{},list=Object.entries(pts).sort((a,b)=>b[1]-a[1]);if(!list.length)return '';
+  const top=list.filter(x=>x[1]===list[0][1]).map(x=>x[0]);if(list[0][1]>0)out.push([...A.mvp,top]);
+  (p.done||[]).forEach(d=>{const w=(d.w||[]).filter(n=>n in pts);if(!w.length||w.length===Object.keys(pts).length||!A[d.g])return;out.push([...A[d.g],w])});
+  const wins={};(p.done||[]).forEach(d=>(d.w||[]).forEach(n=>wins[n]=(wins[n]||0)+1));const wl=Object.entries(wins).sort((a,b)=>b[1]-a[1]);
+  if(wl.length&&wl[0][1]>=2&&!top.includes(wl[0][0]))out.push([...A.all,[wl[0][0]]]);
+  const lo=list[list.length-1];if(list.length>2&&lo[1]<list[0][1])out.push([...A.last,list.filter(x=>x[1]===lo[1]).map(x=>x[0])]);
+  const seen=new Set();const uniq=out.filter(a=>{const k=a[1]+a[2].join();if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
+  return `<div class="awT">${esc(A.t)}</div>`+uniq.map(([e,ti,ns],i)=>`<div class="awc" style="animation-delay:${.15+i*.12}s"><span class="awe">${e}</span><div><small>${esc(ti)}</small><b>${ns.map(esc).join(' & ')}</b></div></div>`).join('')}
+function finish(p){const list=Object.entries(p.pts).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);
+  $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=board(p);$('oAw').innerHTML=awards(p);steps($('oSteps'),p);$('oArt').innerHTML=KK_ART('cup');
+  if(!p.counted){p.counted=1;KK.set('kk_party',JSON.stringify(p));const s=KK.stats();s.parties=(s.parties||0)+1;KK.set('kk_stats',JSON.stringify(s));KK.checkAch()}
+  N.show('over');N.fanfare()}
+$('toHub').onclick=()=>{KK.set('kk_party','null');location.href='index.html'};
+$('again').onclick=()=>{KK.set('kk_party','null');N.renderSetup();N.show('setup')};
+N.renderSetup();
+const P=KK.json('kk_party',null);if(P&&P.list)showNext();else N.show('setup');
+})();
+</script>
+</body>
+</html>

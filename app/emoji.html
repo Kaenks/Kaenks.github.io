@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emoji-Rätsel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#ffb020;--acc2:#ffe08a;--accInk:#2a1a00;--glow:rgba(255,176,32,.45);--c1:#5a3dff;--c2:#1a0f5a}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(255,176,32,.32),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,79,216,.25),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(42,92,255,.25),transparent 70%)}
+.em{font-size:clamp(54px,17vw,84px);line-height:1.15;text-align:center;letter-spacing:.05em;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.sol{margin:14px auto 0;max-width:440px;text-align:center;padding:14px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18)}
+.acts #eEnd{grid-column:1/-1}
+.sol b{font-family:Unbounded,"Arial Black",sans-serif;font-size:clamp(20px,6vw,26px);color:var(--acc);overflow-wrap:anywhere}
+.tb{max-width:440px;margin:10px auto 0;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.tb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;box-shadow:0 0 12px var(--glow)}.tb.low i{background:#ff2d55;animation:tbp .5s ease-in-out infinite alternate}@keyframes tbp{to{opacity:.5}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="timeT"></span><div class="seg" data-k="tl"><button data-v="0" data-i="tOff"></button><button data-v="30">30 s</button><button data-v="60">60 s</button></div></div>
+      <div class="li col"><span class="lab" data-i="roundsT"></span><div class="seg" data-k="rounds"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>
+      <div class="li col"><span class="lab" data-i="catsT"></span><div class="pills" id="cats" style="padding-top:4px"></div></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="stage hide" id="play">
+  <div class="eyebrow" id="eNo"></div>
+  <div class="tb hide" id="eTb"><i></i></div>
+  <div class="qcard" id="ec"><small id="eCat"></small><div class="em" id="eEm"></div></div>
+  <div class="sol hide" id="eSol"><b id="eAns"></b></div>
+  <p class="hint" id="eHint" data-i="shout"></p>
+  <div class="pgrid hide" id="eGrid"></div>
+  <div class="acts"><button class="main limeb" id="eShow" data-i="showSol"></button><button class="glass" id="eHintB" data-i="hintB"></button><button class="glass" id="eNone" data-i="nobody"></button><button class="glass" id="eEnd" data-i="end"></button></div>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script src="emoji-data.js"></script>
+<script src="emoji.js"></script>
+</body>
+</html>

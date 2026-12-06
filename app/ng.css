@@ -1,0 +1,37 @@
+/* Shared look for newer Känks games. Each page sets --acc, --acc2, --accInk, --glow and .bg colours */
+:root,:root[data-theme],:root[data-theme=light]{color-scheme:dark;--lime:#c6ff3d;--ink:#fff;--mut:rgba(235,235,245,.62);--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.12);--fill:rgba(255,255,255,.1);--sep:rgba(255,255,255,.1);--hl:inset 0 1px 0 rgba(255,255,255,.14),0 20px 40px rgba(0,0,0,.45)}
+body{background:#07040d;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif}
+.bg{inset:-10%;opacity:1;filter:blur(10px)}
+h1,h2,.tname,.qt,.bigL{font-family:Unbounded,"Arial Black",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.pri{background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--accInk);border:0;box-shadow:0 0 30px var(--glow)}
+.add .plus{background:var(--acc);--plusInk:var(--accInk)}
+.big{padding:6px 4px 0}.big h1{font-size:clamp(26px,8vw,36px);font-weight:800;line-height:1.08}.big p{margin:6px 0 0;color:#fff;font-weight:700}
+.hm{width:150px;height:auto;margin:-6px 0 -6px -12px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.lab{font-weight:600}
+.qcard{width:100%;border-radius:34px;padding:28px 22px;margin:14px auto 0;max-width:440px;min-height:250px;display:grid;align-content:center;gap:12px;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 24px 50px rgba(0,0,0,.45);background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(150deg,var(--c1),var(--c2));animation:flip .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes flip{from{transform:rotateY(70deg) scale(.9);opacity:0}}
+.qcard small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.qt{font-size:clamp(20px,6.2vw,28px);font-weight:700;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+.qpre{font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(15px,4.4vw,18px);opacity:.9}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:14px auto 0}
+.acts .main{grid-column:1/-1;min-height:62px;font-weight:800;font-size:17px}
+.acts button{min-height:52px;font-size:15px;padding:0 10px}
+.limeb{background:var(--lime);color:#000;border:0;box-shadow:0 0 24px rgba(198,255,61,.35);font-weight:800}
+.pgrid{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-width:440px;margin:14px auto 0}
+.pt{min-height:70px;border-radius:20px;padding:10px 12px;text-align:start;display:grid;gap:6px;font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);transition:transform .2s cubic-bezier(.2,1.4,.4,1),background .2s}
+.pt:active{transform:scale(.95)}
+.pt .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt.sel{background:color-mix(in srgb,var(--acc) 30%,transparent);border-color:var(--acc);box-shadow:0 0 18px var(--glow)}
+.pt.out{opacity:.35;filter:grayscale(1)}
+.hint{text-align:center;color:var(--mut);font-size:14px;margin:16px auto 0;max-width:440px}
+.chipsb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:440px;margin:18px auto 0}
+.chipsb span{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.sb{list-style:none;padding:0;margin:18px auto 0;max-width:420px;border-radius:24px;overflow:hidden;text-align:start}
+.sb li{display:flex;align-items:center;gap:12px;padding:12px 18px}.sb li+li{border-top:1px solid var(--sep)}
+.sb .r{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-weight:800;font-size:14px;flex:none}
+.sb li:first-child .r{background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000}
+.sb .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb b{font-size:20px}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;max-width:420px;margin:24px auto 0}.row2 button{min-height:60px;font-size:15px;padding:0 8px}
+.endb{display:block;margin:18px auto 0;color:var(--mut);font-size:15px;padding:0 18px}
+.oTitle{color:var(--lime);text-shadow:0 0 30px rgba(198,255,61,.4)}
+@media(max-width:340px){.qcard{padding:22px 16px}.acts button{font-size:14px}.pgrid{grid-template-columns:1fr 1fr}}

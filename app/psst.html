@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Psst!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<style>
+/* VOICE: whispered tension, then everyone shouting "VERBOTEN!"
+   IDEA: a sealed card with taped-over forbidden words, under green neon
+   PICTURE: the term glows big, the four forbidden words sit below like warning labels
+   COLOUR and TYPE: near-black, toxic green glow, red for forbidden; Unbounded + Inter
+   LAYOUT: setup list; one big card; three thumb buttons: skip · forbidden · got it */
+:root,:root[data-theme],:root[data-theme=light]{color-scheme:dark;--acc:#18d987;--lime:#c6ff3d;--ink:#fff;--mut:rgba(235,235,245,.62);--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.12);--fill:rgba(255,255,255,.1);--sep:rgba(255,255,255,.1);--hl:inset 0 1px 0 rgba(255,255,255,.14),0 20px 40px rgba(0,0,0,.45)}
+body{background:#030a07;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif}
+.bg{inset:-10%;opacity:1;background:radial-gradient(45% 30% at 20% 8%,rgba(24,217,135,.38),transparent 70%),radial-gradient(40% 30% at 90% 40%,rgba(0,180,255,.2),transparent 70%),radial-gradient(45% 32% at 20% 90%,rgba(255,45,85,.18),transparent 70%);filter:blur(10px)}
+h1,h2,.tname,.term,.big2,.tn2{font-family:Unbounded,"Arial Black",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+.lang{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}.lang button{color:rgba(255,255,255,.6)}.lang button.on{background:#fff;color:#000}
+.pri{background:linear-gradient(90deg,#18d987,#7dffb0);color:#002414;border:0;box-shadow:0 0 30px rgba(24,217,135,.45)}
+.seg button.on,.pill[aria-pressed=true]{background:#fff;color:#000}
+.add .plus{background:var(--acc);--plusInk:#002414}
+.big{padding:6px 4px 0}.big h1{font-size:clamp(30px,9vw,40px);font-weight:800}.big p{margin:6px 0 0;color:#fff;font-weight:700}
+.hm{width:150px;height:auto;margin:-6px 0 -6px -12px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.teams{display:grid;gap:8px;padding:0 18px 16px}
+.tm{border-radius:18px;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.tm b{display:block;font-size:14px}.tm span{font-size:14px;color:var(--mut)}
+.shuf{margin:0 18px 16px;width:calc(100% - 36px);background:var(--fill);color:var(--acc);font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;max-width:420px;margin:24px auto 0}
+.row2 button{min-height:60px;font-size:15px;padding:0 8px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1>Psst!</h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="teamsT"></div>
+    <div class="box glass">
+      <div class="li col"><div class="seg" data-k="tc"><button data-v="0"></button><button data-v="2"></button><button data-v="3"></button><button data-v="4"></button></div></div>
+      <div class="teams" id="teams"></div>
+      <button class="shuf" id="shuf" data-i="shuf"></button>
+    </div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="setT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="timeT"></span><div class="seg" data-k="time"><button data-v="45">45 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button></div></div>
+      <div class="li col"><span class="lab" data-i="roundsT"></span><div class="seg" data-k="rounds"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+
+<section class="stage hide" id="ready">
+  <div class="eyebrow" id="rRound"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="rArt"></div>
+  <h2 class="tname" id="rTeam"></h2>
+  <div class="eyebrow"><span data-i="explainer"></span>: <b id="rWho" style="color:#fff"></b></div>
+  <p class="eyebrow" style="max-width:340px;margin:12px auto 0;font-size:14px" data-i="readyB"></p>
+  <button class="pri" id="startT" style="max-width:420px;margin-top:18px" data-i="startT"></button>
+  <div id="rBoard" style="max-width:420px;margin:18px auto 0;display:grid;gap:8px"></div>
+</section>
+
+<style>
+.tbar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;max-width:420px;margin:0 auto}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#18d987,#7dffb0);transform-origin:left;transition:transform .2s linear}
+.tbar i.low{background:#ff2d55}
+.meta2{display:flex;justify-content:space-between;max-width:420px;margin:8px auto 0;font-weight:700}
+.meta2 .s{color:var(--lime)}
+.pcard{position:relative;border-radius:34px;padding:26px 22px;margin:14px auto 0;max-width:420px;min-height:340px;display:grid;align-content:center;gap:18px;transition:background .25s,box-shadow .25s}
+.pcard.ok{box-shadow:0 0 0 3px var(--lime),0 0 40px rgba(198,255,61,.35)}
+.pcard.no{box-shadow:0 0 0 3px #ff2d55,0 0 40px rgba(255,45,85,.4)}
+.term{font-size:clamp(28px,9vw,44px);font-weight:900;color:#7dffb0;text-shadow:0 0 30px rgba(24,217,135,.45);white-space:nowrap;max-width:100%}
+.fl{display:grid;gap:8px}
+.fl small{font-size:12px;font-weight:800;letter-spacing:.08em;color:#ff5a6e;text-transform:uppercase}
+.fl span{display:block;border-radius:14px;padding:10px 14px;background:rgba(255,45,85,.1);border:1px solid rgba(255,45,85,.3);font-weight:700;font-size:18px;color:#ffd0d8}
+.btns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;max-width:420px;margin:16px auto 0}
+.btns button{min-height:64px;font-weight:800;font-size:15px;padding:0 6px}
+@media (max-width:360px){.btns{gap:8px}.btns button{font-size:13px}}
+.bskip{background:var(--fill)}
+.bno{background:#ff2d55;color:#fff;box-shadow:0 0 22px rgba(255,45,85,.4)}
+.bok{background:var(--lime);color:#000;box-shadow:0 0 22px rgba(198,255,61,.4)}
+.cdn{position:fixed;inset:0;z-index:20;display:grid;place-items:center;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:min(40vw,200px);color:#7dffb0;text-shadow:0 0 50px rgba(24,217,135,.6);background:rgba(3,10,7,.88)}
+</style>
+<section class="stage hide" id="play" style="padding-top:8px">
+  <div class="tbar"><i id="tbar"></i></div>
+  <div class="meta2"><span id="pTeam"></span><span><span class="s" id="pPts">0</span> · <span id="pSec"></span></span></div>
+  <div class="pcard glass" id="pcard"><div class="term" id="term"></div><div class="fl"><small data-i="forb"></small><div id="forb" style="display:grid;gap:8px"></div></div></div>
+  <div class="btns"><button class="bskip" id="bSkip" data-i="skip"></button><button class="bno" id="bNo" data-i="no"></button><button class="bok" id="bOk" data-i="ok"></button></div>
+</section>
+<div class="cdn hide" id="cdn"></div>
+
+<style>
+.big2{font-size:clamp(40px,12vw,58px);font-weight:900;color:var(--lime);text-shadow:0 0 30px rgba(198,255,61,.4)}
+.wl{list-style:none;padding:0;margin:16px auto 0;max-width:420px;border-radius:24px;overflow:hidden;text-align:start}
+.wl li{display:flex;justify-content:space-between;gap:10px;padding:11px 18px;font-weight:600;cursor:pointer}
+.wl li+li{border-top:1px solid var(--sep)}
+.wl .y{color:var(--lime);font-weight:800}.wl .n{color:#ff5a6e;font-weight:800}.wl .z{color:var(--mut);font-weight:800}
+.brow{display:flex;align-items:center;gap:12px;border-radius:20px;padding:12px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);text-align:start}
+.brow .r{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--fill);font-weight:800;font-size:13px;flex:none}
+.brow.top .r{background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#000}
+.brow .nm{flex:1;font-weight:700}.brow .nm small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.brow b{font-size:22px;font-family:Unbounded,"Arial Black",sans-serif}
+</style>
+<section class="stage hide" id="end">
+  <div class="eyebrow" data-i="timeUp"></div>
+  <h2 class="tname" id="eTeam"></h2>
+  <div class="big2" id="ePts"></div>
+  <ul class="wl glass" id="wl"></ul>
+  <p class="eyebrow" style="font-size:13px;margin-top:10px" data-i="fix"></p>
+  <button class="pri" id="nextT" style="max-width:420px;margin-top:14px" data-i="next"></button>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname" id="oWin" style="color:var(--lime);text-shadow:0 0 30px rgba(198,255,61,.4)"></h2>
+  <div id="oBoard" style="max-width:420px;margin:18px auto 0;display:grid;gap:8px"></div>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="psst-cards.js"></script>
+<script src="psst.js"></script>
+</body>
+</html>

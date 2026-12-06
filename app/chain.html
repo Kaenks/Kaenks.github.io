@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kategorien-Kette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#22d3ff;--acc2:#9ffbff;--accInk:#00222b;--glow:rgba(34,211,255,.45);--c1:#1aa7ff;--c2:#0b3a9e}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(34,211,255,.32),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(90,61,255,.3),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,176,32,.2),transparent 70%)}
+#play{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 16px);background:radial-gradient(120% 70% at 50% 40%,#0f2340,#05030c 75%);text-align:center;user-select:none;-webkit-user-select:none}
+#play.hide{display:none}
+#play.boom{animation:shk .45s}@keyframes shk{20%{transform:translate(-9px,4px)}40%{transform:translate(8px,-5px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(4px,4px)}}
+#play.boom::after{content:"";position:absolute;inset:0;background:#ff2d55;opacity:0;animation:fl .6s;pointer-events:none}@keyframes fl{0%{opacity:.6}100%{opacity:0}}
+.ctop{width:100%;display:flex;align-items:center;gap:10px}
+.ccat{flex:1;min-width:0;border-radius:22px;padding:10px 16px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);text-align:start}
+.ccat small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.ccat b{display:block;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:clamp(16px,5vw,22px);line-height:1.2;overflow-wrap:anywhere}
+.ring{position:relative;width:min(64vw,300px);aspect-ratio:1;margin:auto 0 0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;padding:0 24px}
+.ring .in small{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.ring .in b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(22px,8vw,36px);line-height:1.1;overflow-wrap:anywhere}
+.ring .in i{font-style:normal;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(34px,12vw,54px);color:var(--acc);text-shadow:0 0 24px var(--glow)}
+.lv{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px;max-width:440px}
+.lv span{border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.lv span.now{border-color:var(--acc);box-shadow:0 0 12px var(--glow)}.lv span.out{opacity:.35;text-decoration:line-through}
+.tapz{margin-top:auto;width:100%;max-width:440px;min-height:86px;border-radius:28px;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:20px;color:#00222b;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 30px var(--glow),inset 0 1px 0 rgba(255,255,255,.5)}
+.endb2{color:var(--mut);font-size:14px;min-height:40px;margin-top:22px;padding:0 16px;border-radius:999px}
+.endb2.sure{color:#fff;background:rgba(255,45,85,.25);border:1px solid rgba(255,45,85,.6)}
+.cnext{margin-top:10px;font-size:14px;font-weight:700;color:var(--mut);text-align:center;min-height:18px}
+.undo{position:relative;margin:10px auto 0;min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);animation:undoIn .3s ease both;overflow:hidden}
+.undo::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left;animation:undoBar 3s linear forwards}
+@keyframes undoIn{from{opacity:0;transform:translateY(8px)}}@keyframes undoBar{to{transform:scaleX(0)}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="livesT"></span><div class="seg" data-k="lives"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+      <div class="li col"><span class="lab" data-i="timeT"></span><div class="seg" data-k="time"><button data-v="5">5</button><button data-v="8">8</button><button data-v="12">12</button></div></div>
+      <div class="li col"><span class="lab" data-i="sndT"></span><div class="seg" data-k="snd"><button data-v="tick" data-i="sTick"></button><button data-v="heart" data-i="sHeart"></button><button data-v="beat" data-i="sBeat"></button></div></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="hide" id="play">
+  <div class="ctop"><button class="ib glass" id="cBack" data-ia="end"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ccat"><small data-i="catT"></small><b id="cCat"></b></div></div>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle id="cArc" cx="50" cy="50" r="44" fill="none" stroke="url(#cg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ffbff"/><stop offset="1" stop-color="#5a3dff"/></linearGradient></defs></svg>
+    <div class="in"><small data-i="turnT"></small><b id="cWho"></b><i id="cSec"></i></div></div>
+  <div class="cnext" id="cNext"></div>
+  <div class="lv" id="cLv"></div>
+  <button class="undo hide" id="cUndo" data-i="undo"></button>
+  <button class="tapz" id="cTap"></button>
+  <button class="endb2" id="cEnd" data-i="end"></button>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script src="blitz-cats.js"></script>
+<script src="chain.js"></script>
+</body>
+</html>

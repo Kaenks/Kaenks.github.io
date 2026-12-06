@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiet Cinema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE: a first-party Apple app — quiet, confident, nothing extra
+   IDEA: iOS 26 Liquid Glass — every surface is a pane of frosted glass over a living wallpaper
+   PICTURE: on stage, one glass disc holding the word, wrapped by a thin ring timer
+   COLOUR and TYPE: wallpaper of blurred light (theme-dependent), one accent; SF Pro / Inter
+   LAYOUT: one 560px column, capsule controls, floating glass primary button */
+:root{color-scheme:light dark;--ink:light-dark(#000,#fff);--mut:light-dark(rgba(60,60,67,.62),rgba(235,235,245,.6));--sep:light-dark(rgba(60,60,67,.14),rgba(255,255,255,.12));--acc:light-dark(#6d3cff,#8f6bff);--accTx:#fff;--red:light-dark(#ff3b30,#ff453a);--grn:light-dark(#34c759,#30d158);--gold:#ffc300;--g:light-dark(rgba(255,255,255,.5),rgba(44,44,50,.46));--gb:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.16));--fill:light-dark(rgba(120,120,128,.14),rgba(120,120,128,.26));--hl:inset 0 1px 1px light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22)),inset 0 -1px 1px light-dark(rgba(255,255,255,.35),rgba(255,255,255,.05)),0 10px 34px light-dark(rgba(30,40,80,.1),rgba(0,0,0,.4));--base:light-dark(#efe6ff,#12052e);--b1:light-dark(#8f6bff,#4f22d8);--b2:light-dark(#ff6fb0,#a3155f);--b3:light-dark(#3ad9b0,#0b6e5a);--b4:light-dark(#ffb347,#8a4a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-skin=cinema]{color-scheme:dark;--base:#120405;--b1:#7a0b12;--b2:#c2185b;--b3:#5c0a0f;--b4:#b8860b;--acc:#ffb703;--accTx:#1a0a00}
+:root[data-skin=neon]{color-scheme:dark;--base:#04010d;--b1:#00e5ff;--b2:#ff2bd6;--b3:#5b2bff;--b4:#00ffa3;--acc:#ff2bd6}
+:root[data-skin=xmas]{color-scheme:dark;--base:#04130d;--b1:#0f6b3a;--b2:#b3121b;--b3:#0b4d2c;--b4:#c99a2e;--acc:#e5383b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:var(--base);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(38% 32% at 22% 22%,var(--b1),transparent 70%),radial-gradient(34% 30% at 82% 30%,var(--b2),transparent 70%),radial-gradient(40% 36% at 60% 82%,var(--b3),transparent 70%),radial-gradient(30% 26% at 12% 78%,var(--b4),transparent 70%);filter:blur(30px);animation:drift 26s ease-in-out infinite alternate}
+:root[data-skin=neon] .bg{opacity:.55}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(8deg) scale(1.06)}}
+.glass{background:var(--g);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--gb);box-shadow:var(--hl)}
+h1,h2{margin:0;font-family:Unbounded,"Arial Black",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:999px;font-weight:600;transition:transform .18s cubic-bezier(.3,1.5,.6,1),opacity .2s}
+button:active{transform:scale(.95)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+.pri{background:var(--acc);color:var(--accTx);width:100%;min-height:56px;font-size:17px;font-weight:700;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 10px 30px color-mix(in srgb,var(--acc) 40%,transparent)}
+.sec{min-height:56px;font-size:17px;width:100%;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.sec small{color:var(--mut);font-weight:500;font-size:13px}
+:root[data-fs=l] .wrap,:root[data-fs=l] .stage,:root[data-fs=l] .home,:root[data-fs=l] .sh{zoom:1.14}
+:root[data-skin=neon] h1,:root[data-skin=neon] .tname,:root[data-skin=neon] .word{text-shadow:0 0 18px color-mix(in srgb,var(--acc) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>:root,:root[data-theme],:root[data-theme=light]{color-scheme:dark;--g:rgba(255,255,255,.06);--gb:rgba(255,255,255,.13);--fill:rgba(255,255,255,.1);--sep:rgba(255,255,255,.1);--hl:inset 0 1px 0 rgba(255,255,255,.15),0 20px 40px rgba(0,0,0,.45)}:root:not([data-skin]){--base:#07040d;--b1:#3b1aa8;--b2:#7a0f52;--b3:#07433a;--b4:#5a2f08;--acc:#8f6bff}:root:not([data-skin]) .pri{box-shadow:0 0 30px rgba(143,107,255,.5)}.sh{--g:rgba(24,16,36,.94)!important}html{overflow-x:clip}.stage{overflow-x:clip}@media (max-width:360px){.seg button{font-size:12px!important;padding:0 2px!important}}</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<style>
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--base);transition:opacity .5s,visibility .5s}
+.splash.out{opacity:0;visibility:hidden}
+.splash .logo{width:120px;animation:sIn 1s cubic-bezier(.2,1.3,.4,1) both}
+.splash::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 50%,color-mix(in srgb,var(--acc) 40%,transparent),transparent 70%);animation:glow 1.2s ease-out both;pointer-events:none}
+@keyframes sIn{from{transform:scale(.55);opacity:0;filter:blur(12px)}}
+@keyframes glow{from{opacity:0;transform:scale(.6)}50%{opacity:1}to{opacity:0;transform:scale(1.6)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(30px,110vh)}}
+.hdr{position:sticky;top:0;z-index:6;padding:calc(10px + env(safe-area-inset-top)) 0 0}
+.hdr .wrap{display:flex;align-items:center;gap:8px}
+.ib{width:44px;height:44px;padding:0;display:grid;place-items:center;color:var(--ink);flex:none}
+.lang{display:inline-grid;grid-template-columns:repeat(3,1fr);border-radius:999px;padding:3px;gap:2px}
+.lang button{min-height:34px;padding:0 12px;font-size:14px;color:var(--mut)}
+.lang button.on{background:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.2));color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.logo svg{width:100%;height:100%;display:block}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));z-index:40;transform:translate(-50%,-20px);opacity:0;display:flex;align-items:center;gap:12px;border-radius:999px;padding:8px 18px 8px 8px;transition:.4s cubic-bezier(.2,1.2,.4,1);pointer-events:none;max-width:92vw}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast .st{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd60a,#ff9f0a);flex:none}
+.toast small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.toast b{font-size:16px}
+</style>
+<div class="splash" id="splash" aria-hidden="true"><div class="logo" data-logo></div></div>
+<div class="snow hide" id="snow" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"><span class="st"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span><small data-i="achUn"></small><b id="toastT"></b></span></div>
+
+<header class="hdr"><div class="wrap">
+  <button class="ib glass hide" id="back" data-ia="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+  <button class="ib glass" id="helpB" data-ia="how"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 9a3 3 0 0 1 5.6 1c0 2-3 2.6-3 4.5"/><circle cx="12" cy="18.3" r=".6" fill="currentColor"/></svg></button>
+</div></header>
+
+<style>
+.home{max-width:560px;margin:0 auto;padding:0 22px 30px;min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.home .logo{width:clamp(150px,44vw,190px);aspect-ratio:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-8px)}}
+.ht{font-size:clamp(30px,9vw,42px);font-weight:800;margin-top:18px}
+.home>p{color:var(--mut);margin:8px 0 0;font-size:18px}
+.hb{display:grid;gap:10px;width:100%;max-width:360px;margin-top:36px}
+.hb2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ver{color:var(--mut);font-size:13px;margin-top:30px}
+</style>
+<section class="home" id="home">
+  <div class="logo" data-logo></div>
+  <h1 class="ht">Quiet Cinema</h1>
+  <p data-i="sub"></p>
+  <div class="hb">
+    <button class="pri" id="hNew" data-i="newG"></button>
+    <button class="sec glass hide" id="hCont"><span data-i="cont"></span><small id="hContSub"></small></button>
+    <div class="hb2"><button class="sec glass" id="hStats" data-i="statsS"></button><button class="sec glass" id="hHelp" data-i="how"></button></div>
+  </div>
+  <p class="ver">Quiet Cinema · 2.0</p>
+</section>
+
+<style>
+.big{padding:14px 4px 0}
+.big h1{font-size:clamp(28px,8vw,36px);font-weight:800}
+.grp{margin-top:20px}
+.gt{font-size:13px;color:var(--mut);margin:0 18px 7px;font-weight:600}
+.box{border-radius:28px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:12px 18px;min-height:54px;position:relative}
+.li+.li::before,.li.bt::before{content:"";position:absolute;top:0;left:18px;right:18px;border-top:1px solid var(--sep)}
+.li .lab{flex:1;font-weight:600}
+.sub{display:block;font-size:14px;color:var(--mut);font-weight:400;margin-top:1px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:999px;padding:3px;gap:2px;width:100%}
+.seg button{min-height:36px;font-size:14px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg[data-k=mode],.seg[data-k=skin],.seg[data-k=sub],.seg[data-k=snd]{grid-auto-flow:row;grid-template-columns:1fr 1fr;border-radius:20px}
+.seg[data-k=mode] button,.seg[data-k=skin] button,.seg[data-k=sub] button,.seg[data-k=snd] button{border-radius:17px}
+.seg button.on{background:light-dark(#fff,rgba(255,255,255,.24));box-shadow:0 2px 8px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.5)}
+.col{flex-direction:column;align-items:stretch;gap:9px}
+.mh{font-size:14px;color:var(--mut)}
+.team{padding:16px 18px}
+.team+.team{border-top:1px solid var(--sep)}
+.th{display:flex;align-items:center;gap:10px}
+.tn{flex:1;display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:999px;padding:0 14px 0 4px;min-height:48px;border:1px solid transparent;transition:border-color .2s,background .2s}
+.tn:focus-within{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.av{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 28%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent),0 0 14px color-mix(in srgb,var(--c) 55%,transparent);flex:none}
+.tn input{flex:1;border:0;background:transparent;font-size:19px;font-weight:700;padding:0;min-height:44px;outline:0}
+.tn input::placeholder{color:var(--mut);font-weight:600}
+.tn svg{flex:none;opacity:.45}
+.cnt{color:var(--mut);font-size:14px;white-space:nowrap}
+.ps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.pl{background:color-mix(in srgb,var(--c) 18%,transparent);color:light-dark(var(--c),color-mix(in srgb,var(--c) 55%,#fff));display:inline-flex;align-items:center;border-radius:999px;font-size:15px;font-weight:600}
+.pl .nm{min-height:36px;padding:0 2px 0 14px;border-radius:999px 0 0 999px;color:inherit}
+.pl .x{min-height:36px;width:32px;padding:0;border-radius:0 999px 999px 0;font-size:18px;color:inherit;opacity:.6}
+.add{display:flex;gap:8px}
+.add input{flex:1;background:var(--fill);border:0;border-radius:999px;padding:0 16px;min-height:44px;font-size:16px}
+.add .plus{background:var(--c,var(--acc))}
+.tbar{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--sep)}
+.tbar button{flex:1;background:var(--fill);color:var(--acc);font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:6px 18px 14px}
+.pill{background:var(--fill);border-radius:999px;padding:0 15px;min-height:38px;font-size:15px}
+.pill[aria-pressed=true]{background:var(--acc);color:var(--accTx)}
+.pill.ed{box-shadow:0 0 0 2px var(--acc)}
+.sw{appearance:none;-webkit-appearance:none;width:62px;height:28px;border-radius:999px;background:var(--fill);position:relative;flex:none;cursor:pointer;transition:background .25s;margin:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:38px;height:24px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.3,1.4,.6,1)}
+.sw:checked{background:var(--grn)}.sw:checked::after{transform:translateX(20px)}
+.sw:disabled{opacity:.4}
+.aiic{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#ff6ec4,#7873f5 50%,#4adede);display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+.more{margin-top:14px;border-radius:28px;overflow:hidden}
+.more summary{list-style:none;display:flex;align-items:center;padding:0 18px;min-height:56px;font-weight:600;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.more[open] summary::after{transform:rotate(225deg) translate(-2px,0)}
+.more .sum{color:var(--mut);font-weight:400;font-size:15px;margin-inline:auto 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt{font-size:13px;color:var(--mut);font-weight:600;padding:14px 18px 4px;position:relative}
+.lt::before{content:"";position:absolute;top:0;left:18px;right:18px;border-top:1px solid var(--sep)}
+.led{padding:0 18px 14px;display:grid;gap:10px}
+.led .row{display:flex;gap:8px;align-items:center}
+.led .row input{flex:1;background:var(--fill);border:0;border-radius:999px;padding:0 16px;min-height:44px;font-size:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;background:var(--fill);border-radius:999px;font-size:14px;padding-left:12px}
+.chip .x{min-height:32px;width:30px;padding:0;color:var(--mut)}
+.del{color:var(--red);background:var(--fill);padding:0 16px;font-size:14px}
+.err{color:var(--red);font-weight:600;font-size:15px;margin:14px 6px 0;min-height:1px}
+.dock{position:sticky;bottom:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));margin-top:4px}
+</style>
+<main class="wrap hide" id="setup">
+  <div class="big"><h1 data-i="newG"></h1></div>
+
+  <div class="grp">
+    <div class="seg glass" id="tCount" style="padding:4px"><button data-tc="0"></button><button data-tc="2"></button><button data-tc="3"></button><button data-tc="4"></button></div>
+    <div class="box glass" style="margin-top:12px">
+      <div id="tList"></div>
+      <div class="tbar"><button id="shuf" data-i="shuf"></button><button id="clr" data-i="clr"></button></div>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="gt" data-i="modeT"></div>
+    <div class="box glass">
+      <div class="li col"><div class="seg" data-k="mode"><button data-v="mime" data-i="m_mime"></button><button data-v="talk" data-i="m_talk"></button><button data-v="draw" data-i="m_draw"></button><button data-v="mix" data-i="m_mix"></button></div><span class="mh" id="modeHint"></span></div>
+      <div class="li col"><span class="lab" data-i="diffT"></span><div class="seg" data-k="diff"><button data-v="e" data-i="d_e"></button><button data-v="m" data-i="d_m"></button><button data-v="h" data-i="d_h"></button><button data-v="x" data-i="d_x"></button></div></div>
+      <div class="li"><label class="lab" for="tg_kids"><span data-i="kids"></span><span class="sub" data-i="kidsS"></span></label><input type="checkbox" class="sw" id="tg_kids" data-t="kids"></div>
+      <div class="li"><label class="lab" for="tg_blitz"><span data-i="blitz"></span><span class="sub" data-i="blitzS"></span></label><input type="checkbox" class="sw" id="tg_blitz" data-t="blitz"></div>
+    </div>
+  </div>
+
+  <div class="grp box glass" id="aiBox">
+    <div class="li">
+      <div class="aiic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div>
+      <label class="lab" for="ai"><span data-i="ai"></span><span class="sub" id="aiSub"></span></label>
+      <input type="checkbox" class="sw" id="ai">
+    </div>
+  </div>
+
+  <details class="more glass" id="moreD">
+    <summary><span data-i="more"></span><span class="sum" id="sum"></span></summary>
+    <div class="li col bt"><span class="lab" data-i="time"></span><div class="seg" data-k="time"><button data-v="45">45 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button><button data-v="120">120 s</button></div></div>
+    <div class="li col"><span class="lab" data-i="rounds"></span><div class="seg" data-k="rounds"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button></div></div>
+    <div class="li col"><span class="lab" data-i="pass"></span><div class="seg" data-k="pass"><button data-v="0" data-i="noPen"></button><button data-v="1" data-i="pen"></button></div></div>
+    <div class="li"><label class="lab" for="tg_joker"><span data-i="joker"></span><span class="sub" data-i="jokerS"></span></label><input type="checkbox" class="sw" id="tg_joker" data-t="joker"></div>
+    <div class="li"><label class="lab" for="tg_bonus"><span data-i="bonus"></span><span class="sub" data-i="bonusS"></span></label><input type="checkbox" class="sw" id="tg_bonus" data-t="bonus"></div>
+    <div class="li"><label class="lab" for="tg_wish"><span data-i="wish"></span><span class="sub" data-i="wishS"></span></label><input type="checkbox" class="sw" id="tg_wish" data-t="wish"></div>
+    <div class="li col"><span class="lab" data-i="subT"></span><div class="seg" data-k="sub"><button data-v="none" data-i="s_none"></button><button data-v="tr">Türkçe</button><button data-v="de">Deutsch</button><button data-v="en">English</button></div></div>
+    <div class="li col"><span class="lab" data-i="sndT"></span><div class="seg" data-k="snd"><button data-v="off" data-i="snd_off"></button><button data-v="beep" data-i="snd_beep"></button><button data-v="tick" data-i="snd_tick"></button><button data-v="drum" data-i="snd_drum"></button></div></div>
+    <div class="li col"><span class="lab" data-i="skinT"></span><div class="seg" data-k="skin"><button data-v="glass" data-i="sk_glass"></button><button data-v="cinema" data-i="sk_cinema"></button><button data-v="neon">Neon</button><button data-v="xmas" data-i="sk_xmas"></button></div></div>
+    <div class="li col"><span class="lab" data-i="fsT"></span><div class="seg" data-k="fs"><button data-v="n" data-i="fs_n"></button><button data-v="l" data-i="fs_l"></button></div></div>
+    <div class="lt" data-i="catsT"></div>
+    <div class="pills" id="cats"></div>
+    <div class="lt" data-i="listsT"></div>
+    <div class="pills" id="lists"></div>
+    <div class="led" id="led"></div>
+  </details>
+
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+
+<style>
+.stage{max-width:560px;margin:0 auto;padding:22px 18px 30px;text-align:center;position:relative;isolation:isolate}
+#turn::before,#over::before{content:"";position:absolute;left:50%;top:-40px;width:150%;max-width:760px;height:420px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 40%,color-mix(in srgb,var(--c,#007aff) 45%,transparent),transparent 72%);filter:blur(20px);z-index:-1;pointer-events:none}
+.eyebrow{font-size:15px;color:var(--mut);font-weight:600}
+.bigav{width:76px;height:76px;min-height:76px;margin:10px auto 0;font-size:40px;--c:var(--tc)}
+.tname{font-size:clamp(26px,7.5vw,36px);font-weight:800;margin:8px 0 4px;text-shadow:0 0 40px color-mix(in srgb,var(--c,#007aff) 55%,transparent)}
+.card{border-radius:32px;padding:22px;margin:22px auto 0;max-width:420px}
+.card p{margin:0 0 18px;font-size:17px}
+.wishb{margin:0 0 18px}
+.wishb .q{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:8px}
+.wishb .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wishb button{background:var(--fill);min-height:48px;font-size:15px}
+.wishb button.on{background:var(--acc);color:var(--accTx)}
+.board{display:grid;gap:8px;margin:22px auto 0;max-width:420px}
+.bar{position:relative;display:flex;align-items:center;gap:14px;border-radius:24px;padding:10px 20px 10px 10px;font-weight:700;min-height:64px;overflow:hidden;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 62%,transparent) 0%,color-mix(in srgb,var(--c) 22%,transparent) 45%,transparent 85%),var(--g)}
+.bar::after{content:"";position:absolute;left:-30px;top:50%;width:120px;height:120px;transform:translateY(-50%);background:radial-gradient(circle,color-mix(in srgb,var(--c) 70%,transparent),transparent 70%);filter:blur(16px);pointer-events:none}
+.bar .rk{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);font-size:22px}
+.bar .rk i{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:11px;font-weight:800;background:#fff;color:#000;border-radius:999px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 4px}
+.bar .nm{position:relative;z-index:1;flex:1;text-align:start;overflow-wrap:anywhere;font-size:18px}
+.bar .nm small{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.bar.now{outline:2px solid color-mix(in srgb,var(--c) 70%,transparent);outline-offset:2px}
+.bar b{position:relative;z-index:1;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.spin{width:64px;height:64px;margin:40px auto 20px;border-radius:50%;background:conic-gradient(from 0deg,#ff6ec4,#7873f5,#4adede,#ff6ec4);-webkit-mask:radial-gradient(circle,transparent 55%,#000 57%);mask:radial-gradient(circle,transparent 55%,#000 57%);animation:sp 1.1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<section class="stage hide" id="turn">
+  <div class="eyebrow" id="tRound"></div>
+  <div class="av bigav" id="tAv" aria-hidden="true"></div>
+  <h2 class="tname" id="tTeam"></h2>
+  <div class="eyebrow"><span data-i="actor"></span>: <b id="tActor" style="color:var(--ink)"></b></div>
+  <div class="card glass">
+    <div class="wishb hide" id="wish"><div class="q" data-i="wishQ"></div><div class="two" id="wishBtns"></div></div>
+    <p id="give"></p><button class="pri" id="ready" data-i="ready"></button>
+  </div>
+  <div class="board" id="sbMini"></div>
+</section>
+
+<section class="stage hide" id="load">
+  <div class="spin"></div>
+  <h2 style="font-size:24px" data-i="loading"></h2>
+  <p class="eyebrow" style="margin-top:8px" data-i="loadSub"></p>
+</section>
+
+<style>
+.mtag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px 6px 8px;margin-top:10px;font-weight:700;font-size:15px}
+.mtag .mi{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--accTx)}
+.mtag{text-align:start;max-width:100%;border-radius:22px;padding:8px 16px 8px 8px}
+.mtag .mtx{display:grid;line-height:1.25}
+.mtag small{font-weight:500;color:var(--mut);font-size:13px}
+.mtag .mi{flex:none;width:34px;height:34px}
+.ring{position:relative;width:min(80vw,330px);aspect-ratio:1;margin:14px auto 0}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ring circle{transition:stroke-dashoffset .2s linear,stroke .3s}
+.wc{position:absolute;inset:8%;border-radius:50%;display:grid;place-items:center;padding:20px;transition:box-shadow .3s}
+.wc.gold{box-shadow:0 0 0 3px var(--gold),0 0 40px color-mix(in srgb,var(--gold) 60%,transparent),var(--hl)}
+.badge{display:inline-block;background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#3a2300;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+.cat{font-size:13px;font-weight:600;color:var(--mut)}
+.word{font-size:clamp(25px,7.2vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.08;overflow-wrap:anywhere;margin:6px 0 4px}
+.tr2{font-size:clamp(15px,4.2vw,18px);color:var(--mut);font-weight:500;overflow-wrap:anywhere}
+.secs{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:10px}
+.secs.low{color:var(--red)}
+.acts{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:22px}
+.acts.one{grid-template-columns:1fr}
+.acts button{min-height:64px;font-size:18px}
+.ok{background:var(--grn);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 10px 30px color-mix(in srgb,var(--grn) 35%,transparent)}
+.jk{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.jk button{padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.jk button svg{color:var(--gold)}
+.mini{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mini .s{color:var(--mut);font-weight:600;padding-left:6px}
+.mini .bs{display:flex;gap:8px}
+.mini .bs button{padding:0 18px;font-size:15px}
+.pz{position:fixed;inset:0;z-index:9;background:light-dark(rgba(238,241,248,.4),rgba(0,0,0,.35));-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);display:grid;place-items:center;padding:24px;text-align:center}
+.pz .ic{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px}
+.pz h2{font-size:34px;font-weight:800}
+.pz p{color:var(--mut);margin:8px 0 24px}
+.pz .pri{min-width:240px}
+</style>
+<section class="stage hide" id="play">
+  <div class="eyebrow" id="pTeam"></div>
+  <div class="mtag glass" id="mTag"><span class="mi" id="mIc"></span><span class="mtx"><b id="mName"></b><small id="mHint"></small></span></div>
+  <div class="ring">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--fill)" stroke-width="4"/><circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+    <div class="wc glass" id="wc"><div aria-live="polite"><span class="badge hide" id="bonus" data-i="gold"></span><div class="cat" id="wCat"></div><div class="word" id="word"></div><div class="tr2" id="wSub"></div><div class="secs" id="secs"></div></div></div>
+  </div>
+  <div class="acts" id="actsP"><button class="glass" id="pass" data-i="passB"></button><button class="ok" id="ok" data-i="got"></button></div>
+  <div class="jk" id="jkRow"><button class="glass" id="jT"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span data-i="j15"></span></button><button class="glass" id="jS"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span data-i="jSwap"></span></button></div>
+  <div class="mini"><span class="s"><span data-i="thisRound"></span>: <span id="rPts">0</span></span><span class="bs"><button class="glass" id="pause" data-i="pause"></button><button class="glass" id="stop" data-i="stop" style="color:var(--red)"></button></span></div>
+  <div class="pz hide" id="pz"><div>
+    <div class="ic glass"><svg width="28" height="28" viewBox="0 0 24 24" fill="var(--ink)"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></div>
+    <h2 data-i="paused"></h2><p><span data-i="left"></span>: <b id="pzLeft"></b> s · <span data-i="hidden"></span></p>
+    <button class="pri" id="resume" data-i="resume"></button></div></div>
+</section>
+
+<style>
+.got{list-style:none;padding:0;margin:22px auto 0;max-width:420px;border-radius:28px;text-align:start;overflow:hidden}
+.got li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;min-height:54px}
+.got li+li{border-top:1px solid var(--sep)}
+.got small{display:block;color:var(--mut);font-weight:500;font-size:14px}
+.got .st{white-space:nowrap;font-weight:700;font-size:15px}
+.hint2{color:var(--mut);font-size:13px;margin:10px 0 18px}
+.mvp{display:flex;align-items:center;gap:14px;border-radius:24px;padding:14px 18px;max-width:420px;margin:14px auto 0;text-align:start}
+.mvp .star{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd60a,#ff9f0a);flex:none;box-shadow:0 6px 18px rgba(255,159,10,.4)}
+.mvp small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.mvp b{font-size:18px}
+.tot{color:var(--mut);font-size:14px;margin-top:14px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.conf i{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(760deg)}}
+</style>
+<section class="stage hide" id="end">
+  <div class="eyebrow" data-i="timeUp"></div>
+  <h2 class="tname" id="eTeam"></h2>
+  <div class="eyebrow" id="ePts"></div>
+  <ul class="got glass" id="eList"></ul>
+  <p class="hint2" data-i="fix"></p>
+  <button class="pri" id="next" data-i="next"></button>
+</section>
+
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="over"></div>
+  <h2 class="tname" id="win" style="font-size:clamp(34px,10vw,50px)"></h2>
+  <div class="mvp glass hide" id="mvp"></div>
+  <div class="board" id="final"></div>
+  <p class="tot" id="tot"></p>
+  <button class="pri" id="shareB" style="max-width:420px;margin-top:6px" data-i="share"></button>
+  <div class="acts" style="grid-template-columns:1fr 1fr;max-width:420px;margin-inline:auto;margin-top:10px"><button class="glass" id="toSetup" data-i="edit" style="font-size:16px"></button><button class="glass" id="again" data-i="again" style="font-size:16px"></button></div>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fade .25s}
+.sheet.mid{align-items:center;padding:20px}
+.sh{width:100%;max-width:560px;max-height:90svh;overflow-y:auto;border-radius:34px 34px 0 0;padding:10px 22px calc(22px + env(safe-area-inset-bottom));--g:light-dark(rgba(255,255,255,.84),rgba(30,30,36,.84));animation:up .35s cubic-bezier(.2,1,.3,1)}
+.mid .sh{border-radius:30px;max-width:380px;text-align:center;padding:26px 22px 20px}
+.grab{width:38px;height:5px;border-radius:9px;background:var(--sep);margin:0 auto 16px}
+.sh h2{font-size:28px;font-weight:800;margin-bottom:6px}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
+.steps b{display:block;font-size:17px}.steps p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.tipb{margin:20px 0;border-radius:20px;padding:14px 16px;background:var(--fill);font-size:15px}
+.tipb p{margin:4px 0 0;color:var(--mut)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.dan{background:var(--red);color:#fff;min-height:52px}
+.mid .sh p{color:var(--mut);margin:6px 0 0}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.ach{border-radius:20px;padding:14px;background:var(--fill);display:grid;gap:6px;align-content:start}
+.ach .ai{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sep);color:var(--mut)}
+.ach.on .ai{background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#fff;box-shadow:0 6px 16px rgba(255,159,10,.35)}
+.ach b{font-size:15px}.ach small{color:var(--mut);font-size:13px;line-height:1.3}
+.ach:not(.on){opacity:.7}
+.prog{color:var(--mut);font-size:14px;margin-top:10px}
+.plist{list-style:none;padding:0;margin:14px 0 0;border-radius:22px;background:var(--fill);overflow:hidden}
+.plist li{padding:12px 16px;display:flex;align-items:center;gap:12px}
+.plist li+li{border-top:1px solid var(--sep)}
+.plist .r{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sep);font-weight:800;font-size:14px;flex:none}
+.plist li:first-child .r{background:linear-gradient(135deg,#ffd60a,#ff9f0a);color:#fff}
+.plist b{display:block}.plist small{color:var(--mut);font-size:13px}
+.hist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.hist li{border-radius:20px;background:var(--fill);padding:12px 16px}
+.hist .d{font-size:13px;color:var(--mut);font-weight:600}
+.hist .w{font-weight:700;margin:2px 0}
+.hist .sc{font-size:14px;color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+.shimg{width:100%;border-radius:22px;display:block;margin:12px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cd{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:light-dark(rgba(238,241,248,.45),rgba(0,0,0,.45));-webkit-backdrop-filter:blur(36px);backdrop-filter:blur(36px)}
+.cd span{font-size:min(46vw,220px);font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,var(--b1),var(--acc),var(--b3));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+/* v1.4.2 — name field + perfectly centred plus button */
+.add{gap:10px;align-items:center}
+.add input{min-height:50px;padding:0 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 3px rgba(0,0,0,.35);color:#fff;transition:border-color .2s,box-shadow .2s,background .2s}
+.add input::placeholder{color:rgba(235,235,245,.45)}
+.add input:focus{outline:none;background:rgba(255,255,255,.11);border-color:var(--c,var(--acc));box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--acc)) 28%,transparent),inset 0 1px 3px rgba(0,0,0,.35)}
+.add .plus{position:relative;flex:none;width:50px!important;height:50px;min-height:50px;padding:0!important;border:0;border-radius:50%;font-size:0!important;color:transparent!important;line-height:0;box-shadow:0 8px 22px color-mix(in srgb,var(--c,var(--acc)) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.22);transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.add .plus::before,.add .plus::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:3px;margin:-1.5px 0 0 -9px;border-radius:2px;background:var(--plusInk,#fff)}
+.add .plus::after{transform:rotate(90deg)}
+.add .plus:active{transform:scale(.9)}
+/* v1.7 — refined liquid glass (subtle, only on controls & panels) */
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 34px rgba(0,0,0,.32);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.ib.glass{position:relative;width:40px;height:40px;min-height:40px;border-radius:50%;overflow:hidden}
+.ib.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 55%);pointer-events:none}
+.ib.glass:active{transform:scale(.92)}
+.ib.glass svg{width:18px;height:18px;position:relative}
+button.glass:not(.ib):active{transform:scale(.97);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07))}
+</style>
+<div class="sheet hide" id="help" role="dialog" aria-modal="true"><div class="sh glass">
+  <div class="grab"></div><h2 data-i="how"></h2>
+  <ol class="steps">
+    <li><span class="n" style="background:#ff3b30">1</span><div><b data-i="h1"></b><p data-i="b1"></p></div></li>
+    <li><span class="n" style="background:#007aff">2</span><div><b data-i="h2"></b><p data-i="b2"></p></div></li>
+    <li><span class="n" style="background:#34c759">3</span><div><b data-i="h3"></b><p data-i="b3"></p></div></li>
+    <li><span class="n" style="background:#af52de">4</span><div><b data-i="h4"></b><p data-i="b4"></p></div></li>
+    <li><span class="n" style="background:#ff9f0a">★</span><div><b data-i="h5"></b><p data-i="b5"></p></div></li>
+  </ol>
+  <div class="tipb"><b data-i="tipsT"></b><p data-i="tipsB"></p></div>
+  <button class="pri" id="helpOk" data-i="got2"></button>
+</div></div>
+
+<div class="sheet mid hide" id="quit" role="dialog" aria-modal="true"><div class="sh glass">
+  <h2 data-i="quitQ"></h2><p data-i="quitB"></p>
+  <div class="qa"><button class="sec glass" id="qNo" data-i="cancel"></button><button class="dan" id="qYes" data-i="quitY"></button></div>
+</div></div>
+
+<div class="sheet hide" id="stats" role="dialog" aria-modal="true"><div class="sh glass">
+  <div class="grab"></div><h2 data-i="statsS"></h2>
+  <div class="seg" id="stTabs" style="margin-top:12px"><button data-st="a" data-i="tabA"></button><button data-st="p" data-i="tabP"></button><button data-st="h" data-i="tabH"></button></div>
+  <div id="stBody"></div>
+  <button class="pri" id="statsOk" style="margin-top:18px" data-i="close"></button>
+</div></div>
+
+<div class="sheet hide" id="shareS" role="dialog" aria-modal="true"><div class="sh glass">
+  <div class="grab"></div><h2 data-i="share"></h2>
+  <img class="shimg" id="shImg" alt="">
+  <p class="hint2" style="text-align:center" data-i="shareHint"></p>
+  <button class="pri" id="shareOk" data-i="close"></button>
+</div></div>
+
+<div class="cd hide" id="cd"><span id="cdN"></span></div>
+<div class="conf" id="conf"></div>
+
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ich hab noch nie…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#ff2d8f;--acc2:#ff9ad0;--accInk:#2a0016;--plusInk:#fff;--glow:rgba(255,45,143,.45);--c1:#ff3d9a;--c2:#8a0a52}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(255,45,143,.4),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,204,0,.2),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(143,107,255,.25),transparent 70%)}
+.lv{display:flex;gap:4px;flex-wrap:wrap}.lv i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px rgba(198,255,61,.6)}.lv i.off{background:rgba(255,255,255,.15);box-shadow:none}
+.pt.hit .lv i.last{animation:blink .6s infinite}@keyframes blink{50%{opacity:.2}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="modeT"></span><div class="seg" data-k="mode"><button data-v="f" data-i="m_f"></button><button data-v="p" data-i="m_p"></button><button data-v="a" data-i="m_a"></button></div></div>
+      <div class="li col"><span class="lab" data-i="livesT"></span><div class="seg" data-k="lives"><button data-v="3">3</button><button data-v="5">5</button><button data-v="7">7</button><button data-v="10">10</button></div></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="stage hide" id="play">
+  <div class="eyebrow" id="nNo"></div>
+  <div class="qcard" id="nq"><span class="qpre" data-i="pre"></span><div class="qt" id="nTxt"></div></div>
+  <p class="hint" data-i="tapHint"></p>
+  <div class="pgrid" id="nGrid"></div>
+  <div class="acts"><button class="main pri" id="nNext" data-i="next"></button><button class="glass" id="nSkip" data-i="skip"></button><button class="glass" id="nEnd" data-i="end"></button></div>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script src="never-cards.js"></script>
+<script src="never.js"></script>
+</body>
+</html>

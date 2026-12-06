@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lügendetektor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#ff2d55;--acc2:#ff8fa3;--accInk:#fff;--plusInk:#fff;--glow:rgba(255,45,85,.45);--c1:#2a2444;--c2:#0e0b18;--ok:#2ee6a6}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(255,45,85,.3),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(0,224,138,.2),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(143,92,255,.2),transparent 70%)}
+.qk{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2)}
+.secret{max-width:440px;margin:14px auto 0;border-radius:24px;padding:18px;text-align:center;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(22px,7vw,30px);line-height:1.15;animation:pop .55s cubic-bezier(.2,1.5,.4,1)}
+.secret small{display:block;font-family:Inter,sans-serif;font-weight:700;font-size:14px;margin-top:8px;opacity:.85;line-height:1.35}
+.secret.true{background:linear-gradient(160deg,rgba(46,230,166,.25),rgba(46,230,166,.06));border:2px solid var(--ok);color:#d7ffef;box-shadow:0 0 30px rgba(46,230,166,.35)}
+.secret.lie{background:linear-gradient(160deg,rgba(255,45,85,.28),rgba(255,45,85,.06));border:2px solid var(--acc);color:#ffe0e6;box-shadow:0 0 30px rgba(255,45,85,.4)}
+.wr{max-width:440px;margin:14px auto 0;display:grid;gap:10px}
+.wr label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;border-radius:20px;padding:8px 8px 8px 14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);transition:border-color .2s,background .2s}
+.wr label b{font-family:Unbounded,"Arial Black",sans-serif;font-size:18px;color:var(--acc2)}
+.wr input{min-width:0;background:transparent;border:0;color:#fff;font-size:16px;font-weight:600;padding:10px 0;outline:none}
+.wr input::placeholder{color:rgba(255,255,255,.35)}
+.wr button{min-height:44px;padding:0 12px;border-radius:14px;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.wr label.lie{border-color:var(--acc);background:rgba(255,45,85,.12)}
+.wr label.lie button{background:linear-gradient(180deg,#ff4d6d,#c8102e);border-color:#ff6b84}
+.st{max-width:440px;margin:14px auto 0;display:grid;gap:10px}
+.st .s{position:relative;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:start;border-radius:22px;padding:16px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1.5px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);animation:sin .45s cubic-bezier(.2,1.4,.4,1) both}
+.st .s:nth-child(2){animation-delay:.12s}.st .s:nth-child(3){animation-delay:.24s}@keyframes sin{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.st .s b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:Unbounded,"Arial Black",sans-serif;font-size:18px;background:rgba(255,255,255,.12)}
+.st .s span{font-weight:700;font-size:clamp(17px,5vw,20px);line-height:1.3;word-break:break-word}
+.st .s em{position:absolute;top:-10px;right:12px;font-style:normal;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:12px;letter-spacing:.12em;padding:4px 10px;border-radius:8px;transform:rotate(6deg) scale(0);transition:transform .45s cubic-bezier(.2,1.8,.4,1)}
+.st.rev .s em{transform:rotate(6deg) scale(1)}
+.st.rev .s.lie{border-color:var(--acc);background:linear-gradient(160deg,rgba(255,45,85,.3),rgba(255,45,85,.08));animation:shk .5s .1s both}
+.st.rev .s.lie em{background:var(--acc);color:#fff;box-shadow:0 0 18px var(--glow)}
+.st.rev .s.tru{border-color:rgba(46,230,166,.6);opacity:.75}
+.st.rev .s.tru em{background:var(--ok);color:#002a1c}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.votes{max-width:440px;margin:12px auto 0;display:grid;gap:8px}
+.vr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-radius:18px;padding:8px 8px 8px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.vr .nm{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vr .opts{display:flex;gap:6px}
+.vr .opts button{min-width:46px;min-height:44px;padding:0 10px;border-radius:14px;font-weight:900;font-size:15px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.vr .opts button.on{background:linear-gradient(180deg,var(--acc2),var(--acc));border-color:transparent;color:#fff;box-shadow:0 0 14px var(--glow)}
+.vr .opts button.on.t{background:linear-gradient(180deg,#7dffd0,#14b884);color:#002a1c;box-shadow:0 0 14px rgba(46,230,166,.5)}
+.vr.ok{border-color:var(--ok);background:rgba(46,230,166,.1)}.vr.no{opacity:.55}
+.vr .res{font-weight:900;font-size:18px}
+.stamp{max-width:440px;margin:16px auto 0;text-align:center;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(40px,14vw,64px);line-height:1;transform:rotate(-6deg);border:5px solid currentColor;border-radius:18px;padding:10px 12px;animation:stmp .6s cubic-bezier(.2,1.6,.4,1) both}
+.stamp.t{color:var(--ok);text-shadow:0 0 30px rgba(46,230,166,.6)}.stamp.l{color:var(--acc);text-shadow:0 0 30px var(--glow)}
+@keyframes stmp{from{transform:rotate(-6deg) scale(2.6);opacity:0}}
+.gain{max-width:440px;margin:10px auto 0;text-align:center;color:var(--mut);font-size:15px;line-height:1.45}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="modeT"></span><div class="seg" data-k="mode"><button data-v="quick" data-i="mQuick"></button><button data-v="classic" data-i="mClassic"></button></div></div>
+      <div class="li col"><span class="lab" data-i="roundsT"></span><div class="seg" data-k="rounds"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="stage hide" id="turn">
+  <div class="eyebrow" id="tNo"></div>
+  <h2 class="tname" id="tWho"></h2>
+  <div class="qcard" id="tc"><small id="tK"></small><div class="qt" id="tTopic"></div></div>
+  <div id="tSecret"></div>
+  <div class="wr hide" id="wr"></div>
+  <p class="hint" id="tHint"></p>
+  <p class="err" id="tErr" role="alert"></p>
+  <div class="acts"><button class="main limeb" id="tGo"></button><button class="glass" id="tNew" data-i="otherTopic"></button><button class="glass" id="tEnd" data-i="end"></button></div>
+</section>
+<section class="stage hide" id="vote">
+  <div class="eyebrow" id="vE"></div>
+  <div class="qcard"><small id="vK"></small><div class="qt" id="vTopic" style="font-size:clamp(18px,5.4vw,24px)"></div></div>
+  <div class="st" id="vSt"></div>
+  <div class="stamp hide" id="vStamp"></div>
+  <p class="hint" id="vHint"></p>
+  <div class="votes" id="vRows"></div>
+  <p class="gain" id="vGain"></p>
+  <div class="acts"><button class="main pri" id="vGo"></button></div>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script src="lie-data.js"></script>
+<script src="lie.js"></script>
+</body>
+</html>

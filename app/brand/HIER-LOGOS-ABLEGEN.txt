@@ -1,0 +1,10 @@
+Offizielle Logos hier ablegen (werden automatisch angezeigt):
+
+  tiktok.png     – TikTok-Logo (Note), quadratisch, z. B. 256 x 256
+  instagram.png  – Instagram-Glyph, quadratisch, z. B. 256 x 256
+
+Nur die offiziellen Dateien verwenden:
+  TikTok:    developers.tiktok.com  →  Design Guidelines  →  Logo-Paket herunterladen
+  Instagram: about.meta.com/brand/resources/instagram/icons  →  Glyph herunterladen
+
+Solange hier keine Datei liegt, zeigt die App ein neutrales Symbol.
