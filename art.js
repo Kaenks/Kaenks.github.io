@@ -188,7 +188,7 @@ wave(u){const P=(v,r)=>{const a=Math.PI*(1-v);return `${(100+r*Math.cos(a)).toFi
  <radialGradient id="wf${u}" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#3b2f5e"/><stop offset=".75" stop-color="#1a1430"/><stop offset="1" stop-color="#0d0a18"/></radialGradient>
  <linearGradient id="wb${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5fd0"/><stop offset="1" stop-color="#2a2060"/></linearGradient></defs>
  <style>.wn${u}{transform-origin:100px 128px;animation:wn${u} 4s ease-in-out infinite}@keyframes wn${u}{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(24deg)}}@media (prefers-reduced-motion:reduce){.wn${u}{animation:none}}</style>
- ${base(u,'#22d3ff')}<g transform="translate(15 16) scale(.85)">
+ ${base(u,'#22d3ff')}<g transform="translate(28 2) scale(.72)">
  ${ext(half,10,'#241c46',0,1.4)}
  <path d="${half}" fill="url(#wf${u})"/>
  ${W(.14,.42,72,'#ffb020')}${W(.2,.36,72,'#ff2d8f')}${W(.255,.305,72,'#c6ff3d')}
