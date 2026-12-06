@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'3.7.1',
+  VERSION:'3.8.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -36,6 +36,7 @@ window.KK={
     ws.forEach(n=>{const p=s.players[n]||(s.players[n]={g:0,w:0});p.w++});
     KK.set('kk_stats',JSON.stringify(s));
     KK.partyStep(game,ps,ws);KK.dailyWeekly(game);
+    KK.anQueue(game);
     try{KK.nightLog('g',{g:game,p:ps,w:ws});const me=(KK.profile()||{}).name;if(me&&ps.includes(me)){const wk=KK._week();let m=KK.json('kk_mywk',{});if(m.w!==wk)m={w:wk,g:0,win:0,gm:{}};m.g++;if(ws.includes(me))m.win++;m.gm[game]=(m.gm[game]||0)+1;KK.set('kk_mywk',JSON.stringify(m))}}catch(e){}
     KK.checkAch();
   },
@@ -92,6 +93,10 @@ window.KK={
     document.body.appendChild(el)}
 };
 
+/* ---------- anonymous usage statistics (queued here, sent by kk-stats.js) ---------- */
+KK.day=(d)=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+KK.statsOk=()=>{if(KK.get('kk_anon','1')==='0')return false;const a=+((KK.profile()||{}).age||0);return !(a&&a<14)};
+KK.anQueue=(game)=>{try{if(!KK.statsOk())return;const q=KK.json('kk_anq',{}),d=KK.day();q[d]=q[d]||{};q[d][game]=(q[d][game]||0)+1;KK.set('kk_anq',JSON.stringify(q))}catch(e){}};
 /* ---------- tonight's highlights (games, wins, dares, penalties) ---------- */
 KK.night=()=>{const n=KK.json('kk_night',null);if(!n||!Array.isArray(n.ev)||Date.now()-(n.last||0)>8*3600e3)return {start:Date.now(),last:Date.now(),ev:[]};return n};
 KK.nightLog=(type,d)=>{const n=KK.night();n.ev.push(Object.assign({t:type,at:Date.now()},d||{}));n.ev=n.ev.slice(-400);n.last=Date.now();KK.set('kk_night',JSON.stringify(n))};

@@ -35,6 +35,7 @@ function mockDB(){const K='kk_mockdb',bc='BroadcastChannel' in window?new Broadc
     update:async(p,o)=>{const d=load();for(const k in o)setAt(d,p+'/'+k,clone(o[k]));commit(d)},
     tx:async(p,fn)=>{const d=load(),cur=getAt(d,p);if(cur==null)return {committed:false,v:null};const nv=fn(clone(cur));if(nv===undefined)return {committed:false,v:clone(cur)};setAt(d,p,clone(nv));commit(d);return {committed:true,v:clone(nv)}},
     onDisc(p,v){disc.push([p,v])},offset:()=>0,onConn(cb){cb(true)},
+    inc:async(p,n)=>{const d=load();setAt(d,p,(+getAt(d,p)||0)+(n||1));commit(d)},
     old:async(path,child,before,n)=>{const o=getAt(load(),path)||{};return Object.keys(o).filter(k=>(getAt(o[k],child)||0)<=before).slice(0,n)}}}
 const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
 async function fbDB(){const V='10.12.2';
@@ -49,6 +50,7 @@ async function fbDB(){const V='10.12.2';
     set:(p,v)=>db.ref(p).set(v),update:(p,o)=>db.ref(p).update(o),
     tx:async(p,fn)=>{let aborted=false;const r=await db.ref(p).transaction(c=>{if(c===null)return null;const nv=fn(c);if(nv===undefined){aborted=true;return}aborted=false;return nv});return {committed:r.committed&&!aborted,v:r.snapshot.val()}},
     onDisc(p,v){db.ref(p).onDisconnect().set(v)},offset:()=>off,onConn(cb){db.ref('.info/connected').on('value',s=>cb(!!s.val()))},
+    inc:async(p,n)=>{try{await db.ref(p).transaction(c=>(+c||0)+(n||1))}catch(e){}},
     old:async(path,child,before,n)=>{try{const s=await db.ref(path).orderByChild(child).endAt(before).limitToFirst(n).get();return Object.keys(s.val()||{})}catch(e){return []}}}}
 let dbP=null,D=null;
 KO.db=()=>dbP||(dbP=(KO.mock?Promise.resolve(mockDB()):fbDB()).then(d=>(D=d)).catch(e=>{dbP=null;throw e}));
@@ -59,7 +61,7 @@ const R=c=>'rooms/'+c;
 KO.create=async()=>{const d=await KO.db(),me=KO.me();let code='';
   for(let k=0;k<8;k++){code=rnd(4,ALPH);if(!(await d.get(R(code)+'/meta')))break}
   await d.set(R(code),{meta:{host:KO.uid,created:KO.now(),status:'lobby',game:''},players:{[KO.uid]:{name:me.name,av:me.av,on:true,j:KO.now()}}});
-  await KO.presence(code);KO.cleanup();return code};
+  await KO.presence(code);KO.cleanup();try{d.inc('an/l/'+KK.day(),1)}catch(e){}return code};
 /* remove lobbies older than a day so the database stays small */
 KO.cleanup=async()=>{try{const d=await KO.db();const ks=await d.old('rooms','meta/created',KO.now()-864e5,25);for(const k of ks)await d.set(R(k),null).catch(()=>{})}catch(e){}};
 KO.join=async code=>{const d=await KO.db(),meta=await d.get(R(code)+'/meta');if(!meta)throw new Error('notfound');

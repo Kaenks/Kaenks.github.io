@@ -11,7 +11,7 @@
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo disp" href="index.html"><img src="icon.png" alt=""><span>Känks</span></a>
+  <a class="logo disp" href="index.html" aria-label="Zurück"><img src="icon.png" alt=""><span>Känks</span></a>
 </div></header>
 <main class="legal wrap">
   <h1 class="disp">Datenschutz&shy;erklärung</h1>
@@ -25,8 +25,11 @@
   </dl>
 
   <h2>1. Die App „Känks“</h2>
-  <p>Die App erhebt, speichert und überträgt keine personenbezogenen Daten an uns oder an Dritte. Spielernamen, Teamnamen, dein Profilname, Einstellungen und bereits gespielte Begriffe werden nur lokal auf deinem Gerät gespeichert, damit du sie beim nächsten Spiel nicht neu eingeben musst. Diese Daten verlassen dein Gerät nicht und werden gelöscht, wenn du die App löschst oder in den Einstellungen „Alles zurücksetzen“ wählst.</p>
-  <p>Die App enthält keine Werbung, keine Analyse- oder Tracking-Dienste und benötigt keine Internetverbindung. Beim Spiel „Wer bin ich?“ kann optional der Bewegungssensor genutzt werden, um das Kippen des Handys zu erkennen. Diese Daten werden nur in dem Moment ausgewertet und nicht gespeichert.</p>
+  <p>Spielernamen, Teamnamen, dein Profil (Name, Avatar, freiwillig dein Alter), Einstellungen, Statistiken und bereits gespielte Begriffe werden lokal auf deinem Gerät gespeichert, damit du sie beim nächsten Spiel nicht neu eingeben musst. Sie werden gelöscht, wenn du die App löschst oder in den Einstellungen „Alles zurücksetzen“ wählst. Die App enthält keine Werbung. Beim Spiel „Wer bin ich?“ kann optional der Bewegungssensor genutzt werden; diese Daten werden nur im Moment ausgewertet und nicht gespeichert.</p>
+  <h3>1a. Online-Lobby und Freunde</h3>
+  <p>Wenn du freiwillig die Online-Funktionen nutzt (Lobby erstellen oder beitreten, Freunde, Einladungen, Reaktionen), werden dafür über <b>Google Firebase</b> (Google Ireland Ltd., Gordon House, Barrow Street, Dublin 4, Irland) verarbeitet: eine zufällige, anonyme Kennung (Firebase Anonymous Authentication), dein Profilname und Avatar, der Lobby-Code, der Spielstand der laufenden Runde, deine Freundesliste mit Freundescode, ob du gerade online bist und Einladungen. Lobbys werden spätestens nach 24 Stunden automatisch gelöscht. Rechtsgrundlage ist die Bereitstellung der von dir gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO). Eine Übermittlung in die USA ist möglich; sie stützt sich auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln. Mehr dazu: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Datenschutz</a>.</p>
+  <h3>1b. Anonyme Nutzungsstatistik</h3>
+  <p>Damit wir Känks verbessern können, sendet die App eine anonyme Statistik an Firebase: eine zufällige Kennung (kein Name, keine E-Mail, keine Telefonnummer), wie du Känks entdeckt hast (Antwort beim ersten Start), dein Alter, falls du es angegeben hast, Sprache, App-Version, Gerätetyp (z. B. iPhone oder Android), ob die App auf dem Home-Bildschirm liegt, an welchen Tagen die App geöffnet wurde, wie oft welches Spiel pro Tag gespielt wurde (nicht mit deiner Kennung verknüpft) und die Zahl erstellter Lobbys. Nur der Betreiber kann diese Statistik einsehen. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung der App (Art. 6 Abs. 1 lit. f DSGVO). Du kannst jederzeit in den Einstellungen unter „Anonyme Statistik“ widersprechen. Für Nutzer unter 14 Jahren (laut Altersangabe) wird keine Statistik gesendet.</p>
 
   <h2>2. Diese Website</h2>
   <p>Die Website wird über <b>GitHub Pages</b> (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit, Browser und aufgerufene Seite, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln. Mehr dazu: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
@@ -42,17 +45,17 @@
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreib uns dafür einfach eine E-Mail. Wenn du meinst, dass wir mit deinen Daten nicht richtig umgehen, kannst du dich bei der österreichischen Datenschutzbehörde beschweren (<a href="https://www.dsb.gv.at" target="_blank" rel="noopener">dsb.gv.at</a>).</p>
 
   <h2>6. Kinder</h2>
-  <p>Die App sammelt keine Daten, auch nicht von Kindern.</p>
+  <p>Für Nutzer unter 14 Jahren (laut Altersangabe) sendet die App keine Statistik. Die Online-Funktionen sollten Kinder unter 14 nur mit Erlaubnis ihrer Eltern nutzen.</p>
 
   <hr style="border:0;border-top:1px solid var(--line);margin:36px 0">
   <h2 lang="en">Privacy (English)</h2>
-  <p lang="en">The Känks app does not collect, store or transmit any personal data. Player names, settings and played words stay on your device only. No ads, no tracking, no account. This website is hosted on GitHub Pages, which processes technical access data (e.g. IP address) to deliver the site. We use no cookies or analytics. Contact: <span data-mail></span>.</p>
+  <p lang="en">Player names, your profile, settings and played words are stored on your device. If you use the online lobby or friends, your profile name, avatar, a random anonymous ID, the game state and your friend list are processed via Google Firebase; lobbies are deleted after 24 hours. The app also sends anonymous usage statistics (random ID, how you found Känks, optional age, language, version, device type, days used, games played) – you can turn this off in Settings under “Anonymous statistics”; nothing is sent for users under 14. No ads. This website is hosted on GitHub Pages, which processes technical access data (e.g. IP address) to deliver the site. We use no cookies or analytics. Contact: <span data-mail></span>.</p>
   <h2 lang="tr">Gizlilik (Türkçe)</h2>
-  <p lang="tr">Känks uygulaması hiçbir kişisel veri toplamaz, saklamaz veya göndermez. Oyuncu isimleri ve ayarlar yalnızca cihazında kalır. Reklam, takip veya hesap yoktur. Bu site GitHub Pages üzerinde barındırılır; GitHub siteyi sunmak için teknik erişim verilerini (ör. IP adresi) işler. Çerez veya analiz aracı kullanmıyoruz. İletişim: <span data-mail></span>.</p>
+  <p lang="tr">Oyuncu isimleri, profilin ve ayarlar cihazında saklanır. Online lobi veya arkadaşlar özelliğini kullanırsan profil adın, avatarın, rastgele anonim bir kimlik, oyun durumu ve arkadaş listen Google Firebase üzerinden işlenir; lobiler 24 saat sonra silinir. Uygulama ayrıca anonim kullanım istatistiği gönderir (rastgele kimlik, Känks’i nereden duyduğun, isteğe bağlı yaş, dil, sürüm, cihaz türü, kullanım günleri, oynanan oyunlar) – bunu Ayarlar’da „Anonim istatistik“ ile kapatabilirsin; 14 yaş altındaki kullanıcılar için hiçbir şey gönderilmez. Reklam yoktur. Bu site GitHub Pages üzerinde barındırılır; GitHub siteyi sunmak için teknik erişim verilerini (ör. IP adresi) işler. Çerez veya analiz aracı kullanmıyoruz. İletişim: <span data-mail></span>.</p>
   <p class="note">Stand: <span data-s="stand"></span></p>
 </main>
 <footer><div class="wrap">
-  <a href="index.html">← Känks</a><div class="sp"></div>
+  <a href="index.html">← Zurück zur App</a><div class="sp"></div>
   <a href="impressum.html">Impressum</a>
 </div></footer>
 <script src="site.js"></script>
