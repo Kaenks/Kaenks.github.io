@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'3.9.1',
+  VERSION:'4.0.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -94,6 +94,9 @@ window.KK={
 };
 
 /* ---------- app feel: no text selection, no grey flashes while scrolling ---------- */
+(()=>{const th=KK.get('kk_theme','neon');document.documentElement.dataset.th=th;const st=document.createElement('style');st.textContent=':root[data-th=gold]{--lime:#ffd400}:root[data-th=ice]{--lime:#7df9ff}:root[data-th=sunset]{--lime:#ffb020}:root[data-th=forest]{--lime:#7dffb8}:root[data-th=mono]{--lime:#fff}'+
+  'html[data-th=sunset] .bg,html[data-th=sunset] .obg,html[data-th=sunset] .spg{filter:hue-rotate(28deg)}html[data-th=gold] .bg,html[data-th=gold] .obg,html[data-th=gold] .spg{filter:hue-rotate(52deg) saturate(1.1)}html[data-th=ice] .bg,html[data-th=ice] .obg,html[data-th=ice] .spg{filter:hue-rotate(-95deg)}html[data-th=forest] .bg,html[data-th=forest] .obg,html[data-th=forest] .spg{filter:hue-rotate(-150deg)}html[data-th=mono] .bg,html[data-th=mono] .obg,html[data-th=mono] .spg{filter:grayscale(1)}'+
+  '.glass,.ib.glass,.kf-bk,.spb,.lbk,.obk,#koBadge,#koRx>button,.pk-x{background:rgba(255,255,255,.055)!important;border:0!important;-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.12)!important;backdrop-filter:blur(16px) saturate(200%) brightness(1.12)!important;box-shadow:inset 0 0 0 .6px rgba(255,255,255,.32),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.75),inset -1px -1px .8px -.6px rgba(255,255,255,.35),0 8px 28px rgba(0,0,0,.28)!important}';(document.head||document.documentElement).appendChild(st)})();
 (()=>{const st=document.createElement('style');st.textContent='html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg{-webkit-user-drag:none}';(document.head||document.documentElement).appendChild(st)})();
 /* ---------- anonymous usage statistics (queued here, sent by kk-stats.js) ---------- */
 KK.day=(d)=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
