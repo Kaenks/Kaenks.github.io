@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'4.3.0',
+  VERSION:'4.3.1',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -187,7 +187,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     try{const rs=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];await Promise.all(rs.map(r=>r.update().catch(()=>{})))}catch(e){}
     const u=new URL(location.href);u.searchParams.set('u',Date.now());location.replace(u.href)};
   const check=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!newer(j.v,KK.VERSION))return;
-    let done='';try{done=sessionStorage.getItem('kk_upd')||''}catch(e){}if(done===j.v)return;try{sessionStorage.setItem('kk_upd',j.v)}catch(e){}
+    let tries=0;try{const d=(sessionStorage.getItem('kk_upd')||'').split('|');if(d[0]===j.v)tries=+d[1]||0}catch(e){}if(tries>=3)return;try{sessionStorage.setItem('kk_upd',j.v+'|'+(tries+1))}catch(e){}
     const L=KK.lang();KK.toast({de:'⚡ Update auf '+j.v+' wird geladen …',tr:'⚡ '+j.v+' güncellemesi yükleniyor …',en:'⚡ Loading update '+j.v+' …'}[L]);setTimeout(KK.hardReload,900)}).catch(()=>{});
   check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
 })();
