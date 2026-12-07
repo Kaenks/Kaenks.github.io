@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Känks · Dashboard</title>
+<style>
+  :root{
+    --bg:#07060c; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.08);
+    --txt:#f2f0fa; --mut:#8d89a6; --neon:#b14cff; --neon2:#27e6ff; --ok:#3dff9a; --warn:#ff4d8d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 10% -10%,rgba(177,76,255,.18),transparent 60%),
+       radial-gradient(900px 500px at 110% 10%,rgba(39,230,255,.12),transparent 60%),var(--bg);
+       color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;
+       min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+  .wrap{max-width:1100px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  h1{font-size:26px;letter-spacing:-.5px;font-weight:800}
+  h1 span{background:linear-gradient(90deg,var(--neon),var(--neon2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pill{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+  .dot.off{background:#555;box-shadow:none}
+  .demo{color:#ffd36b;border-color:rgba(255,211,107,.35)}
+  .grid{display:grid;gap:12px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .kpi .l{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+  .kpi .v{font-size:34px;font-weight:800;letter-spacing:-1px;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi.live .v{color:var(--ok);text-shadow:0 0 18px rgba(61,255,154,.45)}
+  .kpi .s{font-size:12px;color:var(--mut)}
+  .two{grid-template-columns:1fr;margin-bottom:12px}
+  @media(min-width:820px){.two{grid-template-columns:1.2fr 1fr}}
+  h2{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .seg{display:flex;background:rgba(255,255,255,.06);border-radius:10px;padding:2px}
+  .seg button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:5px 9px;border-radius:8px;cursor:pointer}
+  .seg button.on{background:rgba(255,255,255,.12);color:var(--txt)}
+  .bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+  .bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .track{height:12px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--neon),var(--neon2));box-shadow:0 0 12px rgba(177,76,255,.5);transition:width .5s}
+  .bar .c{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+  .cols{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:8px}
+  .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .col .b{width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:linear-gradient(0deg,rgba(177,76,255,.55),var(--neon2));min-height:2px;position:relative;transition:height .5s}
+  .col .b:hover::after{content:attr(data-v);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;background:#000;padding:2px 6px;border-radius:6px;white-space:nowrap}
+  .col .d{font-size:10px;color:var(--mut)}
+  .list{display:flex;flex-direction:column;gap:2px;max-height:330px;overflow:auto}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+  .row:last-child{border:0}
+  .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;color:#07060c}
+  .row .m{flex:1;min-width:0}
+  .row .m b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .m small{color:var(--mut);font-size:12px}
+  .row .r{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}
+  .empty{color:var(--mut);font-size:13px;padding:14px 0;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+  td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tbl{overflow:auto}
+  input[type=search]{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;width:160px}
+  .login{max-width:360px;margin:15vh auto;text-align:center}
+  .login p{color:var(--mut);margin:10px 0 20px}
+  .btn{background:linear-gradient(90deg,var(--neon),var(--neon2));color:#07060c;border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+  .ghost{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+  footer{text-align:center;color:var(--mut);font-size:11px;margin-top:22px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Login (nur wenn Firebase eingetragen ist) -->
+  <div id="login" class="card login hidden">
+    <h1><span>Känks</span> Admin</h1>
+    <p>Nur für dich. Melde dich mit deinem Google-Konto an.</p>
+    <button class="btn" id="loginBtn">Mit Google anmelden</button>
+    <p id="loginErr" style="color:var(--warn);font-size:13px"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <header>
+      <h1><span>Känks</span> Dashboard</h1>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="pill" id="mode"><i class="dot"></i>Live</span>
+        <button class="ghost hidden" id="logoutBtn">Abmelden</button>
+      </div>
+    </header>
+
+    <section class="grid kpis">
+      <div class="card kpi live"><div class="l">Online jetzt</div><div class="v" id="kOnline">0</div><div class="s" id="kOnlineS">&nbsp;</div></div>
+      <div class="card kpi"><div class="l">Spieler gesamt</div><div class="v" id="kPlayers">0</div><div class="s" id="kNew">&nbsp;</div></div>
+      <div class="card kpi"><div class="l">Aktiv heute</div><div class="v" id="kToday">0</div><div class="s" id="kWeek">&nbsp;</div></div>
+      <div class="card kpi"><div class="l">Runden heute</div><div class="v" id="kRoundsToday">0</div><div class="s" id="kRounds">&nbsp;</div></div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>Meistgespielte Spiele
+          <div class="seg" id="segGames">
+            <button data-r="1">Heute</button><button data-r="7" class="on">7 Tage</button><button data-r="0">Alle</button>
+          </div>
+        </h2>
+        <div id="games"></div>
+      </div>
+      <div class="card">
+        <h2>Gerade online <span class="pill" id="onlineCount">0</span></h2>
+        <div class="list" id="online"></div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>Runden pro Tag <span class="pill">letzte 14 Tage</span></h2>
+        <div class="cols" id="days"></div>
+      </div>
+      <div class="card">
+        <h2>Letzte Runden</h2>
+        <div class="list" id="recent"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Alle Spieler <input type="search" id="q" placeholder="Name suchen…"></h2>
+      <div class="tbl">
+        <table>
+          <thead><tr>
+            <th data-k="name">Name</th>
+            <th data-k="rounds" class="num">Runden</th>
+            <th data-k="fav">Lieblingsspiel</th>
+            <th data-k="lastSeen">Zuletzt</th>
+            <th data-k="firstSeen">Dabei seit</th>
+          </tr></thead>
+          <tbody id="players"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>Känks Dashboard v1.3</footer>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ============================================================
+   1) HIER DEINE FIREBASE-DATEN EINTRAGEN
+   (Firebase Console → Projekteinstellungen → Deine Apps → Web-App)
+   Solange apiKey leer ist, läuft das Dashboard mit Demo-Daten.
+   ============================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAXbae9DkvAGV2VAxE-S7Rh3ANrk74SGhc",
+  authDomain: "kaenks.firebaseapp.com",
+  databaseURL: "https://kaenks-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "kaenks",
+  appId: "1:179845086361:web:a343ac148ef2d9d9eb8c08"
+};
+/* Pfad in der Realtime Database, unter dem Känks die Statistik speichert */
+const ROOT = "kaenks";
+
+/* ---------------- Helfer ---------------- */
+const $ = id => document.getElementById(id);
+const DAY = 864e5;
+const startOfDay = (t=Date.now()) => { const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const colors = ["#b14cff","#27e6ff","#3dff9a","#ff4d8d","#ffd36b","#7c8cff","#ff8a3d"];
+const colorFor = s => colors[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0) % colors.length];
+function ago(t){
+  if(!t) return "–";
+  const s = Math.max(0,(Date.now()-t)/1000);
+  if(s<60) return "gerade eben";
+  if(s<3600) return `vor ${Math.floor(s/60)} Min.`;
+  if(s<86400) return `vor ${Math.floor(s/3600)} Std.`;
+  const d = Math.floor(s/86400);
+  return d===1 ? "gestern" : `vor ${d} Tagen`;
+}
+const fmtDate = t => t ? new Date(t).toLocaleDateString("de-AT",{day:"2-digit",month:"2-digit",year:"2-digit"}) : "–";
+const fmtTime = t => new Date(t).toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"});
+
+/* ---------------- Zustand ---------------- */
+let DATA = { players:{}, presence:{}, rounds:{} };
+let gameRange = 7, sortKey = "lastSeen", sortDir = -1;
+
+/* ---------------- Darstellung ---------------- */
+function render(){
+  const now = Date.now(), today = startOfDay();
+  const players = DATA.players || {}, presence = DATA.presence || {};
+  const rounds = Object.values(DATA.rounds || {}).filter(r => r && r.ts).sort((a,b)=>b.ts-a.ts);
+  const pIds = Object.keys(players);
+  const online = Object.entries(presence).map(([uid,p]) => ({uid, ...p}));
+
+  // KPIs
+  $("kOnline").textContent = online.length;
+  const inGame = online.filter(o=>o.game).length;
+  $("kOnlineS").textContent = online.length ? `${inGame} gerade in einem Spiel` : "niemand online";
+  $("kPlayers").textContent = pIds.length;
+  const new7 = pIds.filter(id => (players[id].firstSeen||0) > now-7*DAY).length;
+  $("kNew").textContent = `+${new7} neu in 7 Tagen`;
+  const activeToday = new Set(rounds.filter(r=>r.ts>=today).map(r=>r.uid));
+  pIds.forEach(id => { if((players[id].lastSeen||0) >= today) activeToday.add(id); });
+  $("kToday").textContent = activeToday.size;
+  const active7 = pIds.filter(id => (players[id].lastSeen||0) > now-7*DAY).length;
+  $("kWeek").textContent = `${active7} in den letzten 7 Tagen`;
+  const roundsToday = rounds.filter(r=>r.ts>=today).length;
+  $("kRoundsToday").textContent = roundsToday;
+  $("kRounds").textContent = `${rounds.length} Runden insgesamt`;
+
+  // Top-Spiele
+  const from = gameRange===0 ? 0 : gameRange===1 ? today : now-gameRange*DAY;
+  const gc = {};
+  rounds.filter(r=>r.ts>=from).forEach(r => gc[r.game||"Unbekannt"] = (gc[r.game||"Unbekannt"]||0)+1);
+  const gl = Object.entries(gc).sort((a,b)=>b[1]-a[1]);
+  const gmax = gl[0]?.[1] || 1;
+  $("games").innerHTML = gl.length ? gl.map(([g,c],i) => `
+    <div class="bar"><div class="n">${i===0?"👑 ":""}${esc(g)}</div>
+    <div class="track"><div class="fill" style="width:${(c/gmax*100).toFixed(1)}%"></div></div>
+    <div class="c">${c}</div></div>`).join("") : `<div class="empty">Noch keine Runden in diesem Zeitraum</div>`;
+
+  // Online
+  $("onlineCount").textContent = online.length;
+  online.sort((a,b)=>(a.since||0)-(b.since||0));
+  $("online").innerHTML = online.length ? online.map(o => `
+    <div class="row"><div class="av" style="background:${colorFor(o.name||o.uid)}">${esc((o.name||"?")[0].toUpperCase())}</div>
+    <div class="m"><b>${esc(o.name||"Gast")}</b><small>${o.game ? "🎮 "+esc(o.game) : "im Menü"}${o.lobby ? " · Lobby "+esc(o.lobby) : ""}</small></div>
+    <div class="r"><span class="dot" style="display:inline-block"></span><br>${o.since ? "seit "+fmtTime(o.since) : ""}</div></div>`).join("")
+    : `<div class="empty">Gerade ist niemand online</div>`;
+
+  // Runden pro Tag
+  const days = [];
+  for(let i=13;i>=0;i--){ const s = today - i*DAY; days.push({s, c: rounds.filter(r=>r.ts>=s && r.ts<s+DAY).length}); }
+  const dmax = Math.max(1,...days.map(d=>d.c));
+  $("days").innerHTML = days.map(d => `
+    <div class="col"><div class="b" data-v="${d.c} Runden" style="height:${(d.c/dmax*85).toFixed(1)}%"></div>
+    <div class="d">${new Date(d.s).toLocaleDateString("de-AT",{weekday:"short"}).slice(0,2)}</div></div>`).join("");
+
+  // Letzte Runden
+  $("recent").innerHTML = rounds.length ? rounds.slice(0,25).map(r => `
+    <div class="row"><div class="av" style="background:${colorFor(r.name||r.uid)}">${esc((r.name||"?")[0].toUpperCase())}</div>
+    <div class="m"><b>${esc(r.game||"Unbekannt")}</b><small>${esc(r.name||"Gast")}${r.players ? ` · ${r.players} Spieler` : ""}${r.lobby ? " · online" : ""}</small></div>
+    <div class="r">${ago(r.ts)}</div></div>`).join("") : `<div class="empty">Noch keine Runden</div>`;
+
+  // Spieler-Tabelle
+  const per = {};
+  rounds.forEach(r => { const p = per[r.uid] ||= {n:0,g:{}}; p.n++; p.g[r.game]=(p.g[r.game]||0)+1; });
+  const q = $("q").value.trim().toLowerCase();
+  const rows = pIds.map(id => {
+    const p = players[id], st = per[id] || {n:0,g:{}};
+    const fav = Object.entries(st.g).sort((a,b)=>b[1]-a[1])[0]?.[0] || "–";
+    return { id, name:p.name||"Gast", rounds:st.n, fav, lastSeen:p.lastSeen||0, firstSeen:p.firstSeen||0, on: !!presence[id] };
+  }).filter(r => !q || r.name.toLowerCase().includes(q))
+    .sort((a,b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir);
+  $("players").innerHTML = rows.length ? rows.map(r => `
+    <tr><td><span class="dot ${r.on?"":"off"}" style="display:inline-block;margin-right:8px"></span>${esc(r.name)}</td>
+    <td class="num">${r.rounds}</td><td>${esc(r.fav)}</td>
+    <td>${r.on ? '<span style="color:var(--ok)">online</span>' : ago(r.lastSeen)}</td><td>${fmtDate(r.firstSeen)}</td></tr>`).join("")
+    : `<tr><td colspan="5" class="empty">Keine Spieler gefunden</td></tr>`;
+}
+
+/* ---------------- Bedienung ---------------- */
+$("segGames").onclick = e => {
+  const b = e.target.closest("button"); if(!b) return;
+  [...$("segGames").children].forEach(x=>x.classList.toggle("on", x===b));
+  gameRange = +b.dataset.r; render();
+};
+$("q").oninput = render;
+document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+  const k = th.dataset.k; sortDir = sortKey===k ? -sortDir : (k==="name"||k==="fav" ? 1 : -1); sortKey = k; render();
+});
+setInterval(render, 30000); // "vor X Min." aktuell halten
+
+/* ---------------- Demo-Daten ---------------- */
+function demo(){
+  const names = ["Azra","Emre","Lena","Deniz","Jonas","Selin","Noah","Mia","Can","Elif","Lukas","Zeynep","Ben","Sara","Kerem","Hannah","Mert","Lea","Ali","Nina","Burak","Anna","Ece","Felix","Yasin","Laura","Ömer","Julia"];
+  const games = [["Wahrheit oder Pflicht",5],["Kategorien-Kette",4],["Quiet Cinema",3],["Wer bin ich?",2],["Nie habe ich je",2]];
+  const pick = () => { let t=games.reduce((a,g)=>a+g[1],0)*Math.random(); for(const g of games){ if((t-=g[1])<0) return g[0]; } return games[0][0]; };
+  const now = Date.now(), d = {players:{},presence:{},rounds:{}};
+  names.forEach((n,i) => {
+    const id = "u"+i, first = now - Math.random()*30*DAY;
+    d.players[id] = {name:n, firstSeen:first, lastSeen: now - Math.random()*Math.random()*9*DAY};
+    const k = Math.floor(Math.random()*35);
+    for(let j=0;j<k;j++){ const ts = first + Math.random()*(now-first); d.rounds[id+"_"+j] = {uid:id,name:n,game:pick(),ts,players:2+Math.floor(Math.random()*6),lobby:Math.random()<.3}; }
+  });
+  [0,3,5,8,11,17].forEach(i => { const id="u"+i; d.presence[id] = {name:names[i], game: Math.random()<.7?pick():null, since: now-Math.random()*90*60000, lobby: Math.random()<.4?"K7QX":null}; d.players[id].lastSeen = now; });
+  return d;
+}
+
+/* ---------------- Start ---------------- */
+if(typeof firebase === "undefined" && FIREBASE_CONFIG.apiKey){
+  $("login").classList.remove("hidden");
+  $("login").innerHTML = '<h1><span>Känks</span> Admin</h1><p>Keine Verbindung zu Firebase.<br>Öffne das Dashboard unter <b>kaenks.github.io/admin.html</b></p>';
+} else if(!FIREBASE_CONFIG.apiKey){
+  DATA = demo();
+  $("mode").innerHTML = "Demo-Daten"; $("mode").classList.add("demo");
+  $("app").classList.remove("hidden");
+  render();
+} else {
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const auth = firebase.auth(), db = firebase.database();
+  $("loginBtn").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => $("loginErr").textContent = e.message);
+  $("logoutBtn").onclick = () => auth.signOut();
+  let refs = [];
+  auth.onAuthStateChanged(user => {
+    refs.forEach(r => r.off()); refs = [];
+    if(!user || user.isAnonymous){ $("login").classList.remove("hidden"); $("app").classList.add("hidden"); return; }
+    $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden");
+    const listen = (path, key, q) => {
+      const ref = q || db.ref(`${ROOT}/${path}`); refs.push(ref);
+      ref.on("value", s => { DATA[key] = s.val() || {}; render(); },
+        err => { $("mode").innerHTML = "Kein Zugriff – trag diese UID in die Regeln ein: " + esc(user.uid); $("mode").classList.add("demo"); $("mode").style.whiteSpace="normal"; console.error(err); });
+    };
+    listen("players","players");
+    listen("presence","presence");
+    listen("rounds","rounds", db.ref(`${ROOT}/rounds`).orderByChild("ts").limitToLast(5000));
+    const conn = db.ref(".info/connected"); refs.push(conn);
+    conn.on("value", s => { $("mode").innerHTML = s.val() ? '<i class="dot"></i>Live' : '<i class="dot off"></i>Verbinde…'; });
+    console.log("Deine Admin-UID für die Firebase-Regeln:", user.uid);
+  });
+}
+</script>
+</body>
+</html>
