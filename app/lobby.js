@@ -18,12 +18,11 @@ const L=KK.lang(),t=(k,o)=>{let s=T[L][k]??k;if(o)for(const x in o)s=s.split('{'
 document.documentElement.lang=L;
 document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
 const GN={tod:{de:'Wahrheit oder Pflicht',tr:'Doğruluk mu cesaret mi',en:'Truth or dare',page:'tod.html',min:2},chain:{de:'Kategorien-Kette',tr:'Kategori Zinciri',en:'Category Chain',page:'chain.html',min:2},imp:{de:'Impostor',tr:'Impostor',en:'Impostor',page:'impostor.html',min:3},rather:{de:'Wer würde eher…?',tr:'Kim daha çok…?',en:'Who would rather…?',page:'rather.html',min:3},lie:{de:'Lügendetektor',tr:'Yalan Makinesi',en:'Lie Detector',page:'lie.html',min:2},wave:{de:'Gedankenwelle',tr:'Aynı Dalga',en:'Same Wave',page:'wave.html',min:3}};
-const AVS=['imp','pan','who','bomb','tabu','tod','chain','emoji'];
+const AVS=['imp','pan','who','bomb','tabu','tod','chain','emoji','wave','lie','hot','guess'];
 let me=KO.me(),code=KO.code,room=null,unw=null,sel='tod',leaving=false;
 if(!AVS.includes(me.av))me.av='imp';
-function paintMe(){$('meAv').innerHTML=KK_ART(me.av);$('avs').innerHTML=AVS.map(a=>`<button data-av="${a}" class="${a===me.av?'on':''}" aria-label="${a}">${KK_ART(a)}</button>`).join('')}
+function paintMe(){$('meAv').innerHTML=KK_ART(me.av)}
 $('meName').value=me.name;paintMe();
-$('avs').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;me.av=b.dataset.av;paintMe()};
 $('codeIn').oninput=()=>{const v=KO.clean($('codeIn').value);if($('codeIn').value!==v)$('codeIn').value=v};
 const TO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms||9000))]);
 const why=e=>{const m=String(e&&(e.code||e.message)||e);return /permission/i.test(m)?t('errPerm'):/timeout/i.test(m)?t('errTO'):t('errNet')+' ('+m.slice(0,80)+')'};
@@ -59,7 +58,8 @@ $('copy').onclick=()=>copy(KO.shareUrl(code));
 $('leave').onclick=async()=>{leaving=true;if(window.KF)KF.setRoom('');if(unw)unw();try{await KO.leave(code)}catch(e){}location.href=KO.mock?'lobby.html?mock=1':'lobby.html'};
 $('back').onclick=()=>{location.href='index.html'};
 $('frInv').onclick=()=>{if(!needName2())return;window.KF&&KF.open(code)};
-$('frOpen').onclick=()=>{if(!needName())return;window.KF&&KF.open()};
+$('frOpen').onclick=async()=>{if(!needName())return;$('err').textContent='';const b=$('frOpen');busy(b,true);
+  try{code=await TO(KO.create());enter();setTimeout(()=>window.KF&&KF.open(code),350)}catch(e){console.error(e);$('err').textContent=why(e)}busy(b,false)};
 function needName2(){if(!KO.me().name){KO.saveMe(me.name||'',me.av)}return true}
 if(!KO.ok())$('frOpen').classList.add('hide');
 /* deep link ?room=XXXX */
