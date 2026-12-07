@@ -117,7 +117,7 @@
         <div class="cols" id="days"></div>
       </div>
       <div class="card">
-        <h2>Letzte Runden</h2>
+        <h2>Neu dabei</h2>
         <div class="list" id="recent"></div>
       </div>
     </section>
@@ -128,17 +128,20 @@
         <table>
           <thead><tr>
             <th data-k="name">Name</th>
-            <th data-k="rounds" class="num">Runden</th>
+            <th data-k="wk" class="num">Runden (Woche)</th>
             <th data-k="fav">Lieblingsspiel</th>
-            <th data-k="lastSeen">Zuletzt</th>
-            <th data-k="firstSeen">Dabei seit</th>
+            <th data-k="days" class="num">Tage aktiv</th>
+            <th data-k="plat">Gerät</th>
+            <th data-k="last">Zuletzt</th>
+            <th data-k="first">Dabei seit</th>
           </tr></thead>
           <tbody id="players"></tbody>
         </table>
       </div>
+      <p style="color:var(--mut);font-size:12px;margin-top:10px">Namen gibt es nur von Spielern, die in Känks ein Profil angelegt haben. Alle anderen stehen als „Anonym“ da.</p>
     </section>
 
-    <footer>Känks Dashboard v1.3</footer>
+    <footer>Känks Dashboard v2.0</footer>
   </div>
 </div>
 
@@ -164,10 +167,14 @@ const ROOT = "kaenks";
 /* ---------------- Helfer ---------------- */
 const $ = id => document.getElementById(id);
 const DAY = 864e5;
-const startOfDay = (t=Date.now()) => { const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const colors = ["#b14cff","#27e6ff","#3dff9a","#ff4d8d","#ffd36b","#7c8cff","#ff8a3d"];
 const colorFor = s => colors[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0) % colors.length];
+const dayKey = d => { d = d || new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const weekKey = d => { d=d||new Date(); const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const n=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n); const y=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return t.getUTCFullYear()+"-W"+Math.ceil(((t-y)/DAY+1)/7); };
+const GAME = {hot:"Heißer Stuhl",guess:"Schätz mal!",emoji:"Emoji-Rätsel",lie:"Lügendetektor",chain:"Kategorien-Kette",wave:"Gedankenwelle",bolt:"Wortblitz",rather:"Wer würde eher…?",never:"Ich hab noch nie…",imp:"Impostor",bomb:"Bombe",who:"Wer bin ich?",pan:"Quiet Cinema",tabu:"Psst!",tod:"Wahrheit oder Pflicht",party:"Party-Modus"};
+const PLAT = {ios:"iPhone",android:"Android",mac:"Mac",windows:"Windows",other:"Andere"};
+const gname = g => GAME[g] || g || "–";
 function ago(t){
   if(!t) return "–";
   const s = Math.max(0,(Date.now()-t)/1000);
@@ -181,41 +188,47 @@ const fmtDate = t => t ? new Date(t).toLocaleDateString("de-AT",{day:"2-digit",m
 const fmtTime = t => new Date(t).toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"});
 
 /* ---------------- Zustand ---------------- */
-let DATA = { players:{}, presence:{}, rounds:{} };
-let gameRange = 7, sortKey = "lastSeen", sortDir = -1;
+let AN = {}, USERS = {};
+let gameRange = 7, sortKey = "last", sortDir = -1;
 
 /* ---------------- Darstellung ---------------- */
 function render(){
-  const now = Date.now(), today = startOfDay();
-  const players = DATA.players || {}, presence = DATA.presence || {};
-  const rounds = Object.values(DATA.rounds || {}).filter(r => r && r.ts).sort((a,b)=>b.ts-a.ts);
-  const pIds = Object.keys(players);
-  const online = Object.entries(presence).map(([uid,p]) => ({uid, ...p}));
+  const now = Date.now(), today = dayKey(), wk = weekKey();
+  const U = AN.u || {}, D = AN.d || {}, G = AN.g || {};
+  const ids = new Set([...Object.keys(U), ...Object.keys(USERS)]);
+  const sumDay = k => Object.values(G[k] || {}).reduce((a,b)=>a+(+b||0),0);
+
+  // Spieler zusammenführen (Statistik + Profil)
+  const people = [...ids].map(id => {
+    const a = U[id] || {}, p = USERS[id] || {}, st = p.st || {};
+    return {
+      id, name: (p.n && p.n !== "?") ? p.n : "", on: p.on === true, room: p.r || "",
+      since: p.s || 0, wk: st.w === wk ? (st.g || 0) : 0, fav: st.fav || "",
+      days: a.days || 0, plat: a.plat || "", first: a.first || p.s || 0,
+      last: Math.max(a.last || 0, p.s || 0)
+    };
+  });
+  const online = people.filter(p => p.on);
 
   // KPIs
   $("kOnline").textContent = online.length;
-  const inGame = online.filter(o=>o.game).length;
-  $("kOnlineS").textContent = online.length ? `${inGame} gerade in einem Spiel` : "niemand online";
-  $("kPlayers").textContent = pIds.length;
-  const new7 = pIds.filter(id => (players[id].firstSeen||0) > now-7*DAY).length;
-  $("kNew").textContent = `+${new7} neu in 7 Tagen`;
-  const activeToday = new Set(rounds.filter(r=>r.ts>=today).map(r=>r.uid));
-  pIds.forEach(id => { if((players[id].lastSeen||0) >= today) activeToday.add(id); });
-  $("kToday").textContent = activeToday.size;
-  const active7 = pIds.filter(id => (players[id].lastSeen||0) > now-7*DAY).length;
-  $("kWeek").textContent = `${active7} in den letzten 7 Tagen`;
-  const roundsToday = rounds.filter(r=>r.ts>=today).length;
-  $("kRoundsToday").textContent = roundsToday;
-  $("kRounds").textContent = `${rounds.length} Runden insgesamt`;
+  const inLobby = online.filter(o => o.room).length;
+  $("kOnlineS").textContent = online.length ? `${inLobby} davon in einer Lobby` : "niemand online";
+  $("kPlayers").textContent = people.length;
+  $("kNew").textContent = `+${people.filter(p => p.first > now-7*DAY).length} neu in 7 Tagen`;
+  $("kToday").textContent = Object.keys(D[today] || {}).length;
+  $("kWeek").textContent = `${people.filter(p => p.last > now-7*DAY).length} in den letzten 7 Tagen`;
+  $("kRoundsToday").textContent = sumDay(today);
+  $("kRounds").textContent = `${Object.keys(G).reduce((a,k)=>a+sumDay(k),0)} Runden insgesamt`;
 
   // Top-Spiele
-  const from = gameRange===0 ? 0 : gameRange===1 ? today : now-gameRange*DAY;
+  const from = gameRange===0 ? "" : dayKey(new Date(now-(gameRange-1)*DAY));
   const gc = {};
-  rounds.filter(r=>r.ts>=from).forEach(r => gc[r.game||"Unbekannt"] = (gc[r.game||"Unbekannt"]||0)+1);
+  Object.entries(G).forEach(([k,o]) => { if(k >= from) for(const g in o) gc[g] = (gc[g]||0) + (+o[g]||0); });
   const gl = Object.entries(gc).sort((a,b)=>b[1]-a[1]);
   const gmax = gl[0]?.[1] || 1;
   $("games").innerHTML = gl.length ? gl.map(([g,c],i) => `
-    <div class="bar"><div class="n">${i===0?"👑 ":""}${esc(g)}</div>
+    <div class="bar"><div class="n">${i===0?"👑 ":""}${esc(gname(g))}</div>
     <div class="track"><div class="fill" style="width:${(c/gmax*100).toFixed(1)}%"></div></div>
     <div class="c">${c}</div></div>`).join("") : `<div class="empty">Noch keine Runden in diesem Zeitraum</div>`;
 
@@ -223,40 +236,37 @@ function render(){
   $("onlineCount").textContent = online.length;
   online.sort((a,b)=>(a.since||0)-(b.since||0));
   $("online").innerHTML = online.length ? online.map(o => `
-    <div class="row"><div class="av" style="background:${colorFor(o.name||o.uid)}">${esc((o.name||"?")[0].toUpperCase())}</div>
-    <div class="m"><b>${esc(o.name||"Gast")}</b><small>${o.game ? "🎮 "+esc(o.game) : "im Menü"}${o.lobby ? " · Lobby "+esc(o.lobby) : ""}</small></div>
+    <div class="row"><div class="av" style="background:${colorFor(o.name||o.id)}">${esc((o.name||"?")[0].toUpperCase())}</div>
+    <div class="m"><b>${esc(o.name||"Anonym")}</b><small>${o.room ? "🎮 Lobby "+esc(o.room) : "in der App"}${o.plat ? " · "+esc(PLAT[o.plat]||o.plat) : ""}</small></div>
     <div class="r"><span class="dot" style="display:inline-block"></span><br>${o.since ? "seit "+fmtTime(o.since) : ""}</div></div>`).join("")
     : `<div class="empty">Gerade ist niemand online</div>`;
 
   // Runden pro Tag
   const days = [];
-  for(let i=13;i>=0;i--){ const s = today - i*DAY; days.push({s, c: rounds.filter(r=>r.ts>=s && r.ts<s+DAY).length}); }
+  for(let i=13;i>=0;i--){ const d = new Date(now - i*DAY); days.push({d, c: sumDay(dayKey(d))}); }
   const dmax = Math.max(1,...days.map(d=>d.c));
   $("days").innerHTML = days.map(d => `
     <div class="col"><div class="b" data-v="${d.c} Runden" style="height:${(d.c/dmax*85).toFixed(1)}%"></div>
-    <div class="d">${new Date(d.s).toLocaleDateString("de-AT",{weekday:"short"}).slice(0,2)}</div></div>`).join("");
+    <div class="d">${d.d.toLocaleDateString("de-AT",{weekday:"short"}).slice(0,2)}</div></div>`).join("");
 
-  // Letzte Runden
-  $("recent").innerHTML = rounds.length ? rounds.slice(0,25).map(r => `
-    <div class="row"><div class="av" style="background:${colorFor(r.name||r.uid)}">${esc((r.name||"?")[0].toUpperCase())}</div>
-    <div class="m"><b>${esc(r.game||"Unbekannt")}</b><small>${esc(r.name||"Gast")}${r.players ? ` · ${r.players} Spieler` : ""}${r.lobby ? " · online" : ""}</small></div>
-    <div class="r">${ago(r.ts)}</div></div>`).join("") : `<div class="empty">Noch keine Runden</div>`;
+  // Neu dabei
+  const fresh = people.filter(p=>p.first).sort((a,b)=>b.first-a.first).slice(0,25);
+  $("recent").innerHTML = fresh.length ? fresh.map(p => `
+    <div class="row"><div class="av" style="background:${colorFor(p.name||p.id)}">${esc((p.name||"?")[0].toUpperCase())}</div>
+    <div class="m"><b>${esc(p.name||"Anonym")}</b><small>${esc(PLAT[p.plat]||"–")}${p.days ? ` · ${p.days} Tag${p.days>1?"e":""} aktiv` : ""}</small></div>
+    <div class="r">${ago(p.first)}</div></div>`).join("") : `<div class="empty">Noch keine Spieler</div>`;
 
   // Spieler-Tabelle
-  const per = {};
-  rounds.forEach(r => { const p = per[r.uid] ||= {n:0,g:{}}; p.n++; p.g[r.game]=(p.g[r.game]||0)+1; });
   const q = $("q").value.trim().toLowerCase();
-  const rows = pIds.map(id => {
-    const p = players[id], st = per[id] || {n:0,g:{}};
-    const fav = Object.entries(st.g).sort((a,b)=>b[1]-a[1])[0]?.[0] || "–";
-    return { id, name:p.name||"Gast", rounds:st.n, fav, lastSeen:p.lastSeen||0, firstSeen:p.firstSeen||0, on: !!presence[id] };
-  }).filter(r => !q || r.name.toLowerCase().includes(q))
-    .sort((a,b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir);
+  const rows = people.map(p => ({...p, name: p.name || "Anonym", favN: gname(p.fav), platN: PLAT[p.plat] || "–"}))
+    .filter(r => !q || r.name.toLowerCase().includes(q))
+    .sort((a,b) => { const k = sortKey==="fav" ? "favN" : sortKey==="plat" ? "platN" : sortKey;
+      return (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * sortDir; });
   $("players").innerHTML = rows.length ? rows.map(r => `
     <tr><td><span class="dot ${r.on?"":"off"}" style="display:inline-block;margin-right:8px"></span>${esc(r.name)}</td>
-    <td class="num">${r.rounds}</td><td>${esc(r.fav)}</td>
-    <td>${r.on ? '<span style="color:var(--ok)">online</span>' : ago(r.lastSeen)}</td><td>${fmtDate(r.firstSeen)}</td></tr>`).join("")
-    : `<tr><td colspan="5" class="empty">Keine Spieler gefunden</td></tr>`;
+    <td class="num">${r.wk}</td><td>${esc(r.favN)}</td><td class="num">${r.days||"–"}</td><td>${esc(r.platN)}</td>
+    <td>${r.on ? '<span style="color:var(--ok)">online</span>' : ago(r.last)}</td><td>${fmtDate(r.first)}</td></tr>`).join("")
+    : `<tr><td colspan="7" class="empty">Keine Spieler gefunden</td></tr>`;
 }
 
 /* ---------------- Bedienung ---------------- */
@@ -267,35 +277,14 @@ $("segGames").onclick = e => {
 };
 $("q").oninput = render;
 document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
-  const k = th.dataset.k; sortDir = sortKey===k ? -sortDir : (k==="name"||k==="fav" ? 1 : -1); sortKey = k; render();
+  const k = th.dataset.k; sortDir = sortKey===k ? -sortDir : (["name","fav","plat"].includes(k) ? 1 : -1); sortKey = k; render();
 });
-setInterval(render, 30000); // "vor X Min." aktuell halten
-
-/* ---------------- Demo-Daten ---------------- */
-function demo(){
-  const names = ["Azra","Emre","Lena","Deniz","Jonas","Selin","Noah","Mia","Can","Elif","Lukas","Zeynep","Ben","Sara","Kerem","Hannah","Mert","Lea","Ali","Nina","Burak","Anna","Ece","Felix","Yasin","Laura","Ömer","Julia"];
-  const games = [["Wahrheit oder Pflicht",5],["Kategorien-Kette",4],["Quiet Cinema",3],["Wer bin ich?",2],["Nie habe ich je",2]];
-  const pick = () => { let t=games.reduce((a,g)=>a+g[1],0)*Math.random(); for(const g of games){ if((t-=g[1])<0) return g[0]; } return games[0][0]; };
-  const now = Date.now(), d = {players:{},presence:{},rounds:{}};
-  names.forEach((n,i) => {
-    const id = "u"+i, first = now - Math.random()*30*DAY;
-    d.players[id] = {name:n, firstSeen:first, lastSeen: now - Math.random()*Math.random()*9*DAY};
-    const k = Math.floor(Math.random()*35);
-    for(let j=0;j<k;j++){ const ts = first + Math.random()*(now-first); d.rounds[id+"_"+j] = {uid:id,name:n,game:pick(),ts,players:2+Math.floor(Math.random()*6),lobby:Math.random()<.3}; }
-  });
-  [0,3,5,8,11,17].forEach(i => { const id="u"+i; d.presence[id] = {name:names[i], game: Math.random()<.7?pick():null, since: now-Math.random()*90*60000, lobby: Math.random()<.4?"K7QX":null}; d.players[id].lastSeen = now; });
-  return d;
-}
+setInterval(render, 30000);
 
 /* ---------------- Start ---------------- */
-if(typeof firebase === "undefined" && FIREBASE_CONFIG.apiKey){
+if(typeof firebase === "undefined"){
   $("login").classList.remove("hidden");
   $("login").innerHTML = '<h1><span>Känks</span> Admin</h1><p>Keine Verbindung zu Firebase.<br>Öffne das Dashboard unter <b>kaenks.github.io/admin.html</b></p>';
-} else if(!FIREBASE_CONFIG.apiKey){
-  DATA = demo();
-  $("mode").innerHTML = "Demo-Daten"; $("mode").classList.add("demo");
-  $("app").classList.remove("hidden");
-  render();
 } else {
   firebase.initializeApp(FIREBASE_CONFIG);
   const auth = firebase.auth(), db = firebase.database();
@@ -306,17 +295,12 @@ if(typeof firebase === "undefined" && FIREBASE_CONFIG.apiKey){
     refs.forEach(r => r.off()); refs = [];
     if(!user || user.isAnonymous){ $("login").classList.remove("hidden"); $("app").classList.add("hidden"); return; }
     $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden");
-    const listen = (path, key, q) => {
-      const ref = q || db.ref(`${ROOT}/${path}`); refs.push(ref);
-      ref.on("value", s => { DATA[key] = s.val() || {}; render(); },
-        err => { $("mode").innerHTML = "Kein Zugriff – trag diese UID in die Regeln ein: " + esc(user.uid); $("mode").classList.add("demo"); $("mode").style.whiteSpace="normal"; console.error(err); });
-    };
-    listen("players","players");
-    listen("presence","presence");
-    listen("rounds","rounds", db.ref(`${ROOT}/rounds`).orderByChild("ts").limitToLast(5000));
+    const fail = err => { $("mode").innerHTML = "Kein Zugriff – trag diese UID in die Regeln ein: " + esc(user.uid); $("mode").classList.add("demo"); $("mode").style.whiteSpace="normal"; console.error(err); };
+    const listen = (path, set) => { const ref = db.ref(path); refs.push(ref); ref.on("value", s => { set(s.val() || {}); render(); }, fail); };
+    listen("an", v => AN = v);
+    listen("users", v => USERS = v);
     const conn = db.ref(".info/connected"); refs.push(conn);
-    conn.on("value", s => { $("mode").innerHTML = s.val() ? '<i class="dot"></i>Live' : '<i class="dot off"></i>Verbinde…'; });
-    console.log("Deine Admin-UID für die Firebase-Regeln:", user.uid);
+    conn.on("value", s => { if(!$("mode").classList.contains("demo")) $("mode").innerHTML = s.val() ? '<i class="dot"></i>Live' : '<i class="dot off"></i>Verbinde…'; });
   });
 }
 </script>
