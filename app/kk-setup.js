@@ -17,7 +17,7 @@ const css=`.ks-list{margin:22px 0 10px;border-radius:26px;overflow:hidden;backgr
 .ks-row.prs{background:rgba(255,255,255,.07)}
 .ks-row .sw{flex:none}
 .ks-row.hide{display:none}
-.ks-gone{display:none!important}
+.ks-gone{display:none!important}.ks-body .ks-lab{display:none}
 #setup .dock{position:sticky;bottom:0;display:flex;justify-content:center;padding:18px 0 calc(env(safe-area-inset-bottom) + 18px)}
 #setup .dock .pri{width:auto;min-width:220px;padding:0 38px}
 .ks-ov{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ksF .25s}
@@ -70,7 +70,7 @@ function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||w
     lis.forEach(li=>{const lab=li.querySelector('.lab');const k=lab?keyOf(lab)||(lab.dataset&&lab.dataset.i)||'':gk;const sw=li.querySelector('input.sw,input[type=checkbox]');const seg=li.querySelector('.seg,.pills');
       const label=(lab?(()=>{const c=lab.cloneNode(true);c.querySelectorAll('.sub,small').forEach(x=>x.remove());return c.textContent})():'')||(g.querySelector('.gt')||{}).textContent||t('opt');const lk=lab?keyOf(lab):k;
       if(sw&&!seg){const wrap=document.createElement('span');wrap.className='ks-sw';addRow({kind:'sw',inline:true,emo:EMO[lk]||'⚙️',label:label.trim(),input:sw,src:li});li.classList.add('ks-gone');return}
-      addRow({kind:'li',emo:EMO[lk]||EMO[gk]||'⚙️',label:label.trim(),src:li})});
+      if(lab)lab.classList.add('ks-lab');addRow({kind:'li',emo:EMO[lk]||EMO[gk]||'⚙️',label:label.trim(),src:li})});
     if(![...g.querySelectorAll('.li')].some(li=>!li.classList.contains('ks-gone')&&li.closest('.grp')===g))g.classList.add('ks-gone')});
   [how,pl].forEach(g=>{});
   /* keep ".sub" hint rows of a group (e.g. wave solo hint) visible under the list */
