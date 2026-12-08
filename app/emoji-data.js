@@ -1,5 +1,5 @@
 /* Emoji-Rätsel — cat|emojis|de|tr|en|hint
-   cat: s = Song (title, hint = artist), f = Film/Serie, w = Begriff, t = Türkische Serie, p = Promi, l = Länder & Städte, e = Essen & Trinken; hint may be de~tr~en */
+   cat: s = Song (title, hint = artist), f = Film/Serie, w = Begriff, t = Türkische Serie, p = Promi, l = Länder & Städte, e = Essen & Trinken, g = Spiele, m = Marken & Apps, b = Berufe, c = Figuren; hint may be de~tr~en */
 window.EMOJI=`s|👁️🐯|Eye of the Tiger|Eye of the Tiger|Eye of the Tiger|Survivor
 s|☂️🌧️|Umbrella|Umbrella|Umbrella|Rihanna
 s|💜🌧️|Purple Rain|Purple Rain|Purple Rain|Prince
@@ -970,3 +970,368 @@ w|🏷️⬇️😍|Schnäppchen|Kelepir|Bargain|
 w|⚫📅🛍️|Black Friday|Black Friday|Black Friday|
 w|🎟️❌|Ausverkauft|Tükendi|Sold out|
 w|🧍🧍🧍⏳|Warteschlange|Kuyruk|Queue|`;
+/* v4.4.0: neue Kategorien g = Spiele, m = Marken & Apps, b = Berufe, c = Figuren + neueste Serien, Filme & Songs – kommen ganz zuerst */
+window.EMOJI_NEW2=`t|🌙📖💑|Bir Gece Masalı|Bir Gece Masalı|Bir Gece Masalı|Serie~Dizi~Series
+t|⚖️👩❤️|Leyla: Hayat… Aşk… Adalet…|Leyla: Hayat… Aşk… Adalet…|Leyla: Hayat… Aşk… Adalet…|Serie~Dizi~Series
+t|🖤❤️‍🔥|Siyah Kalp|Siyah Kalp|Siyah Kalp|Serie~Dizi~Series
+t|👵🏙️🚗|Annem Ankara|Annem Ankara|Annem Ankara|Serie~Dizi~Series
+t|⚔️👑🏰|Mehmed: Fetihler Sultanı|Mehmed: Fetihler Sultanı|Mehmed: Fetihler Sultanı|Serie~Dizi~Series
+t|💐🚢|Gülcemal|Gülcemal|Gülcemal|Serie~Dizi~Series
+t|⚪🫧👩|İnci Taneleri|İnci Taneleri|İnci Taneleri|Serie~Dizi~Series
+t|🌳🔙🏡|Halef: Köklerin Çağrısı|Halef: Köklerin Çağrısı|Halef: Köklerin Çağrısı|Serie~Dizi~Series
+t|🧺👗🧼|Kirli Sepeti|Kirli Sepeti|Kirli Sepeti|Serie~Dizi~Series
+t|👨‍🏫🎓|Ömer|Ömer|Ömer|Serie~Dizi~Series
+t|💭😴🙏|Eşref Rüya|Eşref Rüya|Eşref Rüya|Serie~Dizi~Series
+t|🧕📱|Kübra|Kübra|Kübra|Serie~Dizi~Series
+t|🎭👤🔄|Bambaşka Biri|Bambaşka Biri|Bambaşka Biri|Serie~Dizi~Series
+t|🐺🌲👦|Yabani|Yabani|Yabani|Serie~Dizi~Series
+t|❤️⛰️🏞️|Bir Sevdadır|Bir Sevdadır|Bir Sevdadır|Serie~Dizi~Series
+t|🪨📄✂️|Taş Kağıt Makas|Taş Kağıt Makas|Taş Kağıt Makas|Serie~Dizi~Series
+t|🚩🇹🇷⚔️|Al Sancak|Al Sancak|Al Sancak|Serie~Dizi~Series
+t|🎩👨‍👩‍👧‍👦🏛️|Şakir Paşa Ailesi|Şakir Paşa Ailesi|Şakir Paşa Ailesi|Serie~Dizi~Series
+t|😒💚|Kıskanmak|Kıskanmak|Kıskanmak|Serie~Dizi~Series
+t|👑👦|Veliaht|Veliaht|Veliaht|Serie~Dizi~Series
+t|🚫🏠👦|Sahipsiz|Sahipsiz|Sahipsiz|Serie~Dizi~Series
+t|👁️⚫🌊|Gözleri Karadeniz|Gözleri Karadeniz|Gözleri Karadeniz|Serie~Dizi~Series
+t|🏹🦅⚔️|Alparslan: Büyük Selçuklu|Alparslan: Büyük Selçuklu|Alparslan: Büyük Selçuklu|Serie~Dizi~Series
+t|🌅⚔️🦅|Uyanış: Büyük Selçuklu|Uyanış: Büyük Selçuklu|Uyanış: Büyük Selçuklu|Serie~Dizi~Series
+f|🏜️🪱2️⃣|Dune: Teil Zwei|Dune: Çöl Gezegeni Bölüm İki|Dune: Part Two|Film
+f|😡😢😰🧠2️⃣|Alles steht Kopf 2|Ters Yüz 2|Inside Out 2|Film
+f|🔴🗡️🐺|Deadpool & Wolverine|Deadpool & Wolverine|Deadpool & Wolverine|Film
+f|🌊🛶🐔2️⃣|Vaiana 2|Moana 2|Moana 2|Film
+f|⚔️🏛️2️⃣|Gladiator II|Gladyatör II|Gladiator II|Film
+f|🦁👑👶🌧️|Mufasa: Der König der Löwen|Mufasa: Aslan Kral|Mufasa: The Lion King|Film
+f|🖤👅🦸|Venom|Venom|Venom|Film
+f|🎤👧👹|KPop Demon Hunters|KPop Demon Hunters|KPop Demon Hunters|Film
+f|⛏️🟩🎬|Ein Minecraft Film|Bir Minecraft Filmi|A Minecraft Movie|Film
+f|🏝️👧🔵👽|Lilo & Stitch|Lilo & Stitch|Lilo & Stitch|Film
+f|🏎️🏁🎬|F1: Der Film|F1|F1: The Movie|Film
+f|🐰🦊🚓2️⃣|Zoomania 2|Zootropolis 2|Zootopia 2|Film
+f|🔵👽🔥🌋|Avatar: Fire and Ash|Avatar: Ateş ve Kül|Avatar: Fire and Ash|Film
+f|💚🩷🫧|Wicked: Teil 2|Wicked: For Good|Wicked: For Good|Film
+f|🦍🦖🌍|Godzilla x Kong|Godzilla x Kong|Godzilla x Kong|Film
+f|👦🔪📱|Adolescence|Adolescence|Adolescence|Serie~Dizi~Series
+f|🌺🏨💀|The White Lotus|The White Lotus|The White Lotus|Serie~Dizi~Series
+f|🏢🧠✂️|Severance|Severance|Severance|Serie~Dizi~Series
+f|🧑‍🍳🍝🔥|The Bear|The Bear|The Bear|Serie~Dizi~Series
+f|⚔️🏯🇯🇵|Shōgun|Shōgun|Shōgun|Serie~Dizi~Series
+f|☢️🏜️🧑‍🚀|Fallout|Fallout|Fallout|Serie~Dizi~Series
+f|🐉👑🔥⚔️|House of the Dragon|House of the Dragon|House of the Dragon|Serie~Dizi~Series
+f|💥👭🧪|Arcane|Arcane|Arcane|Serie~Dizi~Series
+s|🙏🙏🙏|Please Please Please|Please Please Please|Please Please Please|Sabrina Carpenter
+s|👅😋|Taste|Taste|Taste|Sabrina Carpenter
+s|👨👶|Manchild|Manchild|Manchild|Sabrina Carpenter
+s|🥇✨🎤|Golden|Golden|Golden|HUNTR/X (KPop Demon Hunters)
+s|🪄🎩✨|Abracadabra|Abracadabra|Abracadabra|Lady Gaga
+s|🚫🟰👥|Not Like Us|Not Like Us|Not Like Us|Kendrick Lamar
+s|🍀👶❗|Good Luck, Babe!|Good Luck, Babe!|Good Luck, Babe!|Chappell Roan
+s|🩷🐴🕺|Pink Pony Club|Pink Pony Club|Pink Pony Club|Chappell Roan
+s|🪢🎩🔓|Houdini|Houdini|Houdini|Dua Lipa
+s|✨🛋️🏡|Beautiful Things|Beautiful Things|Beautiful Things|Benson Boone
+s|🚫🎛️|Lose Control|Lose Control|Lose Control|Teddy Swims
+s|🍬🍬🍬|Too Sweet|Too Sweet|Too Sweet|Hozier
+s|🍽️🕛|Lunch|Lunch|Lunch|Billie Eilish
+s|🧹🌀😵|Messy|Messy|Messy|Lola Young
+s|😐👤|Ordinary|Ordinary|Ordinary|Alex Warren
+s|💎🔵|Sapphire|Sapphire|Sapphire|Ed Sheeran
+s|⚰️🌊👸|The Fate of Ophelia|The Fate of Ophelia|The Fate of Ophelia|Taylor Swift
+s|🤠🃏✋|Texas Hold ’Em|Texas Hold ’Em|Texas Hold ’Em|Beyoncé
+s|💰💵👶|Million Dollar Baby|Million Dollar Baby|Million Dollar Baby|Tommy Richman
+s|🍺🎶🥴|A Bar Song (Tipsy)|A Bar Song (Tipsy)|A Bar Song (Tipsy)|Shaboozey
+s|💃🌙🪩|Dance the Night|Dance the Night|Dance the Night|Dua Lipa
+s|🧛|Vampire|Vampire|Vampire|Olivia Rodrigo
+s|🚗🪪😢|Drivers License|Drivers License|Drivers License|Olivia Rodrigo
+s|🍑🦵💪|Bauch Beine Po|Bauch Beine Po|Bauch Beine Po|Shirin David
+s|🔮🩷|Zukunft Pink|Zukunft Pink|Zukunft Pink|Peter Fox & Inéz
+s|🔌🤏⚡|Wackelkontakt|Wackelkontakt|Wackelkontakt|Oimara
+s|🧊➡️💧|Tau mich auf|Tau mich auf|Tau mich auf|Zartmann
+g|👨‍🔧🍄⭐|Super Mario|Super Mario|Super Mario|Videospiel~Video oyunu~Video game
+g|⛏️🟩🧱|Minecraft|Minecraft|Minecraft|Videospiel~Video oyunu~Video game
+g|🪂🔫🏗️|Fortnite|Fortnite|Fortnite|Videospiel~Video oyunu~Video game
+g|🚀🔴🔪|Among Us|Among Us|Among Us|Videospiel~Video oyunu~Video game
+g|🟡👻🍒|Pac-Man|Pac-Man|Pac-Man|Videospiel~Video oyunu~Video game
+g|🧱⬇️🟦|Tetris|Tetris|Tetris|Videospiel~Video oyunu~Video game
+g|📱🐭🚶|Pokémon GO|Pokémon GO|Pokémon GO|App-Spiel~Mobil oyun~Mobile game
+g|🗡️🛡️🧝|The Legend of Zelda|The Legend of Zelda|The Legend of Zelda|Videospiel~Video oyunu~Video game
+g|🦔💨💍|Sonic|Sonic|Sonic|Videospiel~Video oyunu~Video game
+g|🚗💰🚓|GTA|GTA|GTA|Videospiel~Video oyunu~Video game
+g|⚽🎮🏆|EA Sports FC (FIFA)|EA Sports FC (FIFA)|EA Sports FC (FIFA)|Videospiel~Video oyunu~Video game
+g|🪖🔫📞|Call of Duty|Call of Duty|Call of Duty|Videospiel~Video oyunu~Video game
+g|🟥🧍🧱|Roblox|Roblox|Roblox|Videospiel~Video oyunu~Video game
+g|😡🐦🐷|Angry Birds|Angry Birds|Angry Birds|App-Spiel~Mobil oyun~Mobile game
+g|🍬🍭💥|Candy Crush|Candy Crush|Candy Crush|App-Spiel~Mobil oyun~Mobile game
+g|⚔️🏰👑|Clash of Clans|Clash of Clans|Clash of Clans|App-Spiel~Mobil oyun~Mobile game
+g|🚇🏄🛹|Subway Surfers|Subway Surfers|Subway Surfers|App-Spiel~Mobil oyun~Mobile game
+g|🛕🏃🐒|Temple Run|Temple Run|Temple Run|App-Spiel~Mobil oyun~Mobile game
+g|🐦🟩🟩|Flappy Bird|Flappy Bird|Flappy Bird|App-Spiel~Mobil oyun~Mobile game
+g|🍉🥷🔪|Fruit Ninja|Fruit Ninja|Fruit Ninja|App-Spiel~Mobil oyun~Mobile game
+g|💎🏠👨‍👩‍👧|Die Sims|The Sims|The Sims|Videospiel~Video oyunu~Video game
+g|🐾🏝️🏠|Animal Crossing|Animal Crossing|Animal Crossing|Videospiel~Video oyunu~Video game
+g|🍄🏎️🍌|Mario Kart|Mario Kart|Mario Kart|Videospiel~Video oyunu~Video game
+g|👊🥋🔥|Street Fighter|Street Fighter|Street Fighter|Videospiel~Video oyunu~Video game
+g|🐉💀👊|Mortal Kombat|Mortal Kombat|Mortal Kombat|Videospiel~Video oyunu~Video game
+g|⚔️🧙‍♂️🏆|League of Legends|League of Legends|League of Legends|Videospiel~Video oyunu~Video game
+g|🔫💥🎯|Valorant|Valorant|Valorant|Videospiel~Video oyunu~Video game
+g|💣🪖🛡️|Counter-Strike|Counter-Strike|Counter-Strike|Videospiel~Video oyunu~Video game
+g|🗡️🦅🧥|Assassin’s Creed|Assassin’s Creed|Assassin’s Creed|Videospiel~Video oyunu~Video game
+g|🤠🐎🔫|Red Dead Redemption|Red Dead Redemption|Red Dead Redemption|Videospiel~Video oyunu~Video game
+g|⚔️👨‍🦲👦|God of War|God of War|God of War|Videospiel~Video oyunu~Video game
+g|🏓⬜⚫|Pong|Pong|Pong|Videospiel~Video oyunu~Video game
+g|👾🚀|Space Invaders|Space Invaders|Space Invaders|Videospiel~Video oyunu~Video game
+g|🦍🛢️👨‍🔧|Donkey Kong|Donkey Kong|Donkey Kong|Videospiel~Video oyunu~Video game
+g|🦊📦💥|Crash Bandicoot|Crash Bandicoot|Crash Bandicoot|Videospiel~Video oyunu~Video game
+g|🚀⚽🚗|Rocket League|Rocket League|Rocket League|Videospiel~Video oyunu~Video game
+g|🫘🏃‍♂️👑|Fall Guys|Fall Guys|Fall Guys|Videospiel~Video oyunu~Video game
+g|🌾🐔🏡|Stardew Valley|Stardew Valley|Stardew Valley|Videospiel~Video oyunu~Video game
+g|💍🌳⚔️|Elden Ring|Elden Ring|Elden Ring|Videospiel~Video oyunu~Video game
+g|🤖🌃2️⃣0️⃣7️⃣7️⃣|Cyberpunk 2077|Cyberpunk 2077|Cyberpunk 2077|Videospiel~Video oyunu~Video game
+g|🧟☣️🏚️|Resident Evil|Resident Evil|Resident Evil|Videospiel~Video oyunu~Video game
+g|🔵🟠🌀|Portal|Portal|Portal|Videospiel~Video oyunu~Video game
+g|👹🔫🔥|Doom|Doom|Doom|Videospiel~Video oyunu~Video game
+g|🎾🎳📺|Wii Sports|Wii Sports|Wii Sports|Videospiel~Video oyunu~Video game
+g|💃🕹️🎶|Just Dance|Just Dance|Just Dance|Videospiel~Video oyunu~Video game
+g|🎸🦸|Guitar Hero|Guitar Hero|Guitar Hero|Videospiel~Video oyunu~Video game
+g|🏎️💨🚔|Need for Speed|Need for Speed|Need for Speed|Videospiel~Video oyunu~Video game
+g|👩🏺🗺️|Tomb Raider|Tomb Raider|Tomb Raider|Videospiel~Video oyunu~Video game
+g|🪄🏰🦉|Hogwarts Legacy|Hogwarts Legacy|Hogwarts Legacy|Videospiel~Video oyunu~Video game
+g|🗺️🏺🧗|Uncharted|Uncharted|Uncharted|Videospiel~Video oyunu~Video game
+g|🩷🫧⭐|Kirby|Kirby|Kirby|Videospiel~Video oyunu~Video game
+g|🦖🟢🥚|Yoshi|Yoshi|Yoshi|Videospiel~Video oyunu~Video game
+g|👻🔦👨‍🔧|Luigi’s Mansion|Luigi’s Mansion|Luigi’s Mansion|Videospiel~Video oyunu~Video game
+g|🦑🎨🔫|Splatoon|Splatoon|Splatoon|Videospiel~Video oyunu~Video game
+g|💥👊🎮|Super Smash Bros.|Super Smash Bros.|Super Smash Bros.|Videospiel~Video oyunu~Video game
+g|⭐👊📱|Brawl Stars|Brawl Stars|Brawl Stars|App-Spiel~Mobil oyun~Mobile game
+g|🔺🟨🎵|Geometry Dash|Geometry Dash|Geometry Dash|App-Spiel~Mobil oyun~Mobile game
+g|🟤🛁🍔|Pou|Pou|Pou|App-Spiel~Mobil oyun~Mobile game
+g|🐱🗣️📱|Talking Tom|Talking Tom|Talking Tom|App-Spiel~Mobil oyun~Mobile game
+g|🌾🐄🚜|Hay Day|Hay Day|Hay Day|App-Spiel~Mobil oyun~Mobile game
+g|🎩🏠💵|Monopoly|Monopoly|Monopoly|Brettspiel~Masa oyunu~Board game
+g|♟️👑|Schach|Satranç|Chess|Brettspiel~Masa oyunu~Board game
+g|🎲😡🚫|Mensch ärgere dich nicht|Kızma Birader|Ludo|Brettspiel~Masa oyunu~Board game
+g|🔤🧩📖|Scrabble|Scrabble|Scrabble|Brettspiel~Masa oyunu~Board game
+g|❌⭕#️⃣|Tic-Tac-Toe|XOX|Tic-tac-toe|Brettspiel~Masa oyunu~Board game
+g|🎲🎲🟫|Tavla|Tavla|Backgammon|Brettspiel~Masa oyunu~Board game
+g|🟥🟦🟨🧊|Zauberwürfel|Zeka küpü|Rubik’s Cube|Brettspiel~Masa oyunu~Board game
+g|9️⃣🔢🧩|Sudoku|Sudoku|Sudoku|Brettspiel~Masa oyunu~Board game
+g|🧱🪵⬇️|Jenga|Jenga|Jenga|Partyspiel~Parti oyunu~Party game
+g|🟢🔴🤸|Twister|Twister|Twister|Partyspiel~Parti oyunu~Party game
+g|🃏1️⃣🟥|Uno|Uno|Uno|Karten- & Würfelspiel~Kart ve zar oyunu~Card & dice game
+g|🀄🟥🟦|Okey|Okey|Okey (Turkish rummy)|Karten- & Würfelspiel~Kart ve zar oyunu~Card & dice game
+g|🃏💰♠️|Poker|Poker|Poker|Karten- & Würfelspiel~Kart ve zar oyunu~Card & dice game
+g|🧠🃏🃏|Memory|Hafıza oyunu|Memory|Karten- & Würfelspiel~Kart ve zar oyunu~Card & dice game
+g|🎱🔢🗣️|Bingo|Tombala|Bingo|Karten- & Würfelspiel~Kart ve zar oyunu~Card & dice game
+g|✊✋✌️|Schere, Stein, Papier|Taş kağıt makas|Rock, paper, scissors|Partyspiel~Parti oyunu~Party game
+g|🙈🔢🏃|Verstecken|Saklambaç|Hide and seek|Partyspiel~Parti oyunu~Party game
+g|🏃‍♂️💨✋|Fangen|Kovalamaca|Tag|Partyspiel~Parti oyunu~Party game
+g|🍾🔄💋|Flaschendrehen|Şişe çevirmece|Spin the bottle|Partyspiel~Parti oyunu~Party game
+g|❓😈|Wahrheit oder Pflicht|Doğruluk mu cesaret mi|Truth or dare|Partyspiel~Parti oyunu~Party game
+g|🪑🎶🏃|Reise nach Jerusalem|Sandalye kapmaca|Musical chairs|Partyspiel~Parti oyunu~Party game
+g|🔗🗣️👂|Stille Post|Kulaktan kulağa|Telephone|Partyspiel~Parti oyunu~Party game
+m|🍎📱💻|Apple|Apple|Apple|Marke~Marka~Brand
+m|🍔🍟🤡|McDonald’s|McDonald’s|McDonald’s|Marke~Marka~Brand
+m|⭐💰☕|Starbucks|Starbucks|Starbucks|Marke~Marka~Brand
+m|✔️👟|Nike|Nike|Nike|Marke~Marka~Brand
+m|👟〰️〰️〰️|Adidas|Adidas|Adidas|Marke~Marka~Brand
+m|🐆👟|Puma|Puma|Puma|Marke~Marka~Brand
+m|🐂🔴🪽|Red Bull|Red Bull|Red Bull|Marke~Marka~Brand
+m|🥤🔴🎅|Coca-Cola|Coca-Cola|Coca-Cola|Marke~Marka~Brand
+m|🍔👑|Burger King|Burger King|Burger King|Marke~Marka~Brand
+m|🐔👴🍗|KFC|KFC|KFC|Marke~Marka~Brand
+m|🥪🚇|Subway|Subway|Subway|Marke~Marka~Brand
+m|🍕🛖|Pizza Hut|Pizza Hut|Pizza Hut|Marke~Marka~Brand
+m|🪑🟦🟨|IKEA|IKEA|IKEA|Marke~Marka~Brand
+m|🟥🧱👷|LEGO|LEGO|LEGO|Marke~Marka~Brand
+m|🎬🍿🟥|Netflix|Netflix|Netflix|App & Internet~Uygulama ve internet~App & internet
+m|🎧🟢🎶|Spotify|Spotify|Spotify|App & Internet~Uygulama ve internet~App & internet
+m|▶️📺🟥|YouTube|YouTube|YouTube|App & Internet~Uygulama ve internet~App & internet
+m|🎵⏱️📱|TikTok|TikTok|TikTok|App & Internet~Uygulama ve internet~App & internet
+m|📸💜🧡|Instagram|Instagram|Instagram|App & Internet~Uygulama ve internet~App & internet
+m|💬📞🟢|WhatsApp|WhatsApp|WhatsApp|App & Internet~Uygulama ve internet~App & internet
+m|👻💛📸|Snapchat|Snapchat|Snapchat|App & Internet~Uygulama ve internet~App & internet
+m|🔍🌍🔤|Google|Google|Google|App & Internet~Uygulama ve internet~App & internet
+m|📦➡️😊|Amazon|Amazon|Amazon|Marke~Marka~Brand
+m|⚡🚗🤖|Tesla|Tesla|Tesla|Marke~Marka~Brand
+m|🚗🔵⚪🇩🇪|BMW|BMW|BMW|Marke~Marka~Brand
+m|⭐🚗💎|Mercedes-Benz|Mercedes-Benz|Mercedes-Benz|Marke~Marka~Brand
+m|🐎🔴🏎️|Ferrari|Ferrari|Ferrari|Marke~Marka~Brand
+m|🐂🏎️💛|Lamborghini|Lamborghini|Lamborghini|Marke~Marka~Brand
+m|⭕⭕⭕⭕🚗|Audi|Audi|Audi|Marke~Marka~Brand
+m|🚐🪲🇩🇪|Volkswagen|Volkswagen|Volkswagen|Marke~Marka~Brand
+m|❌⭕🔺⬜🎮|PlayStation|PlayStation|PlayStation|Marke~Marka~Brand
+m|❎🎮🟢|Xbox|Xbox|Xbox|Marke~Marka~Brand
+m|🎮🇯🇵🔴|Nintendo|Nintendo|Nintendo|Marke~Marka~Brand
+m|📱🇰🇷🌌|Samsung|Samsung|Samsung|Marke~Marka~Brand
+m|🪟🟥🟩🟦🟨|Microsoft|Microsoft|Microsoft|Marke~Marka~Brand
+m|🚗📱💵|Uber|Uber|Uber|App & Internet~Uygulama ve internet~App & internet
+m|🏠🛏️🌍|Airbnb|Airbnb|Airbnb|App & Internet~Uygulama ve internet~App & internet
+m|🦉📚🟢|Duolingo|Duolingo|Duolingo|App & Internet~Uygulama ve internet~App & internet
+m|🔥❤️👉|Tinder|Tinder|Tinder|App & Internet~Uygulama ve internet~App & internet
+m|🤖💬✍️|ChatGPT|ChatGPT|ChatGPT|App & Internet~Uygulama ve internet~App & internet
+m|📦👗😱|Zalando|Zalando|Zalando|Marke~Marka~Brand
+m|🐄💜🍫|Milka|Milka|Milka|Marke~Marka~Brand
+m|🌰🍫🥄|Nutella|Nutella|Nutella|Marke~Marka~Brand
+m|🥚🍫🎁|Kinder Überraschung|Kinder Überraschung|Kinder Überraschung|Marke~Marka~Brand
+m|🥔👨🥸|Pringles|Pringles|Pringles|Marke~Marka~Brand
+m|🔵⚪🧴|Nivea|Nivea|Nivea|Marke~Marka~Brand
+m|⌚👑💰|Rolex|Rolex|Rolex|Marke~Marka~Brand
+m|👜🇮🇹💸|Gucci|Gucci|Gucci|Marke~Marka~Brand
+m|👜🟫🇫🇷|Louis Vuitton|Louis Vuitton|Louis Vuitton|Marke~Marka~Brand
+m|🍫🍪🇹🇷|Ülker|Ülker|Ülker|Marke~Marka~Brand
+m|✈️🇹🇷🔴|Turkish Airlines|Turkish Airlines|Turkish Airlines|Marke~Marka~Brand
+m|🛒🧡🇹🇷|Trendyol|Trendyol|Trendyol|App & Internet~Uygulama ve internet~App & internet
+m|🛵💜📦|Getir|Getir|Getir|App & Internet~Uygulama ve internet~App & internet
+m|🔋🐰|Duracell|Duracell|Duracell|Marke~Marka~Brand
+m|🛞⚪👨|Michelin|Michelin|Michelin|Marke~Marka~Brand
+m|🐊👕|Lacoste|Lacoste|Lacoste|Marke~Marka~Brand
+m|⭐👟⚫|Converse|Converse|Converse|Marke~Marka~Brand
+m|🏔️🧥|The North Face|The North Face|The North Face|Marke~Marka~Brand
+m|🐦➡️❌|X (Twitter)|X (Twitter)|X (Twitter)|App & Internet~Uygulama ve internet~App & internet
+m|📘👍|Facebook|Facebook|Facebook|App & Internet~Uygulama ve internet~App & internet
+m|📌💡|Pinterest|Pinterest|Pinterest|App & Internet~Uygulama ve internet~App & internet
+m|🟣🎮📹|Twitch|Twitch|Twitch|App & Internet~Uygulama ve internet~App & internet
+m|🎮💬🟦|Discord|Discord|Discord|App & Internet~Uygulama ve internet~App & internet
+m|🎵🔍📱|Shazam|Shazam|Shazam|App & Internet~Uygulama ve internet~App & internet
+m|🗺️📍📱|Google Maps|Google Maps|Google Maps|App & Internet~Uygulama ve internet~App & internet
+m|🌐📚🧩|Wikipedia|Wikipedia|Wikipedia|App & Internet~Uygulama ve internet~App & internet
+m|💳🅿️🅿️|PayPal|PayPal|PayPal|App & Internet~Uygulama ve internet~App & internet
+m|🪙💻⛏️|Bitcoin|Bitcoin|Bitcoin|App & Internet~Uygulama ve internet~App & internet
+m|🛒🔨💰|eBay|eBay|eBay|App & Internet~Uygulama ve internet~App & internet
+m|🔴🟡🟢🔵⭕|Google Chrome|Google Chrome|Google Chrome|App & Internet~Uygulama ve internet~App & internet
+m|🍔🛵📱|Lieferando|Lieferando|Lieferando|App & Internet~Uygulama ve internet~App & internet
+b|🩺👨‍⚕️|Arzt|Doktor|Doctor|
+b|🦷👩‍⚕️|Zahnarzt|Diş hekimi|Dentist|
+b|🐶🩺|Tierarzt|Veteriner|Vet|
+b|💉🏥👩‍⚕️|Krankenpfleger|Hemşire|Nurse|
+b|👮🚓|Polizist|Polis|Police officer|
+b|🧑‍🚒🔥🧯|Feuerwehrmann|İtfaiyeci|Firefighter|
+b|✈️👨‍✈️|Pilot|Pilot|Pilot|
+b|👨‍🚀🌕🚀|Astronaut|Astronot|Astronaut|
+b|👨‍🍳🍳|Koch|Aşçı|Chef|
+b|🥖🧑‍🍳🌅|Bäcker|Fırıncı|Baker|
+b|🥩🔪🧑|Metzger|Kasap|Butcher|
+b|💇✂️💈|Friseur|Kuaför|Hairdresser|
+b|👩‍🏫📚|Lehrer|Öğretmen|Teacher|
+b|👨‍💻⌨️🐛|Programmierer|Yazılımcı|Programmer|
+b|🔧🚗🧑‍🔧|Mechaniker|Tamirci|Mechanic|
+b|⚡🔌🧑‍🔧|Elektriker|Elektrikçi|Electrician|
+b|🚽🔧💧|Klempner|Tesisatçı|Plumber|
+b|🧱🧱👷|Maurer|Duvar ustası|Bricklayer|
+b|👩‍🌾🚜🐄|Bauer|Çiftçi|Farmer|
+b|🎣🚤🐟|Fischer|Balıkçı|Fisherman|
+b|🌱🌷✂️|Gärtner|Bahçıvan|Gardener|
+b|📬🚲✉️|Postbote|Postacı|Postman|
+b|🚕🧑💶|Taxifahrer|Taksici|Taxi driver|
+b|🚌🎫🧑|Busfahrer|Otobüs şoförü|Bus driver|
+b|🚛🛣️🧑|Lkw-Fahrer|Tır şoförü|Truck driver|
+b|🍽️🍷🧍‍♂️|Kellner|Garson|Waiter|
+b|🍸🧊🧍|Barkeeper|Barmen|Bartender|
+b|🎧🎶🪩|DJ|DJ|DJ|
+b|🎭🎬🧑|Schauspieler|Oyuncu|Actor|
+b|📸🧑‍🎨|Fotograf|Fotoğrafçı|Photographer|
+b|🎨🖌️🧑‍🎨|Maler|Ressam|Painter|
+b|⚖️💼🧑‍💼|Anwalt|Avukat|Lawyer|
+b|👨‍⚖️🔨|Richter|Hâkim|Judge|
+b|🕵️🔍|Detektiv|Dedektif|Detective|
+b|🧑‍🔬🧪|Wissenschaftler|Bilim insanı|Scientist|
+b|💊🏪🧑‍⚕️|Apotheker|Eczacı|Pharmacist|
+b|👶🤲🏥|Hebamme|Ebe|Midwife|
+b|👷🚧🏗️|Bauarbeiter|İnşaat işçisi|Construction worker|
+b|📐🏠✏️|Architekt|Mimar|Architect|
+b|📰🎤✍️|Journalist|Gazeteci|Journalist|
+b|📺🗞️🎙️|Nachrichtensprecher|Haber spikeri|Newsreader|
+b|📹▶️💰|YouTuber|YouTuber|YouTuber|
+b|🎮🎧📹|Streamer|Yayıncı|Streamer|
+b|👗📸💃|Model|Model|Model|
+b|🩰💃|Tänzerin|Dansçı|Dancer|
+b|⚽💰👟|Fußballprofi|Profesyonel futbolcu|Pro footballer|
+b|🟨🟥😤|Schiedsrichter|Hakem|Referee|
+b|📋⚽🗣️|Trainer|Antrenör|Coach|
+b|🏊🛟👀|Bademeister|Cankurtaran|Lifeguard|
+b|🚑🩹|Sanitäter|Paramedik|Paramedic|
+b|🛎️🏨🗝️|Rezeptionist|Resepsiyonist|Receptionist|
+b|🛒💶🧾|Kassierer|Kasiyer|Cashier|
+b|🏪👕🧍|Verkäufer|Satış elemanı|Shop assistant|
+b|🏦💶🧑‍💼|Bankangestellter|Bankacı|Bank clerk|
+b|🐝🍯🧑‍🌾|Imker|Arıcı|Beekeeper|
+b|🌲🦌🧑|Förster|Orman muhafızı|Forester|
+b|🦁🍖🧑|Tierpfleger|Hayvan bakıcısı|Zookeeper|
+b|🚢⚓🧑‍✈️|Kapitän|Kaptan|Captain|
+b|🎩🏠⬛🍀|Schornsteinfeger|Baca temizleyicisi|Chimney sweep|
+b|🗑️🚛|Müllmann|Çöpçü|Bin man|
+b|🔑🧹🏢|Hausmeister|Kapıcı|Caretaker|
+b|👶🍼🧍‍♀️|Babysitter|Bebek bakıcısı|Babysitter|
+b|🛋️🧠🗣️|Psychologe|Psikolog|Psychologist|
+b|🖋️💉🧑‍🎨|Tätowierer|Dövmeci|Tattoo artist|
+b|🍕🔥👨‍🍳|Pizzabäcker|Pizzacı|Pizza maker|
+b|🥙🔪🧑|Dönerverkäufer|Dönerci|Kebab seller|
+b|🍦🚚🧑|Eisverkäufer|Dondurmacı|Ice cream seller|
+b|🧵✂️👔|Schneider|Terzi|Tailor|
+b|💍💎🔍|Juwelier|Kuyumcu|Jeweller|
+b|👓👁️|Optiker|Gözlükçü|Optician|
+b|🦴⛏️🏺|Archäologe|Arkeolog|Archaeologist|
+b|🌦️📺🧑|Meteorologe|Meteorolog|Weather presenter|
+b|🚆🛤️🧑|Lokführer|Makinist|Train driver|
+b|🛬📡🎧|Fluglotse|Hava trafik kontrolörü|Air traffic controller|
+b|✈️🧳💁‍♀️|Flugbegleiterin|Hostes|Flight attendant|
+b|🗺️🚩👥|Reiseführer|Tur rehberi|Tour guide|
+b|💒📋💐|Hochzeitsplaner|Düğün organizatörü|Wedding planner|
+c|🐭👂👂🔴|Micky Maus|Mickey Mouse|Mickey Mouse|Zeichentrick~Çizgi film~Cartoon
+c|🦆👕🔵😡|Donald Duck|Donald Duck|Donald Duck|Zeichentrick~Çizgi film~Cartoon
+c|🐻🍯🎈|Winnie Puuh|Winnie the Pooh|Winnie the Pooh|Zeichentrick~Çizgi film~Cartoon
+c|🐱🍝😴|Garfield|Garfield|Garfield|Comic~Çizgi roman~Comic
+c|🐶🛌🏠|Snoopy|Snoopy|Snoopy|Comic~Çizgi roman~Comic
+c|⚡🐭💛|Pikachu|Pikachu|Pikachu|Zeichentrick~Çizgi film~Cartoon
+c|🐱🎀|Hello Kitty|Hello Kitty|Hello Kitty|Zeichentrick~Çizgi film~Cartoon
+c|🐰🥕|Bugs Bunny|Bugs Bunny|Bugs Bunny|Zeichentrick~Çizgi film~Cartoon
+c|🐦💨🐺|Road Runner|Bip Bip|Road Runner|Zeichentrick~Çizgi film~Cartoon
+c|🐤💛🐱|Tweety|Tweety|Tweety|Zeichentrick~Çizgi film~Cartoon
+c|🔵👽🌺|Stitch|Stitch|Stitch|Film~Film~Film
+c|⛄🥕❤️|Olaf|Olaf|Olaf|Film~Film~Film
+c|❄️👸💙|Elsa|Elsa|Elsa|Film~Film~Film
+c|🦁👶🌅|Simba|Simba|Simba|Film~Film~Film
+c|🐟💙🤔|Dorie|Dory|Dory|Film~Film~Film
+c|🚀👨‍🚀♾️|Buzz Lightyear|Buzz Lightyear|Buzz Lightyear|Film~Film~Film
+c|🤠🧸|Woody|Woody|Woody|Film~Film~Film
+c|🐑📺🚜|Shaun das Schaf|Koyun Shaun|Shaun the Sheep|Zeichentrick~Çizgi film~Cartoon
+c|🐝👧🌼|Biene Maja|Arı Maya|Maya the Bee|Zeichentrick~Çizgi film~Cartoon
+c|👧🏔️🐐|Heidi|Heidi|Heidi|Zeichentrick~Çizgi film~Cartoon
+c|👧🔴🐴🐒|Pippi Langstrumpf|Pippi Uzunçorap|Pippi Longstocking|Zeichentrick~Çizgi film~Cartoon
+c|👺🔴🔨|Pumuckl|Pumuckl|Pumuckl|Zeichentrick~Çizgi film~Cartoon
+c|👦🧑‍🦲🌾|Keloğlan|Keloğlan|Keloğlan|Märchen & Sagen~Masal~Fairy tale
+c|🧔🫏🔙|Nasreddin Hoca|Nasreddin Hoca|Nasreddin Hodja|Märchen & Sagen~Masal~Fairy tale
+c|🪶💪🍲|Asterix|Asterix|Asterix|Comic~Çizgi roman~Comic
+c|🗿🐗💪|Obelix|Obelix|Obelix|Comic~Çizgi roman~Comic
+c|🤠🔫💨|Lucky Luke|Red Kit|Lucky Luke|Comic~Çizgi roman~Comic
+c|🧑‍🦰🐶🔍|Tim und Struppi|Tenten|Tintin|Comic~Çizgi roman~Comic
+c|🔵👶🍄|Die Schlümpfe|Şirinler|The Smurfs|Zeichentrick~Çizgi film~Cartoon
+c|🧙‍♂️🐱🔵|Gargamel|Gargamel|Gargamel|Zeichentrick~Çizgi film~Cartoon
+c|💪🥬⚓|Popeye|Temel Reis|Popeye|Zeichentrick~Çizgi film~Cartoon
+c|🖤🫁⚔️|Darth Vader|Darth Vader|Darth Vader|Film~Film~Film
+c|🟢👴⚔️|Yoda|Yoda|Yoda|Film~Film~Film
+c|💍😈🐟|Gollum|Gollum|Gollum|Film~Film~Film
+c|🧙‍♂️🚫🌉|Gandalf|Gandalf|Gandalf|Film~Film~Film
+c|🧦🧝|Dobby|Dobby|Dobby|Film~Film~Film
+c|🐍👃🚫|Voldemort|Voldemort|Voldemort|Film~Film~Film
+c|🏴‍☠️🧭🍾|Jack Sparrow|Jack Sparrow|Jack Sparrow|Film~Film~Film
+c|🐢👑🔥|Bowser|Bowser|Bowser|Videospiel~Video oyunu~Video game
+c|🐸☕|Kermit|Kermit|Kermit|Zeichentrick~Çizgi film~Cartoon
+c|🍩🍺💛|Homer Simpson|Homer Simpson|Homer Simpson|Zeichentrick~Çizgi film~Cartoon
+c|⭐🩷🪨|Patrick Star|Patrick Star|Patrick Star|Zeichentrick~Çizgi film~Cartoon
+c|🧒🐒☁️|Son Goku|Son Goku|Son Goku|Zeichentrick~Çizgi film~Cartoon
+c|👒🍖🤸|Ruffy|Luffy|Luffy|Zeichentrick~Çizgi film~Cartoon
+c|🔴👧🐺|Rotkäppchen|Kırmızı Başlıklı Kız|Little Red Riding Hood|Märchen & Sagen~Masal~Fairy tale
+c|👦👧🍬🏠|Hänsel und Gretel|Hansel ve Gretel|Hansel and Gretel|Märchen & Sagen~Masal~Fairy tale
+c|🐱👢|Der gestiefelte Kater|Çizmeli Kedi|Puss in Boots|Märchen & Sagen~Masal~Fairy tale
+c|😴👸🌹|Dornröschen|Uyuyan Güzel|Sleeping Beauty|Märchen & Sagen~Masal~Fairy tale
+c|🏹🦊💰|Robin Hood|Robin Hood|Robin Hood|Märchen & Sagen~Masal~Fairy tale
+c|🧛🦇🏰|Dracula|Drakula|Dracula|Märchen & Sagen~Masal~Fairy tale
+c|🧟⚡🔩|Frankenstein|Frankenstein|Frankenstein|Märchen & Sagen~Masal~Fairy tale
+c|🎅🦌🎁|Weihnachtsmann|Noel Baba|Santa Claus|Märchen & Sagen~Masal~Fairy tale
+c|🐰🥚🧺|Osterhase|Paskalya tavşanı|Easter Bunny|Märchen & Sagen~Masal~Fairy tale
+c|🩷🐆🎺|Der rosarote Panther|Pembe Panter|The Pink Panther|Zeichentrick~Çizgi film~Cartoon
+c|🏎️🔴9️⃣5️⃣|Lightning McQueen|Şimşek McQueen|Lightning McQueen|Film~Film~Film
+c|👷🔨🧰|Bob der Baumeister|Bob the Builder|Bob the Builder|Zeichentrick~Çizgi film~Cartoon
+c|🐷🩷☔💦|Peppa Wutz|Peppa Pig|Peppa Pig|Zeichentrick~Çizgi film~Cartoon
+c|🐶🚒🚓|Paw Patrol|Paw Patrol|Paw Patrol|Zeichentrick~Çizgi film~Cartoon
+c|🧞💙🪔|Dschinni|Cin|Genie|Film~Film~Film
+c|🧜‍♀️🔴🐠|Arielle|Ariel|Ariel|Film~Film~Film`;

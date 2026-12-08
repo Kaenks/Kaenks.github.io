@@ -17,6 +17,23 @@
 .acts #eEnd{grid-column:1/-1}
 .sol b{font-family:Unbounded,"Arial Black",sans-serif;font-size:clamp(20px,6vw,26px);color:var(--acc);overflow-wrap:anywhere}
 .tb{max-width:440px;margin:10px auto 0;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.tb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;box-shadow:0 0 12px var(--glow)}.tb.low i{background:#ff2d55;animation:tbp .5s ease-in-out infinite alternate}@keyframes tbp{to{opacity:.5}}
+.ebg{position:fixed;inset:-12%;z-index:-1;pointer-events:none;opacity:0;filter:blur(14px);transition:opacity .75s ease}.ebg.on{opacity:1}
+#ec{transition:background .5s}
+.eacts{grid-template-columns:1fr;gap:10px}
+.eacts button{min-height:56px;border-radius:20px;font-size:16px;font-weight:800;color:#fff;border:0;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);transition:transform .15s,opacity .2s}
+.eacts button:active{transform:scale(.97)}
+.gbtn{min-height:62px!important;font-size:18px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--lime) 34%,rgba(255,255,255,.08)),color-mix(in srgb,var(--lime) 16%,rgba(255,255,255,.03)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lime) 60%,transparent),inset 0 1.5px 1px rgba(255,255,255,.55),0 12px 34px color-mix(in srgb,var(--lime) 28%,transparent);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.tbtn{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1px 1px .8px -.5px rgba(255,255,255,.7),0 8px 24px rgba(0,0,0,.25)}
+.tbtn:disabled{opacity:.4}
+.endl{display:block;margin:18px auto 0;background:none;border:0;color:var(--mut);font-size:14px;font-weight:600;padding:8px 14px;min-height:0;box-shadow:none}
+.hint{display:grid;gap:8px;justify-items:center}
+.tip{display:inline-flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:15px;animation:tipIn .35s cubic-bezier(.2,1.3,.4,1);text-align:start;max-width:100%;overflow-wrap:anywhere}
+.tip i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;color:#000;background:var(--lime)}
+@keyframes tipIn{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.sol{background:linear-gradient(180deg,color-mix(in srgb,var(--lime) 18%,rgba(255,255,255,.06)),rgba(255,255,255,.03));border:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lime) 45%,transparent),inset 0 1px 1px rgba(255,255,255,.4)}
+.sol b{color:#fff}
+.pt{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.qcard small{opacity:.95}
 </style>
 </head>
 <body>
@@ -51,7 +68,8 @@
   <div class="sol hide" id="eSol"><b id="eAns"></b></div>
   <p class="hint" id="eHint" data-i="shout"></p>
   <div class="pgrid hide" id="eGrid"></div>
-  <div class="acts"><button class="main limeb" id="eShow" data-i="showSol"></button><button class="glass" id="eHintB" data-i="hintB"></button><button class="glass" id="eNone" data-i="nobody"></button><button class="glass" id="eEnd" data-i="end"></button></div>
+  <div class="acts eacts"><button class="gbtn" id="eShow" data-i="showSol"></button><button class="tbtn" id="eHintB"></button><button class="tbtn hide" id="eNone" data-i="nobody"></button></div>
+  <button class="endl" id="eEnd" data-i="end"></button>
 </section>
 <section class="stage hide" id="over">
   <div class="eyebrow" data-i="overE"></div>
@@ -60,14 +78,14 @@
   <ul class="sb glass" id="sb"></ul>
   <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
 </section>
-<script src="kk.js?v=4.3.1"></script>
+<script src="kk.js?v=4.4.0"></script>
 <script src="kk-plus.js"></script>
 <script src="pen-data.js"></script>
 <script src="kk-pick.js"></script>
 <script src="art.js"></script>
 <script src="ng.js"></script>
-<script src="emoji-data.js?v=4.3.1"></script>
-<script src="emoji.js?v=4.3.1"></script>
+<script src="emoji-data.js?v=4.4.0"></script>
+<script src="emoji.js?v=4.4.0"></script>
 <script src="kk-setup.js"></script>
 </body>
 </html>
