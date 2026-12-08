@@ -36,6 +36,17 @@
 .undo{position:relative;margin:10px auto 0;min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);animation:undoIn .3s ease both;overflow:hidden}
 .undo::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:left;animation:undoBar 3s linear forwards}
 @keyframes undoIn{from{opacity:0;transform:translateY(8px)}}@keyframes undoBar{to{transform:scaleX(0)}}
+.ccat{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.13)!important;box-shadow:none!important}
+.cbk{flex:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff}
+.ring .in{padding:0 17%;gap:6px}
+.ring .in small{font-size:12px;line-height:1.25;text-wrap:balance}
+.ring .in b{font-size:clamp(24px,8.4vw,38px);line-height:1.08;max-width:100%;text-wrap:balance;overflow-wrap:anywhere}
+.ring.dead .in small{color:#ff5a78}
+.ring.dead .in i{text-shadow:0 0 28px rgba(255,45,85,.6)}
+.cslot{height:52px;display:grid;place-items:center;margin-top:8px}
+.cslot .undo{margin:0}
+.cslot .undo.hide{display:block!important;visibility:hidden;animation:none}
+#play .lv{min-height:34px;align-content:flex-start}
 </style>
 </head>
 <body>
@@ -64,12 +75,12 @@
   <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
 </main>
 <section class="hide" id="play">
-  <div class="ctop"><button class="ib glass" id="cBack" data-ia="end"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ccat"><small data-i="catT"></small><b id="cCat"></b></div></div>
+  <div class="ctop"><button class="ib cbk" id="cBack" data-ia="end"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ccat"><small data-i="catT"></small><b id="cCat"></b></div></div>
   <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle id="cArc" cx="50" cy="50" r="44" fill="none" stroke="url(#cg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ffbff"/><stop offset="1" stop-color="#5a3dff"/></linearGradient></defs></svg>
-    <div class="in"><small data-i="turnT"></small><b id="cWho"></b><i id="cSec"></i></div></div>
+    <div class="in"><small id="cLab"></small><b id="cWho"></b><i id="cSec"></i></div></div>
   <div class="cnext" id="cNext"></div>
   <div class="lv" id="cLv"></div>
-  <button class="undo hide" id="cUndo" data-i="undo"></button>
+  <div class="cslot"><button class="undo hide" id="cUndo" data-i="undo"></button></div>
   <button class="tapz" id="cTap"></button>
   <button class="endb2" id="cEnd" data-i="end"></button>
 </section>
