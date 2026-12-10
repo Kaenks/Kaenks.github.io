@@ -84,10 +84,11 @@ function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||w
 let allow=false;
 function inGame(){const S=document.getElementById('setup');if(!S)return false;const vis=e=>e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';
   if(vis(S))return false;if(['over','win','result'].some(id=>vis(document.getElementById(id))))return false;return true}
-KK.confirmLeave=(onLeave)=>{const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(t('leaveT'))}</h3><p>${esc(t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(t('stay'))}</button><button class="go" type="button">${esc(t('leave'))}</button></div></div>`;
+KK.confirmLeave=(onLeave,onStay)=>{const stay=()=>{d.remove();if(onStay)onStay()};const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(t('leaveT'))}</h3><p>${esc(t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(t('stay'))}</button><button class="go" type="button">${esc(t('leave'))}</button></div></div>`;
   if(!document.getElementById('ksCss2')){const st=document.createElement('style');st.id='ksCss2';st.textContent=css;document.head.appendChild(st)}
   document.body.appendChild(d);try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}
-  d.querySelector('.stay').onclick=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d)d.remove()});d.querySelector('.go').onclick=()=>{d.remove();onLeave()}};
+  d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave()}};
+KK.leaveNow=()=>{const b=document.getElementById('back')||document.getElementById('cBack');if(!b){location.href='index.html';return}allow=true;try{b.click()}finally{allow=false}};
 document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');if(!b||allow||window.KS_OFF)return;if(!inGame())return;e.preventDefault();e.stopImmediatePropagation();
   KK.confirmLeave(()=>{allow=true;b.click();allow=false})},true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(build,0));else setTimeout(build,0);

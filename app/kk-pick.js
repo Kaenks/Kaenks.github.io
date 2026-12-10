@@ -4,11 +4,11 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let L='de';try{const k=localStorage.getItem('kk_lang');if(['de','tr','en'].includes(k))L=k}catch(e){}
 const TX={
-de:{tmr:'⏱️ Timer starten · {s}',tmrStop:'Stopp',tmrUp:'⏰ Zeit um!',undo:'↩ Rückgängig',hand:'Gib das Handy an',handB:'Nur {n} schaut jetzt hin – die anderen nicht!',handGo:'Ich bin {n}',who:'Wer ist dran?',tap:'Tippe zum Drehen',spin:'Drehen',go:'Los geht’s',turn:'{n} ist dran!',close:'Schließen',
+de:{quit:'Spiel verlassen',tmr:'⏱️ Timer starten · {s}',tmrStop:'Stopp',tmrUp:'⏰ Zeit um!',undo:'↩ Rückgängig',hand:'Gib das Handy an',handB:'Nur {n} schaut jetzt hin – die anderen nicht!',handGo:'Ich bin {n}',who:'Wer ist dran?',tap:'Tippe zum Drehen',spin:'Drehen',go:'Los geht’s',turn:'{n} ist dran!',close:'Schließen',
  pen:'STRAFE',penFor:'Strafe für {n}',penAny:'Strafe',h:'Harmlos',f:'Fies',b:'Brutal',spinPen:'Strafe drehen',again:'Nochmal drehen',done:'Erledigt 😈',loser:'Wer kassiert die Strafe?'},
-tr:{tmr:'⏱️ Zamanlayıcıyı başlat · {s}',tmrStop:'Durdur',tmrUp:'⏰ Süre doldu!',undo:'↩ Geri al',hand:'Telefonu ver:',handB:'Şimdi sadece {n} baksın – diğerleri bakmasın!',handGo:'Ben {n}',who:'Sıra kimde?',tap:'Çevirmek için dokun',spin:'Çevir',go:'Başlayalım',turn:'Sıra {n} adlı oyuncuda!',close:'Kapat',
+tr:{quit:'Oyundan çık',tmr:'⏱️ Zamanlayıcıyı başlat · {s}',tmrStop:'Durdur',tmrUp:'⏰ Süre doldu!',undo:'↩ Geri al',hand:'Telefonu ver:',handB:'Şimdi sadece {n} baksın – diğerleri bakmasın!',handGo:'Ben {n}',who:'Sıra kimde?',tap:'Çevirmek için dokun',spin:'Çevir',go:'Başlayalım',turn:'Sıra {n} adlı oyuncuda!',close:'Kapat',
  pen:'CEZA',penFor:'{n} için ceza',penAny:'Ceza',h:'Zararsız',f:'Kötü',b:'Acımasız',spinPen:'Cezayı çevir',again:'Tekrar çevir',done:'Yaptım 😈',loser:'Cezayı kim alacak?'},
-en:{tmr:'⏱️ Start timer · {s}',tmrStop:'Stop',tmrUp:'⏰ Time’s up!',undo:'↩ Undo',hand:'Pass the phone to',handB:'Only {n} looks now – everyone else, look away!',handGo:'I’m {n}',who:'Who’s up?',tap:'Tap to spin',spin:'Spin',go:'Let’s go',turn:'{n} is up!',close:'Close',
+en:{quit:'Leave game',tmr:'⏱️ Start timer · {s}',tmrStop:'Stop',tmrUp:'⏰ Time’s up!',undo:'↩ Undo',hand:'Pass the phone to',handB:'Only {n} looks now – everyone else, look away!',handGo:'I’m {n}',who:'Who’s up?',tap:'Tap to spin',spin:'Spin',go:'Let’s go',turn:'{n} is up!',close:'Close',
  pen:'PENALTY',penFor:'Penalty for {n}',penAny:'Penalty',h:'Harmless',f:'Mean',b:'Brutal',spinPen:'Spin the penalty',again:'Spin again',done:'Done 😈',loser:'Who takes the penalty?'}}[L];
 const t=(k,o)=>{let s=TX[k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
 const PAL=['#ff2d8f','#22d3ff','#c6ff3d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#f5d90a','#b45cff','#ff8fab','#00e0c6','#ffa94d','#7cf29a','#e879f9'];
@@ -95,6 +95,8 @@ const css=`
 .pk-hand h2{margin:0;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(30px,10vw,44px);line-height:1.1;text-shadow:0 0 30px var(--c);word-break:break-word}
 .pk-hand p{margin:0;color:rgba(255,255,255,.7);font-size:15px;max-width:300px}
 .pk-hand .pk-x{display:none}
+.pk-quit{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pk-quit:active{transform:scale(.92)}
 .pk-undo{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);z-index:9500;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:rgba(20,14,34,.92);border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden;animation:pkUp .3s ease both;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .pk-tmr{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;margin:12px auto 0;min-height:52px;border-radius:18px;padding:0 16px;font-weight:900;font-size:16px;color:#1a2200;background:linear-gradient(180deg,#e4ff8a,#c6ff3d);border:0;box-shadow:0 8px 22px rgba(198,255,61,.35),inset 0 1px 0 rgba(255,255,255,.7);overflow:hidden;font-family:Inter,system-ui,sans-serif}
 .pk-tmr.run{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(198,255,61,.7)}
@@ -183,7 +185,7 @@ KK.undoClear=()=>{if(undoEl){undoEl.remove();undoEl=null}clearTimeout(undoT)};
 
 /* ---------- pass the phone ---------- */
 KK.handoff=(name,sub)=>new Promise(res=>{const c=colOf(name);const o=overlay(`<div class="av" style="--c:${c}">${esc((name[0]||'?').toUpperCase())}</div><small>${esc(t('hand'))}</small><h2 style="--c:${c}">${esc(name)}</h2><p>${esc(sub||t('handB',{n:name}))}</p><button class="pk-btn">${esc(t('handGo',{n:name}))}</button>`,'pk-hand');
-  o.style.setProperty('--c',c);tone(392,.12,.06);tone(523,.16,.06,'sine',.1);o.querySelector('.pk-btn').onclick=()=>{vib(20);o.remove();res()}});
+  o.style.setProperty('--c',c);{const q=document.createElement('button');q.type='button';q.className='pk-quit';q.setAttribute('aria-label',t('quit'));q.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';o.appendChild(q);q.onclick=()=>{const go=()=>{o.remove();KK.leaveNow?KK.leaveNow():location.href='index.html'};KK.confirmLeave?KK.confirmLeave(go):go()}}tone(392,.12,.06);tone(523,.16,.06,'sine',.1);o.querySelector('.pk-btn').onclick=()=>{vib(20);o.remove();res()}});
 
 /* ---------- penalty wheel ---------- */
 const TIERS=['h','f','b'];
