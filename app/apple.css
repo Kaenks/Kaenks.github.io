@@ -1,0 +1,103 @@
+/* Känks home in Apple style (Apple Games "Home" + iOS Settings). Loaded last on index.html. */
+body.ap{background:#000!important;font-family:var(--sf)}
+body.ap .bg,body.ap .noise,body.ap header.hdr,body.ap nav.bbar,body.ap .hcar>.hi,body.ap .hcar>.hide{display:none!important}
+body.ap main.wrap{padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom) + 112px)}
+
+/* ---------- hero (Arcade) ---------- */
+.ahero{position:relative;overflow:hidden;color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 26px;--hc:#3a3f9e;isolation:isolate}
+.ahbg{position:absolute;inset:0;z-index:-1;background-color:var(--hc);transition:background-color .8s ease}
+.ahbg::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.08) 52%,rgba(0,0,0,.55) 78%,#000 100%),
+  radial-gradient(80% 50% at 50% 30%,rgba(255,255,255,.22),transparent 70%)}
+.ahbg::after{content:"";position:absolute;left:-10%;right:-10%;top:52%;height:22%;transform:rotate(-2deg);
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.14) 45%,rgba(255,255,255,.04) 55%,rgba(255,255,255,0));filter:blur(2px)}
+.ahtop{display:flex;align-items:center;gap:12px;max-width:600px;margin:0 auto;padding:0 20px}
+.ahtop h1{text-shadow:0 2px 14px rgba(0,0,0,.2)}
+body.ap .hcar{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+body.ap .hcar::before,body.ap .hcar::after{display:none!important}
+body.ap .car{margin-top:4px}
+body.ap .cs{padding:6px 24px 0;gap:0}
+body.ap .cs .cart{width:min(56vw,236px);margin:26px 0 40px}
+body.ap .cs .cart::before{display:none}
+.cring{position:absolute;inset:-17%;border-radius:50%;pointer-events:none;opacity:.55;
+  background:repeating-conic-gradient(rgba(255,255,255,.75) 0 .45deg,transparent .45deg 2.2deg);
+  -webkit-mask:radial-gradient(circle,transparent 52%,#000 54%,#000 63%,transparent 70%);mask:radial-gradient(circle,transparent 52%,#000 54%,#000 63%,transparent 70%);
+  animation:ringSpin 40s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.cs.on .cring{animation-duration:30s}
+.ceb{display:block;margin-top:8px;font:600 15px var(--sf);letter-spacing:.02em;color:color-mix(in srgb,var(--c) 45%,#fff);text-transform:uppercase}
+body.ap .cs b{font:800 clamp(28px,8.6vw,36px)/1.08 var(--sf)!important;letter-spacing:-.02em;margin-top:4px;text-shadow:0 2px 16px rgba(0,0,0,.25)}
+body.ap .cs span:not(.cart){margin-top:6px;font:500 17px/1.35 var(--sf);color:color-mix(in srgb,var(--c) 40%,#fff);max-width:330px}
+body.ap .cs em{margin-top:22px;min-width:min(64vw,300px);justify-content:center;min-height:56px;padding:0 30px;font:600 18px var(--sf)!important;
+  background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(18px) saturate(180%)!important;backdrop-filter:blur(18px) saturate(180%)!important;
+  box-shadow:inset 0 0 0 .6px rgba(255,255,255,.35),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.8),inset -1px -1px .8px -.6px rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.18)!important}
+body.ap .cdots{margin-top:26px;gap:9px}
+body.ap .cdots button{width:8px;height:8px;min-height:8px;background:rgba(255,255,255,.4)}
+body.ap .cdots button.on{width:34px;background:rgba(255,255,255,.4)}
+body.ap .cdots button.on i{background:#fff}
+
+/* ---------- games grid ---------- */
+body.ap .sh2{margin:26px 4px 14px!important;font:700 22px/1.2 var(--sf)!important;letter-spacing:-.01em!important;text-transform:none!important;color:#fff!important}
+body.ap .sh2::after{display:none!important}
+body.ap .fchips{margin:-4px -18px 16px;padding:2px 18px}
+body.ap .fchips button{min-height:36px;padding:0 16px;font:600 15px var(--sf);color:#fff;background:#1c1c1e;border:0;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08)}
+body.ap .fchips button.on{background:#fff;color:#000}
+body.ap .card .gbox{border-radius:24px;background:radial-gradient(90% 70% at 50% 30%,color-mix(in srgb,var(--c) 30%,transparent),transparent 75%),#1c1c1e;border:0;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+body.ap .card .gbox::before,body.ap .card .gbox::after{display:none}
+body.ap .card b.t{font:700 16px/1.2 var(--sf)!important;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+body.ap .card .meta{font:600 12px var(--sf);background:rgba(120,120,128,.24);border:0}
+body.ap .social{background:#1c1c1e;border:0;border-radius:24px}
+body.ap .social b{font:700 17px var(--sf)!important}
+body.ap .foot{font:500 12px var(--sf);letter-spacing:.02em;color:rgba(235,235,245,.3)}
+
+/* ---------- sheets → iOS ---------- */
+body.ap .sheet{background:rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.ap .sh{background:#1c1c1e!important;border:0!important;border-radius:38px 38px 0 0!important;box-shadow:0 -10px 40px rgba(0,0,0,.4)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font-family:var(--sf)}
+body.ap .sthd{background:linear-gradient(180deg,#1c1c1e 78%,rgba(28,28,30,0))!important}
+body.ap .sthd h2,body.ap .sh h2{font:700 28px/1.15 var(--sf)!important;letter-spacing:-.01em}
+body.ap #sets .sthd h2{font-size:34px!important;font-weight:800!important}
+body.ap .sbk{background:rgba(120,120,128,.24)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)!important}
+body.ap #sets .sthd{flex-direction:row-reverse}
+body.ap .glist{background:#2c2c2e!important;border:0!important;box-shadow:none!important;border-radius:26px!important;margin-top:20px}
+body.ap .row{font:400 17px var(--sf)!important;min-height:52px;padding:7px 16px;gap:14px}
+body.ap .glist>.row+.row::before,body.ap .glist>.lchoose+.row::before{left:60px;height:.5px;background:rgba(84,84,88,.6)}
+body.ap .tile{width:30px;height:30px;border-radius:8px;box-shadow:none}
+body.ap .tile::after{display:none}
+body.ap .tile svg{width:18px;height:18px}
+body.ap .rv{font:400 17px var(--sf);color:rgba(235,235,245,.6)}
+body.ap .chev{width:13px;height:13px;color:rgba(235,235,245,.3)}
+body.ap .gT{margin:26px 16px -12px!important;font:400 13px var(--sf)!important;letter-spacing:.01em!important;text-transform:uppercase!important;color:rgba(235,235,245,.6)!important}
+body.ap .sw2{width:51px;height:31px;background:rgba(120,120,128,.32)}
+body.ap .sw2::after{top:2px;left:2px;width:27px;height:27px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+body.ap .sw2:checked{background:#30d158}body.ap .sw2:checked::after{transform:translateX(20px)}
+body.ap .lchoose button{background:rgba(120,120,128,.24);border:0;font:600 15px var(--sf)}
+body.ap .lchoose button.on{background:#fff;color:#000}
+body.ap .vseg{background:rgba(120,120,128,.24)}
+body.ap .row.danger .rl{color:#ff453a}
+body.ap .sfoot b{font:700 16px var(--sf)!important}
+/* profile card at the top of settings (like Apple Account) */
+body.ap .pgrp{margin-top:8px}
+body.ap .pgrp .pcard{margin:0!important;min-height:86px;padding:12px 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;gap:16px}
+body.ap .pgrp .spav{width:64px;height:64px;border:0;background:radial-gradient(circle at 40% 30%,#a9b2ff,#5b63d6 60%,#3a3f9e)}
+body.ap .pgrp .spav svg{width:130%;height:130%;margin-top:16%}
+body.ap .pgrp .pt2 b{font:600 20px var(--sf)}
+body.ap .pgrp .pt2 small{font:400 15px var(--sf);color:rgba(235,235,245,.6)}
+body.ap .pgrp .pcard+.row::before{content:"";position:absolute;top:0;left:96px;right:16px;height:.5px;background:rgba(84,84,88,.6)}
+body.ap .pgrp>.row{padding-left:33px}
+body.ap .pgrp>.row .tile{width:30px;height:30px}
+/* other bits */
+body.ap .kpi,body.ap .ach,body.ap .faq details,body.ap .nlist li,body.ap .themes2 button,body.ap .sseg2{background:#2c2c2e!important;border:0!important;box-shadow:none!important}
+body.ap .kpi b{font:800 26px var(--sf)!important}
+body.ap .closeb{background:#fff;color:#000;font:600 17px var(--sf);border-radius:999px}
+body.ap .toast{font-family:var(--sf);background:rgba(44,44,46,.92);border:0;bottom:calc(env(safe-area-inset-bottom) + 92px)}
+/* friends sheet → iOS */
+body.ap .kf-ov{background:rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.ap .kf-sh{background:#1c1c1e!important;border:0!important;border-radius:38px 38px 0 0!important;box-shadow:0 -10px 40px rgba(0,0,0,.4)!important}
+body.ap .kf-hd{background:linear-gradient(180deg,#1c1c1e 78%,rgba(28,28,30,0))!important}
+body.ap .kf-hd h2{font:700 28px var(--sf)!important}
+body.ap .kf-bk{background:rgba(120,120,128,.24)!important;border:0!important}
+body.ap .kf-lb{font:400 13px var(--sf);letter-spacing:.01em;text-transform:uppercase;margin:22px 16px 8px}
+body.ap .kf-code,body.ap .kf-f{background:#2c2c2e!important;border:0!important;box-shadow:none!important}
+body.ap .kf-sm{background:rgba(120,120,128,.24)!important;border:0!important;font:600 15px var(--sf)}
+body.ap .kf-tabs{background:rgba(120,120,128,.24)}
+body.ap .kf-empty{background:#2c2c2e;border:0}

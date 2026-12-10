@@ -1,97 +1,147 @@
-/* Känks first start: language → profile → how you found us → design */
+/* Känks first start in Apple setup-assistant style:
+   hello → language → name & username → birthday → profile picture → how you found us → design → done */
 (()=>{
 const T={
-de:{s1:'Willkommen bei Känks 👋',s1b:'Wähle deine Sprache.',s1n:'Du kannst die Sprache jederzeit in den Einstellungen ändern.',
-  s2:'Dein Profil',s2b:'So sehen dich deine Freunde in der Lobby.',name:'Name',namePh:'Dein Name',age:'Alter',agePh:'z. B. 21',av:'Avatar',s2n:'Bald kannst du dich auch mit Apple oder Google anmelden.',errName:'Gib bitte deinen Namen ein.',errAge:'Gib ein Alter zwischen 6 und 99 ein.',
-  s3:'Wie hast du von Känks erfahren?',s3b:'Das hilft uns sehr, danke! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Freunde & Familie',appstore:'App Store',google:'Google-Suche',other:'Sonstiges'},otherPh:'Wo denn? (optional)',errSrc:'Wähle eine Antwort aus.',
-  s4:'Wähle dein Design',s4b:'Tippe auf eine Farbe – du siehst sie sofort.',s4n:'Das Design kannst du später in den Einstellungen unter „Aussehen“ ändern.',
-  next:'Weiter',go:'Los geht’s 🎉',back:'Zurück',th:{neon:'Neon',gold:'Gold Night',ice:'Ice Blue',sunset:'Sunset',forest:'Forest',mono:'Mono'}},
-tr:{s1:'Känks’e hoş geldin 👋',s1b:'Dilini seç.',s1n:'Dili istediğin zaman Ayarlar’dan değiştirebilirsin.',
-  s2:'Profilin',s2b:'Arkadaşların seni lobide böyle görür.',name:'İsim',namePh:'Adın',age:'Yaş',agePh:'örn. 21',av:'Avatar',s2n:'Yakında Apple veya Google ile de giriş yapabileceksin.',errName:'Lütfen adını yaz.',errAge:'6 ile 99 arasında bir yaş gir.',
-  s3:'Känks’i nereden duydun?',s3b:'Bu bize çok yardımcı oluyor, teşekkürler! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Arkadaşlar & aile',appstore:'App Store',google:'Google araması',other:'Diğer'},otherPh:'Nereden? (isteğe bağlı)',errSrc:'Bir cevap seç.',
-  s4:'Tasarımını seç',s4b:'Bir renge dokun – hemen görürsün.',s4n:'Tasarımı daha sonra Ayarlar’da „Görünüm“ altında değiştirebilirsin.',
-  next:'Devam',go:'Başlayalım 🎉',back:'Geri',th:{neon:'Neon',gold:'Altın Gece',ice:'Buz Mavisi',sunset:'Gün Batımı',forest:'Orman',mono:'Mono'}},
-en:{s1:'Welcome to Känks 👋',s1b:'Choose your language.',s1n:'You can change the language any time in Settings.',
-  s2:'Your profile',s2b:'This is how your friends see you in the lobby.',name:'Name',namePh:'Your name',age:'Age',agePh:'e.g. 21',av:'Avatar',s2n:'Soon you’ll also be able to sign in with Apple or Google.',errName:'Please enter your name.',errAge:'Enter an age between 6 and 99.',
-  s3:'How did you hear about Känks?',s3b:'This helps us a lot, thank you! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Friends & family',appstore:'App Store',google:'Google search',other:'Other'},otherPh:'Where? (optional)',errSrc:'Pick an answer.',
-  s4:'Choose your design',s4b:'Tap a colour – you’ll see it right away.',s4n:'You can change the design later in Settings under “Appearance”.',
-  next:'Next',go:'Let’s go 🎉',back:'Back',th:{neon:'Neon',gold:'Gold Night',ice:'Ice Blue',sunset:'Sunset',forest:'Forest',mono:'Mono'}}};
+de:{hello:'Hallo',helloB:'Partyspiele für dich und deine Freunde – ohne Werbung, ohne Abo.',start:'Los geht’s',
+ langT:'Sprache',langB:'Du kannst sie später jederzeit in den Einstellungen ändern.',
+ nameT:'Wie heißt du?',nameB:'So sehen dich deine Freunde in der Lobby.',name:'Name',namePh:'Dein Name',user:'Benutzername',userPh:'benutzername',userF:'Mit deinem Benutzernamen finden dich deine Freunde. 3–20 Zeichen: Buchstaben, Zahlen, _ und .',
+ birthT:'Wann hast du Geburtstag?',birthB:'Damit passen wir Fragen und Aufgaben an dein Alter an. Dein Geburtsdatum sieht niemand.',birth:'Geburtsdatum',
+ picT:'Dein Profilbild',picB:'Nimm ein Foto auf, wähl eins aus oder nimm eine Känks-Figur.',cam:'Foto aufnehmen',lib:'Foto auswählen',orFig:'ODER EINE FIGUR',
+ srcT:'Wie hast du von Känks erfahren?',srcB:'Das hilft uns sehr – danke! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Freunde & Familie',appstore:'App Store',google:'Google-Suche',other:'Sonstiges'},otherPh:'Wo denn? (optional)',
+ thT:'Wähle dein Design',thB:'Tippe auf eine Farbe – du siehst sie sofort. Später findest du sie unter „Darstellung“.',th:{neon:'Neon',gold:'Gold Night',ice:'Ice Blue',sunset:'Sunset',forest:'Forest',mono:'Mono'},
+ doneT:'Alles bereit, {n}!',doneB:'Viel Spaß mit Känks. Lad deine Freunde ein und leg los.',go:'Los geht’s',next:'Weiter',back:'Zurück',
+ errName:'Gib bitte deinen Namen ein.',errUser:'Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen, _ und .',errBirth:'Bitte gib dein Geburtsdatum ein.',errBirth2:'Das Datum stimmt nicht ganz.',errSrc:'Wähle eine Antwort aus.',photoErr:'Das Bild konnte nicht geladen werden.'},
+tr:{hello:'Merhaba',helloB:'Sen ve arkadaşların için parti oyunları – reklamsız, aboneliksiz.',start:'Başlayalım',
+ langT:'Dil',langB:'Daha sonra Ayarlar’dan istediğin zaman değiştirebilirsin.',
+ nameT:'Adın ne?',nameB:'Arkadaşların seni lobide böyle görür.',name:'İsim',namePh:'Adın',user:'Kullanıcı adı',userPh:'kullaniciadi',userF:'Arkadaşların seni kullanıcı adınla bulur. 3–20 karakter: harf, rakam, _ ve .',
+ birthT:'Doğum günün ne zaman?',birthB:'Soruları ve görevleri yaşına göre ayarlarız. Doğum tarihini kimse görmez.',birth:'Doğum tarihi',
+ picT:'Profil resmin',picB:'Fotoğraf çek, bir tane seç ya da bir Känks figürü al.',cam:'Fotoğraf çek',lib:'Fotoğraf seç',orFig:'YA DA BİR FİGÜR',
+ srcT:'Känks’i nereden duydun?',srcB:'Bu bize çok yardımcı oluyor – teşekkürler! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Arkadaşlar & aile',appstore:'App Store',google:'Google araması',other:'Diğer'},otherPh:'Nereden? (isteğe bağlı)',
+ thT:'Tasarımını seç',thB:'Bir renge dokun – hemen görürsün. Sonra „Görünüm“ altında bulursun.',th:{neon:'Neon',gold:'Altın Gece',ice:'Buz Mavisi',sunset:'Gün Batımı',forest:'Orman',mono:'Mono'},
+ doneT:'Her şey hazır, {n}!',doneB:'Känks’in tadını çıkar. Arkadaşlarını davet et ve başla.',go:'Başlayalım',next:'Devam',back:'Geri',
+ errName:'Lütfen adını yaz.',errUser:'Kullanıcı adı: 3–20 karakter, sadece harf, rakam, _ ve .',errBirth:'Lütfen doğum tarihini gir.',errBirth2:'Bu tarih pek doğru değil.',errSrc:'Bir cevap seç.',photoErr:'Resim yüklenemedi.'},
+en:{hello:'Hello',helloB:'Party games for you and your friends – no ads, no subscription.',start:'Get started',
+ langT:'Language',langB:'You can change it any time in Settings.',
+ nameT:'What’s your name?',nameB:'This is how your friends see you in the lobby.',name:'Name',namePh:'Your name',user:'Username',userPh:'username',userF:'Friends find you by your username. 3–20 characters: letters, numbers, _ and .',
+ birthT:'When’s your birthday?',birthB:'We use it to fit questions and dares to your age. Nobody sees your birthday.',birth:'Birthday',
+ picT:'Your profile picture',picB:'Take a photo, choose one or pick a Känks figure.',cam:'Take photo',lib:'Choose photo',orFig:'OR A FIGURE',
+ srcT:'How did you hear about Känks?',srcB:'This helps us a lot – thank you! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Friends & family',appstore:'App Store',google:'Google search',other:'Other'},otherPh:'Where? (optional)',
+ thT:'Choose your look',thB:'Tap a colour – you’ll see it right away. Later you’ll find it under “Appearance”.',th:{neon:'Neon',gold:'Gold Night',ice:'Ice Blue',sunset:'Sunset',forest:'Forest',mono:'Mono'},
+ doneT:'All set, {n}!',doneB:'Have fun with Känks. Invite your friends and start playing.',go:'Let’s go',next:'Continue',back:'Back',
+ errName:'Please enter your name.',errUser:'Username: 3–20 characters, only letters, numbers, _ and .',errBirth:'Please enter your birthday.',errBirth2:'That date doesn’t look right.',errSrc:'Choose an answer.',photoErr:'The picture could not be loaded.'}};
 const SRC=[['tiktok','🎵'],['instagram','📸'],['youtube','▶️'],['friends','👯'],['appstore','🍎'],['google','🔎'],['other','✨']];
 const AVS=['imp','pan','who','bomb','tabu','tod','chain','emoji','wave','lie','hot','guess'];
 const THEMES=[['neon','#8f6bff','#ff2d55'],['gold','#ffb020','#ff6a00'],['ice','#22d3ff','#5a7dff'],['sunset','#ff2d55','#ffb020'],['forest','#00e08a','#22d3ff'],['mono','#888','#eee']];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;color:#fff;font-family:Inter,system-ui,sans-serif;background:#07040d;overflow:hidden;overflow:clip}
-.onb .obg{position:absolute;inset:-10%;background:radial-gradient(40% 30% at 20% 12%,rgba(255,45,149,.42),transparent 70%),radial-gradient(40% 30% at 85% 35%,rgba(124,77,255,.48),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(34,211,255,.3),transparent 70%);filter:blur(10px);animation:obg 14s ease-in-out infinite alternate;pointer-events:none}
-@keyframes obg{to{transform:translate(3%,-2%) scale(1.06)}}
-.onb .otop{position:relative;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 16px) 20px 6px}
-.onb .obk{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.onb .obk.off{visibility:hidden}.onb .obk svg{width:18px;height:18px}
-.onb .odots{flex:1;display:flex;gap:6px;justify-content:center;padding-right:54px}.onb .odots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.22);transition:all .3s}.onb .odots i.on{width:26px;background:linear-gradient(90deg,var(--o1,#8f6bff),var(--o2,#ff2d55))}
-.onb .obody{position:relative;flex:1;overflow-y:auto;padding:14px 22px 20px;-webkit-overflow-scrolling:touch}
-.onb .ostep{animation:oin .4s cubic-bezier(.2,.8,.2,1)}@keyframes oin{from{opacity:0;transform:translateX(26px)}}
-.onb h1{margin:10px 0 6px;font:900 clamp(28px,8.4vw,38px)/1.08 Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em}
-.onb .osub{margin:0 0 18px;color:rgba(235,235,245,.7);font-weight:600;font-size:16px;line-height:1.4}
-.onb .onote{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(235,235,245,.75);font-size:14px;font-weight:600;line-height:1.4}
-.onb .olist{display:grid;gap:10px}
-.onb .ol{display:flex;align-items:center;gap:14px;min-height:68px;padding:0 18px;border-radius:22px;font:800 19px Inter,system-ui,sans-serif;color:#fff;text-align:start;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.14);transition:transform .15s}
-.onb .ol:active{transform:scale(.97)}.onb .ol .fl{font-size:30px}.onb .ol .ck{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:15px}
-.onb .ol.on{border-color:var(--o1,#8f6bff);background:linear-gradient(135deg,color-mix(in srgb,var(--o1,#8f6bff) 26%,transparent),color-mix(in srgb,var(--o2,#ff2d55) 16%,transparent));box-shadow:0 0 24px color-mix(in srgb,var(--o1,#8f6bff) 40%,transparent)}
-.onb .ol.on .ck{background:#fff;color:#000;border-color:#fff}
-.onb .opav{width:112px;height:112px;margin:0 auto 14px;border-radius:34px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 40px rgba(0,0,0,.4)}.onb .opav svg{width:104px;height:104px}
-.onb .olb{display:block;margin:14px 4px 7px;font-size:12px;font-weight:800;letter-spacing:.12em;color:rgba(235,235,245,.6);text-transform:uppercase}
-.onb input.oin{width:100%;min-height:56px;padding:0 18px;border-radius:18px;font:700 18px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);outline:0;box-sizing:border-box}
-.onb input.oin:focus{border-color:var(--o1,#8f6bff);box-shadow:0 0 18px color-mix(in srgb,var(--o1,#8f6bff) 40%,transparent)}
-.onb .orow{display:grid;grid-template-columns:1fr 110px;gap:10px}
-.onb .oavs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.onb .oavs button{aspect-ratio:1;padding:0;border-radius:16px;background:rgba(255,255,255,.06);border:2px solid transparent;display:grid;place-items:center}.onb .oavs button svg{width:88%;height:88%}
-.onb .oavs button.on{border-color:var(--o1,#8f6bff);background:rgba(255,255,255,.14);box-shadow:0 0 16px color-mix(in srgb,var(--o1,#8f6bff) 45%,transparent)}
-.onb .ogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.onb .ogrid .ol{min-height:64px;font-size:16px;padding:0 14px;gap:10px}.onb .ogrid .ol .fl{font-size:24px}
-.onb .oth{display:grid;grid-template-columns:1fr 1fr;gap:12px}.onb .oth button{position:relative;padding:0;border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.14);background:#120c1e;text-align:start;color:#fff}
-.onb .oth .sw{display:block;height:92px;position:relative}.onb .oth .sw i{position:absolute;left:12px;right:12px;bottom:12px;height:22px;border-radius:999px;background:rgba(255,255,255,.25)}.onb .oth .sw b{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.3)}
-.onb .oth span.n{display:block;padding:10px 14px 12px;font-weight:800;font-size:15px}.onb .oth button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.4);transform:translateY(-2px)}
+const SF='-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif';
+const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;color:#fff;font-family:${SF};background:#000;--o:#ff2d95}
+.onb *{box-sizing:border-box}
+.onb .otop{display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;min-height:56px}
+.onb .obk{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;border:0;color:#fff;background:rgba(120,120,128,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.25),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.6);transition:opacity .2s}
+.onb .obk svg{width:20px;height:20px}.onb .obk.off{opacity:0;pointer-events:none}
+.onb .obody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 22px 24px}
+.onb .ostep{max-width:520px;margin:0 auto;animation:oin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes oin{from{opacity:0;transform:translateX(26px)}}
+.onb .ostep.bk{animation-name:oinb}@keyframes oinb{from{opacity:0;transform:translateX(-26px)}}
+.onb .ohero{display:grid;place-items:center;margin:10px auto 18px;font-size:64px;line-height:1}
+.onb h1{margin:0;text-align:center;font:800 32px/1.12 ${SF};letter-spacing:-.02em}
+.onb .osub{margin:10px auto 0;max-width:400px;text-align:center;font:400 17px/1.4 ${SF};color:rgba(235,235,245,.6)}
+.onb .ogl{margin-top:26px;border-radius:24px;overflow:hidden;background:#1c1c1e}
+.onb .orw{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 16px;border:0;background:none;color:#fff;text-align:start;font:400 17px ${SF}}
+.onb .orw+.orw::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:rgba(84,84,88,.6)}
+.onb button.orw:active{background:rgba(255,255,255,.06)}
+.onb .orw .e{font-size:22px;width:30px;text-align:center}
+.onb .orw .n{flex:1;min-width:0}
+.onb .orw .ck{color:var(--o);font-weight:700;font-size:19px}
+.onb .orw label{flex:none;width:130px}
+.onb .orw .at{color:rgba(235,235,245,.45)}
+.onb .orw input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;color:#fff;font:400 17px ${SF};padding:0;text-align:end}
+.onb .orw input::placeholder{color:rgba(235,235,245,.3)}
+.onb .orw input[type=date]{color:var(--o);color-scheme:dark;-webkit-appearance:none;appearance:none;font-weight:500}
+.onb .ofn{margin:8px 16px 0;font:400 13px/1.4 ${SF};color:rgba(235,235,245,.6)}
+.onb .ogh{margin:26px 16px 8px;font:400 13px ${SF};color:rgba(235,235,245,.6);letter-spacing:.02em}
+.onb .oicon{width:118px;height:118px;border-radius:27px;box-shadow:0 18px 50px color-mix(in srgb,var(--o) 45%,transparent),0 0 0 .5px rgba(255,255,255,.15);animation:obob 3s ease-in-out infinite alternate}
+@keyframes obob{to{transform:translateY(-6px)}}
+.onb .ohello{font:800 clamp(52px,17vw,80px)/1 ${SF};letter-spacing:-.03em;background:linear-gradient(90deg,#ff2d95,#ff9f0a,#30d158,#0a84ff,#bf5af2,#ff2d95);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ohl 6s linear infinite;margin-top:28px;text-align:center}
+@keyframes ohl{to{background-position:300% 0}}
+.onb .oav{width:150px;height:150px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;padding:0;background:radial-gradient(circle at 40% 30%,#a9b2ff,#5b63d6 60%,#3a3f9e);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.onb .oav svg{width:128%;height:128%;margin-top:16%}.onb .oav img{width:100%;height:100%;object-fit:cover}
+.onb .ofig{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:4px}
+.onb .ofig button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;background:#2c2c2e}
+.onb .ofig button svg{width:130%;height:130%;margin-top:16%}
+.onb .ofig button.on{box-shadow:0 0 0 3px var(--o)}
+.onb .orw svg.i{width:22px;height:22px;color:var(--o)}
+.onb .oth{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.onb .oth button{position:relative;padding:0;border-radius:22px;overflow:hidden;border:0;background:#1c1c1e;text-align:start;color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+.onb .oth .osw{display:block;height:86px}
+.onb .oth span.n{display:block;padding:10px 14px 12px;font:600 16px ${SF}}
+.onb .oth button.on{box-shadow:0 0 0 3px #fff}
 .onb .oth button.on::after{content:"✓";position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:900}
-.onb .oerr{min-height:20px;margin:10px 4px 0;color:#ff5a6e;font-weight:700;font-size:14px}
-.onb .ofoot{position:relative;padding:10px 22px calc(env(safe-area-inset-bottom) + 18px)}
-.onb .ogo{width:100%;min-height:60px;border-radius:999px;font:800 18px Inter,system-ui,sans-serif;color:#fff;border:0;background:linear-gradient(90deg,var(--o1,#8f6bff),var(--o2,#ff2d55));box-shadow:0 12px 34px color-mix(in srgb,var(--o2,#ff2d55) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.onb .odone{display:grid;place-items:center;width:120px;height:120px;margin:40px auto 22px;border-radius:50%;background:#30d158;box-shadow:0 0 60px rgba(48,209,88,.45);animation:opop .6s cubic-bezier(.3,1.7,.45,1) both}
+.onb .odone svg{width:62px;height:62px;stroke-dasharray:40;stroke-dashoffset:40;animation:odraw .45s .35s ease-out forwards}
+@keyframes opop{from{transform:scale(.3);opacity:0}}@keyframes odraw{to{stroke-dashoffset:0}}
+.onb .oerr{min-height:20px;margin:14px 16px 0;color:#ff453a;font:500 15px ${SF};text-align:center}
+.onb .ofoot{padding:10px 22px calc(env(safe-area-inset-bottom) + 16px)}
+.onb .ogo{display:block;width:100%;max-width:520px;margin:0 auto;min-height:56px;border-radius:999px;border:0;font:600 18px ${SF};color:#fff;background:var(--o);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 30px color-mix(in srgb,var(--o) 35%,transparent)}
 .onb .ogo:active{transform:scale(.97)}
 .onb.out{animation:oout .45s ease forwards}@keyframes oout{to{opacity:0;transform:scale(1.04)}}`;
-let el=null,step=0,D=null,H=null;
-const L=()=>D.lang,t=k=>(T[L()]||T.de)[k];
-function setVars(){const th=THEMES.find(x=>x[0]===D.theme)||THEMES[0];el.style.setProperty('--o1',th[1]);el.style.setProperty('--o2',th[2])}
+const STEPS=['hello','lang','name','birth','pic','src','theme','done'];
+let el=null,step=0,D=null,H=null,dir=1,userTouched=false;
+const t=(k,o)=>{let v=(T[D.lang]||T.de)[k];if(o)for(const x in o)v=String(v).split('{'+x+'}').join(o[x]);return v};
+const art=a=>window.KK_ART?KK_ART(a):'';
+const vib=p=>{try{KK.vib()&&navigator.vibrate&&navigator.vibrate(p||12)}catch(e){}};
+const back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const userFrom=n=>KK.userFrom?KK.userFrom(n):String(n||'').replace(/[^A-Za-z0-9_.]+/g,'_').slice(0,16)+'_'+(10+Math.floor(Math.random()*90));
+const userOk=u=>/^[A-Za-z0-9_.]{3,20}$/.test(u||'');
+const ageOf=b=>KK.ageOf?KK.ageOf(b):null;
+function setTint(){const th=THEMES.find(x=>x[0]===D.theme)||THEMES[0];el.style.setProperty('--o',th[2])}
 function open(hooks){H=hooks||{};if(el)return;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const pr=KK.profile()||{};let src=null;try{src=JSON.parse(KK.get('kk_src','null'))}catch(e){}
-  D={lang:KK.lang(),name:pr.name||'',age:pr.age||'',av:pr.av||'imp',src:src&&src.s||'',srcTxt:src&&src.txt||'',theme:KK.get('kk_theme','neon')};
+  D={lang:KK.lang(),name:pr.name||'',user:pr.user||'',birth:pr.birth||'',av:pr.av||'imp',src:src&&src.s||'',srcTxt:src&&src.txt||'',theme:KK.get('kk_theme','neon')};userTouched=!!pr.user;
   el=document.createElement('div');el.className='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
-  el.innerHTML=`<div class="obg"></div><div class="otop"><button class="obk off" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="odots">${'<i></i>'.repeat(4)}</div></div><div class="obody"></div><div class="ofoot"><button class="ogo" type="button"></button></div>`;
-  document.body.appendChild(el);el.querySelector('.obk').onclick=()=>{if(step>0){save();step--;paint()}};el.querySelector('.ogo').onclick=next;step=0;setVars();paint()}
-const art=a=>window.KK_ART?KK_ART(a):'';
-function paint(){const b=el.querySelector('.obody');el.querySelectorAll('.odots i').forEach((d,i)=>d.classList.toggle('on',i===step));el.querySelector('.obk').classList.toggle('off',step===0);
-  el.querySelector('.obk').setAttribute('aria-label',t('back'));el.querySelector('.ogo').textContent=step===3?t('go'):t('next');let h='';
-  if(step===0)h=`<h1>${esc(t('s1'))}</h1><p class="osub">${esc(t('s1b'))}</p><div class="olist">${[['de','🇩🇪','Deutsch'],['tr','🇹🇷','Türkçe'],['en','🇬🇧','English']].map(([k,f,n])=>`<button class="ol${D.lang===k?' on':''}" data-l="${k}" type="button"><span class="fl">${f}</span>${n}<span class="ck">${D.lang===k?'✓':''}</span></button>`).join('')}</div><div class="onote">⚙️ <span>${esc(t('s1n'))}</span></div>`;
-  if(step===1)h=`<h1>${esc(t('s2'))}</h1><p class="osub">${esc(t('s2b'))}</p><div class="opav">${art(D.av)}</div>
-    <div class="orow"><div><label class="olb" for="oName">${esc(t('name'))}</label><input class="oin" id="oName" maxlength="20" autocomplete="nickname" placeholder="${esc(t('namePh'))}" value="${esc(D.name)}"></div>
-    <div><label class="olb" for="oAge">${esc(t('age'))}</label><input class="oin" id="oAge" type="number" inputmode="numeric" min="6" max="99" placeholder="${esc(t('agePh'))}" value="${esc(D.age)}"></div></div>
-    <span class="olb">${esc(t('av'))}</span><div class="oavs">${AVS.map(a=>`<button type="button" data-av="${a}" class="${a===D.av?'on':''}" aria-label="${a}">${art(a)}</button>`).join('')}</div>
-    <div class="onote"> <span>${esc(t('s2n'))}</span></div>`;
-  if(step===2)h=`<h1>${esc(t('s3'))}</h1><p class="osub">${esc(t('s3b'))}</p><div class="ogrid">${SRC.map(([k,e])=>`<button class="ol${D.src===k?' on':''}" data-s="${k}" type="button"><span class="fl">${e}</span>${esc(t('src')[k])}</button>`).join('')}</div>
-    <input class="oin" id="oSrcTxt" maxlength="60" style="margin-top:12px;${D.src==='other'?'':'display:none'}" placeholder="${esc(t('otherPh'))}" value="${esc(D.srcTxt)}">`;
-  if(step===3)h=`<h1>${esc(t('s4'))}</h1><p class="osub">${esc(t('s4b'))}</p><div class="oth">${THEMES.map(([k,c1,c2])=>`<button type="button" data-th="${k}" class="${D.theme===k?'on':''}"><span class="sw" style="background:radial-gradient(120% 90% at 0% 0%,${c1},transparent 70%),radial-gradient(120% 90% at 100% 100%,${c2},transparent 70%),#140d22"><b></b><i></i></span><span class="n">${esc(t('th')[k])}</span></button>`).join('')}</div><div class="onote">🎨 <span>${esc(t('s4n'))}</span></div>`;
-  b.innerHTML=`<div class="ostep">${h}</div><p class="oerr" role="alert"></p>`;b.scrollTop=0;
+  el.innerHTML=`<div class="otop"><button class="obk off" type="button">${back}</button></div><div class="obody"></div><div class="ofoot"><button class="ogo" type="button"></button></div>`;
+  document.body.appendChild(el);el.querySelector('.obk').onclick=()=>{if(step>0){save();step--;dir=-1;paint()}};el.querySelector('.ogo').onclick=next;step=0;setTint();paint()}
+function avHTML(){const p=KK.photo?KK.photo():'';return p?`<img src="${p}" alt="">`:art(D.av)}
+function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
+  el.querySelector('.obk').classList.toggle('off',step===0||S==='done');el.querySelector('.obk').setAttribute('aria-label',t('back'));
+  el.querySelector('.ogo').textContent=S==='hello'?t('start'):S==='done'?t('go'):t('next');let h='';
+  if(S==='hello')h=`<div class="ohero" style="margin-top:9vh"><img class="oicon" src="icon.png" alt=""></div><div class="ohello">${esc(t('hello'))}</div><p class="osub">${esc(t('helloB'))}</p>`;
+  if(S==='lang')h=`<div class="ohero">🌍</div><h1>${esc(t('langT'))}</h1><p class="osub">${esc(t('langB'))}</p><div class="ogl">${[['de','🇩🇪','Deutsch'],['tr','🇹🇷','Türkçe'],['en','🇬🇧','English']].map(([k,f,n])=>`<button class="orw" data-l="${k}" type="button"><span class="e">${f}</span><span class="n">${n}</span><span class="ck">${D.lang===k?'✓':''}</span></button>`).join('')}</div>`;
+  if(S==='name')h=`<div class="ohero">👋</div><h1>${esc(t('nameT'))}</h1><p class="osub">${esc(t('nameB'))}</p>
+    <div class="ogl"><div class="orw"><label for="oName">${esc(t('name'))}</label><input id="oName" maxlength="20" autocomplete="nickname" placeholder="${esc(t('namePh'))}" value="${esc(D.name)}" enterkeyhint="next"></div>
+    <div class="orw"><label for="oUser">${esc(t('user'))}</label><span class="at">@</span><input id="oUser" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${esc(t('userPh'))}" value="${esc(D.user)}" enterkeyhint="done"></div></div>
+    <p class="ofn">${esc(t('userF'))}</p>`;
+  if(S==='birth'){const today=new Date().toISOString().slice(0,10);h=`<div class="ohero">🎂</div><h1>${esc(t('birthT'))}</h1><p class="osub">${esc(t('birthB'))}</p>
+    <div class="ogl"><div class="orw"><label for="oBirth">${esc(t('birth'))}</label><input id="oBirth" type="date" min="1920-01-01" max="${today}" value="${esc(D.birth)}"></div></div>`}
+  if(S==='pic')h=`<div class="ohero"><button class="oav" type="button" id="oAv">${avHTML()}</button></div><h1>${esc(t('picT'))}</h1><p class="osub">${esc(t('picB'))}</p>
+    <div class="ogl"><button class="orw" type="button" data-p="cam"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span class="n">${esc(t('cam'))}</span></button>
+     <button class="orw" type="button" data-p="lib"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 16l5-4.5 4 3.5 3-2.5 5 4"/><circle cx="15.5" cy="9.5" r="1.6" fill="currentColor"/></svg><span class="n">${esc(t('lib'))}</span></button></div>
+    <div class="ogh">${esc(t('orFig'))}</div><div class="ofig">${AVS.map(a=>`<button type="button" data-av="${a}" class="${a===D.av&&!(KK.photo&&KK.photo())?'on':''}" aria-label="${a}">${art(a)}</button>`).join('')}</div>`;
+  if(S==='src')h=`<div class="ohero">💬</div><h1>${esc(t('srcT'))}</h1><p class="osub">${esc(t('srcB'))}</p><div class="ogl">${SRC.map(([k,e])=>`<button class="orw" data-s="${k}" type="button"><span class="e">${e}</span><span class="n">${esc(t('src')[k])}</span><span class="ck">${D.src===k?'✓':''}</span></button>`).join('')}</div>
+    <div class="ogl" id="oSrcW" style="${D.src==='other'?'':'display:none'}"><div class="orw"><input id="oSrcTxt" maxlength="60" style="text-align:start" placeholder="${esc(t('otherPh'))}" value="${esc(D.srcTxt)}"></div></div>`;
+  if(S==='theme')h=`<div class="ohero">🎨</div><h1>${esc(t('thT'))}</h1><p class="osub">${esc(t('thB'))}</p><div class="oth">${THEMES.map(([k,c1,c2])=>`<button type="button" data-th="${k}" class="${D.theme===k?'on':''}"><span class="osw" style="background:radial-gradient(120% 90% at 0% 0%,${c1},transparent 70%),radial-gradient(120% 90% at 100% 100%,${c2},transparent 70%),#1c1c1e"></span><span class="n">${esc(t('th')[k])}</span></button>`).join('')}</div>`;
+  if(S==='done')h=`<div class="odone"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>${esc(t('doneT',{n:D.name}))}</h1><p class="osub">${esc(t('doneB'))}</p>`;
+  b.innerHTML=`<div class="ostep${dir<0?' bk':''}">${h}</div><p class="oerr" role="alert"></p>`;b.scrollTop=0;dir=1;
+  const q=s=>b.querySelector(s),err=m=>{q('.oerr').textContent=m||''};
   b.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{D.lang=x.dataset.l;KK.set('kk_lang',D.lang);if(H.setLang)H.setLang(D.lang);vib();paint()});
-  b.querySelectorAll('[data-av]').forEach(x=>x.onclick=()=>{save();D.av=x.dataset.av;vib();paint()});
-  b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{D.src=x.dataset.s;vib();b.querySelectorAll('[data-s]').forEach(y=>y.classList.toggle('on',y===x));const o=b.querySelector('#oSrcTxt');o.style.display=D.src==='other'?'':'none';if(D.src==='other')o.focus();b.querySelector('.oerr').textContent=''});
-  b.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{D.theme=x.dataset.th;KK.set('kk_theme',D.theme);if(H.applyLook)H.applyLook();setVars();vib();b.querySelectorAll('[data-th]').forEach(y=>y.classList.toggle('on',y===x))});
-  const nm=b.querySelector('#oName');if(nm)nm.onkeydown=e=>{if(e.key==='Enter')b.querySelector('#oAge').focus()}}
-const vib=()=>{try{KK.vib()&&navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
-function save(){const n=el.querySelector('#oName'),a=el.querySelector('#oAge'),s=el.querySelector('#oSrcTxt');if(n)D.name=n.value.trim().slice(0,20);if(a)D.age=a.value.trim();if(s)D.srcTxt=s.value.trim().slice(0,60)}
-function next(){save();const err=el.querySelector('.oerr');
-  if(step===1){if(!D.name){err.textContent=t('errName');el.querySelector('#oName').focus();return}if(D.age!==''&&(isNaN(+D.age)||+D.age<6||+D.age>99)){err.textContent=t('errAge');el.querySelector('#oAge').focus();return}}
-  if(step===2&&!D.src){err.textContent=t('errSrc');return}
-  if(step<3){step++;vib();paint();return}finish()}
-function finish(){const pr=Object.assign({},KK.profile()||{},{name:D.name,av:D.av,age:D.age===''?null:+D.age});if(pr.notif===undefined)pr.notif=true;KK.setProfile(pr);
+  b.querySelectorAll('[data-av]').forEach(x=>x.onclick=()=>{D.av=x.dataset.av;if(KK.setPhoto)KK.setPhoto('');vib();paint()});
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{if(!KK.pickPhoto)return;KK.pickPhoto(x.dataset.p==='cam',d=>{if(!d){err(t('photoErr'));return}try{KK.setPhoto(d);vib([20,30,20]);paint()}catch(e){err(t('photoErr'))}})});
+  if(q('#oAv'))q('#oAv').onclick=()=>{const l=b.querySelector('[data-p=lib]');if(l)l.click()};
+  b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{D.src=x.dataset.s;vib();b.querySelectorAll('[data-s]').forEach(y=>y.querySelector('.ck').textContent=y===x?'✓':'');q('#oSrcW').style.display=D.src==='other'?'':'none';if(D.src==='other')q('#oSrcTxt').focus();err()});
+  b.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{D.theme=x.dataset.th;KK.set('kk_theme',D.theme);if(H.applyLook)H.applyLook();setTint();vib();b.querySelectorAll('[data-th]').forEach(y=>y.classList.toggle('on',y===x))});
+  const nm=q('#oName'),us=q('#oUser');
+  if(nm){nm.oninput=()=>{if(!userTouched)us.value=nm.value.trim()?userFrom(nm.value.trim()):''};nm.onkeydown=e=>{if(e.key==='Enter')us.focus()};if(!D.name)setTimeout(()=>nm.focus(),350)}
+  if(us){us.oninput=()=>{userTouched=true;const v=us.value.replace(/[^A-Za-z0-9_.]/g,'');if(v!==us.value)us.value=v};us.onkeydown=e=>{if(e.key==='Enter'){us.blur();next()}}}}
+function save(){const q=s=>el.querySelector(s);if(q('#oName'))D.name=q('#oName').value.trim().slice(0,20);if(q('#oUser'))D.user=q('#oUser').value.trim();if(q('#oBirth'))D.birth=q('#oBirth').value;if(q('#oSrcTxt'))D.srcTxt=q('#oSrcTxt').value.trim().slice(0,60)}
+function next(){save();const S=STEPS[step],e=el.querySelector('.oerr');
+  if(S==='name'){if(!D.name){e.textContent=t('errName');el.querySelector('#oName').focus();return}if(!D.user)D.user=userFrom(D.name);if(!userOk(D.user)){e.textContent=t('errUser');el.querySelector('#oUser').focus();return}}
+  if(S==='birth'){if(!D.birth){e.textContent=t('errBirth');return}const a=ageOf(D.birth);if(a!=null&&(a<4||a>110)){e.textContent=t('errBirth2');return}}
+  if(S==='src'&&!D.src){e.textContent=t('errSrc');return}
+  if(S==='done'){finish();return}
+  step++;vib();paint();if(STEPS[step]==='done'){try{KK.vib()&&navigator.vibrate&&navigator.vibrate([30,40,60])}catch(x){}}}
+function finish(){const age=ageOf(D.birth);const pr=Object.assign({},KK.profile()||{},{name:D.name,user:D.user,birth:D.birth||null,av:D.av,age:age});if(pr.notif===undefined)pr.notif=true;KK.setProfile(pr);
   const pl=KK.players()||[];if(D.name&&!pl.some(n=>n.toLowerCase()===D.name.toLowerCase())){pl.unshift(D.name);KK.setPlayers(pl)}
   KK.set('kk_src',JSON.stringify({s:D.src,txt:D.srcTxt||'',at:Date.now(),lang:D.lang,v:KK.VERSION}));KK.set('kk_lang',D.lang);KK.set('kk_theme',D.theme);KK.set('kk_onb','1');KK.set('kk_intro','1');
-  try{KK.vib()&&navigator.vibrate&&navigator.vibrate([40,30,60])}catch(e){}KK.confetti&&KK.confetti(120);
-  el.classList.add('out');setTimeout(()=>{el.remove();el=null;if(H.done)H.done()},450)}
+  KK.confetti&&KK.confetti(120);el.classList.add('out');setTimeout(()=>{el.remove();el=null;if(H.done)H.done()},450)}
 window.KK_ONB={open};
 })();
