@@ -31,9 +31,14 @@ KF.setRoom=c=>{room=c||'';if(started)touch()};
 async function start(){if(started||!KO.ok()||!KF.code())return;started=true;try{const d=await KO.db();await touch();
   d.onConn(c=>{if(c)touch()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')touch()});
   d.watch('users/'+KO.uid+'/fr',v=>{fr=v||{};Object.keys(unw).forEach(id=>{if(!fr[id]){unw[id]();delete unw[id];delete users[id]}});
-    Object.keys(fr).forEach(id=>{if(!unw[id])unw[id]=d.watch('users/'+id,u=>{users[id]=u;paint()})});paint()});
+    Object.keys(fr).forEach(id=>{if(!unw[id])unw[id]=d.watch('users/'+id,u=>{users[id]=u;paint();emit()})});paint();emit()});
   d.watch('inv/'+KO.uid,v=>{invs=v||{};showInv()})}catch(e){started=false;console.error(e)}}
 KF.start=start;
+/* small API for the Friends tab */
+const subs=new Set();const emit=()=>subs.forEach(f=>{try{f()}catch(e){}});
+KF.sub=f=>{subs.add(f);return()=>subs.delete(f)};
+KF.list=()=>Object.keys(fr).map(id=>{const u=users[id]||{},on=isOn(u);return {id,n:u.n||'…',av:u.av||'imp',on,r:on?u.r||'':'',status:on?(u.r?t('inLobby',{c:u.r}):t('online')):ago(u.s)}}).sort((a,b)=>(b.on-a.on)||String(a.n).localeCompare(String(b.n)));
+KF.ready=()=>started;
 /* ---------- add / remove / invite ---------- */
 async function addFriend(code){code=cleanCode(code);const d=await KO.db();const fid=await d.get('codes/'+code);
   if(!fid)throw new Error(t('errNF'));if(fid===KO.uid)throw new Error(t('errSelf'));if(fr[fid])throw new Error(t('errDup'));

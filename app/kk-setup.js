@@ -4,6 +4,47 @@ const L=KK.lang();
 const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'Kategorien',on:'An',off:'Aus',sel:'{n} ausgewählt',done:'Fertig',back:'Zurück',leaveT:'Spiel verlassen?',leaveB:'Euer Spielstand geht verloren, wenn ihr jetzt rausgeht.',stay:'Weiterspielen',leave:'Verlassen',opt:'Einstellungen'},
   tr:{goal:'Hedef',how:'Nasıl oynanır',players:'Oyuncular',teams:'Takımlar',cats:'Kategoriler',on:'Açık',off:'Kapalı',sel:'{n} seçili',done:'Tamam',back:'Geri',leaveT:'Oyundan çık?',leaveB:'Şimdi çıkarsanız oyun durumu kaybolur.',stay:'Oynamaya devam',leave:'Çık',opt:'Ayarlar'},
   en:{goal:'Goal',how:'How to play',players:'Players',teams:'Teams',cats:'Categories',on:'On',off:'Off',sel:'{n} selected',done:'Done',back:'Back',leaveT:'Leave the game?',leaveB:'Your game progress will be lost if you leave now.',stay:'Keep playing',leave:'Leave',opt:'Settings'}}[L]||{};
+
+/* Apple Settings look for every game setup (Känks 5) */
+const TCOL=['#0a84ff','#ff9f0a','#30d158','#bf5af2','#ff375f','#5e5ce6','#64d2ff','#ff453a','#ffd60a','#32ade6'];
+const APPLE=`
+body:has(#setup:not(.hide)){background:#000}
+body:has(#setup:not(.hide)) .bg{opacity:.45}
+#setup .big{padding:4px 2px 0}
+#setup .big h1{font:800 34px/1.1 var(--sf)!important;letter-spacing:-.022em}
+#setup .big p{margin:6px 0 0;color:rgba(235,235,245,.6)!important;font:400 17px/1.4 var(--sf)!important}
+.ks-list{margin:24px 0 10px;border-radius:26px;background:#1c1c1e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.ks-row{min-height:52px;padding:0 14px 0 16px;gap:14px;font:400 17px var(--sf)!important}
+.ks-row+.ks-row::before{left:62px;height:.5px;background:rgba(84,84,88,.65)}
+.ks-row .e{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 80%,#fff),var(--tc));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.ks-row .v{font:400 17px var(--sf);color:rgba(235,235,245,.6);max-width:44%}
+.ks-row .c{width:13px;height:13px;color:rgba(235,235,245,.3)}
+.ks-row.prs{background:rgba(255,255,255,.06)}
+#setup .dock .pri{min-height:56px;font:600 18px var(--sf)!important;border:0}
+.ks-ov{background:rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ks-sh{background:#1c1c1e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:38px 38px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45)!important}
+.ks-hd{background:linear-gradient(180deg,#1c1c1e 80%,rgba(28,28,30,0))!important}
+.ks-hd h2{font:700 28px/1.15 var(--sf)!important;letter-spacing:-.01em}
+.ks-bk{background:rgba(120,120,128,.24)!important}
+.ks-done{font:600 17px var(--sf)!important}
+.ks-sh .box,.ks-sh .glass.box{background:#2c2c2e!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:24px}
+.ks-sh .box::before{display:none!important}
+.ks-sh .gt{margin:22px 16px 8px;font:400 13px var(--sf)!important;letter-spacing:.01em;text-transform:uppercase;color:rgba(235,235,245,.6)}
+.ks-sh .li{font:400 17px var(--sf)}.ks-sh .li .lab{font-weight:400}
+.ks-sh .li+.li::before{left:16px;right:0;border-top:.5px solid rgba(84,84,88,.65)}
+.ks-sh .sub{font:400 15px/1.4 var(--sf);color:rgba(235,235,245,.6)}
+.ks-sh .seg{background:rgba(118,118,128,.24);border-radius:10px;padding:2px;gap:0}
+.ks-sh .seg button{min-height:34px;border-radius:8px;font:500 14px var(--sf);color:#fff}
+.ks-sh .seg button.on{background:#636366;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+.ks-sh .chip{background:#3a3a3c;font:500 16px var(--sf)}
+.ks-sh .add input{background:#3a3a3c!important;border:0!important;box-shadow:none!important;font:400 17px var(--sf)}
+.ks-sh input.sw{width:51px;height:31px;background:rgba(120,120,128,.32)}
+.ks-sh input.sw::after{width:27px;height:27px;top:2px;left:2px;border-radius:50%}
+.ks-sh input.sw:checked{background:#30d158}
+.ks-sh input.sw:checked::after{transform:translateX(20px)}
+.ks-card{background:rgba(44,44,46,.92)!important}
+`;
+
 const t=(k,o)=>{let v=T[k]||k;for(const x in o||{})v=v.split('{'+x+'}').join(o[x]);return v};
 const EMO={pickT:'🍾',spiceT:'🌶️',livesT:'❤️',timeT:'⏱️',sndT:'🔊',impN:'🕵️',hint:'💡',catsT:'🗂️',modeT:'🎭',roundsT:'🔁',goalT:'🏁',fuseT:'💣',tiltT:'📱',invT:'🔄',diffT:'🎚️',ty_cat:'🗂️',ty_start:'🔤',ty_sit:'🎬',teamsT:'👥',taskT:'🧩',ty_syl:'🔡',gamesT:'🎲',playersT:'👥',howT:'📖',setT:'⚙️',optT:'⚙️'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,11 +96,11 @@ function value(r){if(r.kind==='players'){const n=document.querySelectorAll('#pLi
 function refresh(){rows.forEach(r=>{if(r.inline)return;const hid=r.src.classList.contains('hide')||r.src.closest('.hide:not(.ks-ov)');const h=!!hid&&r.kind!=='players'&&r.kind!=='how';if(r.el.classList.contains('hide')!==h)r.el.classList.toggle('hide',h);const v=r.el.querySelector('.v');if(v){const nv=value(r);if(v.textContent!==nv)v.textContent=nv}})}
 const cap=s=>{s=String(s||'').trim();return s&&s===s.toUpperCase()&&/[A-ZÄÖÜ]/.test(s)?s.charAt(0)+s.slice(1).toLowerCase():s};
 function addRow(r){r.label=cap(r.label);if(r.label.length>26&&r.emo==='🏁')r.label=t('goal');const b=document.createElement(r.inline?'label':'button');b.className='ks-row';if(!r.inline)b.type='button';
-  b.innerHTML=`<span class="e">${r.emo}</span><span class="l">${esc(r.label)}</span>${r.inline?'':'<span class="v"></span><svg class="c" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'}`;
+  b.innerHTML=`<span class="e" style="--tc:${TCOL[rows.length%TCOL.length]}">${r.emo}</span><span class="l">${esc(r.label)}</span>${r.inline?'':'<span class="v"></span><svg class="c" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'}`;
   if(r.inline){b.appendChild(r.input);r.el=b}else{const s=sheet(r.label,[r.src]);b.onclick=()=>s.open();r.el=b;r.sheet=s}
   list.appendChild(b);rows.push(r)}
 function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||window.KS_OFF)return;const grps=[...S.querySelectorAll(':scope > .grp')];if(!grps.length||!document.getElementById('go'))return;S.dataset.ks='1';
-  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  const st=document.createElement('style');st.textContent=css+APPLE;document.head.appendChild(st);
   list=document.createElement('div');list.className='ks-list';const big=S.querySelector('.big');(big||grps[0]).after?(big?big.after(list):grps[0].before(list)):0;
   const how=grps.find(g=>g.querySelector('[data-i="howT"]'));const pl=grps.find(g=>g.querySelector('#pList'));
   if(how)addRow({kind:'how',emo:'📖',label:t('how'),src:how});
