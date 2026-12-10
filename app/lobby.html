@@ -13,52 +13,87 @@
 <link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="ng.css">
 <style>
-:root{--acc:#00e08a;--acc2:#7dffc4;--accInk:#00241a;--glow:rgba(0,224,138,.45)}
-.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(0,224,138,.28),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(90,61,255,.3),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,45,143,.2),transparent 70%)}
+/* Online tab in Apple style: large title, grouped lists, green tint, liquid-glass buttons */
+:root{--acc:#ff375f;--acc2:#ff375f;--accInk:#fff;--glow:rgba(255,55,95,.35)}
+body{background:#000!important}
+.bg{opacity:.55;background:radial-gradient(60% 30% at 20% 0%,rgba(255,55,95,.28),transparent 70%),radial-gradient(50% 28% at 95% 12%,rgba(94,92,230,.28),transparent 70%)}
 .hide{display:none!important}
-.lhero{text-align:center;padding:8px 4px 0}
-.lhero .globe{font-size:58px;line-height:1;filter:drop-shadow(0 0 24px var(--glow))}
-.lhero h1{font-size:clamp(28px,8.5vw,38px);font-weight:800;margin:10px 0 6px;line-height:1.08}
-.lhero p{margin:0 auto;max-width:400px;color:var(--mut);font-weight:600;font-size:15px;line-height:1.45}
-.me{display:flex;align-items:center;gap:12px}
-.me .av{width:54px;height:54px;flex:none;border-radius:18px;background:rgba(255,255,255,.08);display:grid;place-items:center;overflow:hidden}
-.me .av svg{width:50px;height:50px}
-.me input{flex:1;min-width:0;font:700 17px Inter,system-ui,sans-serif;color:#fff;background:transparent;border:0;outline:0;padding:10px 0}
-.avs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
-.avs button{flex:none;width:52px;height:52px;padding:0;border-radius:16px;background:rgba(255,255,255,.06);border:2px solid transparent;display:grid;place-items:center}
-.avs button.on{border-color:var(--acc);box-shadow:0 0 14px var(--glow)}
-.avs svg{width:44px;height:44px}
-.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-weight:700;font-size:13px;margin:22px 8px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid rgba(255,255,255,.15)}
-.codein{width:100%;font:900 34px/1 Unbounded,"Arial Black",sans-serif;letter-spacing:.35em;text-align:center;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:16px 0 16px .35em;outline:0}
-.codein:focus{border-color:var(--acc);box-shadow:0 0 18px var(--glow)}
-.codebox{margin-top:10px;text-align:center;border-radius:30px;padding:18px 16px}
-.codebox small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
-.codebox .code{font:900 clamp(46px,16vw,66px)/1.1 Unbounded,"Arial Black",sans-serif;letter-spacing:.12em;margin:6px 0 4px;background:linear-gradient(90deg,var(--acc),#9ffbff,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,224,138,.35))}
-.codebox .acts{display:flex;gap:8px;justify-content:center;margin-top:8px}
-.codebox .acts button{min-height:42px;padding:0 16px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
-.frb{display:block;width:100%;margin-top:12px;min-height:46px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#8f6bff,#ff4fd8);border:0;box-shadow:0 0 22px rgba(143,107,255,.4)}
-.frs{display:block;margin:14px auto 0;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
-.pl{display:grid;gap:8px}
-.pl .p{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);animation:pIn .35s ease both}
-@keyframes pIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
-.pl .p .av{width:46px;height:46px;flex:none;border-radius:15px;background:rgba(255,255,255,.08);display:grid;place-items:center;overflow:hidden;position:relative}
-.pl .p .av svg{width:42px;height:42px}
-.pl .p .av i{position:absolute;right:3px;bottom:3px;width:10px;height:10px;border-radius:50%;background:#00e08a;box-shadow:0 0 0 2px #120c1e}
-.pl .p.off{opacity:.5}.pl .p.off .av i{background:#666}
-.pl .p b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pl .p .tg{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(255,212,0,.16);color:#ffd400}
-.pl .p .tg.you{background:rgba(0,224,138,.16);color:var(--acc)}
-.games2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.games2 button{position:relative;display:grid;justify-items:center;gap:6px;padding:12px 8px 14px;border-radius:24px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:14px;line-height:1.2}
-.games2 button svg{width:72px;height:72px}
-.games2 button.on{border-color:var(--acc);background:rgba(0,224,138,.1);box-shadow:0 0 22px var(--glow)}
-.games2 button:disabled{opacity:.6}
-.waitb{text-align:center;color:var(--mut);font-weight:700;padding:18px 10px;font-size:15px}
-.waitb .dots i{display:inline-block;width:7px;height:7px;margin:0 3px;border-radius:50%;background:var(--acc);animation:dt 1.2s infinite}.waitb .dots i:nth-child(2){animation-delay:.2s}.waitb .dots i:nth-child(3){animation-delay:.4s}
+body:has(#vStart:not(.hide)) .hdr{display:none}
+.wrap{max-width:600px}
+.ltop{padding:calc(env(safe-area-inset-top) + 18px) 2px 0}
+.ltop h1{margin:0;font:800 34px/1.1 var(--sf);letter-spacing:-.022em}
+.ltop p{margin:6px 0 0;font:400 17px/1.4 var(--sf);color:rgba(235,235,245,.6)}
+.lcard{position:relative;overflow:hidden;margin-top:22px;border-radius:28px;padding:22px 20px 20px;color:#fff;
+  background:radial-gradient(90% 80% at 100% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(150deg,#ff375f,#bf5af2 58%,#5e5ce6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.lcard .gl{position:absolute;right:-10px;top:-12px;font-size:108px;line-height:1;opacity:.9;filter:drop-shadow(0 12px 20px rgba(0,0,0,.3))}
+.lcard small{display:block;font:600 13px var(--sf);letter-spacing:.02em;text-transform:uppercase;opacity:.85}
+.lcard b{display:block;margin-top:4px;max-width:70%;font:800 26px/1.15 var(--sf);letter-spacing:-.01em}
+.lcard span.d{display:block;margin-top:6px;max-width:74%;font:500 15px/1.35 var(--sf);opacity:.9}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:18px;border:0;border-radius:999px;color:#fff;font:600 18px var(--sf);
+  background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 0 0 .6px rgba(255,255,255,.4),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.85),inset -1px -1px .8px -.6px rgba(255,255,255,.35),0 8px 22px rgba(0,0,0,.18)}
+.gbtn:active{transform:scale(.97)}
+.gbtn:disabled{opacity:.55}
+.sh3{margin:28px 16px 8px;font:400 13px var(--sf);letter-spacing:.01em;text-transform:uppercase;color:rgba(235,235,245,.6)}
+.grpA{border-radius:26px;overflow:hidden;background:#1c1c1e}
+.rowA{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 16px;border:0;background:none;color:#fff;text-align:start;font:400 17px var(--sf)}
+.rowA+.rowA::before{content:"";position:absolute;left:66px;right:0;top:0;height:.5px;background:rgba(84,84,88,.6)}
+button.rowA:active{background:rgba(255,255,255,.06)}
+.rowA .ti{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff}
+.rowA .ti svg{width:19px;height:19px}
+.rowA .rl{flex:1;min-width:0}
+.rowA .chv{width:9px;height:15px;color:rgba(235,235,245,.3);flex:none}
+.rowA.red{color:#ff453a;justify-content:center}
+.me .av{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#4a4f66,#24262f)}
+.me .av svg{width:130%;height:130%;margin-top:16%}
+.me input{flex:1;min-width:0;height:44px;font:400 17px var(--sf);color:#fff;background:none;border:0;outline:0;padding:0}
+.me input::placeholder{color:rgba(235,235,245,.3)}
+.codein{display:block;width:100%;height:76px;font:700 40px/1 -apple-system-ui-rounded,ui-rounded,"SF Pro Rounded",var(--sf);letter-spacing:.5em;text-indent:.5em;text-align:center;text-transform:uppercase;color:#fff;background:#1c1c1e;border:0;border-radius:22px;outline:0;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.06)}
+.codein::placeholder{color:rgba(235,235,245,.2)}
+.codein:focus{box-shadow:inset 0 0 0 2px var(--tint)}
+.tbtn{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:999px;color:#fff;font:600 18px var(--sf);background:var(--tint);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 26px rgba(255,55,95,.25)}
+.tbtn:active{transform:scale(.97)}.tbtn:disabled{opacity:.5}
+.note2{margin-top:22px;border-radius:22px;padding:18px;text-align:center;font:500 16px/1.45 var(--sf);background:#1c1c1e;color:rgba(235,235,245,.8)}
+.err{text-align:center;color:#ff453a!important;font:500 15px var(--sf)!important}
+/* room */
+.rtop{padding:6px 2px 0}
+.rtop h1{margin:0;font:800 34px/1.1 var(--sf);letter-spacing:-.022em}
+.codebox{margin-top:16px;border-radius:28px;padding:20px 18px 18px;text-align:center;background:#1c1c1e}
+.codebox small{display:block;font:600 13px var(--sf);letter-spacing:.02em;text-transform:uppercase;color:rgba(235,235,245,.6)}
+.codebox .code{margin:6px 0 2px;font:800 clamp(52px,17vw,72px)/1.05 -apple-system-ui-rounded,ui-rounded,"SF Pro Rounded",var(--sf);letter-spacing:.16em;text-indent:.16em;color:#fff}
+.codebox .sub{font:400 15px/1.4 var(--sf);color:rgba(235,235,245,.6)}
+.codebox .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.codebox .acts button{min-height:46px;border:0;border-radius:999px;font:600 16px var(--sf);color:#fff;background:rgba(120,120,128,.24)}
+.codebox .acts button:active{transform:scale(.96)}
+.codebox .frb{display:block;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:999px;font:600 16px var(--sf);color:var(--tint);background:color-mix(in srgb,var(--tint) 16%,transparent)}
+.pl{border-radius:26px;overflow:hidden;background:#1c1c1e}
+.pl .p{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 16px;animation:pIn .35s ease both}
+.pl .p+.p::before{content:"";position:absolute;left:74px;right:0;top:0;height:.5px;background:rgba(84,84,88,.6)}
+@keyframes pIn{from{opacity:0;transform:translateY(6px)}}
+.pl .p .av{position:relative;width:44px;height:44px;flex:none;border-radius:50%;overflow:visible;isolation:isolate;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#4a4f66,#24262f)}
+.pl .p .av svg{width:100%;height:100%;border-radius:50%;transform:scale(1.25) translateY(6%);clip-path:circle(40% at 50% 45%)}
+.pl .p .av i{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#30d158;box-shadow:0 0 0 2.5px #1c1c1e}
+.pl .p.off{opacity:.5}.pl .p.off .av i{background:#8e8e93}
+.pl .p b{flex:1;min-width:0;font:500 17px var(--sf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .p .tg{font:600 13px var(--sf);padding:4px 10px;border-radius:999px;background:rgba(255,214,10,.16);color:#ffd60a}
+.pl .p .tg.you{background:rgba(48,209,88,.16);color:#30d158}
+.games2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.games2 button{position:relative;display:grid;justify-items:center;align-content:end;gap:6px;min-height:150px;padding:10px 8px 14px;border-radius:24px;border:0;color:#fff;font:600 15px/1.2 var(--sf);
+  background:#1c1c1e;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.06);transition:transform .2s,box-shadow .2s}
+.games2 button svg{width:82px;height:82px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+.games2 button.on{box-shadow:inset 0 0 0 2.5px var(--tint),0 0 24px color-mix(in srgb,var(--tint) 25%,transparent)}
+.games2 button.on::after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--sf);color:#000;background:var(--tint)}
+.games2 button:active{transform:scale(.96)}
+.games2 button:disabled{opacity:1}.games2 button:disabled:not(.on){opacity:.55}
+.soon{margin:10px 16px 0;font:400 13px/1.4 var(--sf);color:rgba(235,235,245,.6)}
+#hostDock{position:sticky;bottom:0;padding:14px 0 calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(0deg,#000 60%,rgba(0,0,0,0))}
+#hostDock .pri{min-height:56px;border:0;font:600 18px var(--sf);color:#fff;background:var(--tint);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 26px rgba(255,55,95,.3)}
+.waitb{margin-top:18px;border-radius:22px;padding:18px;text-align:center;background:#1c1c1e;color:rgba(235,235,245,.7);font:500 16px var(--sf)}
+.waitb .dots i{display:inline-block;width:7px;height:7px;margin:0 3px;border-radius:50%;background:var(--tint);animation:dt 1.2s infinite}.waitb .dots i:nth-child(2){animation-delay:.2s}.waitb .dots i:nth-child(3){animation-delay:.4s}
 @keyframes dt{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
-.soon{font-size:13px;color:var(--mut);text-align:center;margin:10px 6px 0;font-weight:600}
-.leave{display:block;margin:18px auto 0;min-height:40px;padding:0 18px;border-radius:999px;color:var(--mut);font-weight:700;font-size:14px}
-.note{border-radius:24px;padding:18px;text-align:center;font-weight:600;line-height:1.5}
+.leave{display:block;width:100%;min-height:54px;margin:22px 0 calc(env(safe-area-inset-bottom) + 20px);border:0;border-radius:22px;background:#1c1c1e;color:#ff453a;font:400 17px var(--sf)}
+.leave:active{background:#2c2c2e}
+#vRoom{padding-bottom:10px}
 </style>
 </head>
 <body>
@@ -69,31 +104,32 @@
 </div></header>
 
 <main class="wrap" id="vStart">
-  <div class="lhero"><div class="globe">🌐</div><h1 data-i="title"></h1><p data-i="tag"></p></div>
-  <div class="note glass hide" id="notReady" data-i="notReady"></div>
+  <div class="ltop"><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="note2 hide" id="notReady" data-i="notReady"></div>
   <div id="startUi">
-    <div class="grp"><div class="gt" data-i="youT"></div>
-      <div class="box glass"><div class="li col"><div class="me"><div class="av" id="meAv"></div><input id="meName" maxlength="20" autocomplete="off" data-ip="namePh"></div></div></div></div>
+    <div class="lcard"><span class="gl" aria-hidden="true">🌐</span><small>Känks Online</small><b data-i="newL"></b><span class="d" data-i="newLB"></span>
+      <button class="gbtn" id="create" type="button" data-i="create"></button></div>
+    <div class="sh3" data-i="youT"></div>
+    <div class="grpA"><label class="rowA me"><span class="av" id="meAv"></span><input id="meName" maxlength="20" autocomplete="off" data-ip="namePh"></label></div>
     <p class="err" id="err" role="alert"></p>
-    <div class="dock" style="position:static;padding-bottom:0"><button class="pri" id="create" data-i="create"></button></div>
-    <div class="or" data-i="or"></div>
-    <button class="frs" id="frOpen" data-i="frInv"></button>
-    <div class="grp"><div class="gt" data-i="codeT"></div>
-      <input class="codein" id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="····">
-      <div class="dock" style="position:static;padding-top:14px"><button class="pri" id="join" data-i="join" style="background:linear-gradient(90deg,#8f6bff,#ff4fd8);color:#fff;box-shadow:0 0 30px rgba(143,107,255,.45)"></button></div>
-    </div>
+    <div class="sh3" data-i="codeT"></div>
+    <input class="codein" id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="····">
+    <button class="tbtn" id="join" type="button" data-i="join"></button>
+    <div class="sh3" data-i="frOpen"></div>
+    <div class="grpA"><button class="rowA" id="frOpen" type="button"><span class="ti" style="background:linear-gradient(180deg,#5ad97f,#30d158)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5.5 5.5 0 0 1 6 5.8"/></svg></span><span class="rl" data-i="frInv"></span><svg class="chv" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2.5L9.5 10l-7 7.5"/></svg></button></div>
   </div>
 </main>
 
 <main class="wrap hide" id="vRoom">
-  <div class="codebox glass"><small data-i="codeShow"></small><div class="code" id="rCode"></div><div class="sub" data-i="codeHint"></div>
-    <div class="acts"><button id="share" data-i="share"></button><button id="copy" data-i="copy"></button></div><button class="frb" id="frInv" data-i="frInv"></button></div>
-  <div class="grp"><div class="gt" id="plT"></div><div class="pl" id="pl"></div></div>
-  <div class="grp" id="gBox"><div class="gt" data-i="gameT"></div><div class="games2" id="games"></div><p class="soon" data-i="soon"></p></div>
+  <div class="rtop"><h1>Lobby</h1></div>
+  <div class="codebox"><small data-i="codeShow"></small><div class="code" id="rCode"></div><div class="sub" data-i="codeHint"></div>
+    <div class="acts"><button id="share" type="button" data-i="share"></button><button id="copy" type="button" data-i="copy"></button></div><button class="frb" id="frInv" type="button" data-i="frInv"></button></div>
+  <div class="sh3" id="plT"></div><div class="pl" id="pl"></div>
+  <div id="gBox"><div class="sh3" data-i="gameT"></div><div class="games2" id="games"></div><p class="soon" data-i="soon"></p></div>
   <p class="err" id="err2" role="alert"></p>
   <div class="dock" id="hostDock"><button class="pri" id="startG" data-i="startG"></button></div>
   <div class="waitb hide" id="waitB"><div class="dots"><i></i><i></i><i></i></div><div id="waitT" style="margin-top:8px"></div></div>
-  <button class="leave" id="leave" data-i="leave"></button>
+  <button class="leave" id="leave" type="button" data-i="leave"></button>
 </main>
 
 <script src="kk.js"></script>
