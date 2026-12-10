@@ -153,7 +153,7 @@ if(!(window.KO&&KO.code)){
   return}
 
 /* ================= online ================= */
-const C=KO.code,ME=KO.uid;let room=null,st=null,lastPh=null;
+const C=KO.code;let room=null,st=null,lastPh=null;
 const nm=id=>KO.name(room,id),host=()=>KO.isHost(room),onl=id=>KO.online(room,id);
 const act=fn=>KO.act(C,x=>{if(!x||x.g!=='slf')return;return fn(x)});
 const dbSet=(p,v)=>KO.db().then(d=>d.set('rooms/'+C+'/st/'+p,v)).catch(()=>{});
@@ -175,16 +175,16 @@ function newGame(){const ids=KK.ordered(KO.players(room).filter(p=>p.on).map(p=>
 $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
 $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
 const rnd=x=>N.t('round',{r:x.ri+1,n:x.rounds});
-const inGame=x=>x.order.includes(ME);
+const inGame=x=>x.order.includes(KO.uid);
 
 /* ---------- loops ---------- */
 let reelK=null,tick=null;
 function stopLoops(){reelK=null;clearInterval(tick);tick=null;document.body.classList.remove('wr','hurry')}
 
 /* ---------- phase: roll ---------- */
-const canPick=x=>x.picker===ME||(host()&&!onl(x.picker));
+const canPick=x=>x.picker===KO.uid||(host()&&!onl(x.picker));
 function renderRoll(x){clearInterval(tick);tick=null;document.body.classList.remove('wr','hurry');fxClear();upClear();
-  const mine=x.picker===ME,can=canPick(x);$('rlE').textContent=rnd(x);
+  const mine=x.picker===KO.uid,can=canPick(x);$('rlE').textContent=rnd(x);
   $('rlW').textContent=mine?N.t('youPick'):nm(x.picker);$('rlN').textContent=mine?N.t('pickN'):(can?N.t('pickFor',{n:nm(x.picker)}):N.t('picksN'));
   const b=$('rlStop');if(!b.innerHTML)b.innerHTML=roundBtn(N.t('tap'),true);b.classList.toggle('hide',!can);b.disabled=false;
   const rk2=x.ri+':'+x.seq;if(reelK!==rk2){reelK=rk2;const set=N.shuffle(letters(x).split(''));const R=$('rlReel');R.innerHTML=reelHtml(set.concat(set));R.style.setProperty('--dur',(set.length*.13).toFixed(2)+'s')}
@@ -197,8 +197,8 @@ $('rlStop').onclick=()=>{if(!st||!canPick(st))return;$('rlStop').disabled=true;N
 /* ---------- phase: write ---------- */
 let rk=null,myW=['','','','','',''],saveT=null,stopSeen=null,upDone=null,lastSec=null,collecting=false,revealK=null;
 const roundKey=x=>x.ri+':'+x.letter+':'+x.t0;
-function saveAns(done){if(!st||!inGame(st)||st.phase!=='write')return;clearTimeout(saveT);dbSet('ans/'+ME,{w:myW.map(s=>String(s||'').trim().slice(0,40)),done:!!done})}
-function buildWrite(x){const spec=!inGame(x);const a=ansOf(x,ME);myW=[0,1,2,3,4,5].map(i=>(a&&a.w&&a.w[i])||'');
+function saveAns(done){if(!st||!inGame(st)||st.phase!=='write')return;clearTimeout(saveT);dbSet('ans/'+KO.uid,{w:myW.map(s=>String(s||'').trim().slice(0,40)),done:!!done})}
+function buildWrite(x){const spec=!inGame(x);const a=ansOf(x,KO.uid);myW=[0,1,2,3,4,5].map(i=>(a&&a.w&&a.w[i])||'');
   $('fl').innerHTML=x.cats.map((id,i)=>`<label class="fr" data-i="${i}">${cIco(id)}<span class="cl">${esc(cName(id))}</span><input type="text" data-i="${i}" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i<5?'next':'done'}" placeholder="${esc(x.letter)}…" value="${esc(myW[i])}"${spec?' disabled':''}><span class="ok"></span></label>`).join('');
   $('wL').textContent=x.letter;$('wR').textContent=rnd(x);$('wS').textContent=spec?N.t('spect'):x.cats.map(cName).join(' · ');
   document.querySelectorAll('#fl .fr').forEach(r=>markRow(r));upDone=null;lastSec=null;collecting=false}
@@ -207,11 +207,11 @@ $('fl').addEventListener('input',e=>{const inp=e.target.closest('input');if(!inp
 $('fl').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const inp=e.target.closest('input');if(!inp)return;const nx=document.querySelector(`#fl input[data-i="${+inp.dataset.i+1}"]`);if(nx)nx.focus();else inp.blur()});
 const sbIn=t=>`<span class="ic"><i></i></span><span>${esc(t)}</span>`;
 function paintStop(){const x=st;if(!x||x.phase!=='write')return;const b=$('wStop'),h=$('wHint'),full=myW.every(w=>w.trim()),rem=x.end-KO.now();
-  if(x.stopBy){b.disabled=true;b.innerHTML=sbIn(N.t('stoppedB'));h.textContent=x.stopBy===ME?N.t('youStopped'):N.t('stopped',{n:nm(x.stopBy)});return}
+  if(x.stopBy){b.disabled=true;b.innerHTML=sbIn(N.t('stoppedB'));h.textContent=x.stopBy===KO.uid?N.t('youStopped'):N.t('stopped',{n:nm(x.stopBy)});return}
   if(!inGame(x)){b.disabled=true;b.innerHTML=sbIn(stopWord());h.textContent=N.t('spect');return}
   b.disabled=!full||rem<=0;b.innerHTML=sbIn(stopWord());h.textContent=full?N.t('stopReady'):N.t('stopNeed')}
 $('wStop').onclick=()=>{const x=st;if(!x||x.phase!=='write'||x.stopBy||!inGame(x)||!myW.every(w=>w.trim()))return;$('wStop').disabled=true;saveAns(false);
-  act(y=>{if(y.phase!=='write'||y.stopBy)return;const n=KO.now();if(n>=y.end||n<y.t0+SHOW-300)return;y.stopBy=ME;y.stopAt=n;y.end=Math.min(y.end,n+STOP_MS);y.seq++;return y})};
+  act(y=>{if(y.phase!=='write'||y.stopBy)return;const n=KO.now();if(n>=y.end||n<y.t0+SHOW-300)return;y.stopBy=KO.uid;y.stopAt=n;y.end=Math.min(y.end,n+STOP_MS);y.seq++;return y})};
 function onTick(){const x=st;if(!x||x.phase!=='write')return;const now=KO.now();if(now<x.t0+SHOW)return;const rem=Math.max(0,x.end-now),secs=Math.ceil(rem/1000);
   $('tmT').textContent=fmt(secs);{const p=Math.max(0,Math.min(1,rem/(x.time*1000)));$('tmF').setAttribute('stroke-dashoffset',(119.38*(1-p)).toFixed(2));$('tmr').style.setProperty('--tc',rem<=STOP_MS?'var(--red)':p<.35?'var(--orange)':'var(--green)')}
   const hurry=rem>0&&rem<=STOP_MS;document.body.classList.toggle('hurry',hurry);
@@ -224,7 +224,7 @@ function renderWrite(x){reelK=null;const k=roundKey(x);
   const showW=()=>{N.show('write');document.body.classList.add('wr');paintStop();onTick();if(!tick)tick=setInterval(onTick,100);
     if(inGame(x)&&KO.now()<x.end&&!document.activeElement.closest?.('#fl')){const f=document.querySelector('#fl input');if(f&&!myW[0])setTimeout(()=>f.focus(),60)}};
   if(revealK!==k){revealK=k;N.show('write');document.body.classList.add('wr');playReveal(x,showW)}else if(!$('fx'))showW();
-  if(x.stopBy&&stopSeen!==k){stopSeen=k;if(KO.now()-x.stopAt<2500)stopFx(nm(x.stopBy),x.stopBy===ME)}
+  if(x.stopBy&&stopSeen!==k){stopSeen=k;if(KO.now()-x.stopAt<2500)stopFx(nm(x.stopBy),x.stopBy===KO.uid)}
   paintStop()}
 
 /* keep the STOPP button above the iPhone keyboard */
@@ -235,14 +235,14 @@ function renderWrite(x){reelK=null;const k=roundKey(x);
 let rvK=null,advK=null;
 const voters=(x,a)=>x.order.filter(u=>u!==a&&onl(u));
 const votable=j=>j.st==='ok'||j.st==='no';
-function renderReview(x){stopLoops();fxClear();upClear();const a=x.rv.o[x.rv.i],mine=a===ME,k=roundKey(x)+':'+x.rv.i;
+function renderReview(x){stopLoops();fxClear();upClear();const a=x.rv.o[x.rv.i],mine=a===KO.uid,k=roundKey(x)+':'+x.rv.i;
   $('rvE').textContent=N.t('rvE',{r:x.ri+1,l:x.letter});$('rvW').textContent=mine?N.t('rvMine'):nm(a);
   $('rvD').innerHTML=x.rv.o.map((_,i)=>`<i class="${i===x.rv.i?'on':i<x.rv.i?'done':''}"></i>`).join('');
   $('rvN').textContent=mine?N.t('rvNMine'):inGame(x)?N.t('rvN'):N.t('rvNSpec');
   if(rvK!==k){rvK=k;$('rvL').innerHTML=x.cats.map((id,ci)=>{const w=wordOf(x,a,ci);return `<div class="rr" data-ci="${ci}" style="animation-delay:${ci*60}ms">${cIco(id)}<div class="rc"><small>${esc(cName(id))}</small><span class="wd${w?'':' em'}">${esc(w||'—')}</span><span class="tg"></span><span class="cnt"></span></div><div class="vb"></div></div>`}).join('');
     N.tone(520,.08,.06);N.tone(780,.1,.06,'sine',.08);N.buzz(20)}
   const vs=voters(x,a);let missing=new Set(),anyV=false;
-  document.querySelectorAll('#rvL .rr').forEach(r=>{const ci=+r.dataset.ci,j=judge(x,a,ci),can=!mine&&inGame(x)&&votable(j),my=j.vs[ME]||0;
+  document.querySelectorAll('#rvL .rr').forEach(r=>{const ci=+r.dataset.ci,j=judge(x,a,ci),can=!mine&&inGame(x)&&votable(j),my=j.vs[KO.uid]||0;
     r.classList.toggle('v',j.st==='ok');r.classList.toggle('x',j.st!=='ok');
     r.querySelector('.tg').textContent=j.st==='empty'?N.t('empty'):j.st==='letter'?N.t('wrongL'):'';
     r.querySelector('.cnt').textContent=votable(j)?`👍 ${j.up} · 👎 ${j.dn}`:'';
@@ -253,18 +253,18 @@ function renderReview(x){stopLoops();fxClear();upClear();const a=x.rv.o[x.rv.i],
   $('rvWait').textContent=allDone?(anyV?N.t('allV'):''):N.t('waitV',{n:[...missing].map(nm).join(', ')});
   $('rvNext').classList.toggle('hide',!host());
   if(host()&&allDone&&advK!==k){advK=k;setTimeout(()=>advance(x.rv.i,k),anyV?1300:1600)}
-  N.show('review');KO.turnPing(!mine&&missing.has(ME))}
+  N.show('review');KO.turnPing(!mine&&missing.has(KO.uid))}
 function advance(i,k){act(y=>{if(y.phase!=='review'||y.rv.i!==i)return;y.rv.i++;if(y.rv.i>=y.rv.o.length)scoreRound(y);y.seq++;return y})}
 $('rvNext').onclick=()=>{if(st&&st.phase==='review'&&host())advance(st.rv.i)};
-$('rvL').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!st||st.phase!=='review')return;const r=b.closest('.rr'),ci=+r.dataset.ci,a=st.rv.o[st.rv.i];if(a===ME||!inGame(st))return;
-  const v=+b.dataset.v;r.querySelectorAll('.vb button').forEach(x=>x.classList.toggle('on',x===b));N.tone(v>0?990:330,.06,.07,v>0?'sine':'triangle');N.buzz(12);dbSet(`votes/${a}/${ci}/${ME}`,v)};
+$('rvL').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!st||st.phase!=='review')return;const r=b.closest('.rr'),ci=+r.dataset.ci,a=st.rv.o[st.rv.i];if(a===KO.uid||!inGame(st))return;
+  const v=+b.dataset.v;r.querySelectorAll('.vb button').forEach(x=>x.classList.toggle('on',x===b));N.tone(v>0?990:330,.06,.07,v>0?'sine':'triangle');N.buzz(12);dbSet(`votes/${a}/${ci}/${KO.uid}`,v)};
 
 /* ---------- phase: score ---------- */
 let scK=null;
 function renderScore(x){stopLoops();fxClear();upClear();const k=roundKey(x)+':s',last=x.ri+1>=x.rounds;$('scE').textContent=rnd(x)+' · '+x.letter;
   if(scK!==k){scK=k;const rp=x.rp||{},ids=x.order.slice().sort((a,b)=>((x.tot||{})[b]||0)-((x.tot||{})[a]||0));
     $('scL').innerHTML=ids.map((u,i)=>{const p=rp[u]||[0,0,0,0,0,0],sum=[0,1,2,3,4,5].reduce((s,c)=>s+(+p[c]||0),0);
-      return `<div class="sc lg${u===ME?' me':''}" style="animation-delay:${i*90}ms"><div class="sch"><span class="r">${i+1}</span><span class="n">${esc(nm(u))}${u===ME?' · '+esc(N.t('you')):''}</span><span class="pl">+${sum}</span><span class="tt">${esc(N.t('total',{p:(x.tot||{})[u]||0}))}</span></div>
+      return `<div class="sc lg${u===KO.uid?' me':''}" style="animation-delay:${i*90}ms"><div class="sch"><span class="r">${i+1}</span><span class="n">${esc(nm(u))}${u===KO.uid?' · '+esc(N.t('you')):''}</span><span class="pl">+${sum}</span><span class="tt">${esc(N.t('total',{p:(x.tot||{})[u]||0}))}</span></div>
       <div class="chs">${x.cats.map((id,ci)=>{const pt=+p[ci]||0,w=wordOf(x,u,ci);return `<span class="p${pt}" title="${esc(cName(id))}"><em>${cEmo(id)} ${esc(w||'—')}</em><b>${pt}</b></span>`}).join('')}</div></div>`}).join('');
     N.fanfare()}
   const h=host();$('scNext').textContent=last?N.t('final'):N.t('nextR');$('scNext').classList.toggle('hide',!h);$('scEnd').classList.toggle('hide',!h||last);
