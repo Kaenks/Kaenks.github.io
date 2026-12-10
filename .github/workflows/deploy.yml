@@ -22,7 +22,7 @@ jobs:
           mkdir -p /tmp/site
           tar --exclude=.git --exclude=.github -cf - . | tar -xf - -C /tmp/site
           touch /tmp/site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: /tmp/site
       - id: d
