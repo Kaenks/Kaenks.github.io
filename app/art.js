@@ -182,6 +182,23 @@ bid(u){return `<defs>${common(u)}
  </g></g>
  <path d="M64 48h40" transform="translate(-14 -18) rotate(-32 100 100)" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55" filter="url(#g${u})"/>
  ${star(176,116,8,'#fff2a6')}`},
+slf(u,m){const O=(cx,cy,r)=>Array.from({length:8},(_,i)=>{const a=Math.PI/8+i*Math.PI/4;return (cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}).join('L');const win=m==='win';
+ return `<defs>${common(u)}
+ ${lg('so'+u,[[0,'#ff7a90'],[.5,'#e8002e'],[1,'#7a0016']],0,0,.3,1)}
+ ${lg('sl'+u,[[0,'#f2ffb0'],[.6,'#c6ff3d'],[1,'#6fa800']])}
+ ${lg('pe'+u,[[0,'#ffe08a'],[1,'#ff9f0a']],0,0,1,0)}
+ ${rg('ey'+u,[[0,'#fff'],[.35,'#c6ff3d'],[1,'#c6ff3d',0]],.5,.5,.5)}</defs>
+ ${base(u,'#ff2d55')}
+ <g transform="rotate(-8 100 100)">
+ ${ext('M'+O(100,92,70)+'Z',9,'#4a000d',1.2,1.6)}
+ <g filter="url(#v${u})"><path d="M${O(100,92,70)}Z" fill="url(#so${u})"/></g>
+ <path d="M${O(100,92,59)}Z" fill="none" stroke="#fff" stroke-width="5" opacity=".95"/>
+ <path d="M58 58q38-26 84 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".4" filter="url(#g${u})"/>
+ <text x="100" y="94" text-anchor="middle" dominant-baseline="central" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="62" fill="url(#sl${u})" filter="url(#v${u})">${win?'★':'A'}</text>
+ <circle cx="76" cy="128" r="5" fill="url(#ey${u})"/><circle cx="124" cy="128" r="5" fill="url(#ey${u})"/>
+ </g>
+ <g transform="rotate(38 150 150)" filter="url(#v${u})"><rect x="128" y="112" width="18" height="70" rx="4" fill="url(#pe${u})"/><rect x="128" y="112" width="18" height="12" rx="3" fill="#ff5fa2"/><path d="M128 182h18l-9 18z" fill="#f2d2a0"/><path d="M134 194h6l-3 6z" fill="#222"/></g>
+ ${star(40,48,8,'#c6ff3d')}${star(166,40,6,'#fff')}`},
 wave(u){const P=(v,r)=>{const a=Math.PI*(1-v);return `${(100+r*Math.cos(a)).toFixed(1)} ${(128-r*Math.sin(a)).toFixed(1)}`};const W=(v0,v1,r,c)=>`<path d="M100 128L${P(v0,r)}A${r} ${r} 0 0 1 ${P(v1,r)}Z" fill="${c}"/>`;
  const half='M22 128A78 78 0 0 1 178 128Z';return `<defs>${common(u)}
  <linearGradient id="wr${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2d8f"/><stop offset=".5" stop-color="#8a7dff"/><stop offset="1" stop-color="#22d3ff"/></linearGradient>

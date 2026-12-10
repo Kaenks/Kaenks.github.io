@@ -91,9 +91,9 @@
 <script>
 (()=>{
 const NAMES={
-de:{hot:'Heißer Stuhl',wave:'Gedankenwelle',bolt:'Wortblitz',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',rather:'Wer würde eher…?',never:'Ich hab noch nie…',who:'Wer bin ich?',bomb:'Bombe',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},
-tr:{hot:'Sıcak Koltuk',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',guess:'Tahmin Et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',rather:'Kim daha çok…?',never:'Daha önce hiç…',who:'Ben kimim?',bomb:'Bomba',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},
-en:{hot:'Hot Seat',wave:'Same Wave',bolt:'Word Blitz',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',rather:'Who would rather…?',never:'Never have I ever',who:'Who am I?',bomb:'Bomb',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}};
+de:{slf:'Stopp!',hot:'Heißer Stuhl',wave:'Gedankenwelle',bolt:'Wortblitz',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',rather:'Wer würde eher…?',never:'Ich hab noch nie…',who:'Wer bin ich?',bomb:'Bombe',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},
+tr:{slf:'Dur!',hot:'Sıcak Koltuk',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',guess:'Tahmin Et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',rather:'Kim daha çok…?',never:'Daha önce hiç…',who:'Ben kimim?',bomb:'Bomba',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},
+en:{slf:'Stop!',hot:'Hot Seat',wave:'Same Wave',bolt:'Word Blitz',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',rather:'Who would rather…?',never:'Never have I ever',who:'Who am I?',bomb:'Bomb',imp:'Impostor',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}};
 const T={
 de:{title:'Party-Modus',tag:'Mehrere Spiele hintereinander – am Ende gibt’s eine Gesamtwertung.',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',gT:'SPIELE WÄHLEN · {n} AUSGEWÄHLT',r3:'Zufällig 3',r4:'Zufällig 4',r5:'Zufällig 5',
 howT:'So geht’s',howB:'Wählt 2 bis 6 Spiele. Ihr spielt sie nacheinander. Wer ein Spiel gewinnt, bekommt 3 Party-Punkte. Nach jedem Spiel erscheint unten „Weiter“ – damit geht’s zum nächsten Spiel.',start:'Party starten',errP:'Füge mindestens 3 Spieler hinzu.',errG:'Wähle mindestens 2 Spiele.',
@@ -108,7 +108,7 @@ howT:'How to play',howB:'Pick 2 to 6 games. Play them one after another. Win a g
 no:'GAME {a} OF {b}',upNext:'Up next',letsgo:'Let’s go!',standT:'STANDINGS',stop:'Cancel party',pts:' pts',
 overE:'Party over',won:'{n} is the party king!',tie:'Tie at the top!',home:'Home',again:'New party',winOf:'Winner: {n}',noWin:'no winner'}};
 const N=NG({key:'kk_partyset',T,def:{players:[],sel:['imp','bomb','guess']},views:['setup','next','over']});
-const {$,esc,S}=N;const IDS=Object.keys(KK.GAMES);
+const {$,esc,S}=N;const IDS=Object.keys(KK.GAMES).filter(g=>g!=='slf');
 S.sel=(S.sel||[]).filter(x=>IDS.includes(x));
 const gname=id=>NAMES[N.L][id]||id;
 function paintPick(){$('gT').textContent=N.t('gT',{n:S.sel.length});$('pick').innerHTML=IDS.map(id=>`<button class="gp${S.sel.includes(id)?' on':''}" data-g="${id}">${KK_ART(id)}<span>${esc(gname(id))}</span></button>`).join('');N.save()}

@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SRC={tiktok:'🎵 TikTok',instagram:'📸 Instagram',youtube:'▶️ YouTube',friends:'👯 Freunde & Familie',appstore:'🍎 App Store',google:'🔎 Google-Suche',other:'✨ Sonstiges','':'– keine Angabe'};
-const GAME={hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht',party:'Party-Modus'};
+const GAME={slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht',party:'Party-Modus'};
 const LANG={de:'🇩🇪 Deutsch',tr:'🇹🇷 Türkçe',en:'🇬🇧 English'};
 const PLAT={ios:' iPhone/iPad',android:'🤖 Android',mac:'💻 Mac',windows:'🖥️ Windows',other:'❓ Andere'};
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
