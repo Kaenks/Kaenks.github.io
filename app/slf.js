@@ -9,6 +9,9 @@ const CAT=[['city','🏙️','Stadt','Şehir','City'],['country','🌍','Land','
  ['hobby','🎨','Hobby','Hobi','Hobby'],['fruit','🍓','Obst','Meyve','Fruit'],['plant','🌿','Pflanze','Bitki','Plant'],['thing','📦','Gegenstand','Eşya','Object'],
  ['game','🎮','Game','Oyun','Video game'],['influencer','🤳','Influencer','Fenomen','Influencer']];
 const CD=Object.fromEntries(CAT.map(c=>[c[0],c]));
+const PAL=['#0a84ff','#30d158','#64d2ff','#ff9f0a','#ff375f','#5e5ce6','#bf5af2','#5e5ce6','#ff453a','#32ade6','#ff9f0a','#66d4cf','#ac8e68','#30d158','#0a84ff','#34c759','#8e8e93','#5e5ce6','#ff2d55','#ff9f0a','#bf5af2','#ff453a','#30d158','#ac8e68','#5e5ce6','#ff375f'];
+const cCol=id=>PAL[CAT.findIndex(c=>c[0]===id)%PAL.length]||'#8e8e93';
+const cIco=id=>`<span class="ci" style="--cc:linear-gradient(180deg,color-mix(in srgb,${cCol(id)} 85%,#fff),${cCol(id)})">${cEmo(id)}</span>`;
 const DEF=['city','country','animal','brand','celeb','movie'];
 const LET={de:{all:'ABCDEFGHIJKLMNOPRSTUVWZ',easy:'ABDEFGHIKLMNOPRSTW'},tr:{all:'ABCÇDEFGHIİKLMNOÖPRSŞTUÜVYZ',easy:'ABDEFGHİKLMNOPRSTUY'},en:{all:'ABCDEFGHIJKLMNOPRSTUVWYZ',easy:'ABCDEFGHIKLMNOPRSTW'}};
 const SHOW=3000,STOP_MS=10000;
@@ -22,7 +25,7 @@ de:{title:'Stopp!',tag:'Ein Buchstabe, sechs Kategorien – und dann drückt jem
  onlyOnline:'Stopp! spielt ihr online – jeder schreibt am eigenen Handy. Öffne eine Lobby und wähle dort Stopp! aus.',start:'Spiel starten',openLobby:'Online-Lobby öffnen',
  errMin:'Ihr braucht mindestens 2 Spieler.',errCats:'Wähle genau 6 Kategorien.',
  round:'Runde {r} von {n}',youPick:'Du stoppst den Buchstaben!',pickN:'Tipp auf STOPP, wann immer du willst.',picks:'{n}',picksN:'stoppt gleich den Buchstaben …',pickFor:'{n} ist offline – du kannst für {n} stoppen.',
- letterT:'Euer Buchstabe',go:'LOS! ✍️',stopB:'STOPP ✋',tap:'tippen',stopNeed:'Füll alle 6 aus, dann kannst du stoppen.',stopReady:'Alles ausgefüllt – jetzt STOPP drücken!',stopped:'{n} hat gestoppt!',youStopped:'Du hast gestoppt!',ten:'Noch 10 Sekunden!',stoppedB:'Gestoppt',
+ letterT:'Euer Buchstabe',go:'LOS! ✍️',stopB:'STOPP ✋',stopW:'Stopp',tap:'Tippen',stopNeed:'Füll alle 6 aus, dann kannst du stoppen.',stopReady:'Alles ausgefüllt – jetzt STOPP drücken!',stopped:'{n} hat gestoppt!',youStopped:'Du hast gestoppt!',ten:'Noch 10 Sekunden!',stoppedB:'Gestoppt',
  timeUp:'Zeit um! ✋',collect:'Antworten werden eingesammelt …',spect:'Du schaust diese Runde zu.',
  rvE:'Runde {r} · Buchstabe {l}',rvMine:'Deine Wörter',rvN:'Passt das Wort? Stimm ab mit 👍 oder 👎.',rvNMine:'Die anderen stimmen jetzt über deine Wörter ab.',rvNSpec:'Die Spieler stimmen ab.',
  empty:'nichts geschrieben',wrongL:'falscher Buchstabe',waitV:'Warte auf {n} …',allV:'Alle haben abgestimmt ✓',next:'Weiter ›',
@@ -36,7 +39,7 @@ tr:{title:'Dur!',tag:'Bir harf, altı kategori – ve biri DUR’a basıyor.',pl
  onlyOnline:'Dur! online oynanır – herkes kendi telefonunda yazar. Bir lobi aç ve orada Dur!’u seç.',start:'Oyunu başlat',openLobby:'Online lobi aç',
  errMin:'En az 2 oyuncu gerekli.',errCats:'Tam 6 kategori seç.',
  round:'Tur {r} / {n}',youPick:'Harfi sen durduruyorsun!',pickN:'İstediğin an DUR’a dokun.',picks:'{n}',picksN:'birazdan harfi durduracak …',pickFor:'{n} çevrimdışı – onun yerine sen durdurabilirsin.',
- letterT:'Harfiniz',go:'BAŞLA! ✍️',stopB:'DUR ✋',tap:'dokun',stopNeed:'6’sını da doldur, sonra durdurabilirsin.',stopReady:'Hepsi dolu – şimdi DUR’a bas!',stopped:'{n} durdurdu!',youStopped:'Sen durdurdun!',ten:'Son 10 saniye!',stoppedB:'Durduruldu',
+ letterT:'Harfiniz',go:'BAŞLA! ✍️',stopB:'DUR ✋',stopW:'Dur',tap:'Dokun',stopNeed:'6’sını da doldur, sonra durdurabilirsin.',stopReady:'Hepsi dolu – şimdi DUR’a bas!',stopped:'{n} durdurdu!',youStopped:'Sen durdurdun!',ten:'Son 10 saniye!',stoppedB:'Durduruldu',
  timeUp:'Süre doldu! ✋',collect:'Cevaplar toplanıyor …',spect:'Bu turu izliyorsun.',
  rvE:'Tur {r} · Harf {l}',rvMine:'Senin kelimelerin',rvN:'Kelime uyuyor mu? 👍 ya da 👎 ile oyla.',rvNMine:'Diğerleri şimdi senin kelimelerini oyluyor.',rvNSpec:'Oyuncular oyluyor.',
  empty:'boş',wrongL:'yanlış harf',waitV:'{n} bekleniyor …',allV:'Herkes oyladı ✓',next:'Devam ›',
@@ -50,7 +53,7 @@ en:{title:'Stop!',tag:'One letter, six categories – and then someone hits STOP
  onlyOnline:'Stop! is played online – everyone writes on their own phone. Open a lobby and pick Stop! there.',start:'Start game',openLobby:'Open online lobby',
  errMin:'You need at least 2 players.',errCats:'Pick exactly 6 categories.',
  round:'Round {r} of {n}',youPick:'You stop the letter!',pickN:'Tap STOP whenever you like.',picks:'{n}',picksN:'is about to stop the letter …',pickFor:'{n} is offline – you can stop for {n}.',
- letterT:'Your letter',go:'GO! ✍️',stopB:'STOP ✋',tap:'tap',stopNeed:'Fill in all 6, then you can stop.',stopReady:'All filled in – hit STOP now!',stopped:'{n} hit STOP!',youStopped:'You hit STOP!',ten:'10 seconds left!',stoppedB:'Stopped',
+ letterT:'Your letter',go:'GO! ✍️',stopB:'STOP ✋',stopW:'Stop',tap:'Tap',stopNeed:'Fill in all 6, then you can stop.',stopReady:'All filled in – hit STOP now!',stopped:'{n} hit STOP!',youStopped:'You hit STOP!',ten:'10 seconds left!',stoppedB:'Stopped',
  timeUp:'Time’s up! ✋',collect:'Collecting answers …',spect:'You’re watching this round.',
  rvE:'Round {r} · Letter {l}',rvMine:'Your words',rvN:'Does the word fit? Vote 👍 or 👎.',rvNMine:'The others are voting on your words now.',rvNSpec:'The players are voting.',
  empty:'nothing written',wrongL:'wrong letter',waitV:'Waiting for {n} …',allV:'Everyone has voted ✓',next:'Next ›',
@@ -113,28 +116,32 @@ function scoreRound(x){const rp={};x.order.forEach(u=>rp[u]=[0,0,0,0,0,0]);
     val.forEach(([u,n])=>{rp[u][ci]=val.length===1?20:cnt[n]>=2?5:10})}
   x.rp=rp;x.tot=x.tot||{};x.order.forEach(u=>{x.tot[u]=(x.tot[u]||0)+rp[u].reduce((a,b)=>a+b,0)});x.phase='score'}
 const oct=(cx,cy,r)=>Array.from({length:8},(_,i)=>{const a=Math.PI/8+i*Math.PI/4;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
-const stopWord=()=>N.t('stopB').replace(/\s.*$/,'');
-const orb=(txt,sub,pulse)=>`<span class="orb"><span class="oG"></span><span class="oR"></span>${pulse?'<span class="oP"></span><span class="oP p2"></span>':''}<span class="oC"><span class="oI"><i></i></span><b>${esc(txt)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></span>`;
+const stopWord=()=>N.t('stopW');
+const roundBtn=(sub,rip)=>`${rip?'<span class="ripple"></span><span class="ripple r2"></span>':''}<span class="ic"><i></i></span><span>${esc(stopWord())}</span>${sub?`<small>${esc(sub)}</small>`:''}`;
+const reelHtml=a=>a.map(l=>`<i>${esc(l)}</i>`).join('');
 
 /* ---------- big effects ---------- */
 let fxT=[];const fxClear=()=>{fxT.forEach(clearTimeout);fxT=[];const f=$('fx');if(f)f.remove()};
 function playReveal(x,done){fxClear();const el=KO.now()-x.t0;if(el>=SHOW-200){done();return}
-  const f=document.createElement('div');f.id='fx';const cols=['#c6ff3d','#ff2d8f','#22d3ff','#ffb020','#fff'];
-  f.innerHTML=`<div class="fxT">${esc(N.t('letterT'))}</div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>${Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2,r=120+Math.random()*130;return `<i class="sp" style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;background:${cols[i%cols.length]};box-shadow:0 0 12px ${cols[i%cols.length]}"></i>`}).join('')}<b class="fxL">?</b><div class="fxGo">${esc(N.t('go'))}</div><div class="flash"></div>`;
-  document.body.appendChild(f);const L=f.querySelector('.fxL'),set=letters(x);
+  const set=letters(x),seq=[];for(let i=0;i<26;i++)seq.push(set[Math.floor(Math.random()*set.length)]);seq.push(x.letter);
+  const f=document.createElement('div');f.id='fx';
+  f.innerHTML=`<div class="fxT">${esc(N.t('letterT'))}</div><div class="reelW lg"><div class="bloom"></div><div class="reelM"><div class="reel">${reelHtml(seq)}</div></div><div class="sheen"></div></div><div class="fxGo lg">${esc(N.t('go'))}</div>`;
+  document.body.appendChild(f);const R=f.querySelector('.reel'),n=seq.length-1;
   const at=(ms,fn)=>fxT.push(setTimeout(fn,Math.max(0,ms-el)));
-  if(el<1500){f.className='spin';let d=45,tt=0;const spin=()=>{const now=KO.now()-x.t0;if(now>=1500)return;L.textContent=set[Math.floor(Math.random()*set.length)];N.tone(500+tt*40,.02,.035,'square');tt++;d=Math.min(190,d*1.13);fxT.push(setTimeout(spin,d))};spin()}
-  at(1500,()=>{f.className='slam';L.textContent=x.letter;N.noise(.55,.55);N.tone(80,.6,.35,'sawtooth');N.tone(160,.35,.15,'square');N.buzz([40,30,160]);
-    document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),500)});
-  at(1950,()=>{L.textContent=x.letter;f.classList.add('slam','calm')});
-  at(2350,()=>{f.classList.add('go');N.tone(880,.12,.1);N.tone(1320,.22,.1,'sine',.1);N.buzz(30)});
-  at(SHOW,()=>{f.remove();done()})}
-function stopFx(name,mine){const o=document.createElement('div');o.id='stopOv';o.innerHTML=`<div class="sg">${orb(stopWord())}</div><h2>${esc(mine?N.t('youStopped'):N.t('stopped',{n:name}))}</h2><p>${esc(N.t('ten'))}</p>`;
-  document.querySelectorAll('#stopOv').forEach(e=>e.remove());document.body.appendChild(o);setTimeout(()=>o.remove(),2150);
-  [0,.28,.56,.84].forEach((t,i)=>{N.tone(i%2?720:960,.24,.12,'square',t)});N.noise(.35,.4);N.buzz([260,90,260,90,260]);
-  document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),500)}
-function upFx(){if($('upOv'))return;const o=document.createElement('div');o.id='upOv';o.innerHTML=`<div><h2>${esc(N.t('timeUp'))}</h2><p>${esc(N.t('collect'))}</p></div>`;document.body.appendChild(o);
-  N.tone(140,.7,.25,'sawtooth');N.noise(.4,.4);N.buzz([500,120,300])}
+  if(el<1500){const rest=1500-el;R.style.transitionDuration=rest+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>{R.style.transform=`translateY(calc(var(--rh) * ${-n}))`}));
+    /* ticks that slow down like a real picker wheel */
+    let t=0;const tickAt=[];for(let k=1;k<=18;k++){t=1500*(1-Math.pow(1-k/18,1.9));tickAt.push(t)}tickAt.forEach((ms,k)=>at(ms,()=>{N.tone(1500+k*30,.015,.03,'square');N.buzz(5)}))}
+  else{R.style.transition='none';R.style.transform=`translateY(calc(var(--rh) * ${-n}))`}
+  at(1500,()=>{f.classList.add('land');N.tone(659,.35,.12);N.tone(988,.4,.1,'sine',.06);N.tone(1319,.5,.07,'sine',.12);N.noise(.25,.25);N.buzz([30,40,70])});
+  at(2250,()=>{f.classList.add('go');N.tone(880,.1,.08);N.tone(1175,.18,.08,'sine',.09);N.buzz(20)});
+  at(SHOW,()=>{f.style.transition='opacity .25s';f.style.opacity='0';setTimeout(()=>{f.remove();done()},220)})}
+function stopFx(name,mine){document.querySelectorAll('#stopOv').forEach(e=>e.remove());const o=document.createElement('div');o.id='stopOv';o.className='ovl';
+  o.innerHTML=`<div class="card lg"><div class="gStop round">${roundBtn()}</div><h2>${esc(mine?N.t('youStopped'):N.t('stopped',{n:name}))}</h2><p>${esc(N.t('ten'))}</p></div>`;
+  document.body.appendChild(o);setTimeout(()=>o.remove(),2150);
+  [0,.28,.56,.84].forEach((t,i)=>{N.tone(i%2?740:988,.22,.1,'triangle',t)});N.buzz([240,90,240,90,240]);
+  document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),450)}
+function upFx(){if($('upOv'))return;const o=document.createElement('div');o.id='upOv';o.className='ovl';o.innerHTML=`<div class="card lg"><div class="hand">✋</div><h2>${esc(N.t('timeUp').replace(/\s*✋/,''))}</h2><p>${esc(N.t('collect'))}</p></div>`;document.body.appendChild(o);
+  N.tone(330,.3,.12,'triangle');N.tone(220,.5,.12,'triangle',.18);N.buzz([400,120,250])}
 const upClear=()=>{const o=$('upOv');if(o)o.remove()};
 
 /* ---------- offline: this game lives in the online lobby ---------- */
@@ -171,16 +178,16 @@ const rnd=x=>N.t('round',{r:x.ri+1,n:x.rounds});
 const inGame=x=>x.order.includes(ME);
 
 /* ---------- loops ---------- */
-let flick=null,tick=null;
-function stopLoops(){clearInterval(flick);flick=null;clearInterval(tick);tick=null;document.body.classList.remove('wr','hurry')}
+let reelK=null,tick=null;
+function stopLoops(){reelK=null;clearInterval(tick);tick=null;document.body.classList.remove('wr','hurry')}
 
 /* ---------- phase: roll ---------- */
 const canPick=x=>x.picker===ME||(host()&&!onl(x.picker));
 function renderRoll(x){clearInterval(tick);tick=null;document.body.classList.remove('wr','hurry');fxClear();upClear();
   const mine=x.picker===ME,can=canPick(x);$('rlE').textContent=rnd(x);
   $('rlW').textContent=mine?N.t('youPick'):nm(x.picker);$('rlN').textContent=mine?N.t('pickN'):(can?N.t('pickFor',{n:nm(x.picker)}):N.t('picksN'));
-  const b=$('rlStop');if(!b.innerHTML)b.innerHTML=orb(stopWord(),N.t('tap'),true);b.classList.toggle('hide',!can);b.disabled=false;
-  if(!flick){const set=letters(x);flick=setInterval(()=>{$('rlL').textContent=set[Math.floor(Math.random()*set.length)]},75)}
+  const b=$('rlStop');if(!b.innerHTML)b.innerHTML=roundBtn(N.t('tap'),true);b.classList.toggle('hide',!can);b.disabled=false;
+  const rk2=x.ri+':'+x.seq;if(reelK!==rk2){reelK=rk2;const set=N.shuffle(letters(x).split(''));const R=$('rlReel');R.innerHTML=reelHtml(set.concat(set));R.style.setProperty('--dur',(set.length*.13).toFixed(2)+'s')}
   N.show('roll');KO.turnPing(mine)}
 $('rlStop').onclick=()=>{if(!st||!canPick(st))return;$('rlStop').disabled=true;N.buzz(30);
   act(x=>{if(x.phase!=='roll'||!canPick(x))return;const all=letters(x).split(''),used=(x.used||[]).filter(Boolean);let pool=all.filter(l=>!used.includes(l));const fresh=!pool.length;if(fresh)pool=all;
@@ -192,13 +199,13 @@ let rk=null,myW=['','','','','',''],saveT=null,stopSeen=null,upDone=null,lastSec
 const roundKey=x=>x.ri+':'+x.letter+':'+x.t0;
 function saveAns(done){if(!st||!inGame(st)||st.phase!=='write')return;clearTimeout(saveT);dbSet('ans/'+ME,{w:myW.map(s=>String(s||'').trim().slice(0,40)),done:!!done})}
 function buildWrite(x){const spec=!inGame(x);const a=ansOf(x,ME);myW=[0,1,2,3,4,5].map(i=>(a&&a.w&&a.w[i])||'');
-  $('fl').innerHTML=x.cats.map((id,i)=>`<label class="fr" data-i="${i}"><span class="cl"><i>${cEmo(id)}</i><span>${esc(cName(id))}</span></span><input type="text" data-i="${i}" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i<5?'next':'done'}" placeholder="${esc(x.letter)}…" value="${esc(myW[i])}"${spec?' disabled':''}><span class="ok"></span></label>`).join('');
+  $('fl').innerHTML=x.cats.map((id,i)=>`<label class="fr" data-i="${i}">${cIco(id)}<span class="cl">${esc(cName(id))}</span><input type="text" data-i="${i}" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i<5?'next':'done'}" placeholder="${esc(x.letter)}…" value="${esc(myW[i])}"${spec?' disabled':''}><span class="ok"></span></label>`).join('');
   $('wL').textContent=x.letter;$('wR').textContent=rnd(x);$('wS').textContent=spec?N.t('spect'):x.cats.map(cName).join(' · ');
   document.querySelectorAll('#fl .fr').forEach(r=>markRow(r));upDone=null;lastSec=null;collecting=false}
 function markRow(r){const i=+r.dataset.i,w=myW[i].trim();const good=w&&okL(w,st.letter,st.lang);r.classList.toggle('good',!!good);r.classList.toggle('bad',!!w&&!good);r.querySelector('.ok').textContent=good?'✓':w?'!':''}
 $('fl').addEventListener('input',e=>{const inp=e.target.closest('input');if(!inp||!st)return;const i=+inp.dataset.i;myW[i]=inp.value;markRow(inp.closest('.fr'));paintStop();clearTimeout(saveT);saveT=setTimeout(()=>saveAns(false),650)});
 $('fl').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const inp=e.target.closest('input');if(!inp)return;const nx=document.querySelector(`#fl input[data-i="${+inp.dataset.i+1}"]`);if(nx)nx.focus();else inp.blur()});
-const sbIn=t=>`<span class="oI"><i></i></span><span>${esc(t)}</span>`;
+const sbIn=t=>`<span class="ic"><i></i></span><span>${esc(t)}</span>`;
 function paintStop(){const x=st;if(!x||x.phase!=='write')return;const b=$('wStop'),h=$('wHint'),full=myW.every(w=>w.trim()),rem=x.end-KO.now();
   if(x.stopBy){b.disabled=true;b.innerHTML=sbIn(N.t('stoppedB'));h.textContent=x.stopBy===ME?N.t('youStopped'):N.t('stopped',{n:nm(x.stopBy)});return}
   if(!inGame(x)){b.disabled=true;b.innerHTML=sbIn(stopWord());h.textContent=N.t('spect');return}
@@ -206,13 +213,13 @@ function paintStop(){const x=st;if(!x||x.phase!=='write')return;const b=$('wStop
 $('wStop').onclick=()=>{const x=st;if(!x||x.phase!=='write'||x.stopBy||!inGame(x)||!myW.every(w=>w.trim()))return;$('wStop').disabled=true;saveAns(false);
   act(y=>{if(y.phase!=='write'||y.stopBy)return;const n=KO.now();if(n>=y.end||n<y.t0+SHOW-300)return;y.stopBy=ME;y.stopAt=n;y.end=Math.min(y.end,n+STOP_MS);y.seq++;return y})};
 function onTick(){const x=st;if(!x||x.phase!=='write')return;const now=KO.now();if(now<x.t0+SHOW)return;const rem=Math.max(0,x.end-now),secs=Math.ceil(rem/1000);
-  $('tmT').textContent=fmt(secs);$('tmr').style.setProperty('--p',Math.max(0,Math.min(1,rem/(x.time*1000))).toFixed(3));
+  $('tmT').textContent=fmt(secs);{const p=Math.max(0,Math.min(1,rem/(x.time*1000)));$('tmF').setAttribute('stroke-dashoffset',(119.38*(1-p)).toFixed(2));$('tmr').style.setProperty('--tc',rem<=STOP_MS?'var(--red)':p<.35?'var(--orange)':'var(--green)')}
   const hurry=rem>0&&rem<=STOP_MS;document.body.classList.toggle('hurry',hurry);
   if(hurry&&secs!==lastSec){lastSec=secs;N.tone(secs<=3?1180:880,.07,.09,'square');N.buzz(secs<=3?[60,40,60]:35)}
   if(rem<=0&&upDone!==rk){upDone=rk;document.body.classList.remove('hurry');document.querySelectorAll('#fl input').forEach(i=>{i.disabled=true;i.blur()});saveAns(true);upFx();paintStop()}
   if(rem<=0&&host()&&!collecting){const ready=x.order.filter(onl).every(u=>{const a=ansOf(x,u);return a&&a.done});if(ready||now>x.end+6000){collecting=true;
       act(y=>{if(y.phase!=='write'||KO.now()<y.end)return;const s0=y.stopBy||y.picker,i0=Math.max(0,y.order.indexOf(s0));y.rv={o:[...y.order.slice(i0),...y.order.slice(0,i0)],i:0};y.phase='review';y.seq++;return y}).finally(()=>{setTimeout(()=>collecting=false,1500)})}}}
-function renderWrite(x){clearInterval(flick);flick=null;const k=roundKey(x);
+function renderWrite(x){reelK=null;const k=roundKey(x);
   if(rk!==k){rk=k;buildWrite(x)}
   const showW=()=>{N.show('write');document.body.classList.add('wr');paintStop();onTick();if(!tick)tick=setInterval(onTick,100);
     if(inGame(x)&&KO.now()<x.end&&!document.activeElement.closest?.('#fl')){const f=document.querySelector('#fl input');if(f&&!myW[0])setTimeout(()=>f.focus(),60)}};
@@ -232,7 +239,7 @@ function renderReview(x){stopLoops();fxClear();upClear();const a=x.rv.o[x.rv.i],
   $('rvE').textContent=N.t('rvE',{r:x.ri+1,l:x.letter});$('rvW').textContent=mine?N.t('rvMine'):nm(a);
   $('rvD').innerHTML=x.rv.o.map((_,i)=>`<i class="${i===x.rv.i?'on':i<x.rv.i?'done':''}"></i>`).join('');
   $('rvN').textContent=mine?N.t('rvNMine'):inGame(x)?N.t('rvN'):N.t('rvNSpec');
-  if(rvK!==k){rvK=k;$('rvL').innerHTML=x.cats.map((id,ci)=>{const w=wordOf(x,a,ci);return `<div class="rr" data-ci="${ci}" style="animation-delay:${ci*60}ms"><div class="rc"><small>${cEmo(id)} ${esc(cName(id))}</small><span class="wd${w?'':' em'}">${esc(w||'—')}</span><span class="tg"></span><span class="cnt"></span></div><div class="vb"></div></div>`}).join('');
+  if(rvK!==k){rvK=k;$('rvL').innerHTML=x.cats.map((id,ci)=>{const w=wordOf(x,a,ci);return `<div class="rr" data-ci="${ci}" style="animation-delay:${ci*60}ms">${cIco(id)}<div class="rc"><small>${esc(cName(id))}</small><span class="wd${w?'':' em'}">${esc(w||'—')}</span><span class="tg"></span><span class="cnt"></span></div><div class="vb"></div></div>`}).join('');
     N.tone(520,.08,.06);N.tone(780,.1,.06,'sine',.08);N.buzz(20)}
   const vs=voters(x,a);let missing=new Set(),anyV=false;
   document.querySelectorAll('#rvL .rr').forEach(r=>{const ci=+r.dataset.ci,j=judge(x,a,ci),can=!mine&&inGame(x)&&votable(j),my=j.vs[ME]||0;
@@ -257,7 +264,7 @@ let scK=null;
 function renderScore(x){stopLoops();fxClear();upClear();const k=roundKey(x)+':s',last=x.ri+1>=x.rounds;$('scE').textContent=rnd(x)+' · '+x.letter;
   if(scK!==k){scK=k;const rp=x.rp||{},ids=x.order.slice().sort((a,b)=>((x.tot||{})[b]||0)-((x.tot||{})[a]||0));
     $('scL').innerHTML=ids.map((u,i)=>{const p=rp[u]||[0,0,0,0,0,0],sum=[0,1,2,3,4,5].reduce((s,c)=>s+(+p[c]||0),0);
-      return `<div class="sc${u===ME?' me':''}" style="animation-delay:${i*90}ms"><div class="sch"><span class="r">${i+1}</span><span class="n">${esc(nm(u))}${u===ME?' · '+esc(N.t('you')):''}</span><span class="pl">+${sum}</span><span class="tt">${esc(N.t('total',{p:(x.tot||{})[u]||0}))}</span></div>
+      return `<div class="sc lg${u===ME?' me':''}" style="animation-delay:${i*90}ms"><div class="sch"><span class="r">${i+1}</span><span class="n">${esc(nm(u))}${u===ME?' · '+esc(N.t('you')):''}</span><span class="pl">+${sum}</span><span class="tt">${esc(N.t('total',{p:(x.tot||{})[u]||0}))}</span></div>
       <div class="chs">${x.cats.map((id,ci)=>{const pt=+p[ci]||0,w=wordOf(x,u,ci);return `<span class="p${pt}" title="${esc(cName(id))}"><em>${cEmo(id)} ${esc(w||'—')}</em><b>${pt}</b></span>`}).join('')}</div></div>`}).join('');
     N.fanfare()}
   const h=host();$('scNext').textContent=last?N.t('final'):N.t('nextR');$('scNext').classList.toggle('hide',!h);$('scEnd').classList.toggle('hide',!h||last);
