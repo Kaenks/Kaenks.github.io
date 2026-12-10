@@ -22,7 +22,7 @@ de:{title:'Stopp!',tag:'Ein Buchstabe, sechs Kategorien – und dann drückt jem
  onlyOnline:'Stopp! spielt ihr online – jeder schreibt am eigenen Handy. Öffne eine Lobby und wähle dort Stopp! aus.',start:'Spiel starten',openLobby:'Online-Lobby öffnen',
  errMin:'Ihr braucht mindestens 2 Spieler.',errCats:'Wähle genau 6 Kategorien.',
  round:'Runde {r} von {n}',youPick:'Du stoppst den Buchstaben!',pickN:'Tipp auf STOPP, wann immer du willst.',picks:'{n}',picksN:'stoppt gleich den Buchstaben …',pickFor:'{n} ist offline – du kannst für {n} stoppen.',
- letterT:'Euer Buchstabe',go:'LOS! ✍️',stopB:'STOPP ✋',stopNeed:'Füll alle 6 aus, dann kannst du stoppen.',stopReady:'Alles ausgefüllt – jetzt STOPP drücken!',stopped:'{n} hat gestoppt!',youStopped:'Du hast gestoppt!',ten:'Noch 10 Sekunden!',stoppedB:'Gestoppt',
+ letterT:'Euer Buchstabe',go:'LOS! ✍️',stopB:'STOPP ✋',tap:'tippen',stopNeed:'Füll alle 6 aus, dann kannst du stoppen.',stopReady:'Alles ausgefüllt – jetzt STOPP drücken!',stopped:'{n} hat gestoppt!',youStopped:'Du hast gestoppt!',ten:'Noch 10 Sekunden!',stoppedB:'Gestoppt',
  timeUp:'Zeit um! ✋',collect:'Antworten werden eingesammelt …',spect:'Du schaust diese Runde zu.',
  rvE:'Runde {r} · Buchstabe {l}',rvMine:'Deine Wörter',rvN:'Passt das Wort? Stimm ab mit 👍 oder 👎.',rvNMine:'Die anderen stimmen jetzt über deine Wörter ab.',rvNSpec:'Die Spieler stimmen ab.',
  empty:'nichts geschrieben',wrongL:'falscher Buchstabe',waitV:'Warte auf {n} …',allV:'Alle haben abgestimmt ✓',next:'Weiter ›',
@@ -36,7 +36,7 @@ tr:{title:'Dur!',tag:'Bir harf, altı kategori – ve biri DUR’a basıyor.',pl
  onlyOnline:'Dur! online oynanır – herkes kendi telefonunda yazar. Bir lobi aç ve orada Dur!’u seç.',start:'Oyunu başlat',openLobby:'Online lobi aç',
  errMin:'En az 2 oyuncu gerekli.',errCats:'Tam 6 kategori seç.',
  round:'Tur {r} / {n}',youPick:'Harfi sen durduruyorsun!',pickN:'İstediğin an DUR’a dokun.',picks:'{n}',picksN:'birazdan harfi durduracak …',pickFor:'{n} çevrimdışı – onun yerine sen durdurabilirsin.',
- letterT:'Harfiniz',go:'BAŞLA! ✍️',stopB:'DUR ✋',stopNeed:'6’sını da doldur, sonra durdurabilirsin.',stopReady:'Hepsi dolu – şimdi DUR’a bas!',stopped:'{n} durdurdu!',youStopped:'Sen durdurdun!',ten:'Son 10 saniye!',stoppedB:'Durduruldu',
+ letterT:'Harfiniz',go:'BAŞLA! ✍️',stopB:'DUR ✋',tap:'dokun',stopNeed:'6’sını da doldur, sonra durdurabilirsin.',stopReady:'Hepsi dolu – şimdi DUR’a bas!',stopped:'{n} durdurdu!',youStopped:'Sen durdurdun!',ten:'Son 10 saniye!',stoppedB:'Durduruldu',
  timeUp:'Süre doldu! ✋',collect:'Cevaplar toplanıyor …',spect:'Bu turu izliyorsun.',
  rvE:'Tur {r} · Harf {l}',rvMine:'Senin kelimelerin',rvN:'Kelime uyuyor mu? 👍 ya da 👎 ile oyla.',rvNMine:'Diğerleri şimdi senin kelimelerini oyluyor.',rvNSpec:'Oyuncular oyluyor.',
  empty:'boş',wrongL:'yanlış harf',waitV:'{n} bekleniyor …',allV:'Herkes oyladı ✓',next:'Devam ›',
@@ -50,7 +50,7 @@ en:{title:'Stop!',tag:'One letter, six categories – and then someone hits STOP
  onlyOnline:'Stop! is played online – everyone writes on their own phone. Open a lobby and pick Stop! there.',start:'Start game',openLobby:'Open online lobby',
  errMin:'You need at least 2 players.',errCats:'Pick exactly 6 categories.',
  round:'Round {r} of {n}',youPick:'You stop the letter!',pickN:'Tap STOP whenever you like.',picks:'{n}',picksN:'is about to stop the letter …',pickFor:'{n} is offline – you can stop for {n}.',
- letterT:'Your letter',go:'GO! ✍️',stopB:'STOP ✋',stopNeed:'Fill in all 6, then you can stop.',stopReady:'All filled in – hit STOP now!',stopped:'{n} hit STOP!',youStopped:'You hit STOP!',ten:'10 seconds left!',stoppedB:'Stopped',
+ letterT:'Your letter',go:'GO! ✍️',stopB:'STOP ✋',tap:'tap',stopNeed:'Fill in all 6, then you can stop.',stopReady:'All filled in – hit STOP now!',stopped:'{n} hit STOP!',youStopped:'You hit STOP!',ten:'10 seconds left!',stoppedB:'Stopped',
  timeUp:'Time’s up! ✋',collect:'Collecting answers …',spect:'You’re watching this round.',
  rvE:'Round {r} · Letter {l}',rvMine:'Your words',rvN:'Does the word fit? Vote 👍 or 👎.',rvNMine:'The others are voting on your words now.',rvNSpec:'The players are voting.',
  empty:'nothing written',wrongL:'wrong letter',waitV:'Waiting for {n} …',allV:'Everyone has voted ✓',next:'Next ›',
@@ -113,10 +113,8 @@ function scoreRound(x){const rp={};x.order.forEach(u=>rp[u]=[0,0,0,0,0,0]);
     val.forEach(([u,n])=>{rp[u][ci]=val.length===1?20:cnt[n]>=2?5:10})}
   x.rp=rp;x.tot=x.tot||{};x.order.forEach(u=>{x.tot[u]=(x.tot[u]||0)+rp[u].reduce((a,b)=>a+b,0)});x.phase='score'}
 const oct=(cx,cy,r)=>Array.from({length:8},(_,i)=>{const a=Math.PI/8+i*Math.PI/4;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
-const stopSvg=txt=>`<svg viewBox="0 0 200 210" aria-hidden="true"><defs><linearGradient id="sgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6680"/><stop offset=".55" stop-color="#e0002a"/><stop offset="1" stop-color="#8a0018"/></linearGradient></defs>
- <polygon points="${oct(100,110,94)}" fill="#4a000d"/><polygon points="${oct(100,100,94)}" fill="url(#sgG)"/><polygon points="${oct(100,100,81)}" fill="none" stroke="#fff" stroke-width="7"/>
- <path d="M44 62Q100 26 156 62" stroke="#fff" stroke-width="7" fill="none" opacity=".35" stroke-linecap="round"/>
- <text x="100" y="102" text-anchor="middle" dominant-baseline="central" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="${txt.length>4?31:txt.length>3?38:46}" fill="#fff">${esc(txt)}</text></svg>`;
+const stopWord=()=>N.t('stopB').replace(/\s.*$/,'');
+const orb=(txt,sub,pulse)=>`<span class="orb"><span class="oG"></span><span class="oR"></span>${pulse?'<span class="oP"></span><span class="oP p2"></span>':''}<span class="oC"><span class="oI"><i></i></span><b>${esc(txt)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></span>`;
 
 /* ---------- big effects ---------- */
 let fxT=[];const fxClear=()=>{fxT.forEach(clearTimeout);fxT=[];const f=$('fx');if(f)f.remove()};
@@ -131,7 +129,7 @@ function playReveal(x,done){fxClear();const el=KO.now()-x.t0;if(el>=SHOW-200){do
   at(1950,()=>{L.textContent=x.letter;f.classList.add('slam','calm')});
   at(2350,()=>{f.classList.add('go');N.tone(880,.12,.1);N.tone(1320,.22,.1,'sine',.1);N.buzz(30)});
   at(SHOW,()=>{f.remove();done()})}
-function stopFx(name,mine){const o=document.createElement('div');o.id='stopOv';o.innerHTML=`<div class="sg">${stopSvg(N.t('stopB').replace(/\s.*$/,''))}</div><h2>${esc(mine?N.t('youStopped'):N.t('stopped',{n:name}))}</h2><p>${esc(N.t('ten'))}</p>`;
+function stopFx(name,mine){const o=document.createElement('div');o.id='stopOv';o.innerHTML=`<div class="sg">${orb(stopWord())}</div><h2>${esc(mine?N.t('youStopped'):N.t('stopped',{n:name}))}</h2><p>${esc(N.t('ten'))}</p>`;
   document.querySelectorAll('#stopOv').forEach(e=>e.remove());document.body.appendChild(o);setTimeout(()=>o.remove(),2150);
   [0,.28,.56,.84].forEach((t,i)=>{N.tone(i%2?720:960,.24,.12,'square',t)});N.noise(.35,.4);N.buzz([260,90,260,90,260]);
   document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),500)}
@@ -181,7 +179,7 @@ const canPick=x=>x.picker===ME||(host()&&!onl(x.picker));
 function renderRoll(x){clearInterval(tick);tick=null;document.body.classList.remove('wr','hurry');fxClear();upClear();
   const mine=x.picker===ME,can=canPick(x);$('rlE').textContent=rnd(x);
   $('rlW').textContent=mine?N.t('youPick'):nm(x.picker);$('rlN').textContent=mine?N.t('pickN'):(can?N.t('pickFor',{n:nm(x.picker)}):N.t('picksN'));
-  const b=$('rlStop');if(!b.innerHTML)b.innerHTML=stopSvg(N.t('stopB').replace(/\s.*$/,''));b.classList.toggle('hide',!can);b.disabled=false;
+  const b=$('rlStop');if(!b.innerHTML)b.innerHTML=orb(stopWord(),N.t('tap'),true);b.classList.toggle('hide',!can);b.disabled=false;
   if(!flick){const set=letters(x);flick=setInterval(()=>{$('rlL').textContent=set[Math.floor(Math.random()*set.length)]},75)}
   N.show('roll');KO.turnPing(mine)}
 $('rlStop').onclick=()=>{if(!st||!canPick(st))return;$('rlStop').disabled=true;N.buzz(30);
@@ -200,10 +198,11 @@ function buildWrite(x){const spec=!inGame(x);const a=ansOf(x,ME);myW=[0,1,2,3,4,
 function markRow(r){const i=+r.dataset.i,w=myW[i].trim();const good=w&&okL(w,st.letter,st.lang);r.classList.toggle('good',!!good);r.classList.toggle('bad',!!w&&!good);r.querySelector('.ok').textContent=good?'✓':w?'!':''}
 $('fl').addEventListener('input',e=>{const inp=e.target.closest('input');if(!inp||!st)return;const i=+inp.dataset.i;myW[i]=inp.value;markRow(inp.closest('.fr'));paintStop();clearTimeout(saveT);saveT=setTimeout(()=>saveAns(false),650)});
 $('fl').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const inp=e.target.closest('input');if(!inp)return;const nx=document.querySelector(`#fl input[data-i="${+inp.dataset.i+1}"]`);if(nx)nx.focus();else inp.blur()});
+const sbIn=t=>`<span class="oI"><i></i></span><span>${esc(t)}</span>`;
 function paintStop(){const x=st;if(!x||x.phase!=='write')return;const b=$('wStop'),h=$('wHint'),full=myW.every(w=>w.trim()),rem=x.end-KO.now();
-  if(x.stopBy){b.disabled=true;b.textContent=N.t('stoppedB');h.textContent=x.stopBy===ME?N.t('youStopped'):N.t('stopped',{n:nm(x.stopBy)});return}
-  if(!inGame(x)){b.disabled=true;b.textContent=N.t('stopB');h.textContent=N.t('spect');return}
-  b.disabled=!full||rem<=0;b.textContent=N.t('stopB');h.textContent=full?N.t('stopReady'):N.t('stopNeed')}
+  if(x.stopBy){b.disabled=true;b.innerHTML=sbIn(N.t('stoppedB'));h.textContent=x.stopBy===ME?N.t('youStopped'):N.t('stopped',{n:nm(x.stopBy)});return}
+  if(!inGame(x)){b.disabled=true;b.innerHTML=sbIn(stopWord());h.textContent=N.t('spect');return}
+  b.disabled=!full||rem<=0;b.innerHTML=sbIn(stopWord());h.textContent=full?N.t('stopReady'):N.t('stopNeed')}
 $('wStop').onclick=()=>{const x=st;if(!x||x.phase!=='write'||x.stopBy||!inGame(x)||!myW.every(w=>w.trim()))return;$('wStop').disabled=true;saveAns(false);
   act(y=>{if(y.phase!=='write'||y.stopBy)return;const n=KO.now();if(n>=y.end||n<y.t0+SHOW-300)return;y.stopBy=ME;y.stopAt=n;y.end=Math.min(y.end,n+STOP_MS);y.seq++;return y})};
 function onTick(){const x=st;if(!x||x.phase!=='write')return;const now=KO.now();if(now<x.t0+SHOW)return;const rem=Math.max(0,x.end-now),secs=Math.ceil(rem/1000);
@@ -220,6 +219,10 @@ function renderWrite(x){clearInterval(flick);flick=null;const k=roundKey(x);
   if(revealK!==k){revealK=k;N.show('write');document.body.classList.add('wr');playReveal(x,showW)}else if(!$('fx'))showW();
   if(x.stopBy&&stopSeen!==k){stopSeen=k;if(KO.now()-x.stopAt<2500)stopFx(nm(x.stopBy),x.stopBy===ME)}
   paintStop()}
+
+/* keep the STOPP button above the iPhone keyboard */
+{const dock=document.querySelector('.wdock'),vv=window.visualViewport;const kb=()=>{if(!vv)return;const off=Math.max(0,innerHeight-vv.height-vv.offsetTop);const on=off>60;dock.style.transform=on?`translateY(${-off}px)`:'';document.body.classList.toggle('kbd',on)};
+  if(vv){vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}}
 
 /* ---------- phase: review ---------- */
 let rvK=null,advK=null;
