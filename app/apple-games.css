@@ -1,0 +1,124 @@
+/* Känks 5 – Apple look for every game screen (loaded last by kk.js on game pages) */
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;--fill:rgba(120,120,128,.24);--sep:rgba(84,84,88,.65);--mut:rgba(235,235,245,.6);
+  --rim:inset 0 0 0 .6px rgba(255,255,255,.28),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),inset -1px -1px .8px -.6px rgba(255,255,255,.25)}
+body{background:#000!important}
+body,body *:not(textarea):not(code):not(pre){font-family:var(--sf)!important}
+.bg{opacity:.42!important;filter:blur(24px)!important}
+
+/* ---------- top bar: neutral glass circles ---------- */
+.ib.glass,.hdr .ib{background:rgba(120,120,128,.28)!important;border:0!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(14px) saturate(180%)!important;backdrop-filter:blur(14px) saturate(180%)!important;box-shadow:var(--rim)!important}
+.ib.glass::before{display:none!important}
+
+/* ---------- buttons ---------- */
+.pri,.limeb,button.main.pri,.tbtn.pri{background:var(--acc)!important;color:var(--accInk,#000)!important;border:0!important;border-radius:999px!important;
+  font-weight:600!important;letter-spacing:-.01em;box-shadow:var(--rim)!important;text-shadow:none!important}
+.limeb{background:var(--acc)!important}
+.pri:active,.limeb:active,.glass:not(.ib):not(.box):active{transform:scale(.97)}
+.pri:disabled{opacity:.45}
+button.glass:not(.ib),.row2 .glass,.acts .glass,a.glass{background:var(--fill)!important;border:0!important;color:#fff!important;font-weight:600!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:999px}
+button.glass:not(.ib)::before{display:none!important}
+.acts button,.row2 button{border-radius:999px}
+.acts .main{min-height:58px!important;font-size:18px!important}
+#setup .dock{display:flex;justify-content:center}
+#setup .dock .pri{width:100%!important;max-width:440px;min-width:0!important;padding:0 24px!important;min-height:56px!important;font-size:18px!important}
+.endb{color:var(--mut)!important;font-weight:500!important}
+.tbtn{border:0!important;box-shadow:none!important;background:var(--fill)!important;color:#fff!important;font-weight:600!important}
+
+/* ---------- cards & surfaces ---------- */
+.qcard{border:0!important;border-radius:30px!important;box-shadow:var(--rim),0 18px 40px rgba(0,0,0,.35)!important;animation-duration:.45s}
+.qt{font-weight:700!important;letter-spacing:-.015em}
+.qcard small,.eyebrow{letter-spacing:.02em!important}
+.eyebrow{font-weight:600!important;color:var(--mut)!important}
+.tname{letter-spacing:-.02em}
+.hint,.note{color:var(--mut)!important}
+.box.glass,.glass.box,.sb.glass,.sb{background:#1c1c1e!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.sb{border-radius:24px!important}
+.sb li+li{border-top:.5px solid var(--sep)!important}
+.sb .r{background:var(--fill)!important}
+.pt{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
+.pt.sel{background:color-mix(in srgb,var(--acc) 22%,#1c1c1e)!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
+.chipsb span,.score span,.score.solo span,.lives span,.votes span{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
+.chip{background:#2c2c2e!important}
+.seg{background:var(--fill)!important;border-radius:10px!important;padding:2px!important;gap:0!important}
+.seg button{border-radius:8px!important;color:#fff!important;font-weight:500!important}
+.seg button.on{background:#636366!important;box-shadow:0 3px 8px rgba(0,0,0,.12)!important}
+input.sw{width:51px!important;height:31px!important;border-radius:999px!important;background:rgba(120,120,128,.32)!important}
+input.sw::after{width:27px!important;height:27px!important;top:2px!important;left:2px!important;border-radius:50%!important}
+input.sw:checked{background:#30d158!important}
+input.sw:checked::after{transform:translateX(20px)!important}
+.add input{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
+.err{color:#ff453a!important}
+
+/* ---------- end of game card (kk-plus) ---------- */
+.kp-acts button{background:var(--fill)!important;border:0!important;box-shadow:none!important;font-weight:600!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.kp-acts button.kp-pen{background:#ff453a!important;color:#fff!important}
+.kp-acts button.kp-night{background:#5e5ce6!important;color:#fff!important}
+.kp-acts .kp-rate button.on{background:color-mix(in srgb,#30d158 30%,transparent)!important;box-shadow:inset 0 0 0 2px #30d158!important}
+.kp-row button{background:var(--fill)!important;border:0!important;box-shadow:none!important}
+.kp-ov{background:rgba(0,0,0,.6)!important}
+.kp-box h3{letter-spacing:-.02em}
+.kp-b.pri{background:#fff!important;color:#000!important}
+.kp-b.sec{background:var(--fill)!important;border:0!important}
+.kp-list div,.kp-step{background:#1c1c1e!important;border:0!important}
+.kp-step.on{box-shadow:inset 0 0 0 1.5px var(--acc)!important}
+.kp-step b{background:var(--acc)!important;color:var(--accInk,#000)!important}
+.kp-prog i{background:var(--acc)!important}
+.kp-wheel::after{border-top-color:#fff!important}
+
+/* ---------- pass the phone, roulette, slot, penalty (kk-pick) ---------- */
+.pk-ov{background:rgba(0,0,0,.72)!important;-webkit-backdrop-filter:blur(30px) saturate(160%)!important;backdrop-filter:blur(30px) saturate(160%)!important}
+.pk-hand{background:rgba(0,0,0,.86)!important}
+.pk-t,.pk-res,.pk-hand h2{text-shadow:none!important;letter-spacing:-.02em}
+.pk-hand h2{font-weight:800!important}
+.pk-hand .av{box-shadow:0 14px 34px rgba(0,0,0,.45)!important;animation:none!important}
+.pk-hand small{letter-spacing:.02em!important;font-weight:600!important}
+.pk-btn{border-radius:999px!important;background:#fff!important;color:#000!important;box-shadow:none!important;font-weight:600!important}
+.pk-btn.sec{background:var(--fill)!important;color:#fff!important;border:0!important}
+.pk-x,.pk-quit{background:rgba(120,120,128,.28)!important;border:0!important;box-shadow:var(--rim)!important}
+.pk-table::before{opacity:.45}
+.pk-slot{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
+.pk-line{box-shadow:none!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.08)}
+.pk-reel div.on{text-shadow:none!important}
+.pk-undo{background:rgba(44,44,46,.92)!important;border:0!important}
+.pk-undo::after{background:var(--acc)!important}
+.pk-tmr{border-radius:999px!important;background:var(--acc)!important;color:var(--accInk,#000)!important;box-shadow:none!important}
+.pk-tmr.run{background:#1c1c1e!important;color:#fff!important;box-shadow:none!important}
+.pk-tmr.run i{background:color-mix(in srgb,var(--acc) 35%,transparent)!important}
+.pk-tmr.low i{background:rgba(255,69,58,.45)!important}
+.pk-tmr.up{background:#ff453a!important;color:#fff!important;box-shadow:none!important}
+.pn-ov{background:rgba(30,0,4,.9)!important}
+.pn-ov::before{opacity:.5}
+.pn-ov .pk-t{text-shadow:none!important}
+.pn-tiers button{background:var(--fill)!important;border:0!important;color:#fff!important}
+.pn-tiers button.on{background:#ff453a!important;box-shadow:none!important}
+.pn-card{background:#1c1c1e!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,69,58,.4)!important}
+.pn-ov .pk-btn{background:#ff453a!important;color:#fff!important}
+.pn-ov .pk-btn.sec{background:var(--fill)!important}
+
+/* ---------- online bits ---------- */
+#koBadge{background:rgba(44,44,46,.85)!important;border:0!important;font-weight:600!important}
+#koRx>button{background:rgba(120,120,128,.28)!important;border:0!important;box-shadow:var(--rim)!important}
+#koRx .rxs{background:rgba(44,44,46,.92)!important;border:0!important}
+.kowait{font-weight:600!important}
+.kowait.me{color:var(--acc)!important;text-shadow:none!important}
+.koskip{background:rgba(255,69,58,.16)!important;border:0!important;color:#ff453a!important}
+
+/* ---------- per-game details ---------- */
+.gbtn{background:var(--acc)!important;color:var(--accInk,#000)!important;border:0!important;box-shadow:var(--rim)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tapz{background:var(--acc)!important;box-shadow:var(--rim)!important;font-weight:700!important;border-radius:999px!important}
+.endl,.endb2{color:var(--mut)!important;font-weight:500!important;background:none!important;border:0!important}
+.tb i,.ring i{box-shadow:none!important}
+.sol{background:#1c1c1e!important;box-shadow:none!important;border:0!important}
+.cnext,.cbk{background:rgba(120,120,128,.28)!important;border:0!important;box-shadow:var(--rim)!important}
+.px{background:rgba(120,120,128,.28)!important;border:0!important}
+.passb,.holdl{border-radius:999px!important}
+/* Quiet Cinema */
+details.more,details.more.glass{background:#1c1c1e!important;border:0!important;box-shadow:none!important;border-radius:24px!important}
+.pills button{border:0!important}
+.sheet .sh{background:#1c1c1e!important;border:0!important;box-shadow:0 -10px 40px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:38px 38px 0 0!important}
+.dan{background:#ff453a!important;color:#fff!important;border:0!important;border-radius:999px!important}
+.ok{border-radius:999px!important}
+.word{letter-spacing:-.02em}
+.seg{border:0!important}

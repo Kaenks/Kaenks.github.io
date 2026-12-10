@@ -95,7 +95,7 @@ function value(r){if(r.kind==='players'){const n=document.querySelectorAll('#pLi
   const sws=sc.querySelectorAll('input.sw');if(sws.length>1)return t('sel',{n:[...sws].filter(x=>x.checked).length});const tm=sc.querySelectorAll('.tm li, .team');if(tm.length)return '';return ''}
 function refresh(){rows.forEach(r=>{if(r.inline)return;const hid=r.src.classList.contains('hide')||r.src.closest('.hide:not(.ks-ov)');const h=!!hid&&r.kind!=='players'&&r.kind!=='how';if(r.el.classList.contains('hide')!==h)r.el.classList.toggle('hide',h);const v=r.el.querySelector('.v');if(v){const nv=value(r);if(v.textContent!==nv)v.textContent=nv}})}
 const cap=s=>{s=String(s||'').trim();return s&&s===s.toUpperCase()&&/[A-ZÄÖÜ]/.test(s)?s.charAt(0)+s.slice(1).toLowerCase():s};
-function addRow(r){r.label=cap(r.label);if(r.label.length>26&&r.emo==='🏁')r.label=t('goal');const b=document.createElement(r.inline?'label':'button');b.className='ks-row';if(!r.inline)b.type='button';
+function addRow(r){r.label=cap(String(r.label||'').split(' · ')[0]);if(r.label.length>26&&r.emo==='🏁')r.label=t('goal');const b=document.createElement(r.inline?'label':'button');b.className='ks-row';if(!r.inline)b.type='button';
   b.innerHTML=`<span class="e" style="--tc:${TCOL[rows.length%TCOL.length]}">${r.emo}</span><span class="l">${esc(r.label)}</span>${r.inline?'':'<span class="v"></span><svg class="c" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'}`;
   if(r.inline){b.appendChild(r.input);r.el=b}else{const s=sheet(r.label,[r.src]);b.onclick=()=>s.open();r.el=b;r.sheet=s}
   list.appendChild(b);rows.push(r)}

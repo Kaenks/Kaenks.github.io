@@ -106,3 +106,42 @@ body.ap .gT+.glist{margin-top:0!important}
 body.ap .themes2{gap:10px}body.ap .themes2 button{min-height:84px}
 body.ap #lookS .glist{margin-top:26px}
 body.ap .sseg2{border-radius:12px;padding:2px}body.ap .sseg2 button{border-radius:10px;font:500 15px var(--sf)}body.ap .sseg2 button.on{background:#636366;color:#fff}
+/* splash = plain launch screen */
+body.ap #splash,#splash{background:#000!important}
+#splash .spg,#splash .spbar{display:none!important}
+#splash img{box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 18px 50px rgba(0,0,0,.6)!important}
+/* intro slides */
+body.ap .intro{background:#000!important}
+body.ap .intro .bg2{opacity:.35}
+body.ap .slide h2{font:800 32px/1.12 var(--sf)!important;letter-spacing:-.02em}
+body.ap .slide h2 em{background:none!important;-webkit-text-fill-color:currentColor;color:var(--tint)!important}
+body.ap .slide p{font:400 17px/1.4 var(--sf)!important;color:rgba(235,235,245,.6)!important}
+body.ap .inext{font:600 18px var(--sf)!important;background:var(--tint)!important;color:#fff!important;box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3)}
+body.ap .dots i.on{background:#fff!important}
+body.ap .iskip{font:500 17px var(--sf);color:var(--tint)!important}
+/* app icon picker */
+body.ap .igrid button{background:#2c2c2e!important;border:0!important;box-shadow:none!important;font:500 14px var(--sf)}
+body.ap .igrid button.on{box-shadow:0 0 0 2.5px var(--tint)!important}
+body.ap .igrid button.on span::after{color:var(--tint)!important}
+body.ap .iweb{background:#2c2c2e!important;border:0!important}
+/* news */
+body.ap #nClose{display:none!important}
+body.ap .nlist li.new{box-shadow:inset 0 0 0 1.5px var(--tint)!important}
+body.ap .nlist small{color:var(--tint)!important;font:600 12px var(--sf)}
+/* FAQ: chevrons instead of + */
+body.ap .faq details{border-radius:20px!important;padding:2px 16px!important}
+body.ap .faq summary{font:500 17px var(--sf)!important;padding:14px 22px 14px 0!important;position:relative}
+body.ap .faq summary::after{content:""!important;position:absolute;right:2px;top:50%;width:8px;height:8px;border-right:2.2px solid rgba(235,235,245,.35);border-bottom:2.2px solid rgba(235,235,245,.35);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+body.ap .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+body.ap .faq p{font:400 16px/1.45 var(--sf)!important}
+/* game cards on home */
+body.ap .card .tag{background:var(--tint)!important;color:#fff!important;font:700 11px var(--sf)!important;letter-spacing:.02em!important;padding:4px 9px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}
+body.ap .card span.tag{color:#fff!important}
+body.ap .fav{background:rgba(120,120,128,.3)!important;border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+body.ap .fav.on{background:rgba(255,55,95,.85)!important}
+body.ap .fav.on .hf{fill:#fff!important;stroke:#fff!important}
+/* online badge & reactions on index */
+body.ap #koBadge{background:rgba(44,44,46,.85)!important;border:0!important}
+/* stats */
+body.ap .grow .bar i{background:var(--tint)!important}
+body.ap .ach.on{box-shadow:inset 0 0 0 1.5px var(--tint)!important}

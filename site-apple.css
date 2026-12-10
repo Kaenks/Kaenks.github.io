@@ -1,0 +1,33 @@
+/* Känks website in Apple style (v5) */
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;--tint:#ff375f;--mut:rgba(235,235,245,.6)}
+html,body{background:#000!important}
+body,body *:not(code):not(pre){font-family:var(--sf)!important}
+body::before{opacity:.35!important}
+.disp,h1,h2,h3{letter-spacing:-.022em!important}
+header{background:rgba(10,10,12,.6)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;border:0!important;box-shadow:inset 0 -.5px 0 rgba(255,255,255,.12)!important}
+.logo span{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;font-weight:800!important}
+.lang{background:rgba(120,120,128,.24)!important;border:0!important;border-radius:10px!important;padding:2px!important}
+.lang button{border-radius:8px!important;font-weight:500!important}
+.lang button.on{background:#636366!important;color:#fff!important}
+.hplay{background:var(--tint)!important;border:0!important;box-shadow:none!important}
+.kick{color:var(--tint)!important;letter-spacing:.04em!important;font-weight:600!important}
+.hero h1{font-weight:800!important}
+.hero h1 em,.big .fun,.big .ads{background:none!important;-webkit-text-fill-color:currentColor!important}
+.hero h1 em,.big .ads{color:var(--tint)!important}
+.hero p.lead,.sub,.f p,.g p,.big p{color:var(--mut)!important}
+.btn{border-radius:999px!important;box-shadow:none!important;border:0!important;font-weight:600!important}
+.btn.pri{background:var(--tint)!important;color:#fff!important}
+.btn.ghost,.btn.soon{background:rgba(120,120,128,.24)!important;color:#fff!important}
+.chips span{background:#1c1c1e!important;border:0!important;font-weight:500!important}
+.phone{border:0!important;box-shadow:0 0 0 10px #1c1c1e,0 30px 70px rgba(0,0,0,.6)!important}
+.g,.f,.big,.legal .box,.kv{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
+.g::before{opacity:.35!important}
+.g h3,.f h3{font-weight:700!important}
+.g .new{background:var(--tint)!important;color:#fff!important;font-weight:700!important}
+.f .ic{border:0!important}
+.soc .btn,.btn.tt,.btn.ig{background:#2c2c2e!important;color:#fff!important;box-shadow:none!important;border:0!important}
+footer{border:0!important;color:var(--mut)!important}
+footer a{color:var(--mut)!important}
+.legal h1{font-weight:800!important}
+.mail{color:var(--tint)!important}
+.big .fun{color:#fff!important}
