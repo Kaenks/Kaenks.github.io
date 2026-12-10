@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'5.1.1',
+  VERSION:'5.2.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -193,5 +193,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 /* Känks 5: Apple look for every game page (loaded after the page's own styles) */
 (()=>{const p=location.pathname;if(/(^|\/)(index\.html)?$/.test(p)||/(lobby|creator|admin|impressum|datenschutz)\.html/.test(p))return;
+  const g=(p.match(/([a-z]+)\.html$/)||[])[1];if(g)document.documentElement.dataset.game=g;
   const l=document.createElement('link');l.rel='stylesheet';l.href='apple-games.css?v='+KK.VERSION;const add=()=>document.head.appendChild(l);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();

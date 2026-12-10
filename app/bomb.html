@@ -69,66 +69,102 @@ h1,h2,.hold,.prompt b,.boom{font-family:Unbounded,"Arial Black",-apple-system,sy
 </main>
 
 <style>
-.prompt{border-radius:28px;padding:18px 20px;margin:16px auto 0;max-width:420px}
-.prompt small{display:block;color:var(--mut);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-.prompt b{display:block;font-size:clamp(20px,6.2vw,28px);font-weight:800;margin-top:6px;line-height:1.15;color:#ffcf6b}
-.lives{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
-.lives>span{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
-.lives>span.out{opacity:.35;text-decoration:line-through}
-.lives>span.now{border-color:#ffb020;box-shadow:0 0 14px rgba(255,176,32,.4)}
-</style>
-<section class="stage hide" id="ready">
-  <div class="eyebrow" id="rRound"></div>
-  <div class="prompt glass"><small data-i="task"></small><b id="rPrompt"></b></div>
-  <div style="width:min(62vw,240px);margin:10px auto 0" id="rArt"></div>
-  <h2 class="tname" id="rWho"></h2>
-  <button class="pri" id="light" style="max-width:420px;margin-top:16px" data-i="light"></button>
-  <div class="lives" id="rLives"></div>
-</section>
-
-<style>
-#tick{padding-top:10px}
-.bombx{-webkit-touch-callout:none;width:min(80vw,330px);margin:4px auto 0;cursor:pointer;animation:pulse var(--spd,.8s) ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,120,0,.45));-webkit-user-select:none;user-select:none;touch-action:manipulation}
-@keyframes pulse{50%{transform:scale(1.06) rotate(-2deg)}}
-.hold{font-size:clamp(30px,10vw,48px);font-weight:800;margin-top:2px;line-height:1.05}
-.holdl{color:var(--mut);font-weight:700;font-size:14px;margin-top:10px}
-.passb{width:100%;max-width:420px;min-height:84px;border-radius:999px;font-family:Unbounded,"Arial Black",sans-serif;font-weight:800;font-size:22px;background:var(--lime);color:#000;margin-top:18px;box-shadow:0 0 34px rgba(198,255,61,.4)}
-</style>
-<section class="stage hide" id="tick">
-  <div class="prompt glass" style="margin-top:4px"><small data-i="task"></small><b id="tPrompt"></b></div>
-  <div class="holdl" data-i="holds"></div>
-  <div class="hold" id="tWho"></div>
-  <div class="bombx" id="bombx"></div>
-  <button class="passb" id="pass" data-i="pass"></button>
-</section>
-
-<style>
-.flash{position:fixed;inset:0;z-index:20;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff 0%,#ffd35c 25%,#ff6a00 50%,transparent 75%);opacity:0}
+/* Känks 5.2 – Bombe im Apple-/Liquid-Glass-Look */
+:root{--acc:#ff9f0a;--accInk:#fff}
+.lg{background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 1.5px 1.5px 1px -1px rgba(255,255,255,.75),inset -1px -1px 1px -1px rgba(255,255,255,.3),0 0 0 .5px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.35)}
+.bstage{display:flex;flex-direction:column;align-items:center;min-height:calc(100dvh - 70px);padding:4px 18px calc(24px + env(safe-area-inset-bottom))}
+.btask{width:100%;max-width:440px;border-radius:26px;padding:14px 18px 16px;text-align:center}
+.btask small{display:block;font:600 13px var(--sf);color:rgba(235,235,245,.6);letter-spacing:.02em;text-transform:uppercase}
+.btask b{display:block;font:700 clamp(21px,6vw,27px)/1.2 var(--sf);letter-spacing:-.02em;margin-top:5px;color:#fff;text-wrap:balance}
+.beye{font:600 15px var(--sf);color:rgba(235,235,245,.6);margin:16px 0 0}
+.bname{font:800 clamp(32px,10vw,46px)/1.05 var(--sf);letter-spacing:-.03em;margin-top:2px;color:#fff;transition:transform .28s cubic-bezier(.2,1.3,.4,1),opacity .2s}
+.bwrap{position:relative;width:min(88vw,370px);aspect-ratio:1;margin:6px auto 0;flex:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.bwrap svg{width:100%;height:100%;overflow:visible;display:block}
+.bwrap.live .bsph{animation:wob 1.05s ease-in-out infinite;transform-origin:150px 270px}
+@keyframes wob{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg) scale(1.012)}}
+.bwrap.hit .bsph{animation:hit .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes hit{40%{transform:scale(.93)}}
+.spk{position:absolute;width:0;height:0;pointer-events:none}
+.spk i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px #ffb020;animation:fly .55s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
+.bspacer{flex:1;min-height:12px}
+.bbtn{width:100%;max-width:440px;min-height:58px;border:0;border-radius:999px;font:600 19px var(--sf);letter-spacing:-.01em;color:var(--accInk);display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 78%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 88%,#000));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(0,0,0,.2),inset 0 0 0 .5px rgba(255,255,255,.3),0 0 0 .5px rgba(0,0,0,.45),0 12px 28px -10px color-mix(in srgb,var(--acc) 70%,transparent);
+  transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.bbtn:active{transform:scale(.96)}
+.bbtn svg{width:22px;height:22px}
+.bbtn.big{min-height:78px;font-size:22px}
+.bsec{background:rgba(255,255,255,.1)!important;color:#fff!important}
+/* slide to ignite (wie „Ausschalten“-Regler) */
+.slide{position:relative;width:100%;max-width:440px;height:68px;border-radius:999px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.slide .lbl{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font:500 19px var(--sf);letter-spacing:-.01em;
+  background:linear-gradient(100deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.4) 40%,#fff 50%,rgba(255,255,255,.4) 60%,rgba(255,255,255,.4) 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.4s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+.slide .fillx{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,rgba(255,159,10,.0),rgba(255,159,10,.35));width:68px}
+.slide .thumb{position:absolute;left:5px;top:5px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;cursor:grab;
+  background:linear-gradient(180deg,#fff,#e9e9ee);box-shadow:inset 0 -1px 1px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.35)}
+.slide .thumb svg{width:30px;height:30px}
+.slide.back .thumb,.slide.back .fillx{transition:transform .45s cubic-bezier(.2,1.3,.4,1),width .45s cubic-bezier(.2,1.3,.4,1)}
+.slide.done .lbl{opacity:0;transition:opacity .2s}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px;margin:16px auto 0}
+.chips2>span{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 12px 7px 14px;font:600 14px var(--sf);color:#fff}
+.chips2>span.out{opacity:.35}
+.chips2>span.out b{text-decoration:line-through}
+.chips2>span.now{box-shadow:inset 0 0 0 1.5px var(--acc),inset 1.5px 1.5px 1px -1px rgba(255,255,255,.75),0 0 0 .5px rgba(0,0,0,.5)}
+.hearts{display:inline-flex;gap:2px}
+.hearts svg{width:13px;height:13px}
+.flash{position:fixed;inset:0;z-index:20;pointer-events:none;background:radial-gradient(circle at 50% 42%,#fff 0%,#ffd35c 22%,#ff6a00 48%,rgba(0,0,0,0) 76%);opacity:0}
 .flash.go{animation:flash 1s ease-out}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
 .shake{animation:shake .5s}
 @keyframes shake{20%{transform:translate(-10px,6px)}40%{transform:translate(9px,-7px)}60%{transform:translate(-7px,4px)}80%{transform:translate(5px,-3px)}}
-.boom{font-size:clamp(48px,15vw,92px);white-space:nowrap;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff3b0,#ff9500 55%,#ff2d55);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(255,120,0,.6));margin-top:30px}
-.lost{font-size:20px;font-weight:700;margin-top:10px}
-.burst{width:min(60vw,220px);margin:10px auto 0}
-.row2 button{font-size:15px;padding:0 8px}
-#boom{overflow-x:clip}
+.boom{font:900 clamp(60px,19vw,104px)/1 var(--sf);letter-spacing:-.04em;color:#fff;margin-top:22px;text-shadow:0 0 40px rgba(255,140,0,.55)}
+.burst{width:min(56vw,210px);margin:6px auto 0}
+.lostc{width:100%;max-width:440px;border-radius:26px;padding:16px 18px;margin-top:12px}
+.lostc b{display:block;font:700 22px/1.2 var(--sf);letter-spacing:-.02em}
+.lostc small{display:block;margin-top:4px;font:400 15px var(--sf);color:rgba(235,235,245,.6)}
+.winn{font:800 clamp(36px,11vw,52px)/1.05 var(--sf);letter-spacing:-.03em;color:#fff;margin-top:10px}
+.winb{font:400 17px var(--sf);color:rgba(235,235,245,.6);margin-top:6px}
+.wrow{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;width:100%;max-width:440px}
+#boom,#tick{overflow-x:clip}
+@media (max-height:700px){.bwrap{width:min(66vw,260px)}.bname{font-size:32px}}
+@media (prefers-reduced-motion:reduce){.bwrap.live .bsph,.slide .lbl{animation:none}}
 </style>
+<section class="stage bstage hide" id="ready">
+  <div class="btask lg"><small id="rRound"></small><b id="rPrompt"></b></div>
+  <div class="beye" data-i="firstT"></div>
+  <div class="bname" id="rWho"></div>
+  <div class="bwrap" id="rBomb"></div>
+  <div class="bspacer"></div>
+  <div class="slide lg" id="slide"><div class="fillx" id="sFill"></div><div class="lbl" data-i="light"></div><div class="thumb" id="sThumb"><svg viewBox="0 0 24 24"><defs><linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3b30"/><stop offset=".55" stop-color="#ff9f0a"/><stop offset="1" stop-color="#ffd60a"/></linearGradient></defs><path fill="url(#fl)" d="M12.6 2.2c.4 3-1.3 4.6-2.8 6.2C8.2 10.1 6.5 12 6.5 15a5.5 5.5 0 0 0 11 0c0-2.4-1.1-4.2-2.2-5.4.1 1.4-.4 2.6-1.4 3.2.3-3.9-.8-8-1.3-10.6z"/></svg></div></div>
+  <div class="chips2" id="rLives"></div>
+</section>
+<section class="stage bstage hide" id="tick">
+  <div class="btask lg"><small data-i="task"></small><b id="tPrompt"></b></div>
+  <div class="beye" data-i="holds"></div>
+  <div class="bname" id="tWho"></div>
+  <div class="bwrap live" id="bombx"></div>
+  <div class="bspacer"></div>
+  <button class="bbtn big" id="pass"><span data-i="pass"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</section>
 <div class="flash" id="flash"></div>
-<section class="stage hide" id="boom">
+<section class="stage bstage hide" id="boom">
   <div class="boom">BOOM!</div>
   <div class="burst" id="burst"></div>
-  <div class="lost" id="lost"></div>
-  <div class="lives" id="bLives"></div>
-  <button class="pri" id="nextR" style="max-width:420px;margin-top:24px" data-i="nextR"></button>
+  <div class="lostc lg"><b id="lost"></b><small id="lostS"></small></div>
+  <div class="chips2" id="bLives"></div>
+  <div class="bspacer"></div>
+  <button class="bbtn" id="nextR"></button>
 </section>
-
-<section class="stage hide" id="win">
-  <div class="eyebrow" data-i="winE"></div>
-  <div style="width:min(60vw,220px);margin:14px auto 0" id="wArt"></div>
-  <h2 class="tname" id="wWho" style="color:var(--lime);text-shadow:0 0 30px rgba(198,255,61,.45)"></h2>
-  <p class="eyebrow" data-i="winB"></p>
-  <div class="row2" style="display:grid;grid-template-columns:1fr 1.4fr;gap:12px;max-width:420px;margin:26px auto 0"><button class="glass" id="toSetup" data-i="settings" style="min-height:60px"></button><button class="pri" id="again" data-i="again" style="min-height:60px"></button></div>
+<section class="stage bstage hide" id="win">
+  <div class="beye" data-i="winE" style="margin-top:6px"></div>
+  <div style="width:min(56vw,210px);margin:10px auto 0" id="wArt"></div>
+  <div class="winn" id="wWho"></div>
+  <p class="winb" data-i="winB"></p>
+  <div class="bspacer"></div>
+  <div class="wrow"><button class="bbtn bsec" id="toSetup" data-i="settings"></button><button class="bbtn" id="again" data-i="again"></button></div>
 </section>
 
 <script src="kk.js"></script>

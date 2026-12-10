@@ -39,7 +39,7 @@ button.glass:not(.ib)::before{display:none!important}
 .sb .r{background:var(--fill)!important}
 .pt{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
 .pt.sel{background:color-mix(in srgb,var(--acc) 22%,#1c1c1e)!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
-.chipsb span,.score span,.score.solo span,.lives span,.votes span{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
+.chipsb span,.score>span,.score.solo>span,.lives>span,.votes>span{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
 .chip{background:#2c2c2e!important}
 .seg{background:var(--fill)!important;border-radius:10px!important;padding:2px!important;gap:0!important}
 .seg button{border-radius:8px!important;color:#fff!important;font-weight:500!important}
@@ -122,3 +122,113 @@ details.more,details.more.glass{background:#1c1c1e!important;border:0!important;
 .ok{border-radius:999px!important}
 .word{letter-spacing:-.02em}
 .seg{border:0!important}
+
+/* =====================================================================
+   Känks 5.2 – Liquid Glass (iOS 27) for every game – one button system
+   prominent = tinted glass capsule · secondary = clear glass capsule · tertiary = plain text
+   ===================================================================== */
+:root{--lime:#30d158!important;
+  --lgClear:rgba(255,255,255,.09);
+  --lgBlur:blur(28px) saturate(185%);
+  --lgRim:inset 0 0 0 .5px rgba(255,255,255,.32),inset 1.5px 1.5px 1px -1px rgba(255,255,255,.8),inset -1px -1px 1px -1px rgba(255,255,255,.32),0 0 0 .5px rgba(0,0,0,.55);
+  --lgLift:0 10px 28px -12px rgba(0,0,0,.6)}
+/* Apple system colours per game */
+:root[data-game=blitz],:root[data-game=guess]{--acc:#ffd60a!important;--acc2:#ffe55c!important;--accInk:#1d1700!important}
+:root[data-game=bomb],:root[data-game=emoji],:root[data-game=who]{--acc:#ff9f0a!important;--acc2:#ffc15c!important;--accInk:#fff!important}
+:root[data-game=hot]{--acc:#ff6a2c!important;--acc2:#ff9f0a!important;--accInk:#fff!important}
+:root[data-game=chain],:root[data-game=rather],:root[data-game=wave]{--acc:#64d2ff!important;--acc2:#9fe4ff!important;--accInk:#00222c!important}
+:root[data-game=impostor],:root[data-game=lie],:root[data-game=never],:root[data-game=party],:root[data-game=slf]{--acc:#ff375f!important;--acc2:#ff6f8c!important;--accInk:#fff!important}
+:root[data-game=psst]{--acc:#30d158!important;--acc2:#6ee08a!important;--accInk:#fff!important}
+:root[data-game=tod]{--acc:#bf5af2!important;--acc2:#d68bff!important;--accInk:#fff!important}
+:root[data-game=pantomime]{--accInk:#fff}
+
+/* ---- prominent (tinted) glass ---- */
+button.pri,button.limeb,button.main,button.gbtn,button.tapz,button.passb,button.pk-btn:not(.sec),button.bok,button.bno,.acts3 button.done,button#kDone,button.kp-b.pri,button.dan,button.ok:not(.on){
+  --bc:var(--acc);border:0!important;border-radius:999px!important;color:var(--accInk,#fff)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 76%,#fff) 0%,var(--bc) 52%,color-mix(in srgb,var(--bc) 86%,#000) 100%)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(0,0,0,.18),inset 0 0 0 .5px rgba(255,255,255,.28),0 0 0 .5px rgba(0,0,0,.5),0 12px 26px -12px color-mix(in srgb,var(--bc) 80%,transparent)!important;
+  font-family:var(--sf)!important;font-weight:600!important;letter-spacing:-.01em!important;text-shadow:none!important;text-transform:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:transform .22s cubic-bezier(.2,1.4,.4,1),filter .2s}
+.pri:active,.limeb:active,button.main:active,.gbtn:active,.tapz:active,.passb:active,.pk-btn:active,.bok:active,.bno:active,button.done:active{transform:scale(.96)!important}
+.bok,.acts3 .done,button#kDone{--bc:#30d158;color:#fff!important}
+button.bno,button.dan{--bc:#ff453a;color:#fff!important}
+.pk-btn:not(.sec){--bc:#fff;color:#000!important}
+.kp-b.pri{--bc:#fff;color:#000!important}
+.pri:disabled,button.main:disabled,.limeb:disabled,.gbtn:disabled{filter:saturate(.35) brightness(.55);opacity:1!important;box-shadow:var(--lgRim)!important}
+.pri::before,.pri::after,.limeb::before,.main::before,.passb::before{display:none!important}
+
+/* ---- secondary (clear) glass ---- */
+button.glass:not(.ib):not(.pri):not(.main),.row2 .glass,.acts .glass,a.glass,.tbtn,.bskip,.pk-btn.sec,.kp-b.sec,.kp-acts button:not(.kp-pen):not(.kp-night),.kp-row button,.pn-tiers button:not(.on),.sec.glass,.shuf,.undo,.ks-bk{
+  background:var(--lgClear)!important;color:#fff!important;border:0!important;border-radius:999px;
+  -webkit-backdrop-filter:var(--lgBlur)!important;backdrop-filter:var(--lgBlur)!important;box-shadow:var(--lgRim)!important;font-family:var(--sf)!important;font-weight:600!important;text-shadow:none!important}
+button.glass.on,.glass.on{background:color-mix(in srgb,var(--acc) 30%,rgba(255,255,255,.06))!important;box-shadow:inset 0 0 0 1.5px var(--acc),var(--lgRim)!important}
+/* round top buttons */
+.ib.glass,.hdr .ib,.pk-x,.pk-quit,.cbk,.px,#koRx>button{background:var(--lgClear)!important;-webkit-backdrop-filter:var(--lgBlur)!important;backdrop-filter:var(--lgBlur)!important;box-shadow:var(--lgRim),var(--lgLift)!important;border:0!important}
+/* tertiary */
+.endb,.endb2,.endl,.endp{background:none!important;box-shadow:none!important;border:0!important;color:var(--tint2,rgba(235,235,245,.6))!important;font:500 16px var(--sf)!important}
+.cnext{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:rgba(235,235,245,.6)!important;font-weight:500!important}
+
+/* ---- surfaces ---- */
+.qcard,button.pick,.pcard,.card2{border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 1.5px 1.5px 1px -1px rgba(255,255,255,.7),0 0 0 .5px rgba(0,0,0,.55),0 20px 44px -16px rgba(0,0,0,.7)!important}
+.prompt,.glass.prompt,.tsel,.btns2{background:var(--lgClear)!important;-webkit-backdrop-filter:var(--lgBlur)!important;backdrop-filter:var(--lgBlur)!important;box-shadow:var(--lgRim)!important;border:0!important}
+.pt{background:var(--lgClear)!important;-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur);box-shadow:var(--lgRim)!important;border:0!important;border-radius:22px!important;font-family:var(--sf)!important}
+.pt.sel,.pt.hit{background:color-mix(in srgb,var(--acc) 26%,rgba(255,255,255,.05))!important;box-shadow:inset 0 0 0 2px var(--acc),var(--lgRim)!important}
+.chipsb>span,.score>span,.score.solo>span,.lives>span,.votes>span,.chips2>span{background:var(--lgClear)!important;-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur);box-shadow:var(--lgRim)!important;border:0!important;font-family:var(--sf)!important;font-weight:600!important}
+.lives>span.now,.chipsb span.now,.chipsb span.on{box-shadow:inset 0 0 0 1.5px var(--acc),var(--lgRim)!important}
+.sb{background:#1c1c1e!important}
+.gp{background:#1c1c1e!important;border:0!important;box-shadow:none!important;border-radius:20px!important}
+.gp.on{background:color-mix(in srgb,var(--acc) 22%,#1c1c1e)!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
+.gp.on::after{content:""!important;width:22px;height:22px;top:8px!important;right:8px!important;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.steps li{border:0!important;background:#1c1c1e!important}.steps li.now{box-shadow:inset 0 0 0 1.5px var(--acc)!important;background:#1c1c1e!important}
+
+/* ---- typography: SF, no neon glows ---- */
+h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.ctx,.hold,.prompt b{font-family:var(--sf)!important}
+.tname,.oTitle,#oWin,#wWho,.big2,.huge,h2.tname{text-shadow:none!important;letter-spacing:-.03em!important}
+#oWin,.oTitle{color:#fff!important}
+.lv i{background:var(--acc)!important;box-shadow:none!important}.lv i.off{background:rgba(235,235,245,.18)!important}
+.pcard.ok{box-shadow:inset 0 0 0 3px #30d158,var(--lgRim)!important}
+.eyebrow,small{font-family:var(--sf)!important}
+.kowait.me{color:var(--acc)!important}
+
+/* ---- segmented controls in game screens ---- */
+.seg,.sseg{background:rgba(118,118,128,.24)!important;border:0!important;border-radius:999px!important;padding:3px!important}
+.seg button{border-radius:999px!important}
+.seg button.on{background:rgba(255,255,255,.22)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),0 3px 8px rgba(0,0,0,.25)!important}
+
+/* ---- Quiet Cinema: keep the dock from covering the last controls ---- */
+:root[data-game=pantomime] main,:root[data-game=pantomime] .stage{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+
+/* ---- per-game polish (5.2) ---- */
+#setup .dock{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.88) 42%);margin-left:-18px;margin-right:-18px;padding-left:18px!important;padding-right:18px!important}
+/* Lügendetektor */
+.vr{background:var(--lgClear)!important;-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur);box-shadow:var(--lgRim)!important;border:0!important;border-radius:22px!important}
+.vr .nm{font-family:var(--sf)!important;font-weight:600!important}
+.vr .opts{background:rgba(118,118,128,.24);border-radius:999px;padding:3px;gap:2px!important}
+.vr .opts button{border:0!important;border-radius:999px!important;background:none!important;font:600 15px var(--sf)!important;min-height:38px!important;box-shadow:none!important}
+.vr .opts button.on{background:var(--acc)!important;color:#fff!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 0 .5px rgba(0,0,0,.4)!important}
+.vr .opts button.on.t{background:#30d158!important;color:#fff!important}
+.vr.ok{box-shadow:inset 0 0 0 1.5px #30d158,var(--lgRim)!important}
+.secret{font-family:var(--sf)!important;font-weight:800!important;letter-spacing:-.02em;border:0!important;-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur)}
+.secret small{font-family:var(--sf)!important;font-weight:500!important}
+.secret.true{background:color-mix(in srgb,#30d158 20%,rgba(255,255,255,.04))!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #30d158,var(--lgRim)!important}
+.secret.lie{background:color-mix(in srgb,#ff375f 22%,rgba(255,255,255,.04))!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #ff375f,var(--lgRim)!important}
+.stamp{font-family:var(--sf)!important}
+/* Gedankenwelle */
+.ends b{font-family:var(--sf)!important;font-weight:700!important;background:var(--lgClear)!important;border:0!important;-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur);border-radius:999px!important;padding:10px 16px!important}
+.ends b:first-child{box-shadow:inset 0 0 0 1.5px #5e5ce6,var(--lgRim)!important}
+.ends b:last-child{box-shadow:inset 0 0 0 1.5px #ff9f0a,var(--lgRim)!important}
+.who{font-family:var(--sf)!important;text-shadow:none!important;letter-spacing:-.03em}
+.tm{background:var(--lgClear)!important;border:0!important;box-shadow:var(--lgRim)!important}
+/* Wer bin ich / Psst / Heißer Stuhl – big numbers without neon */
+.big2,.huge,.cnt,.count{text-shadow:none!important}
+/* Quiet Cinema – Apple list rows for the scoreboard */
+.board{background:#1c1c1e;border-radius:26px;gap:0!important;overflow:hidden;padding:0}
+.board .bar{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:60px;padding:8px 18px 8px 12px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.board .bar::after{display:none!important}
+.board .bar+.bar{box-shadow:inset 0 .5px 0 rgba(84,84,88,.65)!important}
+.board .bar.now{background:color-mix(in srgb,var(--c) 16%,transparent)!important}
+.board .bar .rk{background:color-mix(in srgb,var(--c) 30%,#2c2c2e)!important;border:0!important;width:40px;height:40px}
+.board .bar .nm{font:600 17px var(--sf)!important}
+.board .bar b{font:700 20px var(--sf)!important}
+.card.glass{background:var(--lgClear)!important;border:0!important;box-shadow:var(--lgRim)!important;-webkit-backdrop-filter:var(--lgBlur)!important;backdrop-filter:var(--lgBlur)!important}
+.bigav{box-shadow:none!important}
