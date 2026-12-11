@@ -183,7 +183,7 @@ const colors = ["#b14cff","#27e6ff","#3dff9a","#ff4d8d","#ffd36b","#7c8cff","#ff
 const colorFor = s => colors[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0) % colors.length];
 const dayKey = d => { d = d || new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const weekKey = d => { d=d||new Date(); const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const n=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n); const y=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return t.getUTCFullYear()+"-W"+Math.ceil(((t-y)/DAY+1)/7); };
-const GAME = {slf:"Stopp!",hot:"Heißer Stuhl",guess:"Schätz mal!",emoji:"Emoji-Rätsel",lie:"Lügendetektor",chain:"Kategorien-Kette",wave:"Gedankenwelle",bolt:"Wortblitz",rather:"Wer würde eher…?",never:"Ich hab noch nie…",imp:"Impostor",bomb:"Bombe",who:"Wer bin ich?",pan:"Quiet Cinema",tabu:"Psst!",tod:"Wahrheit oder Pflicht",party:"Party-Modus"};
+const GAME = {esc:"Letzter Zug",slf:"Stopp!",hot:"Heißer Stuhl",guess:"Schätz mal!",emoji:"Emoji-Rätsel",lie:"Lügendetektor",chain:"Kategorien-Kette",wave:"Gedankenwelle",bolt:"Wortblitz",rather:"Wer würde eher…?",never:"Ich hab noch nie…",imp:"Impostor",bomb:"Bombe",who:"Wer bin ich?",pan:"Quiet Cinema",tabu:"Psst!",tod:"Wahrheit oder Pflicht",party:"Party-Modus"};
 const PLAT = {ios:"iPhone",android:"Android",mac:"Mac",windows:"Windows",other:"Andere"};
 const gname = g => GAME[g] || g || "–";
 function ago(t){

@@ -85,6 +85,22 @@ bomb(u){return `<defs>${common(u)}
  <path d="M136 48q14-26 34-16" stroke="#3a2a1a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M136 48q14-26 34-16" stroke="#b49a6a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4 3"/>
  <circle cx="170" cy="32" r="22" fill="url(#k${u})" filter="url(#G${u})"/><circle cx="170" cy="32" r="7" fill="#fff"/>
  <g fill="#ffe29a"><circle cx="186" cy="18" r="2"/><circle cx="156" cy="14" r="1.6"/><circle cx="188" cy="44" r="1.5"/><circle cx="178" cy="8" r="1.2"/></g></g>`},
+esc(u){return `<defs>${common(u)}
+ ${lg('b'+u,[[0,'#4a5560'],[.45,'#1c2329'],[1,'#07090b']])}
+ ${lg('w'+u,[[0,'#0b2a30'],[1,'#010506']])}
+ ${rg('h'+u,[[0,'#fff'],[.35,'#ff4d63'],[1,'#ff1f4b',0]],.5,.5,.5)}</defs>
+ ${base(u,'#ff1f4b')}
+ <g filter="url(#v${u})">
+ <path d="M48 176V74q0-34 52-38 52 4 52 38v102z" fill="url(#b${u})"/>
+ <path d="M62 70q4-20 38-22 34 2 38 22v34H62z" fill="url(#w${u})"/>
+ <path d="M66 74q6-14 22-18" stroke="#9ffbff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55" filter="url(#g${u})"/>
+ <rect x="84" y="40" width="32" height="12" rx="3" fill="#0a0303"/><text x="100" y="50" text-anchor="middle" font-size="10" font-weight="900" fill="#ff2d4b" font-family="Inter,system-ui">13</text>
+ <rect x="56" y="118" width="88" height="8" rx="4" fill="#29f0ff" opacity=".8" filter="url(#g${u})"/>
+ <circle cx="72" cy="146" r="16" fill="url(#h${u})" filter="url(#G${u})"/><circle cx="128" cy="146" r="16" fill="url(#h${u})" filter="url(#G${u})"/>
+ <circle cx="72" cy="146" r="5" fill="#fff"/><circle cx="128" cy="146" r="5" fill="#fff"/>
+ <path d="M60 176h80" stroke="#2a3138" stroke-width="6"/>
+ <g opacity=".55" filter="url(#g${u})"><ellipse cx="100" cy="92" rx="6" ry="9" fill="#ff1f4b"/></g><circle cx="97" cy="90" r="2" fill="#fff" opacity=".8"/>
+ <ellipse cx="68" cy="60" rx="10" ry="5" fill="#fff" opacity=".3" transform="rotate(-30 68 60)"/></g>`},
 tabu(u){return `<defs>${common(u)}
  ${lg('t'+u,[[0,'#a6ffcf'],[.5,'#18d987'],[1,'#008a5c']],0,0,1,1)}
  ${lg('d'+u,[[0,'#005c3e'],[1,'#002417']])}
