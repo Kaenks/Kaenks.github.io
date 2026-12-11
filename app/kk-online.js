@@ -72,8 +72,9 @@ KO.presence=async code=>{if(presDone[code])return;presDone[code]=1;const d=await
 KO.leave=async code=>{const d=await KO.db();const room=await d.get(R(code));if(!room)return;
   const others=KO.players(room).filter(p=>p.id!==KO.uid);
   if(!others.length){try{await d.set(R(code),null);return}catch(e){}}
-  await d.set(R(code)+'/players/'+KO.uid,null);
-  if(room.meta&&room.meta.host===KO.uid){const nh=others.find(p=>p.on)||others[0];await d.set(R(code)+'/meta/host',nh.id)}};
+  /* hand over the host first – after leaving, the database rules no longer let this phone change the lobby */
+  if(room.meta&&room.meta.host===KO.uid){const nh=others.find(p=>p.on)||others[0];await d.set(R(code)+'/meta/host',nh.id)}
+  await d.set(R(code)+'/players/'+KO.uid,null)};
 KO.watch=async(code,cb)=>{const d=await KO.db();return d.watch(R(code),cb)};
 KO.players=room=>Object.entries((room&&room.players)||{}).map(([id,p])=>Object.assign({id},p)).sort((a,b)=>(a.j||0)-(b.j||0));
 KO.name=(room,id)=>{const p=room&&room.players&&room.players[id];return p?p.name:'?'};
