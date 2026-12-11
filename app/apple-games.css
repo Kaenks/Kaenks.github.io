@@ -232,3 +232,58 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 .board .bar b{font:700 20px var(--sf)!important}
 .card.glass{background:var(--lgClear)!important;border:0!important;box-shadow:var(--lgRim)!important;-webkit-backdrop-filter:var(--lgBlur)!important;backdrop-filter:var(--lgBlur)!important}
 .bigav{box-shadow:none!important}
+
+/* =====================================================================
+   Känks 5.2.1 – one end screen for every game (kk-plus adds .kp-end)
+   eyebrow · art · title · scoreboard · extras · main row · rating
+   ===================================================================== */
+.kp-end{--endW:420px;padding-top:12px!important}
+.kp-end>.eyebrow,.kp-end>.beye{font:600 15px var(--sf)!important;color:var(--mut)!important;letter-spacing:0!important;text-transform:none!important;margin:0!important}
+.kp-end #oArt,.kp-end #wArt{width:min(38vw,150px)!important;margin:14px auto 0!important}
+.kp-end :is(#oWin,#wWho,h2#win,.oTitle,.winn){font:700 clamp(28px,8.4vw,34px)/1.12 var(--sf)!important;letter-spacing:-.025em!important;color:#fff!important;text-shadow:none!important;
+  margin:14px auto 0!important;max-width:var(--endW);text-wrap:balance;overflow-wrap:anywhere}
+.kp-end .winb{margin:6px auto 0!important;max-width:var(--endW);color:var(--mut)!important;font:400 16px/1.35 var(--sf)!important}
+.kp-end .bspacer{display:none!important}
+.kp-end.bstage{min-height:0!important}
+/* scoreboards share one width + spacing */
+.kp-end :is(.sb,#oBoard,.board,.mvp,.res){width:100%;max-width:var(--endW)!important;margin:20px auto 0!important;box-sizing:border-box}
+.kp-end .sb li{min-height:52px;padding:10px 16px!important}
+.kp-end .sb .nm{font:600 17px var(--sf)!important}
+.kp-end .sb b{font:600 18px var(--sf)!important;display:inline-flex;align-items:center;gap:4px}
+.kp-end .tot,.kp-end .gt{margin:12px auto 0!important;color:var(--mut)!important;font:500 15px var(--sf)!important}
+
+/* extras: Strafe · Highlight · Teilen – 2 equal columns, last odd one full width */
+.kp-end .kp-acts{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;width:100%;max-width:var(--endW)!important;margin:24px auto 0!important;flex-wrap:nowrap}
+.kp-end .kp-acts>button{min-width:0!important;width:100%;min-height:52px!important;height:auto;padding:6px 14px!important;margin:0!important;border-radius:999px!important;
+  font:600 16px/1.15 var(--sf)!important;letter-spacing:-.01em;white-space:normal;text-wrap:balance;display:flex;align-items:center;justify-content:center;gap:6px;flex:none!important}
+.kp-end .kp-acts>button:last-child:nth-child(odd){grid-column:1/-1}
+.kp-end .kp-acts>button.kp-pen,.kp-end .kp-acts>button.kp-night{color:#fff!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 76%,#fff) 0%,var(--bc) 52%,color-mix(in srgb,var(--bc) 86%,#000) 100%)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.5),0 12px 24px -14px var(--bc)!important}
+.kp-end .kp-acts>button.kp-pen{--bc:#ff453a}
+.kp-end .kp-acts>button.kp-night{--bc:#5e5ce6}
+
+/* main row: Einstellungen | Nochmal – always equal halves, same height */
+.kp-end .kp-main{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;width:100%;max-width:var(--endW)!important;margin:12px auto 0!important;padding:0!important}
+.kp-end .kp-main>button{min-width:0!important;width:100%!important;min-height:56px!important;height:56px;padding:0 12px!important;margin:0!important;border-radius:999px!important;font:600 17px var(--sf)!important;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-end .kp-main>#again{--bc:var(--acc);color:var(--accInk,#fff)!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 76%,#fff) 0%,var(--bc) 52%,color-mix(in srgb,var(--bc) 86%,#000) 100%)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.5),0 12px 26px -12px color-mix(in srgb,var(--bc) 80%,transparent)!important}
+.kp-end .kp-main>:is(#toSetup,#toHub){background:var(--lgClear)!important;color:#fff!important;border:0!important;-webkit-backdrop-filter:var(--lgBlur)!important;backdrop-filter:var(--lgBlur)!important;box-shadow:var(--lgRim)!important}
+.kp-end .wait,.kp-end .kowait{margin-top:12px}
+
+/* rating: quiet tertiary row at the very end */
+.kp-end>.kp-rate{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;max-width:var(--endW);font:500 15px var(--sf);color:var(--mut)}
+.kp-end>.kp-rate span{margin-right:4px}
+.kp-end>.kp-rate button{width:56px;height:38px;min-height:0;padding:0;border-radius:999px;font-size:19px;line-height:1;color:#fff;
+  background:var(--lgClear);border:0;-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur);box-shadow:var(--lgRim);transition:transform .2s}
+.kp-end>.kp-rate button:active{transform:scale(.94)}
+.kp-end>.kp-rate button.on{background:color-mix(in srgb,#30d158 30%,transparent);box-shadow:inset 0 0 0 1.5px #30d158}
+.kp-end>.kp-rate button:disabled:not(.on){opacity:.35}
+
+/* ---- penalty wheel: everything red, never the game colour ---- */
+.pn-ov{--acc:#ff453a!important;--acc2:#ff6961!important;--accInk:#fff!important}
+.pn-ov button.pk-btn:not(.sec){--bc:#ff453a!important;color:#fff!important}
+.pn-ov .pk-tmr{background:#ff453a!important;color:#fff!important}
+.pn-ov .pk-tmr.run{background:#1c1c1e!important}
+.pn-ov .pk-tmr.run i{background:rgba(255,69,58,.4)!important}

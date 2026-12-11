@@ -218,11 +218,14 @@ async function drawWin(TH){const title=document.title,win=($('#oWin')||$('#wWho'
   return c}
 
 /* ---------- end-of-game extras: confetti + share + forfeit wheel ---------- */
-const ends=['#over','#win','#result'].map(s=>$(s)).filter(Boolean);
+const ends=['#over','#win','#result'].map(s=>$(s)).filter(e=>e&&e.tagName==='SECTION');
 ends.forEach(el=>{let was=false;const chk=()=>{const v=vis(el)||!el.classList.contains('hide')&&getComputedStyle(el).display!=='none';if(v&&!was){burst(160);addActs(el)}was=v};new MutationObserver(chk).observe(el,{attributes:true,attributeFilter:['class','style']});chk()});
-function addActs(el){if(el.querySelector('.kp-acts'))return;const d=document.createElement('div');d.className='kp-acts';d.innerHTML=`<div class="kp-rate"><span>${esc(t('rate'))}</span><button data-r="u" aria-label="👍">👍</button><button data-r="d" aria-label="👎">👎</button></div><button data-k="share">📤 ${esc(t('share'))}</button><button data-k="wheel" class="kp-pen">💀 ${esc(t('wheel'))}</button>`;
-  if(KK.nightStats&&KK.nightStats().g>=1){const nb=document.createElement('button');nb.dataset.k='night';nb.className='kp-night';nb.textContent=t('night');d.appendChild(nb)}
-  const anchor=el.querySelector('.row2')||el.lastElementChild;el.insertBefore(d,anchor);
+function addActs(el){if(el.querySelector('.kp-acts'))return;el.classList.add('kp-end');const d=document.createElement('div');d.className='kp-acts';d.innerHTML=`<button data-k="wheel" class="kp-pen">💀 ${esc(t('wheel'))}</button>`;
+  if(KK.nightStats&&KK.nightStats().g>=1){const nb=document.createElement('button');nb.dataset.k='night';nb.className='kp-night';nb.textContent=({de:'🌙 Highlights',tr:'🌙 Gece özeti',en:'🌙 Highlights'}[L]||t('night'));d.appendChild(nb)}
+  const own=el.querySelector('#shareB');if(own){own.removeAttribute('style');own.className='kp-share';d.appendChild(own)}else{const sb=document.createElement('button');sb.dataset.k='share';sb.className='kp-share';sb.textContent='📤 '+(d.querySelector('.kp-night')?t('share'):({de:'Teilen',tr:'Paylaş',en:'Share'}[L]||t('share')));d.appendChild(sb)}
+  const row=el.querySelector('.row2,.wrow,.acts');if(row)row.classList.add('kp-main');el.insertBefore(d,row||null);
+  const fb=document.createElement('div');fb.className='kp-rate';fb.innerHTML=`<span>${esc(t('rate'))}</span><button data-r="u" aria-label="👍">👍</button><button data-r="d" aria-label="👎">👎</button>`;if(row)row.after(fb);else el.appendChild(fb);
+  fb.onclick=e=>d.onclick(e);
   d.onclick=e=>{const r=e.target.closest('[data-r]');if(r&&gameId){const R=KK.json('kk_rate',{}),x=R[gameId]||(R[gameId]={u:0,d:0});x[r.dataset.r]++;KK.set('kk_rate',JSON.stringify(R));r.parentNode.querySelectorAll('button').forEach(q=>{q.disabled=true;q.classList.toggle('on',q===r)});KK.toast(t('thanks'));try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}return}const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='night'){KK.nightCard();return}if(b.dataset.k==='share')shareCard();else{const r=KK._lastRec;const losers=r&&r.players?r.players.filter(p=>!(r.winners||[]).includes(p)):[];if(KK.penaltyFor)KK.penaltyFor(losers.length&&losers.length<(r.players||[]).length?losers:[]);KK.flag('wheel')}}}
 
 /* ---------- rules in 15 seconds (first visit of a game) ---------- */
