@@ -273,7 +273,7 @@ if(!INDEX){if(/lobby\.html/.test(location.pathname)){tabbar('online');const s2=d
 /* ================= index ================= */
 const K=window.KKI;
 document.body.classList.add('ap');
-const ONLINE=['slf','tod','chain','imp','rather','lie','wave'];
+const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb'];
 /* hero (Arcade) */
 const main=document.querySelector('main.wrap');
 const hero=document.createElement('section');hero.className='ahero homeOnly';hero.id='ahero';
@@ -300,7 +300,7 @@ const AR=g=>window.KK_ART?KK_ART(g):'';
 const CATS=[['new','#3b3fa8','#2a2580',g=>g.isNew],['online','#f08a5d','#e04a55',g=>ONLINE.includes(g.id)],['two','#3c9be2','#1f5c99',g=>g.p==='p_2'],['group','#3b4452','#151a22',g=>g.p==='p_3'||g.p==='p_4'],
   ['teams','#d8423c','#86201f',g=>g.p==='p_teams'||g.id==='tabu'],['party','#9aa1ab','#4d525b',null,'party.html'],['fav','#2f8f52','#185a32',g=>K.FAV().includes(g.id)],['all','#2d3542','#10151c',()=>true]];
 let curCat=null;
-function paintCats(){$('aCats').innerHTML=CATS.map(([k,c1,c2,f,href])=>{const gs=f?K.GAMES.filter(f):[];const arts=href?`<span class="ic2 one">${AR('cup')}</span>`:`<span class="ic2${gs.length<2?' one':''}">${gs.slice(0,2).map(g=>AR(g.id)).join('')||AR('cup')}</span>`;
+function paintCats(){$('aCats').innerHTML=CATS.map(([k,c1,c2,f,href])=>{const gs=f?K.GAMES.filter(f):[];if(k==='new'&&!gs.length)return '';const arts=href?`<span class="ic2 one">${AR('cup')}</span>`:`<span class="ic2${gs.length<2?' one':''}">${gs.slice(0,2).map(g=>AR(g.id)).join('')||AR('cup')}</span>`;
   return `<${href?`a href="${href}"`:'button type="button"'} class="acat" data-cat="${k}" style="background:linear-gradient(180deg,${c1},${c2})">${arts}<span>${esc(t('c_'+k))}</span></${href?'a':'button'}>`}).join('')}
 const gName=g=>K.t('g_'+g.id),gDesc=g=>K.t('g_'+g.id+'_d');
 function rowHTML(g){return `<a class="arow" href="${g.href}" style="--c:${g.c}"><span class="ai">${AR(g.id)}</span><span class="at"><b>${esc(gName(g))}</b><small>${esc(gDesc(g))}</small></span><span class="ag">${esc(t('play'))}</span></a>`}

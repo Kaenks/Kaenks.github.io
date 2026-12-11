@@ -129,6 +129,11 @@
     </section>
 
     <section class="card">
+      <h2>Meldungen <span class="pill" id="repCount">0</span></h2>
+      <div class="list" id="reports"></div>
+    </section>
+
+    <section class="card">
       <h2>Alle Spieler <input type="search" id="q" placeholder="Name suchen…"></h2>
       <div class="tbl">
         <table>
@@ -147,7 +152,7 @@
       <p style="color:var(--mut);font-size:12px;margin-top:10px">Namen gibt es nur von Spielern, die in Känks ein Profil angelegt haben. Alle anderen stehen als „Anonym“ da.</p>
     </section>
 
-    <footer>Känks Dashboard v2.1</footer>
+    <footer>Känks Dashboard v2.2</footer>
   </div>
 </div>
 
@@ -194,7 +199,8 @@ const fmtDate = t => t ? new Date(t).toLocaleDateString("de-AT",{day:"2-digit",m
 const fmtTime = t => new Date(t).toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"});
 
 /* ---------------- Zustand ---------------- */
-let AN = {}, USERS = {};
+let AN = {}, USERS = {}, REP = {};
+const WHY = {name:"Unangemessener Name", beh:"Beleidigend / belästigend", other:"Etwas anderes"};
 let gameRange = 7, sortKey = "last", sortDir = -1;
 
 /* ---------------- Darstellung ---------------- */
@@ -262,6 +268,17 @@ function render(){
     <div class="m"><b>${esc(p.name||"Anonym")}</b><small>${esc(PLAT[p.plat]||"–")}${p.days ? ` · ${p.days} Tag${p.days>1?"e":""} aktiv` : ""}</small></div>
     <div class="r">${ago(p.first)}</div></div>`).join("") : `<div class="empty">Noch keine Spieler</div>`;
 
+  // Meldungen
+  const reps = [];
+  Object.entries(REP).forEach(([from,o]) => Object.entries(o||{}).forEach(([to,r]) => reps.push({from,to,...r})));
+  reps.sort((a,b)=>(b.at||0)-(a.at||0));
+  const cnt = {}; reps.forEach(r => cnt[r.to] = (cnt[r.to]||0)+1);
+  $("repCount").textContent = reps.length;
+  $("reports").innerHTML = reps.length ? reps.slice(0,50).map(r => `
+    <div class="row"><div class="av" style="background:#ff453a">!</div>
+    <div class="m"><b>${esc(r.n||"?")}${cnt[r.to]>1 ? ` · ${cnt[r.to]}× gemeldet` : ""}</b><small>${esc(WHY[r.w]||r.w||"–")} · von ${esc(r.by||"?")}${r.r ? " · Lobby "+esc(r.r) : ""}</small></div>
+    <div class="r">${ago(r.at)}</div></div>`).join("") : `<div class="empty">Keine Meldungen 🎉</div>`;
+
   // Spieler-Tabelle
   const q = $("q").value.trim().toLowerCase();
   const rows = people.map(p => ({...p, name: p.name || "Anonym", favN: gname(p.fav), platN: PLAT[p.plat] || "–"}))
@@ -305,6 +322,7 @@ if(typeof firebase === "undefined"){
     const listen = (path, set) => { const ref = db.ref(path); refs.push(ref); ref.on("value", s => { set(s.val() || {}); render(); }, fail); };
     listen("an", v => AN = v);
     listen("users", v => USERS = v);
+    listen("reports", v => REP = v);
     const conn = db.ref(".info/connected"); refs.push(conn);
     conn.on("value", s => { if(!$("mode").classList.contains("demo")) $("mode").innerHTML = s.val() ? '<i class="dot"></i>Live' : '<i class="dot off"></i>Verbinde…'; });
   });

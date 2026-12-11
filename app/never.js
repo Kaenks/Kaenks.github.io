@@ -1,5 +1,6 @@
 (()=>{
-KK.injectOwn('never',NEVER_CARDS,['f','p']);
+const BASE=JSON.parse(JSON.stringify(window.NEVER_CARDS));
+if(!(window.KO&&KO.code))KK.injectOwn('never',NEVER_CARDS,['f','p']);
 const T={
 de:{title:'Ich hab noch nie…',tag:'Wer hat’s schon gemacht? Raus mit der Sprache.',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',modeT:'Karten',m_f:'Familie',m_p:'Party',m_a:'Beides',livesT:'Leben pro Spieler',
 howT:'So geht’s',howB:'Eine Karte wird vorgelesen. Wer das schon mal gemacht hat, tippt auf seinen Namen und verliert ein Leben. Ein zweiter Tipp nimmt es zurück. Wer keine Leben mehr hat, ist raus. Wer am Ende übrig bleibt, hat die weißeste Weste.',start:'Spiel starten',errP:'Füge mindestens 2 Spieler hinzu.',
@@ -33,5 +34,55 @@ function over(){const list=Object.entries(G.lv).sort((a,b)=>b[1]-a[1]),top=list.
   $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(G.lv,' ♥');N.show('over');N.fanfare()}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{N.renderSetup();N.show('setup')};
 $('hm').innerHTML=KK_ART('never','','art hm');$('oArt').innerHTML=KK_ART('cup');
-N.renderSetup();N.show('setup');
+if(window.KO&&KO.code)online();else{N.renderSetup();N.show('setup')}
+
+/* ================= online: everyone taps only their own name on their own phone ================= */
+function online(){
+  const OT={de:{reads:'{n} liest vor',mine:'Schon gemacht? Tipp auf deinen Namen.',done:'{a} haben’s schon gemacht'},
+    tr:{reads:'{n} okuyor',mine:'Yaptın mı? Adına dokun.',done:'{a} kişi yapmış'},
+    en:{reads:'{n} reads it out',mine:'Done it? Tap your own name.',done:'{a} have done it'}};
+  const o=(k,x)=>{let v=(OT[N.L]||OT.de)[k]||k;if(x)for(const y in x)v=v.split('{'+y+'}').join(x[y]);return v};
+  const C=KO.code;let room=null,st=null,lastSeq=null,recK=null;
+  const nm=id=>KO.name(room,id),on=id=>KO.online(room,id),host=()=>KO.isHost(room);
+  $('go').classList.add('hide');/* shown once the lobby state has loaded */
+  const wS=KO.mk('div','kowait',$('go')),wP=KO.mk('div','kowait',document.querySelector('#play .acts')),wO=KO.mk('div','kowait',document.querySelector('#over .row2'));
+  $('toSetup').removeAttribute('data-i');
+  const act=fn=>KO.act(C,x=>{if(!x||x.g!=='never')return;return fn(x)});
+  const lobby=KO.boot('never',r=>{room=r;sync()});$('back').onclick=lobby;
+  const lines=(lang,m)=>N.lines(BASE,BASE[lang]?lang:'de',m);
+  function pick(x){const m=x.mode==='a'?(Math.random()<.5?'f':'p'):x.mode,n=lines('de',m).length;x.used=x.used||{};let u=(x.used[m]||[]).slice();let pool=[...Array(n).keys()].filter(i=>!u.includes(i));if(!pool.length){u=[];pool=[...Array(n).keys()]}const i=pool[Math.floor(Math.random()*pool.length)];u.push(i);x.used[m]=u;return {m,i}}
+  document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{mode:S.mode,lives:S.lives}});N.applyLang()});
+  function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
+    const x={g:'never',seq:1,order:KK.ordered(ids),lv:{},hit:{},n:1,lives:S.lives||5,mode:S.mode,phase:'q',used:{}};ids.forEach(id=>x.lv[id]=x.lives);x.reader=x.order[0];x.q=pick(x);KO.setSt(C,x)}
+  $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  const canRead=()=>st&&(st.reader===KO.uid||(host()&&!on(st.reader)));
+  const alive=x=>x.order.filter(id=>room.players[id]&&(x.lv[id]||0)>0);
+  $('nGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled||!st||st.phase!=='q'||b.dataset.p!==KO.uid)return;const was=!!(st.hit||{})[KO.uid];
+    if(was)N.tone(700,.08,.08);else{N.tone(220,.18,.12,'sawtooth');N.buzz(35)}
+    act(x=>{if(x.phase!=='q')return;x.hit=x.hit||{};if(x.hit[KO.uid]){delete x.hit[KO.uid];x.lv[KO.uid]++}else{if((x.lv[KO.uid]||0)<=0)return;x.hit[KO.uid]=true;x.lv[KO.uid]--}x.seq++;return x})};
+  $('nNext').onclick=()=>{if(canRead())act(x=>{if(x.phase!=='q')return;x.hit={};const al=alive(x);if(al.length<=1){x.phase='over';x.seq++;return x}
+    const ids=x.order.filter(id=>room.players[id]);let i=ids.indexOf(x.reader);for(let k=0;k<ids.length;k++){i=(i+1)%ids.length;if((x.lv[ids[i]]||0)>0)break}x.reader=ids[i];x.n++;x.q=pick(x);x.seq++;return x})};
+  $('nSkip').onclick=()=>{if(canRead())act(x=>{if(x.phase!=='q')return;Object.keys(x.hit||{}).forEach(id=>x.lv[id]++);x.hit={};x.q=pick(x);x.seq++;return x})};
+  $('nEnd').onclick=()=>{if(host())act(x=>{x.phase='over';x.seq++;return x})};
+  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.mode=c.mode||S.mode;S.lives=+c.lives||S.lives}N.applyLang();
+    $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
+    document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
+  function paintQ(){const me=canRead(),max=st.lives||5,hit=st.hit||{};
+    $('nNo').textContent=N.t('k',{n:st.n})+' · '+(st.reader===KO.uid?KO.t('you'):o('reads',{n:nm(st.reader)}));
+    $('nTxt').textContent=(lines(N.L,st.q.m)[st.q.i]||'').replace(/^…/,'');
+    $('nGrid').innerHTML=st.order.filter(id=>room.players[id]).map(id=>{const l=st.lv[id]||0,h=!!hit[id],out=l<=0&&!h,mine=id===KO.uid;
+      return `<button class="pt${h?' sel hit':''}${out?' out':''}${on(id)?'':' koff'}" data-p="${id}"${out||!mine?' disabled':''} style="${mine||out?'':'opacity:.85'}"><span class="n">${esc(nm(id))}${mine?' ('+KO.t('youS')+')':''}</span><span class="lv">${Array.from({length:max},(_,i)=>`<i class="${i<l?'':'off'}${h&&i===l?' last':''}"></i>`).join('')}</span></button>`}).join('');
+    const nh=Object.keys(hit).length;document.querySelector('#play .hint')&&(document.querySelector('#play .hint').textContent=o('mine'));
+    $('nNext').disabled=!me;$('nSkip').disabled=!me;$('nEnd').classList.toggle('hide',!host());
+    wP.textContent=(nh?o('done',{a:nh})+' · ':'')+(me?'':KO.t('wait',{n:nm(st.reader)}));
+    if(lastSeq!==null&&st.phase==='q'&&st.q&&(!paintQ.k||paintQ.k!==st.n+':'+st.q.m+st.q.i)){const el=$('nq');el.style.animation='none';void el.offsetWidth;el.style.animation='';N.tone(660,.12,.08)}
+    paintQ.k=st.n+':'+st.q.m+st.q.i;KO.turnPing(st.reader===KO.uid);N.show('play')}
+  function paintOver(){const sc={};st.order.filter(id=>room.players[id]).forEach(id=>sc[nm(id)]=st.lv[id]||0);const list=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);
+    if(recK!=='o'+st.seq){recK='o'+st.seq;KK.record('never',{players:Object.keys(sc),winners:top.map(x=>x[0])});N.fanfare()}
+    $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(sc,' ♥');$('toSetup').textContent=KO.t('lobby');
+    document.querySelector('#over .row2').classList.toggle('hide',!host());wO.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});N.show('over')}
+  function render(){if(!st)return;if(st.phase==='q')paintQ();else if(st.phase==='over')paintOver();lastSeq=st.seq}
+  function sync(){st=room.st&&room.st.g==='never'?room.st:null;if(!st){paintSetup();return}render()}
+}
 })();

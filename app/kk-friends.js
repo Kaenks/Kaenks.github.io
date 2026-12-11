@@ -43,6 +43,7 @@ KF.ready=()=>started;
 async function addFriend(code){code=cleanCode(code);const d=await KO.db();const fid=await d.get('codes/'+code);
   if(!fid)throw new Error(t('errNF'));if(fid===KO.uid)throw new Error(t('errSelf'));if(fr[fid])throw new Error(t('errDup'));
   await d.set('users/'+KO.uid+'/fr/'+fid,true);await d.set('users/'+fid+'/fr/'+KO.uid,true);const u=await d.get('users/'+fid);return u&&u.n||code}
+KF.drop=fid=>{removeFriend(fid).catch(()=>{})};
 async function removeFriend(fid){const d=await KO.db();await d.set('users/'+KO.uid+'/fr/'+fid,null);await d.set('users/'+fid+'/fr/'+KO.uid,null)}
 async function invite(fid,c){const d=await KO.db(),me=KO.me();await d.set('inv/'+fid+'/'+KO.uid,{n:me.name||'?',av:me.av||'imp',r:c,at:KO.now()})}
 /* ---------- status ---------- */
@@ -131,7 +132,7 @@ function paintRank(ll,list){const wk=KK._week(),me=KO.me();ll.textContent=t('rT'
 setInterval(()=>{if(view)paint()},30000);
 /* ---------- incoming invites ---------- */
 let banner=null;
-async function showInv(){const now=KO.now();const list=Object.entries(invs||{}).filter(([id,v])=>v&&v.r&&now-(v.at||0)<15*60e3&&!dismissed.has(id+v.at)&&v.r!==room).sort((a,b)=>b[1].at-a[1].at);
+async function showInv(){const now=KO.now();const list=Object.entries(invs||{}).filter(([id,v])=>v&&v.r&&!(KO.isBlocked&&KO.isBlocked(id))&&now-(v.at||0)<15*60e3&&!dismissed.has(id+v.at)&&v.r!==room).sort((a,b)=>b[1].at-a[1].at);
   if(banner){banner.remove();banner=null}if(!list.length)return;const [fid,v]=list[0];
   const b=document.createElement('div');b.className='kf-inv';b.innerHTML=`<div class="kf-av">${art(v.av)}</div><div class="kf-tx"><b>${esc(t('invT',{n:v.n}))}</b><small>${esc(t('invB',{c:v.r}))}</small></div><button class="kf-go">${esc(t('join'))}</button><button class="kf-x" aria-label="${esc(t('later'))}">×</button>`;
   document.body.appendChild(b);banner=b;if(KK.vib()&&navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(e){}

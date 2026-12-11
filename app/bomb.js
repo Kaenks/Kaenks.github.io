@@ -146,5 +146,66 @@ $('back').onclick=()=>{if(G){G.running=false;cancelAnimationFrame(raf);TB&&TB.st
 document.addEventListener('visibilitychange',()=>{if(!G||VIEW!=='tick')return;if(document.hidden){G.running=false;cancelAnimationFrame(raf);TB&&TB.stop()}else{G.running=true;G.last=performance.now();TB&&TB.resume();loop()}});
 function rerender(){if(!G)return;if(VIEW==='ready')paintReady();else if(VIEW==='tick')paintTick();else if(VIEW==='boom')$('bLives').innerHTML=livesHTML()}
 $('hm').innerHTML=KK_ART('bomb','','art hm');$('burst').innerHTML=KK_ART('boom');$('wArt').innerHTML=KK_ART('cup');
-renderSetup();show('setup');
+if(window.KO&&KO.code)online();else{renderSetup();show('setup')}
+
+/* ================= online: the bomb jumps from phone to phone ================= */
+function online(){
+  const OT={de:{you:'Du hast die Bombe!',lightW:'{n} zündet die Bombe …',has:'{n} hat die Bombe',passTo:'Weiter an {n}'},
+    tr:{you:'Bomba sende!',lightW:'{n} fitili yakıyor …',has:'Bomba {n}’de',passTo:'{n}’e ver'},
+    en:{you:'You have the bomb!',lightW:'{n} is lighting the fuse …',has:'{n} has the bomb',passTo:'Pass to {n}'}};
+  const o=(k,x)=>{let v=(OT[L]||OT.de)[k]||k;if(x)for(const y in x)v=v.split('{'+y+'}').join(x[y]);return v};
+  const C=KO.code;let room=null,st=null,lastSeq=null,recK=null,boomK=null,litK=null,tk=null,nt=0;
+  const nm=id=>KO.name(room,id),on=id=>KO.online(room,id),host=()=>KO.isHost(room);
+  $('go').classList.add('hide');/* shown once the lobby state has loaded */
+  const wS=KO.mk('div','kowait',$('go')),wR=KO.mk('div','kowait',$('slide')),wB=KO.mk('div','kowait',$('nextR')),wW=KO.mk('div','kowait',document.querySelector('#win .wrow'));
+  $('toSetup').removeAttribute('data-i');
+  const act=fn=>KO.act(C,x=>{if(!x||x.g!=='bomb')return;return fn(x)});
+  const lobby=KO.boot('bomb',r=>{room=r;sync()});$('back').onclick=lobby;
+  document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;save();KO.setMeta(C,{cfg:{lives:S.lives,fuse:S.fuse,ty:S.ty}});renderSetup();paintSetup()});
+  document.querySelectorAll('input[data-ty]').forEach(i=>i.onchange=()=>{if(!host()){i.checked=!!S.ty[i.dataset.ty];return}S.ty[i.dataset.ty]=i.checked;save();KO.setMeta(C,{cfg:{lives:S.lives,fuse:S.fuse,ty:S.ty}})});
+  const ids=x=>x.order.filter(id=>room.players[id]);
+  const aliveIds=x=>ids(x).filter(id=>(x.lv[id]||0)>0);
+  const nextOf=(x,id)=>{const a=ids(x);let i=a.indexOf(id);for(let k=0;k<a.length;k++){i=(i+1)%a.length;if((x.lv[a[i]]||0)>0&&on(a[i]))return a[i]}for(let k=0;k<a.length;k++){i=(i+1)%a.length;if((x.lv[a[i]]||0)>0)return a[i]}return id};
+  function newGame(){const ps=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ps.length<2){$('err').textContent=t('errP');return}if(!Object.values(S.ty).some(Boolean)){$('err').textContent=t('errT');return}$('err').textContent='';
+    const x={g:'bomb',seq:1,order:KK.ordered(ps),lv:{},lives:S.lives,fuse:S.fuse,r:1,phase:'ready',pr:newPrompt()};ps.forEach(id=>x.lv[id]=S.lives);x.h=x.order[Math.floor(Math.random()*x.order.length)];KO.setSt(C,x)}
+  $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  const mine=()=>st&&st.h===KO.uid;
+  const ctrl=()=>st&&(mine()||(host()&&!on(st.h)));
+  /* ignite: the holder slides; the explode time is fixed when it is lit */
+  const igniteOn=()=>{if(!ctrl()){resetSlide();return}fizz();buzz(40);$('slide').classList.add('done');RB&&RB.light();
+    act(x=>{if(x.phase!=='ready')return;const[a,b]=FUSE[x.fuse||'n'];x.litAt=KO.now()+650;x.boomAt=x.litAt+(a+Math.random()*(b-a))*1000;x.phase='tick';x.seq++;return x})};
+  /* replace the offline ignite with the online one */
+  const sl=$('sThumb');const nsl=sl.cloneNode(true);sl.replaceWith(nsl);let ox=null,oMax=0,oCur=0;
+  nsl.addEventListener('pointerdown',e=>{if($('slide').classList.contains('done')||!ctrl())return;ox=e.clientX-oCur;oMax=$('slide').clientWidth-68;nsl.setPointerCapture(e.pointerId);$('slide').classList.remove('back');actx()});
+  nsl.addEventListener('pointermove',e=>{if(ox==null)return;oCur=Math.max(0,Math.min(oMax,e.clientX-ox));nsl.style.transform=`translateX(${oCur}px)`;$('sFill').style.width=(68+oCur)+'px'});
+  const oEnd=()=>{if(ox==null)return;ox=null;if(oCur>=oMax*.9){oCur=0;igniteOn()}else{oCur=0;nsl.style.transform='';$('sFill').style.width='68px'}};
+  nsl.addEventListener('pointerup',oEnd);nsl.addEventListener('pointercancel',oEnd);
+  const doPass=()=>{if(!st||st.phase!=='tick'||!mine()||KO.now()<st.litAt)return;buzz(15);tone(700,.06,.05,'triangle');TB&&TB.hit();
+    act(x=>{if(x.phase!=='tick'||x.h!==KO.uid)return;if(KO.now()>=x.boomAt)return boom(x);x.h=nextOf(x,x.h);x.seq++;return x})};
+  $('pass').onclick=doPass;$('bombx').onclick=doPass;
+  function boom(x){x.lv[x.h]=Math.max(0,(x.lv[x.h]||0)-1);x.loser=x.h;x.phase=aliveIds(x).length<=1?'boomEnd':'boom';x.seq++;return x}
+  function checkBoom(){if(!st||st.phase!=='tick'||KO.now()<st.boomAt)return;if(boomK===st.boomAt)return;if(mine()||host()||!on(st.h)){boomK=st.boomAt;act(x=>{if(x.phase!=='tick'||KO.now()<x.boomAt)return;return boom(x)})}}
+  $('nextR').onclick=()=>{if(!st)return;if(!(host()||st.loser===KO.uid))return;
+    act(x=>{if(x.phase==='boomEnd'){x.phase='win';x.seq++;return x}if(x.phase!=='boom')return;x.r++;x.h=(x.lv[x.loser]||0)>0?x.loser:nextOf(x,x.loser);x.pr=newPrompt();x.phase='ready';x.seq++;return x})};
+  function lives(x,showNow){return ids(x).map(id=>`<span class="lg${(x.lv[id]||0)<=0?' out':''}${showNow&&id===x.h?' now':''}${on(id)?'':' koff'}"><b>${esc(nm(id))}</b><span class="hearts">${Array.from({length:x.lives},(_,k)=>HEART(k<(x.lv[id]||0))).join('')}</span></span>`).join('')}
+  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.lives=+c.lives||S.lives;S.fuse=c.fuse||S.fuse;if(c.ty)S.ty=Object.assign({},S.ty,c.ty)}renderSetup();
+    $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
+    document.querySelectorAll('#setup .seg button,#setup input[data-ty]').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});show('setup')}
+  function paintReady(){$('rRound').textContent=t('round',{r:st.r})+' · '+t('task');$('rPrompt').textContent=promptText(st.pr);$('rWho').textContent=mine()?o('you'):nm(st.h);$('rLives').innerHTML=lives(st,true);
+    if(!RB)RB=Bomb($('rBomb'),'rb');if(lastSeq!==st.seq){RB.reset();resetSlide()}$('slide').classList.toggle('hide',!ctrl());wR.textContent=ctrl()?'':o('lightW',{n:nm(st.h)});KO.turnPing(mine());show('ready')}
+  function paintTick(){clearInterval(tk);if(KO.now()<st.litAt){show('ready');setTimeout(()=>{if(st&&st.phase==='tick')paintTick()},Math.max(50,st.litAt-KO.now()));return}
+    $('tPrompt').textContent=promptText(st.pr);$('tWho').textContent=mine()?o('you'):nm(st.h);
+    $('pass').classList.toggle('hide',!mine());const sp=$('pass').querySelector('span');if(sp)sp.textContent=mine()?o('passTo',{n:nm(nextOf(st,st.h))}):t('pass');
+    if(!TB)TB=Bomb($('bombx'),'tb');if(litK!==st.litAt){litK=st.litAt;TB.reset();TB.light()}else TB.hit();
+    if(lastSeq!==st.seq)KO.turnPing(mine());show('tick');
+    tk=setInterval(()=>{if(!st||st.phase!=='tick'){clearInterval(tk);return}nt-=120;if(nt<=0){tone(1150+Math.random()*120,.035,.05);nt=430+Math.random()*140}checkBoom()},120)}
+  function paintBoom(){clearInterval(tk);TB&&TB.stop();if(recK!=='b'+st.seq){recK='b'+st.seq;boomSnd();buzz([200,80,300]);const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');const bx=$('boom');bx.classList.remove('shake');void bx.offsetWidth;bx.classList.add('shake')}
+    const l=st.lv[st.loser]||0,n=nm(st.loser);$('lost').textContent=l<=0?t('out',{n}):t('lostL',{n});$('lost').style.color=l<=0?'#ff453a':'#fff';$('lostS').textContent=t('lostS');$('bLives').innerHTML=lives(st,false);
+    $('nextR').textContent=st.phase==='boomEnd'?t('winE'):t('nextR');const can=host()||st.loser===KO.uid;$('nextR').classList.toggle('hide',!can);wB.textContent=can?'':KO.t('wait',{n:nm(st.loser)});show('boom')}
+  function paintWin(){const w=aliveIds(st)[0];if(recK!=='w'+st.seq){recK='w'+st.seq;KK.record('bomb',{players:ids(st).map(nm),winners:w?[nm(w)]:[]});[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.25,.08,'sine'),i*130));buzz([60,40,60])}
+    $('wWho').textContent=w?nm(w):'';$('toSetup').textContent=KO.t('lobby');document.querySelector('#win .wrow').classList.toggle('hide',!host());wW.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});show('win')}
+  function render(){if(!st)return;if(st.phase==='ready')paintReady();else if(st.phase==='tick')paintTick();else if(st.phase==='boom'||st.phase==='boomEnd')paintBoom();else if(st.phase==='win')paintWin();lastSeq=st.seq}
+  function sync(){st=room.st&&room.st.g==='bomb'?room.st:null;if(!st){clearInterval(tk);TB&&TB.stop();paintSetup();return}render()}
+}
 })();

@@ -64,7 +64,7 @@ KO.create=async()=>{const d=await KO.db(),me=KO.me();let code='';
   await KO.presence(code);KO.cleanup();try{d.inc('an/l/'+KK.day(),1)}catch(e){}return code};
 /* remove lobbies older than a day so the database stays small */
 KO.cleanup=async()=>{try{const d=await KO.db();const ks=await d.old('rooms','meta/created',KO.now()-864e5,25);for(const k of ks)await d.set(R(k),null).catch(()=>{})}catch(e){}};
-KO.join=async code=>{const d=await KO.db(),meta=await d.get(R(code)+'/meta');if(!meta)throw new Error('notfound');
+KO.join=async code=>{const d=await KO.db(),meta=await d.get(R(code)+'/meta');if(!meta)throw new Error('notfound');if(await d.get(R(code)+'/ban/'+KO.uid))throw new Error('banned');
   const me=KO.me(),old=await d.get(R(code)+'/players/'+KO.uid);
   await d.update(R(code)+'/players/'+KO.uid,{name:me.name,av:me.av,on:true,j:old&&old.j||KO.now()});await KO.presence(code);return meta};
 let presDone={};
@@ -78,6 +78,14 @@ KO.leave=async code=>{const d=await KO.db();const room=await d.get(R(code));if(!
 KO.watch=async(code,cb)=>{const d=await KO.db();return d.watch(R(code),cb)};
 KO.players=room=>Object.entries((room&&room.players)||{}).map(([id,p])=>Object.assign({id},p)).sort((a,b)=>(a.j||0)-(b.j||0));
 KO.name=(room,id)=>{const p=room&&room.players&&room.players[id];return p?p.name:'?'};
+/* ---------- block, kick, report ---------- */
+KO.blocked=()=>{try{const b=JSON.parse(KK.get('kk_block','{}'));return b&&typeof b==='object'?b:{}}catch(e){return {}}};
+KO.isBlocked=id=>!!KO.blocked()[id];
+KO.block=(id,name)=>{const b=KO.blocked();b[id]=String(name||'?').slice(0,24);KK.set('kk_block',JSON.stringify(b))};
+KO.unblock=id=>{const b=KO.blocked();delete b[id];KK.set('kk_block',JSON.stringify(b))};
+/* only the host can remove someone; a removed player cannot come back into this lobby */
+KO.kick=async(code,id)=>{const d=await KO.db();await d.set(R(code)+'/ban/'+id,true);await d.set(R(code)+'/players/'+id,null)};
+KO.report=async(code,id,name,why)=>{const d=await KO.db();await d.set('reports/'+KO.uid+'/'+id,{n:String(name||'?').slice(0,24),w:why,r:code||'',at:KO.now(),by:KO.me().name||'?'})};
 KO.isHost=room=>!!(room&&room.meta&&room.meta.host===KO.uid);
 KO.setMeta=async(code,o)=>{const d=await KO.db();await d.update(R(code)+'/meta',o)};
 KO.setSt=async(code,st)=>{const d=await KO.db();await d.set(R(code)+'/st',st)};
@@ -125,7 +133,7 @@ body:has(.pk-ov) #koRx{display:none}body:has(#play:not(.hide)) #koRx{top:46%}`;d
       fly(b.dataset.e,KO.t('youS'));const d=await KO.db();d.set(R(rxCode)+'/rx/'+KO.uid,{e:b.dataset.e,at:KO.now(),n:KO.me().name||'?'}).catch(()=>{})}}
   const rx=(room&&room.rx)||{};
   if(rxSeen===null){rxSeen={};for(const k in rx)rxSeen[k]=rx[k].at;return}
-  for(const k in rx){const r=rx[k];if(!r||k===KO.uid||rxSeen[k]===r.at)continue;rxSeen[k]=r.at;if(KO.now()-r.at<8000)fly(r.e,r.n)}};
+  for(const k in rx){const r=rx[k];if(!r||k===KO.uid||rxSeen[k]===r.at||KO.isBlocked(k))continue;rxSeen[k]=r.at;if(KO.now()-r.at<8000)fly(r.e,r.n)}};
 function fly(e,n){if(!RX.includes(e))return;const f=document.createElement('div');f.className='rxF';f.style.left=(12+Math.random()*68)+'vw';f.style.setProperty('--r',((Math.random()-.5)*40).toFixed(0)+'deg');
   f.innerHTML=`<b>${e}</b><small>${String(n||'').replace(/[<>&"']/g,'')}</small>`;document.body.appendChild(f);setTimeout(()=>f.remove(),2700);if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(15)}catch(x){}}
 /* ---------- shared penalty wheel: everyone watches, only the chosen player spins ---------- */
