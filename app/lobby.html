@@ -65,6 +65,14 @@ button.rowA:active{background:rgba(255,255,255,.06)}
 .codebox .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .codebox .acts button{min-height:46px;border:0;border-radius:999px;font:600 16px var(--sf);color:#fff;background:rgba(120,120,128,.24)}
 .codebox .acts button:active{transform:scale(.96)}
+.codebox .qrb{color:#fff;background:rgba(120,120,128,.24)}
+.qrsh{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:qrf .2s}
+.qrsh .card{width:100%;max-width:360px;border-radius:32px;padding:22px;text-align:center;background:rgba(44,44,50,.82);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 60px rgba(0,0,0,.5);animation:qru .35s cubic-bezier(.2,1.2,.4,1)}
+.qrsh .qr{background:#fff;border-radius:22px;padding:14px}.qrsh .qr svg{display:block;width:100%;height:auto}
+.qrsh b{display:block;margin-top:14px;font:800 40px/1 -apple-system-ui-rounded,ui-rounded,var(--sf);letter-spacing:.16em;text-indent:.16em}
+.qrsh p{margin:8px 0 0;font:400 15px/1.4 var(--sf);color:rgba(235,235,245,.7)}
+.qrsh button{margin-top:16px;width:100%;min-height:50px;border:0;border-radius:999px;font:600 17px var(--sf);color:#fff;background:rgba(120,120,128,.3)}
+@keyframes qrf{from{opacity:0}}@keyframes qru{from{transform:scale(.9);opacity:0}}
 .codebox .frb{display:block;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:999px;font:600 16px var(--sf);color:var(--tint);background:color-mix(in srgb,var(--tint) 16%,transparent)}
 .pl{border-radius:26px;overflow:hidden;background:#1c1c1e}
 .pl .p{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 16px;animation:pIn .35s ease both}
@@ -126,7 +134,7 @@ button.rowA:active{background:rgba(255,255,255,.06)}
 <main class="wrap hide" id="vRoom">
   <div class="rtop"><h1>Lobby</h1></div>
   <div class="codebox"><small data-i="codeShow"></small><div class="code" id="rCode"></div><div class="sub" data-i="codeHint"></div>
-    <div class="acts"><button id="share" type="button" data-i="share"></button><button id="copy" type="button" data-i="copy"></button></div><button class="frb" id="frInv" type="button" data-i="frInv"></button></div>
+    <div class="acts"><button id="share" type="button" data-i="share"></button><button id="copy" type="button" data-i="copy"></button></div><button class="frb qrb" id="qrBtn" type="button" data-i="qrB"></button><button class="frb" id="frInv" type="button" data-i="frInv"></button></div>
   <div class="sh3" id="plT"></div><div class="pl" id="pl"></div>
   <div id="gBox"><div class="sh3" data-i="gameT"></div><div class="games2" id="games"></div><p class="soon" data-i="soon"></p></div>
   <p class="err" id="err2" role="alert"></p>
@@ -140,6 +148,8 @@ button.rowA:active{background:rgba(255,255,255,.06)}
 <script src="kk-fb.js"></script>
 <script src="kk-online.js"></script>
 <script src="kk-friends.js"></script>
+<script src="qrcode.js"></script>
+<script src="kk-install.js"></script>
 <script src="lobby.js"></script>
 <script src="kk-shell.js"></script>
 </body>
