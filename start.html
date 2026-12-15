@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Känks</title>
+<meta name="description" content="Känks spielen oder als App auf den Home-Bildschirm holen. Ohne Werbung, ohne Abo.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Känks">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Känks – hol dir die Partyspiele">
+<meta property="og:description" content="Jetzt spielen oder in 20 Sekunden als App auf den Home-Bildschirm.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaenks.github.io/start">
+<meta property="og:image" content="https://kaenks.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app/inter.css">
+<script>
+/* If somebody puts THIS page on the home screen, the icon still starts the game. */
+if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)location.replace('app/');
+</script>
+<style>
+:root{color-scheme:dark;--tint:#ff375f;--mut:rgba(235,235,245,.64);--card:#1c1c1e}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+body{min-height:100dvh;background:#000;color:#fff;font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;padding:env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 36% at 20% 0,rgba(255,45,85,.34),transparent),radial-gradient(70% 40% at 100% 30%,rgba(124,77,255,.28),transparent)}
+main{max-width:460px;margin:0 auto;padding:14px 16px 0}
+a{color:inherit}button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lang{display:flex;width:max-content;margin-left:auto;padding:2px;border-radius:10px;background:rgba(120,120,128,.24)}
+.lang button{min-width:44px;min-height:36px;border-radius:8px;background:none;font-size:13px;font-weight:600;color:var(--mut)}
+.lang button.on{background:#636366;color:#fff}
+.hero{text-align:center;padding:10px 0 22px}
+.hero img{width:104px;height:104px;border-radius:24px;display:block;margin:0 auto 14px;box-shadow:0 18px 60px rgba(255,45,85,.45)}
+h1{font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.035em}
+.hero p{margin-top:8px;color:var(--mut);font-size:19px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;padding:10px 20px;border-radius:999px;font-weight:650;text-decoration:none;background:rgba(120,120,128,.3);text-align:center}
+.btn.pri{background:var(--tint)}.btn.wh{background:#fff;color:#000}
+.btn+.btn{margin-top:10px}
+.warn{margin:0 0 18px;padding:18px;border-radius:26px;background:rgba(255,159,10,.16);box-shadow:inset 0 0 0 1px rgba(255,179,64,.4)}
+.warn h2{font-size:19px;letter-spacing:-.02em;margin-bottom:5px}.warn p{color:#ffdba3;font-size:16px;margin-bottom:14px}
+.how{margin-top:26px;padding:22px 18px 18px;border-radius:30px;background:var(--card)}
+.how h2{font-size:25px;line-height:1.12;letter-spacing:-.03em}.how>p{color:var(--mut);margin-top:6px;font-size:16px}
+.seg{display:flex;margin:16px 0 6px;padding:3px;border-radius:12px;background:rgba(120,120,128,.24)}
+.seg button{flex:1;min-height:44px;border-radius:10px;background:none;font-weight:600;color:var(--mut)}
+.seg button.on{background:#636366;color:#fff}
+ol{list-style:none;padding:0;counter-reset:s}
+li{counter-increment:s;display:grid;grid-template-columns:32px 1fr 44px;gap:12px;align-items:center;padding:15px 0;border-top:.5px solid rgba(255,255,255,.14)}
+li:first-child{border:0}
+li::before{content:counter(s);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--tint)}
+li small{display:block;margin-top:3px;color:var(--mut);font-size:14.5px}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(120,120,128,.26)}.ic svg{width:24px;height:24px}.ic img{width:44px;height:44px;border-radius:11px}
+.how>.tip{margin:10px 0 16px;padding:13px 15px;border-radius:18px;background:rgba(48,209,88,.15);color:#b6f5c6;font-size:15.5px}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.soc .btn+.btn{margin:0}
+footer{display:flex;justify-content:center;gap:22px;margin-top:18px;color:var(--mut);font-size:14px}footer a{display:inline-flex;align-items:center;min-height:44px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="lang" id="lang"><button data-l="de">DE</button><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+  <div class="hero"><img src="apple-touch-icon.png" alt="" width="104" height="104"><h1>Känks</h1><p data-t="sub"></p></div>
+
+  <div class="warn" id="warn" hidden><h2 data-t="wH"></h2><p data-t="wP"></p>
+    <a class="btn wh" id="ext"></a><button class="btn" data-copy></button></div>
+
+  <a class="btn pri" href="app/"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span data-t="play"></span></a>
+
+  <section class="how"><h2 data-t="hH"></h2><p data-t="hP"></p>
+    <div class="seg" id="seg"><button data-o="ios">iPhone</button><button data-o="android">Android</button></div>
+    <ol id="steps"></ol>
+    <p class="tip" data-t="tip"></p>
+    <a class="btn pri" href="app/?install=1" data-t="open"></a>
+    <button class="btn" data-copy></button>
+  </section>
+
+  <div class="soc"><a class="btn" data-href="tiktok" target="_blank" rel="noopener">TikTok</a><a class="btn" data-href="instagram" target="_blank" rel="noopener">Instagram</a></div>
+  <footer><a href="./" data-t="site"></a><a href="impressum.html" data-t="imp"></a><a href="datenschutz.html" data-t="ds"></a></footer>
+</main>
+<script src="site.js"></script>
+<script>
+const UA=navigator.userAgent,AND=/Android/i.test(UA),IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ INAPP=/Instagram|FBAN|FBAV|WhatsApp|Snapchat|TikTok|musical_ly|Bytedance|trill_|Line\//i.test(UA);
+const T={
+de:{sub:'Partyspiele. 100 % Spaß, 0 % Werbung.',play:'Jetzt spielen',wH:'Öffne Känks im Browser',wP:'Du bist gerade im Fenster einer anderen App. Zum Installieren brauchst du deinen normalen Browser. Klappt der Knopf nicht: Link kopieren und dort einfügen.',ios:'In Safari öffnen',and:'In Chrome öffnen',
+ copy:'Link kopieren',ok:'Kopiert ✓',hH:'Hol dir Känks als App',hP:'Ohne App Store, direkt auf deinen Home-Bildschirm.',tip:'Leg dein Profil erst in der fertigen App an. Was du vorher im Browser speicherst, kommt am iPhone nicht mit.',open:'Los: Känks öffnen',site:'Alle Spiele',imp:'Impressum',ds:'Datenschutz',
+ S:{ios:[['Känks in Safari öffnen','Knopf unten antippen'],['Auf „Teilen“ tippen','Bei neuem iOS zuerst auf das Menü-Symbol in der Adressleiste'],['„Zum Home-Bildschirm“ wählen','Dafür in der Liste nach unten scrollen'],['„Hinzufügen“ tippen','„Als Web-App öffnen“ eingeschaltet lassen']],
+ android:[['Känks in Chrome öffnen','Knopf unten antippen'],['Oben rechts auf ⋮ tippen','Oder gleich auf „Jetzt installieren“, wenn es erscheint'],['„Zum Startbildschirm hinzufügen“','Heißt manchmal „App installieren“'],['„Installieren“ bestätigen','Fertig, Känks liegt bei deinen Apps']]}},
+tr:{sub:'Parti oyunları. %100 eğlence, %0 reklam.',play:'Hemen oyna',wH:'Känks’i tarayıcıda aç',wP:'Şu an başka bir uygulamanın penceresindesin. Yüklemek için normal tarayıcın gerekli. Düğme çalışmazsa linki kopyalayıp orada aç.',ios:'Safari’de aç',and:'Chrome’da aç',
+ copy:'Linki kopyala',ok:'Kopyalandı ✓',hH:'Känks’i uygulama olarak al',hP:'App Store olmadan, doğrudan ana ekranına.',tip:'Profilini yükledikten sonra uygulamada oluştur. iPhone’da tarayıcıda kaydettiklerin uygulamaya geçmez.',open:'Başla: Känks’i aç',site:'Tüm oyunlar',imp:'Künye',ds:'Gizlilik',
+ S:{ios:[['Känks’i Safari’de aç','Alttaki düğmeye dokun'],['„Paylaş“a dokun','Yeni iOS’ta önce adres çubuğundaki menü simgesine dokun'],['„Ana Ekrana Ekle“yi seç','Listede aşağı kaydır'],['„Ekle“ye dokun','Web uygulaması olarak açma seçeneği açık kalsın']],
+ android:[['Känks’i Chrome’da aç','Alttaki düğmeye dokun'],['Sağ üstte ⋮ simgesine dokun','Ya da çıkarsa doğrudan „Şimdi yükle“ye'],['„Ana ekrana ekle“yi seç','Bazen „Uygulamayı yükle“ yazar'],['„Yükle“ ile onayla','Bitti, Känks uygulamalarının arasında']]}},
+en:{sub:'Party games. 100 % fun, 0 % ads.',play:'Play now',wH:'Open Känks in your browser',wP:'You’re inside another app’s window. To install, you need your normal browser. If the button doesn’t work, copy the link and paste it there.',ios:'Open in Safari',and:'Open in Chrome',
+ copy:'Copy link',ok:'Copied ✓',hH:'Get Känks as an app',hP:'No App Store, straight to your home screen.',tip:'Create your profile in the installed app. On iPhone, anything saved in the browser before doesn’t carry over.',open:'Go: open Känks',site:'All games',imp:'Legal notice',ds:'Privacy',
+ S:{ios:[['Open Känks in Safari','Tap the button below'],['Tap “Share”','On newer iOS, tap the menu icon in the address bar first'],['Choose “Add to Home Screen”','Scroll down the list to find it'],['Tap “Add”','Leave “Open as Web App” on']],
+ android:[['Open Känks in Chrome','Tap the button below'],['Tap ⋮ in the top right','Or tap “Install now” if it shows up'],['“Add to Home screen”','Sometimes called “Install app”'],['Confirm “Install”','Done, Känks is with your apps']]}}};
+const s=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const K='<img src="apple-touch-icon.png" alt="">',IC={ios:[s('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),s('<path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M7 11H5v10h14V11h-2"/>'),s('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),K],
+ android:[s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8M9 13.8L5 7M15 13.8l-4 7"/>'),s('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/>'),s('<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v7M9 12l3 3 3-3"/>'),K]};
+let L='de',O=AND?'android':'ios';try{const v=localStorage.getItem('site_lang'),n=(navigator.language||'de').slice(0,2);L=T[v]?v:(T[n]?n:'en')}catch(e){}
+const U='https://kaenks.github.io/app/?install=1';
+function render(){const t=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-copy]').forEach(e=>e.textContent=t.copy);
+ document.querySelectorAll('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===L);b.setAttribute('aria-pressed',b.dataset.l===L)});document.querySelectorAll('#seg button').forEach(b=>{b.classList.toggle('on',b.dataset.o===O);b.setAttribute('aria-pressed',b.dataset.o===O)});
+ document.getElementById('steps').innerHTML=t.S[O].map((x,i)=>`<li><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="ic">${IC[O][i]}</span></li>`).join('');
+ const x=document.getElementById('ext');x.textContent=AND?t.and:t.ios;x.href=AND?'intent://'+U.slice(8)+'#Intent;scheme=https;package=com.android.chrome;end':'x-safari-'+U;
+ document.getElementById('warn').hidden=!(INAPP&&(AND||IOS))}
+document.getElementById('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('site_lang',L)}catch(_){}render()};
+document.getElementById('seg').onclick=e=>{const b=e.target.closest('button');if(b){O=b.dataset.o;render()}};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText('https://kaenks.github.io/start');ok=true}catch(_){const i=document.createElement('textarea');i.value='https://kaenks.github.io/start';document.body.appendChild(i);i.select();try{ok=document.execCommand('copy')}catch(e){}i.remove()}
+ b.textContent=ok?T[L].ok:'kaenks.github.io/start';setTimeout(()=>b.textContent=T[L].copy,2500)});
+render();
+</script>
+</body>
+</html>

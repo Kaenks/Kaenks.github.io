@@ -9,21 +9,21 @@ const IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigat
 const ANDROID=/Android/i.test(UA);
 if(!IOS&&!ANDROID)return;                      /* desktop: nothing to do */
 const IOS_OTHER=IOS&&/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);
-const INAPP=/Instagram|FBAN|FBAV|WhatsApp|Snapchat|TikTok|Line\//i.test(UA);
+const INAPP=/Instagram|FBAN|FBAV|WhatsApp|Snapchat|TikTok|musical_ly|Bytedance|trill_|Line\//i.test(UA);
 const L=(window.KK&&KK.lang&&KK.lang())||((navigator.language||'de').slice(0,2)==='tr'?'tr':(navigator.language||'').slice(0,2)==='en'?'en':'de');
 const T={
 de:{h:'Hol dir Känks als App',b:'So startet Känks wie eine echte App – im Vollbild und direkt vom Home-Bildschirm.',
-  i1:'Tippe unten auf <b>Teilen</b> {s}',i1o:'Tippe auf <b>Teilen</b> {s} (oben rechts oder unten)',i2:'Scroll runter und wähle <b>„Zum Home-Bildschirm“</b> {p}',i3:'Tippe oben rechts auf <b>„Hinzufügen“</b> – fertig!',
+  i1:'Tippe auf <b>Teilen</b> {s}. Nicht zu sehen? Zuerst auf das <b>Menü-Symbol</b> in der Adressleiste',i1o:'Tippe auf <b>Teilen</b> {s} (oben rechts oder unten)',i2:'Scroll runter und wähle <b>„Zum Home-Bildschirm“</b> {p}',i3:'„Als Web-App öffnen“ anlassen und auf <b>„Hinzufügen“</b> tippen – fertig!',
   inapp:'Du bist gerade in einer anderen App (z. B. WhatsApp oder Instagram). Öffne den Link zuerst in <b>Safari</b> bzw. <b>Chrome</b>: Tippe auf ••• oder ⋮ und wähle „Im Browser öffnen“.',
   a1:'Tippe oben rechts auf <b>⋮</b>',a2:'Wähle <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>',a3:'Bestätige mit <b>„Installieren“</b> – fertig!',
   inst:'Jetzt installieren',later:'Später',never:'Nicht mehr anzeigen',banner:'Känks als App auf den Home-Bildschirm',show:'Anleitung'},
 tr:{h:'Känks’i uygulama olarak ekle',b:'Böylece Känks gerçek bir uygulama gibi açılır – tam ekran ve doğrudan ana ekrandan.',
-  i1:'Alttaki <b>Paylaş</b> {s} simgesine dokun',i1o:'<b>Paylaş</b> {s} simgesine dokun (sağ üstte ya da altta)',i2:'Aşağı kaydır ve <b>„Ana Ekrana Ekle“</b> {p} seç',i3:'Sağ üstte <b>„Ekle“</b>ye dokun – bitti!',
+  i1:'<b>Paylaş</b> {s} simgesine dokun. Görünmüyor mu? Önce adres çubuğundaki <b>menü simgesine</b> dokun',i1o:'<b>Paylaş</b> {s} simgesine dokun (sağ üstte ya da altta)',i2:'Aşağı kaydır ve <b>„Ana Ekrana Ekle“</b> {p} seç',i3:'Web uygulaması seçeneğini açık bırak, <b>„Ekle“</b>ye dokun – bitti!',
   inapp:'Şu an başka bir uygulamanın içindesin (ör. WhatsApp veya Instagram). Linki önce <b>Safari</b> ya da <b>Chrome</b>’da aç: ••• veya ⋮ simgesine dokunup „Tarayıcıda aç“ı seç.',
   a1:'Sağ üstte <b>⋮</b> simgesine dokun',a2:'<b>„Uygulamayı yükle“</b> veya <b>„Ana ekrana ekle“</b>yi seç',a3:'<b>„Yükle“</b> ile onayla – bitti!',
   inst:'Şimdi yükle',later:'Sonra',never:'Bir daha gösterme',banner:'Känks’i ana ekrana uygulama olarak ekle',show:'Nasıl?'},
 en:{h:'Get Känks as an app',b:'Känks then starts like a real app – full screen, straight from your home screen.',
-  i1:'Tap <b>Share</b> {s} at the bottom',i1o:'Tap <b>Share</b> {s} (top right or bottom)',i2:'Scroll down and choose <b>“Add to Home Screen”</b> {p}',i3:'Tap <b>“Add”</b> in the top right – done!',
+  i1:'Tap <b>Share</b> {s}. Can’t see it? Tap the <b>menu icon</b> in the address bar first',i1o:'Tap <b>Share</b> {s} (top right or bottom)',i2:'Scroll down and choose <b>“Add to Home Screen”</b> {p}',i3:'Leave “Open as Web App” on and tap <b>“Add”</b> – done!',
   inapp:'You’re inside another app right now (e.g. WhatsApp or Instagram). Open the link in <b>Safari</b> or <b>Chrome</b> first: tap ••• or ⋮ and choose “Open in browser”.',
   a1:'Tap <b>⋮</b> in the top right',a2:'Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>',a3:'Confirm with <b>“Install”</b> – done!',
   inst:'Install now',later:'Later',never:'Don’t show again',banner:'Add Känks to your home screen as an app',show:'How?'}}[L]||{};
@@ -34,7 +34,7 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v
 const css=document.createElement('style');css.textContent=`
 .kis{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:kisF .25s;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff}
 .kis .c{width:100%;max-width:440px;border-radius:34px;padding:22px 20px 16px;background:rgba(40,40,46,.86);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 30px 70px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);animation:kisU .4s cubic-bezier(.2,1.1,.3,1)}
-.kis .hd{display:flex;align-items:center;gap:14px}.kis .hd img{width:58px;height:58px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.kis .hd{display:flex;align-items:center;gap:14px}.kis .hd img{flex:none;width:58px;height:58px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .kis h3{margin:0;font-size:20px;font-weight:700;line-height:1.2}.kis .b{margin:4px 0 0;font-size:14px;line-height:1.35;color:rgba(235,235,245,.65)}
 .kis ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
 .kis li{counter-increment:s;display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.07);font-size:15.5px;line-height:1.35}
@@ -71,7 +71,7 @@ const free=fn=>{if(document.querySelector('.onb'))setTimeout(()=>free(fn),1500);
 const whenFree=fn=>setTimeout(()=>free(fn),1500);
 function run(){
   const home=page==='index.html'||page==='';
-  if(force&&home){whenFree(()=>setTimeout(sheet,600));return}
+  if(force&&home){setTimeout(sheet,600);return}
   if(get('kk_inst_never'))return;
   if(home){if(!recently('kk_inst_seen'))whenFree(()=>setTimeout(sheet,1600))}
   else if(page==='lobby.html'){if(!recently('kk_inst_banner'))setTimeout(banner,4000)}}
