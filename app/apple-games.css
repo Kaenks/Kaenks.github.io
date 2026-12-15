@@ -218,7 +218,7 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 .ends b:first-child{box-shadow:inset 0 0 0 1.5px #5e5ce6,var(--lgRim)!important}
 .ends b:last-child{box-shadow:inset 0 0 0 1.5px #ff9f0a,var(--lgRim)!important}
 .who{font-family:var(--sf)!important;text-shadow:none!important;letter-spacing:-.03em}
-.tm{background:var(--lgClear)!important;border:0!important;box-shadow:var(--lgRim)!important}
+.tm:not(.ring .tm):not(.who .tm){background:var(--lgClear)!important;border:0!important;box-shadow:var(--lgRim)!important}
 /* Wer bin ich / Psst / Heißer Stuhl – big numbers without neon */
 .big2,.huge,.cnt,.count{text-shadow:none!important}
 /* Quiet Cinema – Apple list rows for the scoreboard */
