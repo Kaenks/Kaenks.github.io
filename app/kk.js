@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'5.4.5',
+  VERSION:'5.4.6',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -198,3 +198,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const g=(p.match(/([a-z]+)\.html$/)||[])[1];if(g)document.documentElement.dataset.game=g;
   const l=document.createElement('link');l.rel='stylesheet';l.href='apple-games.css?v='+KK.VERSION;const add=()=>document.head.appendChild(l);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();
+
+/* Känks sound: one shared audio context per page that is also heard when the iPhone is on silent,
+   gets unlocked by the first tap and wakes up again after a call, Siri or switching apps */
+(()=>{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  let ctx=null,unlocked=false,keep=null;
+  const loud=()=>{try{if(navigator.audioSession){if(navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';return true}}catch(e){}return false};
+  const get=()=>{loud();if(!ctx||ctx.state==='closed'){ctx=new AC();unlocked=false}return ctx};
+  const Shared=function(){return get()};Shared.prototype=AC.prototype;
+  window.AudioContext=window.webkitAudioContext=Shared;
+  /* iOS before 16.4 has no audioSession: a silent looping clip has the same effect */
+  const oldIOS=!navigator.audioSession&&/iPhone|iPad|iPod/.test(navigator.userAgent);
+  const silence=()=>{const n=4000,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+    w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+    const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.loop=true;a.setAttribute('playsinline','');return a};
+  const resume=()=>{if(ctx&&ctx.state!=='running'&&ctx.state!=='closed'){try{const p=ctx.resume();p&&p.catch&&p.catch(()=>{})}catch(e){}}};
+  /* only game pages open the audio on the first tap; menus leave the music of other apps alone, the escape room starts its own */
+  const isGame=()=>!/(^|\/)(index|lobby|creator|escape)?(\.html)?$/.test(location.pathname);
+  const wake=()=>{
+    if(!KK.snd()){try{keep&&keep.pause()}catch(e){}return}
+    if(!ctx&&!isGame())return;
+    try{get();resume();
+      if(!unlocked){const s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start(0);unlocked=ctx.state==='running'}
+      if(oldIOS){keep=keep||silence();if(keep.paused){const p=keep.play();p&&p.catch&&p.catch(()=>{})}}
+    }catch(e){}};
+  ['touchend','pointerup','click','keydown'].forEach(n=>document.addEventListener(n,wake,{capture:true,passive:true}));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){try{keep&&keep.pause()}catch(e){}}else resume()});
+  window.addEventListener('pageshow',resume);
+})();
