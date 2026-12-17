@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'5.4.6',
+  VERSION:'5.5.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -198,6 +198,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const g=(p.match(/([a-z]+)\.html$/)||[])[1];if(g)document.documentElement.dataset.game=g;
   const l=document.createElement('link');l.rel='stylesheet';l.href='apple-games.css?v='+KK.VERSION;const add=()=>document.head.appendChild(l);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();
+
+/* 5.5: heart on the start screen of every game (favourites show up on the home screen) */
+(()=>{const f=location.pathname.split('/').pop(),id=(Object.entries(KK.GAMES||{}).find(([,v])=>v===f)||[])[0];if(!id)return;
+  const run=()=>{const sc=document.getElementById('setup'),hd=document.querySelector('.hdr .wrap');if(!sc||!hd||document.getElementById('kkFav'))return;
+    const b=document.createElement('button');b.type='button';b.id='kkFav';b.className='ib glass';const N={de:'Favorit',tr:'Favori',en:'Favourite'}[KK.lang()]||'Favourite';b.setAttribute('aria-label',N);
+    const has=()=>KK.json('kk_fav',[]).includes(id);
+    const paint=()=>{const on=has();b.setAttribute('aria-pressed',on);b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="${on?'#ff375f':'none'}" stroke="${on?'#ff375f':'currentColor'}" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S3.5 15.2 3.5 9.300C3.5 6.6 5.5 4.6 8 4.600c1.7 0 3.1.9 4 2.2.9-1.3 2.3-2.2 4-2.2 2.5 0 4.5 2 4.5 4.7 0 5.9-8.5 11-8.5 11z"/></svg>`};
+    b.onclick=()=>{const l=KK.json('kk_fav',[]);KK.set('kk_fav',JSON.stringify(has()?l.filter(x=>x!==id):[...l,id]));paint();try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
+    paint();hd.appendChild(b);const vis=()=>b.classList.toggle('hide',sc.classList.contains('hide'));vis();new MutationObserver(vis).observe(sc,{attributes:true,attributeFilter:['class']})};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 
 /* Känks sound: one shared audio context per page that is also heard when the iPhone is on silent,
    gets unlocked by the first tap and wakes up again after a call, Siri or switching apps */

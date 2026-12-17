@@ -263,7 +263,7 @@ if(pl&&$('#addF')){
   pl.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
   deco();
   const names=()=>KK.players()||[];
-  const setAndReload=a=>{KK.setPlayers(a);location.reload()};
+  const setAndReload=a=>{KK.setPlayers(a);applyOrder(a.slice())};
   row.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,ns=names();
     if(k==='start'){if(ns.length<2||!KK.pick)return;KK.pick(ns,{title:t('starterT')}).then(w=>{if(!w)return;const i=ns.indexOf(w);if(i>0)applyOrder(ns.slice(i).concat(ns.slice(0,i)));if(KK.orderMode()!=='fix'){KK.set('kk_ordmode','fix');paintOrd()}})}
     else if(k==='ord'){KK.set('kk_ordmode',KK.orderMode()==='fix'?'rnd':'fix');paintOrd();deco(true)}
@@ -277,7 +277,7 @@ if(pl&&$('#addF')){
     o.querySelector('#kpClose').onclick=()=>o.remove();
     o.querySelector('#kpSave').onclick=()=>{const ns=names();if(ns.length<2)return;const n=(prompt(t('groupName'),ns.slice(0,2).join(' & '))||'').trim().slice(0,30);if(!n)return;const G2=KK.json('kk_groups',[]).filter(g=>g.n!==n);G2.unshift({n,p:ns});KK.set('kk_groups',JSON.stringify(G2.slice(0,12)));o.remove();KK.toast('✓ '+t('saved',{n}))};
     o.querySelector('.kp-list').onclick=e=>{const l=e.target.closest('[data-l]'),d=e.target.closest('[data-d]');const G2=KK.json('kk_groups',[]);
-      if(l){setAndReload(G2[+l.dataset.l].p)}if(d){G2.splice(+d.dataset.d,1);KK.set('kk_groups',JSON.stringify(G2));o.remove();groups()}}}
+      if(l){setAndReload(G2[+l.dataset.l].p);o.remove()}if(d){G2.splice(+d.dataset.d,1);KK.set('kk_groups',JSON.stringify(G2));o.remove();groups()}}}
 }
 
 /* ---------- read aloud on question cards ---------- */

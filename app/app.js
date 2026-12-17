@@ -13,7 +13,7 @@ document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=window.KK_ART?KK
 /* ---------- state ---------- */
 const nav=(navigator.language||'de').slice(0,2);
 const L0=LANGS.includes(nav)?nav:'en';
-const DEF={lang:L0,sub:L0==='tr'?'de':L0==='de'?'tr':'none',players:[],teams:TXT[L0].defT.slice(),avs:['🦁','🐬','🐸','🦄'],tc:3,time:60,rounds:3,pass:0,cats:Object.keys(WORDS),mode:'mime',diff:'x',kids:false,blitz:false,joker:true,bonus:true,wish:false,snd:'beep',skin:'glass',fs:'n',ai:true,used:[],lists:[],le:0,stat:{games:0,words:0,modes:{}},pst:{},ach:{},hist:[]};
+const DEF={lang:L0,sub:L0==='tr'?'de':L0==='de'?'tr':'none',players:[],teams:TXT[L0].defT.slice(),avs:['🦁','🐬','🐸','🦄'],tc:2,time:60,rounds:3,pass:0,cats:Object.keys(WORDS),mode:'mime',diff:'x',kids:false,blitz:false,joker:true,bonus:true,wish:false,snd:'beep',skin:'glass',fs:'n',ai:true,used:[],lists:[],le:0,stat:{games:0,words:0,modes:{}},pst:{},ach:{},hist:[]};
 let S;
 try{const v=localStorage.getItem('qc_v6');
   if(v)S=Object.assign({},DEF,JSON.parse(v));
@@ -123,6 +123,8 @@ $('ai').onchange=e=>{S.ai=e.target.checked;save()};
 
 /* ---------- navigation ---------- */
 const VIEWS=['home','setup','turn','load','play','end','over'];
+/* the cover page only appears when there is a game to continue */
+const start0=()=>loadG()?'home':'setup';
 function show(id){VIEW=id;VIEWS.forEach(x=>$(x).classList.toggle('hide',x!==id));$('back').classList.remove('hide');if(id!=='over')$('conf').innerHTML='';if(id==='home')renderHome();window.scrollTo(0,0)}
 const GK='qc_game';
 function saveG(){try{if(G){const{w,fetching,...rest}=G;localStorage.setItem(GK,JSON.stringify(rest))}}catch(e){}}
@@ -131,16 +133,16 @@ function clearG(){try{localStorage.removeItem(GK)}catch(e){}}
 function renderHome(){const g=loadG();$('hCont').classList.toggle('hide',!g);if(g){const tm=g.sd?g.teams[g.sd.q[g.sd.i]]:g.teams[g.turn%g.teams.length];$('hContSub').textContent=tm?`${tm.av||''} ${tm.n} · ${t('round')} ${Math.min(g.rounds||S.rounds,Math.floor(g.turn/g.teams.length)+1)} / ${g.rounds||S.rounds}`:''}}
 function openSheet(id){$(id).classList.remove('hide');const b=$(id).querySelector('button');b&&b.focus({preventScroll:true})}
 function closeSheet(id){$(id).classList.add('hide')}
-$('helpB').onclick=$('hHelp').onclick=()=>{if(VIEW==='play')pause();openSheet('help')};
+$('helpB').onclick=$('sHelp5').onclick=$('hHelp').onclick=()=>{if(VIEW==='play')pause();openSheet('help')};
 $('helpOk').onclick=()=>closeSheet('help');
 ['help','quit','stats','shareS'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeSheet(id)}));
 $('qNo').onclick=()=>closeSheet('quit');
-$('qYes').onclick=()=>{closeSheet('quit');clearInterval(timer);$('cd').classList.add('hide');$('pz').classList.add('hide');G=null;clearG();wake(false);show('home')};
+$('qYes').onclick=()=>{closeSheet('quit');clearInterval(timer);$('cd').classList.add('hide');$('pz').classList.add('hide');G=null;clearG();wake(false);show(start0())};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')['help','quit','stats','shareS'].forEach(closeSheet)});
-$('back').onclick=()=>{if(VIEW==='home'){location.href='index.html';return}if(['turn','play','end','load'].includes(VIEW)&&G){if(VIEW==='play')pause();openSheet('quit')}else{if(VIEW==='over')G=null;show('home')}};
+$('back').onclick=()=>{if(VIEW===start0()||VIEW==='home'){location.href='index.html';return}if(['turn','play','end','load'].includes(VIEW)&&G){if(VIEW==='play')pause();openSheet('quit')}else{if(VIEW==='over')G=null;show(start0())}};
 $('hNew').onclick=()=>{renderSetup();show('setup')};
 $('hCont').onclick=()=>{const g=loadG();if(!g)return renderHome();G=Object.assign(g,{fetching:false,paused:false,cd:false});wake(true);showTurn(false)};
-$('hStats').onclick=()=>{renderStats(STAB);openSheet('stats')};
+$('sStats5').onclick=$('hStats').onclick=()=>{renderStats(STAB);openSheet('stats')};
 $('statsOk').onclick=()=>closeSheet('stats');
 $('shareOk').onclick=()=>closeSheet('shareS');
 
@@ -354,7 +356,7 @@ $('shareB').onclick=()=>{if(!G)return;const cv=shareImage();
   try{cv.toBlob(async b=>{try{const f=new File([b],'quiet-cinema.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Quiet Cinema'});return}}catch(e){if(e&&e.name==='AbortError')return}fallback()},'image/png')}catch(e){fallback()}};
 
 /* ---------- start ---------- */
-applySkin();renderSetup();show('home');
+applySkin();renderSetup();show(start0());
 setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>$('splash').classList.add('hide'),600)},matchMedia('(prefers-reduced-motion: reduce)').matches?50:1000);
 if(window.claude&&claude.use)claude.use('sample').then(s=>{SAMPLE=s||null;renderSetup()}).catch(()=>{});
 })();

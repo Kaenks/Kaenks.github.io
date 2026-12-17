@@ -162,7 +162,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .dock{position:sticky;bottom:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));margin-top:4px}
 </style>
 <main class="wrap hide" id="setup">
-  <div class="big"><h1 data-i="newG"></h1></div>
+  <div class="big b5"><div class="l5" data-logo></div><h1>Quiet Cinema</h1><p data-i="sub"></p><div class="p5"><button type="button" id="sHelp5" data-i="how"></button><a href="lobby.html?g=pan" id="sOn5">Online</a><button type="button" id="sStats5" data-i="statsS"></button></div></div>
+  <style>body:has(#setup:not(.hide)) #helpB{display:none}@media (max-width:360px){.p5>*{padding:0 11px!important;font-size:14px!important}}.b5{text-align:center;padding:0!important}.b5 .l5{width:124px;height:124px;margin:-14px auto 6px}.b5 .l5 svg{width:100%;height:100%}.b5 h1{font-size:32px!important}.b5 p{margin:6px 0 0;color:rgba(235,235,245,.6);font-size:17px}
+  .p5{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.p5>*{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;background:rgba(120,120,128,.28);color:#fff;font-weight:600;font-size:15px;text-decoration:none}</style>
 
   <div class="grp">
     <div class="seg glass" id="tCount" style="padding:4px"><button data-tc="0"></button><button data-tc="2"></button><button data-tc="3"></button><button data-tc="4"></button></div>

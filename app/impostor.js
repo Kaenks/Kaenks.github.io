@@ -31,6 +31,7 @@ let R=null,VIEW='setup',timer=null;
 function show(id){VIEW=id;['setup','pass','talk','vote','result'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
 function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip))}
+window.__KKSetup=a=>{S.players=a.slice();renderSetup()};
 function renderSetup(){
   applyLang();
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(S[g.dataset.k])===b.dataset.v)));

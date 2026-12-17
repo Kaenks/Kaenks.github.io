@@ -25,6 +25,7 @@ function show(id){VIEW=id;['setup','ready','play','end','over'].forEach(x=>$(x).
 function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
   document.querySelectorAll('.seg[data-k="tc"] button').forEach(b=>b.textContent=b.dataset.v==='0'?t('solo'):b.dataset.v+' '+t('n'))}
+window.__KKSetup=a=>{S.players=a.slice();renderSetup()};
 function renderSetup(){applyLang();
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(S[g.dataset.k])===b.dataset.v)));
   $('pList').innerHTML=S.players.map((n,i)=>`<span class="chip">${esc(n)}<button class="x" data-del="${i}" aria-label="×">×</button></span>`).join('');
