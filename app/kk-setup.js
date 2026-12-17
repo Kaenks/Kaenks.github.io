@@ -1,9 +1,9 @@
 /* Känks: simple Apple-style game setup (rows that open sheets) + "leave game?" dialog */
 (()=>{
 const L=KK.lang();
-const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'Kategorien',on:'An',off:'Aus',sel:'{n} ausgewählt',done:'Fertig',back:'Zurück',leaveT:'Spiel verlassen?',leaveB:'Euer Spielstand geht verloren, wenn ihr jetzt rausgeht.',stay:'Weiterspielen',leave:'Verlassen',opt:'Einstellungen',howS:'So geht’s',online:'Online spielen',more:'Mehr Einstellungen',less:'Weniger anzeigen',edit:'Bearbeiten',add:'Neu',need:'Noch {n} nötig',own:'Eigene Fragen'},
-  tr:{goal:'Hedef',how:'Nasıl oynanır',players:'Oyuncular',teams:'Takımlar',cats:'Kategoriler',on:'Açık',off:'Kapalı',sel:'{n} seçili',done:'Tamam',back:'Geri',leaveT:'Oyundan çık?',leaveB:'Şimdi çıkarsanız oyun durumu kaybolur.',stay:'Oynamaya devam',leave:'Çık',opt:'Ayarlar',howS:'Nasıl oynanır',online:'Online oyna',more:'Diğer ayarlar',less:'Daha az göster',edit:'Düzenle',add:'Ekle',need:'{n} kişi daha gerekli',own:'Kendi soruların'},
-  en:{goal:'Goal',how:'How to play',players:'Players',teams:'Teams',cats:'Categories',on:'On',off:'Off',sel:'{n} selected',done:'Done',back:'Back',leaveT:'Leave the game?',leaveB:'Your game progress will be lost if you leave now.',stay:'Keep playing',leave:'Leave',opt:'Settings',howS:'How to play',online:'Play online',more:'More settings',less:'Show less',edit:'Edit',add:'Add',need:'{n} more needed',own:'Your own questions'}}[L]||{};
+const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'Kategorien',on:'An',off:'Aus',sel:'{n} ausgewählt',done:'Fertig',back:'Zurück',leaveT:'Spiel verlassen?',leaveB:'Euer Spielstand geht verloren, wenn ihr jetzt rausgeht.',stay:'Weiterspielen',leave:'Verlassen',opt:'Einstellungen',howS:'So geht’s',online:'Online spielen',more:'Mehr Einstellungen',less:'Weniger anzeigen',edit:'Bearbeiten',add:'Neu',need:'Noch {n} nötig',own:'Eigene Fragen',endL:'Beenden',endT:'Spiel beenden?',endB:'Ihr seht dann gleich, wer gewonnen hat.'},
+  tr:{goal:'Hedef',how:'Nasıl oynanır',players:'Oyuncular',teams:'Takımlar',cats:'Kategoriler',on:'Açık',off:'Kapalı',sel:'{n} seçili',done:'Tamam',back:'Geri',leaveT:'Oyundan çık?',leaveB:'Şimdi çıkarsanız oyun durumu kaybolur.',stay:'Oynamaya devam',leave:'Çık',opt:'Ayarlar',howS:'Nasıl oynanır',online:'Online oyna',more:'Diğer ayarlar',less:'Daha az göster',edit:'Düzenle',add:'Ekle',need:'{n} kişi daha gerekli',own:'Kendi soruların',endL:'Bitir',endT:'Oyun bitsin mi?',endB:'Hemen kimin kazandığını görürsünüz.'},
+  en:{goal:'Goal',how:'How to play',players:'Players',teams:'Teams',cats:'Categories',on:'On',off:'Off',sel:'{n} selected',done:'Done',back:'Back',leaveT:'Leave the game?',leaveB:'Your game progress will be lost if you leave now.',stay:'Keep playing',leave:'Leave',opt:'Settings',howS:'How to play',online:'Play online',more:'More settings',less:'Show less',edit:'Edit',add:'Add',need:'{n} more needed',own:'Your own questions',endL:'End',endT:'End the game?',endB:'You’ll see right away who won.'}}[L]||{};
 
 /* 5.5: one calm start screen for every game: figure, players, the one or two settings that matter, start button always at the thumb */
 const GID=(Object.entries(KK.GAMES||{}).find(([,f])=>f===location.pathname.split('/').pop())||[])[0]||'';
@@ -195,16 +195,34 @@ function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||w
   /* tap feedback */
   list.addEventListener('touchstart',e=>{const r=e.target.closest('.ks-row');if(r){r.classList.add('prs');setTimeout(()=>r.classList.remove('prs'),180)}},{passive:true});
   refresh();}
+/* ---------- 5.6: screens while playing – big card on top, buttons down at the thumb, "end game" out of the way ---------- */
+/* a single second button gets the full width */
+const one5=()=>document.querySelectorAll('.stage.s5 .acts').forEach(a=>{const g=[...a.querySelectorAll('button:not(.main):not(.end5)')];if(a.querySelector('.main')&&g.length===1)g[0].classList.add('one5')});
+function playUi(){const ko=document.documentElement.classList.contains('ko'),hd=document.querySelector('.hdr .wrap');
+  const sts=[...document.querySelectorAll('section.stage')].filter(s=>!['over','result','end','load'].includes(s.id)&&!s.querySelector('.s5x'));
+  sts.forEach(s=>{const kids=[...s.children],act=kids.filter(k=>k.matches('.acts,.acts3,.btns,.lr,.row2,.picks')||k.matches('button.pri')).pop();if(!act)return;s.classList.add('s5');
+    const card=kids.find(k=>k.matches('.qcard,.card3,.vault,.pcard'));if(card)card.classList.add('grow5');else{const f=kids.find(k=>!k.matches('.score'));if(f&&f!==act)f.classList.add('top5')}
+    /* scores sit above the buttons, never below them */
+    let x=act.nextElementSibling;while(x){const n=x.nextElementSibling;if(!x.matches('button,style,script'))act.before(x);x=n}
+    const g=act.previousElementSibling;(g&&g.matches('.pgrid')?g:act).classList.add('low5')});
+  if(ko||!hd){one5();return}
+  const ends=[...document.querySelectorAll('.stage.s5 [data-i="end"]')];if(!ends.length){one5();return}
+  const st=b=>b.closest('.stage');ends.forEach(b=>b.classList.add('end5'));one5();
+  const p=document.createElement('button');p.type='button';p.className='ib glass endP hide';p.textContent=t('endL');hd.appendChild(p);
+  const cur=()=>ends.find(b=>!st(b).classList.contains('hide')&&!b.classList.contains('hide')&&!b.disabled);
+  const upd=()=>p.classList.toggle('hide',!cur());
+  p.onclick=()=>{const b=cur();if(b)KK.confirmLeave(()=>{const c=cur();if(c)c.click()},null,{t:t('endT'),b:t('endB'),go:t('endL')})};
+  const mo=new MutationObserver(upd);new Set(ends.map(st)).forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['class']}));ends.forEach(b=>mo.observe(b,{attributes:true,attributeFilter:['class','disabled']}));upd()}
 /* ---------- leave-game dialog ---------- */
 let allow=false;
 function inGame(){const S=document.getElementById('setup');if(!S)return false;const vis=e=>e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';
   if(vis(S))return false;if(['over','win','result'].some(id=>vis(document.getElementById(id))))return false;return true}
-KK.confirmLeave=(onLeave,onStay)=>{const stay=()=>{d.remove();if(onStay)onStay()};const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(t('leaveT'))}</h3><p>${esc(t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(t('stay'))}</button><button class="go" type="button">${esc(t('leave'))}</button></div></div>`;
+KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const stay=()=>{d.remove();if(onStay)onStay()};const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(X.t||t('leaveT'))}</h3><p>${esc(X.b||t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(t('stay'))}</button><button class="go" type="button">${esc(X.go||t('leave'))}</button></div></div>`;
   if(!document.getElementById('ksCss2')){const st=document.createElement('style');st.id='ksCss2';st.textContent=css;document.head.appendChild(st)}
   document.body.appendChild(d);try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}
   d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave()}};
 KK.leaveNow=()=>{const b=document.getElementById('back')||document.getElementById('cBack');if(!b){location.href='index.html';return}allow=true;try{b.click()}finally{allow=false}};
 document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');if(!b||allow||window.KS_OFF)return;if(!inGame())return;e.preventDefault();e.stopImmediatePropagation();
   KK.confirmLeave(()=>{allow=true;b.click();allow=false})},true);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(build,0));else setTimeout(build,0);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{build();playUi()},0));else setTimeout(()=>{build();playUi()},0);
 })();

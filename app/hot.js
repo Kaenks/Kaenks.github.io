@@ -3,18 +3,18 @@ KK.injectOwn('hot',HOT,['_']);
 const T={
 de:{title:'Heißer Stuhl',tag:'Einer sitzt auf dem heißen Stuhl – alle anderen fragen.',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',timeT:'Sekunden pro Person',roundsT:'Runden',
 howT:'So geht’s',howB:'Wer auf dem heißen Stuhl sitzt, muss Fragen ehrlich beantworten, solange die Zeit läuft. Die anderen lesen die Fragen vor. Wer eine Frage nicht beantworten will, kann einmal kneifen – das wird gezählt. Am Ende gewinnt, wer am wenigsten gekniffen hat.',start:'Spiel starten',errP:'Füge mindestens 2 Spieler hinzu.',
-no:'RUNDE {n} / {r}',readyHint:'Setz dich hin – gleich wird’s heiß!',startT:'Stuhl anheizen 🔥',skipP:'Überspringen',end:'Spiel beenden',
-onSeat:'{n} SITZT AUF DEM STUHL',askT:'Frage an dich',answered:'Beantwortet – nächste',refuse:'Kneifen',stopT:'Zeit stoppen',timeUp:'Zeit um!',
+no:'Runde {n} / {r}',readyHint:'Setz dich hin – gleich wird’s heiß!',startT:'Stuhl anheizen 🔥',skipP:'Überspringen',end:'Spiel beenden',
+onSeat:'{n} sitzt auf dem Stuhl',askT:'Frage an dich',answered:'Beantwortet – nächste',refuse:'Kneifen',stopT:'Zeit stoppen',timeUp:'Zeit um!',
 overE:'Spiel vorbei',won:'{n} ist am ehrlichsten!',tie:'Alle gleich ehrlich!',settings:'Einstellungen',again:'Nochmal',ans:'{a} ✓ · {k} gekniffen'},
 tr:{title:'Sıcak Koltuk',tag:'Biri sıcak koltukta – diğerleri soruyor.',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',dup:'zaten var.',optT:'AYARLAR',timeT:'Kişi başına saniye',roundsT:'Tur',
 howT:'Nasıl oynanır?',howB:'Sıcak koltuktaki kişi süre boyunca soruları dürüstçe cevaplamalı. Diğerleri soruları okur. Cevaplamak istemeyen pas geçebilir – bu sayılır. Sonunda en az pas geçen kazanır.',start:'Oyunu başlat',errP:'En az 2 oyuncu ekle.',
 no:'TUR {n} / {r}',readyHint:'Otur – şimdi ortalık ısınıyor!',startT:'Koltuğu ısıt 🔥',skipP:'Atla',end:'Oyunu bitir',
-onSeat:'{n} KOLTUKTA',askT:'Sana soru',answered:'Cevapladım – sonraki',refuse:'Pas',stopT:'Süreyi durdur',timeUp:'Süre doldu!',
+onSeat:'{n} koltukta',askT:'Sana soru',answered:'Cevapladım – sonraki',refuse:'Pas',stopT:'Süreyi durdur',timeUp:'Süre doldu!',
 overE:'Oyun bitti',won:'En dürüst: {n}!',tie:'Herkes eşit dürüst!',settings:'Ayarlar',again:'Tekrar oyna',ans:'{a} ✓ · {k} pas'},
 en:{title:'Hot Seat',tag:'One person in the hot seat – everyone else asks.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',timeT:'Seconds per person',roundsT:'Rounds',
 howT:'How to play',howB:'Whoever’s in the hot seat has to answer honestly while the clock runs. The others read out the questions. Don’t want to answer? You can pass – it gets counted. Whoever passed the least wins.',start:'Start game',errP:'Add at least 2 players.',
-no:'ROUND {n} / {r}',readyHint:'Take a seat – it’s about to get hot!',startT:'Heat up the seat 🔥',skipP:'Skip',end:'End game',
-onSeat:'{n} IS IN THE HOT SEAT',askT:'Question for you',answered:'Answered – next',refuse:'Pass',stopT:'Stop the clock',timeUp:'Time’s up!',
+no:'Round {n} / {r}',readyHint:'Take a seat – it’s about to get hot!',startT:'Heat up the seat 🔥',skipP:'Skip',end:'End game',
+onSeat:'{n} is in the hot seat',askT:'Question for you',answered:'Answered – next',refuse:'Pass',stopT:'Stop the clock',timeUp:'Time’s up!',
 overE:'Game over',won:'{n} is the most honest!',tie:'Everyone equally honest!',settings:'Settings',again:'Play again',ans:'{a} ✓ · {k} passed'}};
 const N=NG({key:'kk_hot',T,def:{players:[],time:90,rounds:1},views:['setup','ready','play','over']});
 const {$,esc,S}=N;let G=null,raf=null;

@@ -60,8 +60,8 @@ $('copy').onclick=()=>copy(KO.shareUrl(code));
 $('qrBtn').onclick=()=>{if(!code||!window.qrcode)return;let svg='';try{const q=qrcode(0,'M');q.addData(KO.shareUrl(code));q.make();svg=q.createSvgTag({cellSize:8,margin:0,scalable:true})}catch(e){return}
   const o=document.createElement('div');o.className='qrsh';o.innerHTML=`<div class="card"><div class="qr">${svg}</div><b>${esc(code)}</b><p>${esc(t('qrT'))}</p><button type="button">${esc(t('qrX'))}</button></div>`;
   o.onclick=e=>{if(e.target===o||e.target.closest('button'))o.remove()};document.body.appendChild(o)};
-$('leave').onclick=async()=>{leaving=true;if(window.KF)KF.setRoom('');if(unw)unw();try{await KO.leave(code)}catch(e){}location.href=KO.mock?'lobby.html?mock=1':'lobby.html'};
-$('back').onclick=()=>{location.href='index.html'};
+$('leave').onclick=async()=>{leaving=true;if(window.KF)KF.setRoom('');if(unw)unw();try{await KO.leave(code)}catch(e){}location.href=KO.mock?'lobby.html?mock=1':'index.html#online'};
+$('back').onclick=()=>{location.href='index.html#online'};
 $('frInv').onclick=()=>{if(!needName2())return;window.KF&&KF.open(code)};
 $('frOpen').onclick=async()=>{if(!needName())return;$('err').textContent='';const b=$('frOpen');busy(b,true);
   try{code=await TO(KO.create());enter();setTimeout(()=>window.KF&&KF.open(code),350)}catch(e){console.error(e);$('err').textContent=why(e)}busy(b,false)};
@@ -90,5 +90,7 @@ $('pl').onclick=async e=>{const row=e.target.closest('.p.tap');if(!row||!room||!
     else if(k==='kick'){await KO.kick(code,id);say(t('kDone',{n:nm}))}}catch(err){console.error(err);say(t('errAct'))}
   paint()};
 /* deep link ?room=XXXX */
-if(KO.ok()&&code){const c=code;code=null;if(me.name){doJoin(c)}else{$('codeIn').value=c;$('meName').focus()}}
+const wait5=p=>{document.body.classList.add('lwait');p.finally(()=>document.body.classList.remove('lwait'))};
+if(KO.ok()&&code){const c=code;code=null;if(me.name){wait5(doJoin(c))}else{$('codeIn').value=c;$('meName').focus()}}
+else if(KO.ok()&&me.name&&new URLSearchParams(location.search).get('new')){try{const u=new URL(location.href);u.searchParams.delete('new');history.replaceState(null,'',u.href)}catch(e){}wait5($('create').onclick())}
 })();

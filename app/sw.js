@@ -1,12 +1,20 @@
-/* Känks service worker: always ask the server for the newest files (cheap 304s), fall back to the cache offline */
-const C='kaenks-cache';
-/* every file of the app: saved in the background on the first visit, so games work offline even if never opened before.
-   New file in /app? Add it here. */
+/* Känks service worker (5.6): every page opens straight from the phone, no waiting for the network.
+   One cache per version: a new version is downloaded completely in the background and only then takes over.
+   V must be the same as in version.json – raise both with every update, otherwise nobody gets the new files. */
+const V='5.6.0',C='kaenks-'+V;
+/* every file of the app. New file in /app? Add it here. */
 const FILES=["app.js","apple-games.css","apple-touch-icon.png","apple.css","art.js","blitz-cats.js","blitz.html","blitz.js","bomb.html","bomb.js","brand/instagram.png","brand/tiktok.png","chain.html","chain.js","datenschutz.html","emoji-data.js","emoji.html","emoji.js","esc/cab.webp","esc/car_b0_h0.webp","esc/car_b0_h1.webp","esc/car_b1_h0.webp","esc/car_b1_h1.webp","esc/face.jpg","esc/hot.json","esc/snd/ambient.m4a","esc/snd/beep.m4a","esc/snd/clunk.m4a","esc/snd/escape.m4a","esc/snd/flicker.m4a","esc/snd/heart.m4a","esc/snd/knock.m4a","esc/snd/lose.m4a","esc/snd/pickup.m4a","esc/snd/scare.m4a","esc/snd/smash.m4a","esc/snd/steps.m4a","esc/snd/tick.m4a","esc/snd/whisper.m4a","esc/snd/whoosh.m4a","esc/snd/wrong.m4a","esc/wall_b0_g0_d0.webp","esc/wall_b0_g0_d1.webp","esc/wall_b0_g1_d0.webp","esc/wall_b0_g1_d1.webp","esc/wall_b1_g0_d0.webp","esc/wall_b1_g0_d1.webp","esc/wall_b1_g1_d0.webp","esc/wall_b1_g1_d1.webp","escape.html","escape.js","fonts.css","fonts/inter-latin-ext-wght-normal.woff2","fonts/inter-latin-wght-normal.woff2","fonts/unbounded-latin-700-normal.woff2","fonts/unbounded-latin-800-normal.woff2","fonts/unbounded-latin-900-normal.woff2","fonts/unbounded-latin-ext-700-normal.woff2","fonts/unbounded-latin-ext-800-normal.woff2","fonts/unbounded-latin-ext-900-normal.woff2","guess-data.js","guess.html","guess.js","hot-data.js","hot.html","hot.js","i18n.js","icon-192.png","icon-512.png","icon.png","icons/lime-512.png","icons/lime.png","icons/mono-512.png","icons/mono.png","icons/ocean-512.png","icons/ocean.png","icons/original.png","icons/sunset-512.png","icons/sunset.png","img/bottle.webp","impostor.html","impostor.js","impressum.html","index.html","inter.css","kk-fb.js","kk-friends.js","kk-install.js","kk-online.js","kk-pick.js","kk-plus.js","kk-setup.js","kk-shell.js","kk-stats.js","kk.js","lie-data.js","lie.html","lie.js","lobby.html","lobby.js","manifest-lime.webmanifest","manifest-mono.webmanifest","manifest-ocean.webmanifest","manifest-sunset.webmanifest","manifest.webmanifest","mime-on.html","mime-on.js","never-cards.js","never.html","never.js","ng.css","ng.js","onboard.js","packs.js","pantomime.html","party.html","pen-data.js","psst-cards.js","psst.html","psst.js","qrcode.js","rather-cards.js","rather.html","rather.js","site.css","site.js","slf.html","slf.js","tod-cards.js","tod.html","tod.js","ui.css","wave-data.js","wave.html","wave.js","who.html","who.js","words.js"];
-const fill=()=>caches.open(C).then(c=>Promise.allSettled(FILES.map(f=>c.add(new Request(f,{cache:'no-cache'})))));
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(fill())});
-self.addEventListener('message',e=>{if(e.data==='fill')e.waitUntil(fill())});
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
-  e.respondWith(fetch(u.href,{cache:'no-cache',credentials:'same-origin'}).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return res})
-    .catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))))});
+const media=f=>/\.(m4a|webp|jpg|png)$/.test(f);
+const put=async(c,f)=>{const r=await fetch(f+'?v='+V,{cache:'reload'});if(!r.ok)throw new Error(f);await c.put(f,r)};
+async function fill(){
+  /* the server may still hand out old files right after an update: try again later */
+  const j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();if(j.v!==V)throw new Error('version');
+  const c=await caches.open(C),have=new Set((await c.keys()).map(r=>new URL(r.url).pathname)),miss=FILES.filter(f=>!have.has(new URL(f,self.registration.scope).pathname));
+  await Promise.all(miss.filter(f=>!media(f)).map(f=>put(c,f)));
+  return Promise.allSettled(miss.filter(media).map(f=>put(c,f)))}
+self.addEventListener('install',e=>e.waitUntil(fill().then(()=>self.skipWaiting())));
+self.addEventListener('message',e=>{if(e.data==='fill')e.waitUntil(fill().catch(()=>{}))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('kaenks-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin||/(version\.json|sw\.js)$/.test(u.pathname)||r.headers.has('range'))return;
+  const key=u.pathname.endsWith('/')?u.origin+u.pathname+'index.html':u.origin+u.pathname;
+  e.respondWith(caches.open(C).then(c=>c.match(key)).then(hit=>hit||fetch(u.href,{cache:'no-cache',credentials:'same-origin'}).catch(()=>r.mode==='navigate'?caches.open(C).then(c=>c.match('index.html')).then(x=>x||Response.error()):Response.error())))});

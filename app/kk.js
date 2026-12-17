@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'5.5.0',
+  VERSION:'5.6.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -180,15 +180,20 @@ KK.applyIcon=()=>{const k=KK.get('kk_icon','original');if(!['original','lime','o
   document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(l=>l.href=href);const m=document.querySelector('link[rel="manifest"]');if(m)m.href=k==='original'?'manifest.webmanifest':'manifest-'+k+'.webmanifest'};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',KK.applyIcon);else KK.applyIcon();
 /* ---------- always up to date: service worker + version check ---------- */
-(()=>{if(location.protocol!=='https:')return;
+(()=>{if(location.protocol!=='https:'&&location.hostname!=='127.0.0.1')return;
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async r=>{
-    /* after an update the offline storage was emptied: fill it again */
-    const n=(await (await caches.open('kaenks-cache')).keys()).length;if(n<100&&r.active)setTimeout(()=>r.active.postMessage('fill'),4000)}).catch(()=>{});
+    /* storage cleared by the phone? fill it again */
+    const n=(await (await caches.open('kaenks-'+KK.VERSION)).keys()).length;if(n<100&&r.active)setTimeout(()=>r.active.postMessage('fill'),4000)}).catch(()=>{});
   const newer=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false};
-  KK.hardReload=async()=>{try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
-    try{const rs=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];await Promise.all(rs.map(r=>r.update().catch(()=>{})))}catch(e){}
+  KK.hardReload=async()=>{let ok=false;
+    try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+      if(r){const done=new Promise(res=>navigator.serviceWorker.addEventListener('controllerchange',()=>res(true),{once:true}));const was=navigator.serviceWorker.controller;await r.update();
+        ok=(!r.installing&&!r.waiting&&navigator.serviceWorker.controller!==was)||(!!(r.installing||r.waiting)&&await Promise.race([done,new Promise(x=>setTimeout(()=>x(false),20000))]))}}catch(e){}
+    if(!ok)try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
     const u=new URL(location.href);u.searchParams.set('u',Date.now());location.replace(u.href)};
   const check=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!newer(j.v,KK.VERSION))return;
+    /* never interrupt a running game: only the home screen reloads, everywhere else the new version is just prepared */
+    if(!/(^|\/)(index\.html)?$/.test(location.pathname)||document.querySelector('.onb')){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});return}
     let tries=0;try{const d=(sessionStorage.getItem('kk_upd')||'').split('|');if(d[0]===j.v)tries=+d[1]||0}catch(e){}if(tries>=3)return;try{sessionStorage.setItem('kk_upd',j.v+'|'+(tries+1))}catch(e){}
     const L=KK.lang();KK.toast({de:'⚡ Update auf '+j.v+' wird geladen …',tr:'⚡ '+j.v+' güncellemesi yükleniyor …',en:'⚡ Loading update '+j.v+' …'}[L]);setTimeout(KK.hardReload,900)}).catch(()=>{});
   check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});

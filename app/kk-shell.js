@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
-de:{home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiele & Kategorien',cats:'Kategorien',results:'Ergebnisse',noRes:'Keine Spiele gefunden.',play:'Spielen',back:'Kategorien',
+de:{onS:'Jeder spielt am eigenen Handy.',onNew:'Neue Lobby',onNewB:'Erstellen, Code teilen, losspielen.',onMk:'Lobby erstellen',onCode:'Hast du einen Code?',onJoin:'Beitreten',onErr:'Der Code hat 4 Zeichen.',onOff:'Du bist offline. Für Online-Spiele brauchst du Internet.',onInv:'Freunde hinzufügen',home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiele & Kategorien',cats:'Kategorien',results:'Ergebnisse',noRes:'Keine Spiele gefunden.',play:'Spielen',back:'Kategorien',
  c_new:'Neu',c_online:'Online spielen',c_two:'Zu zweit',c_group:'Gruppen',c_teams:'Teams',c_party:'Party-Modus',c_fav:'Favoriten',c_all:'Alle Spiele',openLobby:'Lobby öffnen',openLobbyB:'Jeder spielt am eigenen Handy',
  ebNew:'NEU BEI KÄNKS',ebParty:'MEHRERE SPIELE AM STÜCK',ebPick:'KÄNKS EMPFIEHLT',
  myFr:'Meine Freunde',join:'Beitreten',frGet:'Loslegen',frGetB:'Schau, was deine Freunde spielen, und lade sie mit einem Tipp in deine Lobby ein.',frAdd:'Freunde hinzufügen',frPlay:'Zusammen spielen',frLobby:'Lobby erstellen',frLobbyB:'Code teilen, jeder spielt am eigenen Handy',frRank:'Rangliste der Woche',frRankB:'Wer hat diese Woche die meisten Siege?',frCode:'Mein Freundescode',frCodeB:'Teilen oder Code eines Freundes eingeben',meSub:'Profil ansehen',
@@ -12,7 +12,7 @@ de:{home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiel
  asView:'Foto ansehen',asFig:'Figur auswählen',asLib:'Foto auswählen',asCam:'Foto aufnehmen',asDel:'Foto entfernen',cancel:'Abbrechen',done:'Fertig',figT:'Figur auswählen',
  eName:'Name',eNamePh:'Dein Name',eUser:'Benutzername',eUserPh:'benutzername',eBirth:'Geburtsdatum',eLang:'Sprache',eNotif:'Neuigkeiten anzeigen',eNote:'Dein Profil wird nur auf diesem Gerät gespeichert. In der Lobby sehen deine Freunde deinen Namen und deine Figur.',ePhoto:'Bild bearbeiten',
  errName:'Gib bitte deinen Namen ein.',errUser:'Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen, _ und .',errBirth:'Bitte gib ein gültiges Geburtsdatum ein.',saved:'Profil gespeichert ✓',photoErr:'Das Bild konnte nicht geladen werden.',profNew:'Profil erstellen'},
-tr:{home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
+tr:{onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
  c_new:'Yeni',c_online:'Online oyna',c_two:'İki kişilik',c_group:'Gruplar',c_teams:'Takımlar',c_party:'Parti modu',c_fav:'Favoriler',c_all:'Tüm oyunlar',openLobby:'Lobi aç',openLobbyB:'Herkes kendi telefonunda oynar',
  ebNew:'KÄNKS’TE YENİ',ebParty:'ARKA ARKAYA OYUNLAR',ebPick:'KÄNKS ÖNERİYOR',
  myFr:'Arkadaşlarım',join:'Katıl',frGet:'Başla',frGetB:'Arkadaşlarının ne oynadığını gör ve tek dokunuşla lobine davet et.',frAdd:'Arkadaş ekle',frPlay:'Birlikte oyna',frLobby:'Lobi oluştur',frLobbyB:'Kodu paylaş, herkes kendi telefonunda oynar',frRank:'Haftanın sıralaması',frRankB:'Bu hafta en çok kim kazandı?',frCode:'Arkadaş kodum',frCodeB:'Paylaş ya da arkadaşının kodunu gir',meSub:'Profili gör',
@@ -20,7 +20,7 @@ tr:{home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh
  asView:'Fotoğrafı gör',asFig:'Figür seç',asLib:'Fotoğraf seç',asCam:'Fotoğraf çek',asDel:'Fotoğrafı kaldır',cancel:'Vazgeç',done:'Bitti',figT:'Figür seç',
  eName:'İsim',eNamePh:'Adın',eUser:'Kullanıcı adı',eUserPh:'kullaniciadi',eBirth:'Doğum tarihi',eLang:'Dil',eNotif:'Yenilikleri göster',eNote:'Profilin sadece bu cihazda kaydedilir. Arkadaşların lobide ismini ve figürünü görür.',ePhoto:'Resmi düzenle',
  errName:'Lütfen adını yaz.',errUser:'Kullanıcı adı: 3–20 karakter, sadece harf, rakam, _ ve .',errBirth:'Lütfen geçerli bir doğum tarihi gir.',saved:'Profil kaydedildi ✓',photoErr:'Resim yüklenemedi.',profNew:'Profil oluştur'},
-en:{home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
+en:{onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
  c_new:'New',c_online:'Play online',c_two:'For two',c_group:'Groups',c_teams:'Teams',c_party:'Party mode',c_fav:'Favourites',c_all:'All games',openLobby:'Open a lobby',openLobbyB:'Everyone plays on their own phone',
  ebNew:'NEW ON KÄNKS',ebParty:'SEVERAL GAMES IN A ROW',ebPick:'KÄNKS PICK',
  myFr:'My friends',join:'Join',frGet:'Get started',frGetB:'See what your friends are playing and invite them to your lobby with one tap.',frAdd:'Add friends',frPlay:'Play together',frLobby:'Create a lobby',frLobbyB:'Share the code, everyone plays on their own phone',frRank:'Weekly leaderboard',frRankB:'Who has the most wins this week?',frCode:'My friend code',frCodeB:'Share it or enter a friend’s code',meSub:'View profile',
@@ -100,8 +100,8 @@ const CSS=`
 .aav:active{transform:scale(.92)}
 /* pages */
 .apg{display:none;min-height:100svh;padding:0 18px calc(env(safe-area-inset-bottom) + 110px);max-width:600px;margin:0 auto;color:#fff;font-family:var(--sf)}
-body[data-tab=friends] #pgFr,body[data-tab=search] #pgSr{display:block}
-body[data-tab=friends] .homeOnly,body[data-tab=search] .homeOnly{display:none!important}
+body[data-tab=friends] #pgFr,body[data-tab=search] #pgSr,body[data-tab=online] #pgOn{display:block}
+body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=search] .homeOnly{display:none!important}
 .atop{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 18px) 2px 8px}
 .atop h1,.ahtop h1{flex:1;margin:0;font:800 34px/1.1 var(--sf);letter-spacing:-.02em}
 .ash{margin:28px 4px 12px;font:700 22px/1.2 var(--sf);letter-spacing:-.01em}
@@ -112,6 +112,17 @@ body[data-tab=friends] .homeOnly,body[data-tab=search] .homeOnly{display:none!im
 .asf input::-webkit-search-cancel-button{display:none}
 .asf button{width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;display:none;place-items:center;background:rgba(235,235,245,.35);color:#1c1c1e}
 .asf button svg{width:13px;height:13px}.asf.has button{display:grid}
+.osb{margin:-4px 2px 0;font:400 17px/1.4 var(--sf);color:rgba(235,235,245,.6)}
+.olc{position:relative;overflow:hidden;margin-top:18px;padding:22px 20px 20px;border-radius:28px;background:linear-gradient(150deg,#ff375f,#bf5af2 58%,#5e5ce6)}
+.olc>svg{position:absolute;right:-18px;top:-18px;width:130px;height:130px;opacity:.28;stroke-width:1.4}
+.olc b{display:block;font:800 26px/1.15 var(--sf);letter-spacing:-.01em}.olc span{display:block;margin-top:5px;max-width:74%;font:500 15px/1.35 var(--sf);opacity:.92}
+.olc button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:999px;background:#fff;color:#000;font:600 18px var(--sf)}
+.ojc{margin:14px 0 0;padding:16px;border-radius:28px;background:#1c1c1e}.ojc label{display:block;margin:0 4px 12px;font:600 17px var(--sf)}.ojc>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.ojc input{min-width:0;height:56px;border:0;outline:0;border-radius:18px;background:#2c2c2e;color:#fff;font:700 28px/1 var(--sf);letter-spacing:.34em;text-indent:.34em;text-align:center;text-transform:uppercase}.ojc input:focus{box-shadow:inset 0 0 0 2px var(--tint)}.ojc input::placeholder{color:rgba(235,235,245,.25)}
+.ojc button{min-height:56px;padding:0 22px;border:0;border-radius:999px;background:var(--tint);color:#fff;font:600 17px var(--sf)}
+.oer{margin:10px 4px 0;color:#ff453a;font:500 15px var(--sf)}.oer:empty{display:none}
+.olc button:active,.ojc button:active{transform:scale(.97)}
+.ld{position:relative;color:transparent!important}.ld::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;border:3px solid #999;border-top-color:transparent;animation:ldS .7s linear infinite}@keyframes ldS{to{transform:rotate(360deg)}}
 .acats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
 .acat{position:relative;overflow:hidden;aspect-ratio:1.63;border-radius:22px;padding:14px 16px;display:flex;align-items:flex-end;color:#fff;text-decoration:none;text-align:start;border:0;
   font:700 19px/1.15 var(--sf);letter-spacing:-.01em;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.18)}
@@ -230,7 +241,7 @@ const toast=m=>{document.querySelectorAll('.ktoast').forEach(x=>x.remove());cons
 
 /* ---------- tab bar ---------- */
 const INDEX=!!(window.KKI&&$('car'));
-const TABS=[['home','index.html#home'],['online','lobby.html'],['friends','index.html#friends'],['search','index.html#search']];
+const TABS=[['home','index.html#home'],['online','index.html#online'],['friends','index.html#friends'],['search','index.html#search']];
 let tabNav=null,tabGo=null;
 function tabbar(active){tabNav=document.createElement('nav');tabNav.className='ktab';
   tabNav.innerHTML=`<div class="ktab-in"><i class="klens"></i>${TABS.map(([k,h])=>`<a href="${h}" data-tab="${k}" draggable="false" class="${k===active?'on':''}">${IC[k]}<span data-tl="${k}">${esc(t(k))}</span>${k==='friends'?'<i class="bd"></i>':''}</a>`).join('')}</div>`;
@@ -247,7 +258,7 @@ function tabbar(active){tabNav=document.createElement('nav');tabNav.className='k
       if(drag||press||Math.abs(target-x)>.4||Math.abs(vx)>4)raf=requestAnimationFrame(step);else{x=target;vx=0;draw();raf=null}};raf=requestAnimationFrame(step)}
   const place=(i,inst)=>{target=P(i);if(inst){x=target;vx=0;draw()}else run()};
   function select(i){const k=TABS[i][0];cur=i;items.forEach((a,j)=>a.classList.toggle('on',j===i));place(i);vib(8);
-    if(INDEX&&k!=='online'){show(k)}else if(!(k==='online'&&/lobby\.html/.test(location.pathname))){setTimeout(()=>{location.href=TABS[i][1]},230)}}
+    if(INDEX)show(k);else if(!(k==='online'&&/lobby\.html/.test(location.pathname)))setTimeout(()=>{location.href=TABS[i][1]},60)}
   tabGo=k=>{const i=TABS.findIndex(x=>x[0]===k);if(i<0)return;cur=i;items.forEach((a,j)=>a.classList.toggle('on',j===i));place(i)};
   inn.addEventListener('pointerdown',e=>{pid=e.pointerId;press=true;drag=false;sx=e.clientX;lastX=e.clientX;lastT=performance.now();inn.classList.add('press');try{inn.setPointerCapture(pid)}catch(x){}
     const r=inn.getBoundingClientRect(),i=Math.min(items.length-1,Math.max(0,Math.floor((e.clientX-r.left-4)/W())));target=P(i);vib(5);run()});
@@ -296,6 +307,20 @@ pgSr.innerHTML=`<div class="atop"><h1 data-sl="search"></h1><button class="aav" 
  <div class="ares hide" id="aRes"><div class="rhd"><h2 id="aResT"></h2><button class="rbk hide" id="aBk" type="button">${IC.chev}<span data-sl="back"></span></button></div><div class="alist" id="aList"></div></div>`;
 const pgFr=document.createElement('section');pgFr.className='apg';pgFr.id='pgFr';
 document.body.insertBefore(pgSr,document.querySelector('nav.bbar'));document.body.insertBefore(pgFr,pgSr);
+/* online start page: part of the app, so the tab opens at once; only a real lobby opens its own page */
+const pgOn=document.createElement('section');pgOn.className='apg';pgOn.id='pgOn';document.body.insertBefore(pgOn,pgFr);
+const onGo=q=>{const b=pgOn.querySelector(q.new?'#onMk':'#onJn');if(!(KK.profile()||{}).name){openEdit();return}if(navigator.onLine===false&&!(window.KO&&KO.mock)){onErr(t('onOff'));return}
+  if(b){b.disabled=true;b.classList.add('ld')}const u=new URLSearchParams(q);if(window.KO&&KO.mock)u.set('mock','1');location.href='lobby.html?'+u};
+const onErr=m=>{const e=pgOn.querySelector('.oer');if(e)e.textContent=m};
+function onFriends(){const b=pgOn.querySelector('#onFr');if(b)b.innerHTML=friendsList()||`<div class="acard arows" style="margin-top:14px"><button class="arw" type="button" data-kf="1"><span class="ri">${IC.addP}</span><span class="rt"><b>${esc(t('onInv'))}</b></span>${IC.chev}</button></div>`}
+function paintOnline(){pgOn.innerHTML=`<div class="atop"><h1>${esc(t('online'))}</h1><button class="aav" type="button" aria-label="Profile"></button></div><p class="osb">${esc(t('onS'))}</p>
+  <div class="olc">${IC.online}<b>${esc(t('onNew'))}</b><span>${esc(t('onNewB'))}</span><button type="button" id="onMk">${esc(t('onMk'))}</button></div>
+  <form class="ojc" autocomplete="off"><label for="onCd">${esc(t('onCode'))}</label><div><input id="onCd" maxlength="4" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="····"><button type="submit" id="onJn">${esc(t('onJoin'))}</button></div><p class="oer" role="alert"></p></form><div id="onFr"></div>`;
+  const i=pgOn.querySelector('#onCd'),go=()=>{const c=window.KO?KO.clean(i.value):i.value;if(c.length!==4){onErr(t('onErr'));return}i.blur();onGo({room:c})};
+  i.oninput=()=>{const v=window.KO?KO.clean(i.value):i.value;if(v!==i.value)i.value=v;onErr('');if(v.length===4)go()};pgOn.querySelector('form').onsubmit=e=>{e.preventDefault();go()};
+  pgOn.querySelector('#onMk').onclick=()=>onGo({new:'1'});onFriends();paintAv()}
+pgOn.addEventListener('click',e=>{if(!e.target.closest('a.jn')&&e.target.closest('[data-kf]'))openFriends()});
+addEventListener('pageshow',e=>{if(e.persisted&&document.body.dataset.tab==='online')paintOnline()});
 const AR=g=>window.KK_ART?KK_ART(g):'';
 const CATS=[['new','#3b3fa8','#2a2580',g=>g.isNew],['online','#f08a5d','#e04a55',g=>ONLINE.includes(g.id)],['two','#3c9be2','#1f5c99',g=>g.p==='p_2'],['group','#3b4452','#151a22',g=>g.p==='p_3'||g.p==='p_4'],
   ['teams','#d8423c','#86201f',g=>g.p==='p_teams'||g.id==='tabu'],['party','#9aa1ab','#4d525b',null,'party.html'],['fav','#2f8f52','#185a32',g=>K.FAV().includes(g.id)],['all','#2d3542','#10151c',()=>true]];
@@ -311,7 +336,7 @@ function paintSearch(){const q=norm($('aQ').value.trim());$('aSf').classList.tog
   let list,title;if(q){list=K.GAMES.filter(g=>norm(gName(g)+' '+gDesc(g)+' '+g.id).includes(q));title=t('results')}
   else{const c=CATS.find(x=>x[0]===curCat);list=K.GAMES.filter(c[3]);title=t('c_'+curCat)}
   $('aResT').textContent=title;
-  let h=(!q&&curCat==='online')?`<a class="arow" href="lobby.html" style="--c:#30d158"><span class="ai" style="font-size:30px">🌐</span><span class="at"><b>${esc(t('openLobby'))}</b><small>${esc(t('openLobbyB'))}</small></span><span class="ag">${esc(t('online'))}</span></a>`:'';
+  let h=(!q&&curCat==='online')?`<a class="arow" href="#online" style="--c:#30d158"><span class="ai" style="font-size:30px">🌐</span><span class="at"><b>${esc(t('openLobby'))}</b><small>${esc(t('openLobbyB'))}</small></span><span class="ag">${esc(t('online'))}</span></a>`:'';
   h+=list.map(rowHTML).join('');$('aList').innerHTML=h||`<p class="aempty">${esc(t('noRes'))}</p>`}
 $('aQ').addEventListener('input',paintSearch);$('aClr').onclick=()=>{$('aQ').value='';paintSearch();$('aQ').focus()};
 $('aCats').onclick=e=>{const b=e.target.closest('button[data-cat]');if(!b)return;vib(8);curCat=b.dataset.cat;paintSearch();scrollTo(0,0)};
@@ -333,19 +358,19 @@ function paintFriends(){const pr=KK.profile()||{};const nm=pr.name||t('profNew')
   <h2 class="ash">${esc(t('frGet'))}</h2>
   <div class="acard"><div class="aorb">${orbSvg()}<p>${esc(t('frGetB'))}</p><button class="apill" type="button" data-kf="1">${IC.plus}<span>${esc(t('frAdd'))}</span></button></div></div>
   <h2 class="ash">${esc(t('frPlay'))}</h2>
-  <div class="acard arows"><a class="arw" href="lobby.html"><span class="ri">${IC.online}</span><span class="rt"><b>${esc(t('frLobby'))}</b><small>${esc(t('frLobbyB'))}</small></span>${IC.chev}</a>
+  <div class="acard arows"><a class="arw" href="#online"><span class="ri">${IC.online}</span><span class="rt"><b>${esc(t('frLobby'))}</b><small>${esc(t('frLobbyB'))}</small></span>${IC.chev}</a>
    <button class="arw" type="button" data-kf="1"><span class="ri">${IC.trophy}</span><span class="rt"><b>${esc(t('frRank'))}</b><small>${esc(t('frRankB'))}</small></span>${IC.chev}</button>
    <button class="arw" type="button" data-kf="1"><span class="ri">${IC.qr}</span><span class="rt"><b>${esc(t('frCode'))}</b><small>${esc(t('frCodeB'))}</small></span>${IC.chev}</button></div>`;
   paintAv()}
 function friendsList(){const fl=window.KF&&KF.list?KF.list():[];if(!fl.length)return '';
   return `<h2 class="ash">${esc(t('myFr'))} · ${fl.length}</h2><div class="acard arows">${fl.map(f=>`<div class="arw afr${f.on?' on':''}" role="button" tabindex="0" data-kf="1"><span class="fa">${AR(f.av)}<i></i></span><span class="rt"><b>${esc(f.n)}</b><small>${esc(f.status)}</small></span>${f.r?`<a class="jn" href="lobby.html?room=${encodeURIComponent(f.r)}">${esc(t('join'))}</a>`:IC.chev}</div>`).join('')}</div>`}
-if(window.KF&&KF.sub)KF.sub(()=>{if(document.body.dataset.tab==='friends')paintFriends()});
+if(window.KF&&KF.sub)KF.sub(()=>{if(document.body.dataset.tab==='friends')paintFriends();if(document.body.dataset.tab==='online')onFriends()});
 pgFr.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;if(e.target.closest('#frMe')){openGC();return}if(e.target.closest('[data-kf]'))openFriends()});
 function openFriends(){const pr=KK.profile()||{};if(!pr.name){openEdit();return}if(window.KF)KF.open()}
 
 /* show a tab */
-function show(k){if(!['home','friends','search'].includes(k))k='home';document.body.dataset.tab=k;setTabOn(k);
-  if(k==='friends')paintFriends();if(k==='search'){curCat=null;paintCats();paintSearch()}
+function show(k){if(!['home','online','friends','search'].includes(k))k='home';document.body.dataset.tab=k;setTabOn(k);
+  if(k==='online')paintOnline();if(k==='friends')paintFriends();if(k==='search'){curCat=null;paintCats();paintSearch()}
   try{history.replaceState(null,'','#'+k)}catch(e){}scrollTo(0,0);if(typeof navUpd==='function')navUpd()}
 document.addEventListener('click',e=>{if(e.target.closest('.aav')&&!e.target.closest('#frMe')){vib(8);K.openSets()}});
 

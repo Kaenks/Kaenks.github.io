@@ -2,7 +2,7 @@
 const T={
 de:{title:'Wortblitz',tag:'Thema, Buchstabe, zack – wer ist am schnellsten?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',goalT:'Punkte zum Sieg',lvT:'Buchstaben',lvAll:'Alle (A–Z)',lvEasy:'Nur leichte',
 howT:'So geht’s',howB:'Ein Thema erscheint, dann zieht ein Gewitter auf und der Blitz schlägt in einen Buchstaben ein. Wer zuerst ein passendes Wort mit diesem Buchstaben ruft, hat’s. Tippt auf „Gewusst! Weiter“ und wählt, wer den Punkt bekommt. Zu schwer? Neuer Buchstabe oder neues Thema. Wer zuerst die Punkte erreicht, gewinnt.',start:'Spiel starten',errP:'Füge mindestens 2 Spieler hinzu.',
-r:'RUNDE {n}',catT:'Thema',newCat:'Neues Thema',newL:'Neuer Buchstabe',gotIt:'Gewusst! Weiter',end:'Spiel beenden',
+r:'Runde {n}',catT:'Thema',newCat:'Neues Thema',newL:'Neuer Buchstabe',gotIt:'Gewusst! Weiter',end:'Spiel beenden',
 whoH:'Wer hat’s gewusst?',info:'„{c}“ mit {l}',none:'Keiner – nächste Runde',
 overE:'Spiel vorbei',won:'{n} ist der Blitz!',tie:'Gleichstand!',settings:'Einstellungen',again:'Nochmal'},
 tr:{title:'Kelime Şimşeği',tag:'Konu, harf, şak – en hızlı kim?',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',dup:'zaten var.',optT:'AYARLAR',goalT:'Kazanmak için puan',lvT:'Harfler',lvAll:'Hepsi',lvEasy:'Sadece kolay',
@@ -12,7 +12,7 @@ whoH:'Kim bildi?',info:'„{c}“ – {l} harfiyle',none:'Kimse – sonraki tur'
 overE:'Oyun bitti',won:'Şimşek {n}!',tie:'Berabere!',settings:'Ayarlar',again:'Tekrar oyna'},
 en:{title:'Word Blitz',tag:'Topic, letter, bam – who’s the fastest?',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',goalT:'Points to win',lvT:'Letters',lvAll:'All (A–Z)',lvEasy:'Easy only',
 howT:'How to play',howB:'A topic appears, then a storm rolls in and lightning strikes a letter. The first to shout a matching word with that letter has it. Tap “Got it! Next” and pick who gets the point. Too hard? New letter or new topic. First to reach the points wins.',start:'Start game',errP:'Add at least 2 players.',
-r:'ROUND {n}',catT:'Topic',newCat:'New topic',newL:'New letter',gotIt:'Got it! Next',end:'End game',
+r:'Round {n}',catT:'Topic',newCat:'New topic',newL:'New letter',gotIt:'Got it! Next',end:'End game',
 whoH:'Who got it?',info:'“{c}” with {l}',none:'Nobody – next round',
 overE:'Game over',won:'{n} is the lightning!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_blitz',T,def:{players:[],goal:10,lv:'all'},views:['setup','play','score','over']});

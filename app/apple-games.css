@@ -287,3 +287,31 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 .pn-ov .pk-tmr{background:#ff453a!important;color:#fff!important}
 .pn-ov .pk-tmr.run{background:#1c1c1e!important}
 .pn-ov .pk-tmr.run i{background:rgba(255,69,58,.4)!important}
+
+/* ================= 5.6 – while playing: one big card, buttons at the thumb ================= */
+.stage.s5:not(.hide){display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top) - 54px);padding-top:8px;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+.stage.s5>*{flex:none}
+.stage.s5>.acts,.stage.s5>.acts3,.stage.s5>.btns,.stage.s5>.lr,.stage.s5>.row2,.stage.s5>.picks,.stage.s5>.pgrid,.stage.s5>.votes,.stage.s5>.score,.stage.s5>.ends,.stage.s5>.dialw,.stage.s5>.vgrid,.stage.s5>.pcard,.stage.s5>.card3,.stage.s5>.vault,.stage.s5>.tbar,.stage.s5>.meta2,.stage.s5>.flames,.stage.s5>.tips{width:100%}
+.stage.s5>.grow5{flex:1 1 auto;max-height:min(54svh,520px)}
+.stage.s5>.vault{aspect-ratio:auto;min-height:300px;max-height:none}
+.stage.s5>.top5{margin-top:auto!important}
+.stage.s5>.low5{margin-top:auto!important}
+.stage.s5>.grow5~.low5{padding-top:16px}
+.stage.s5>.picks{grid-auto-rows:1fr}.stage.s5>.picks.low5{margin-top:22px!important;margin-bottom:auto}
+.stage.s5 .qt{font-size:clamp(24px,7.4vw,34px)!important;line-height:1.16}
+.stage.s5>.chipsb{margin-top:14px}
+.end5{display:none!important}
+.one5{grid-column:1/-1}
+.hdr .endP{width:auto!important;min-width:0;padding:0 15px!important;border-radius:999px!important;font:600 15px var(--sf)!important}
+/* Quiet Cinema */
+:root[data-game=pantomime] #play:not(.hide){display:flex;flex-direction:column;align-items:center;min-height:calc(100svh - env(safe-area-inset-top) - 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+:root[data-game=pantomime] #play>.acts{margin-top:auto;width:100%}
+:root[data-game=pantomime] #play>.mini{width:100%}
+.stage.s5>.low5.hide+.acts{margin-top:auto}
+.stage.s5>.grow5~button.pri{margin-top:16px}
+.stage.s5>.ans,.stage.s5>.sol,.stage.s5>#rBoard{width:100%}
+.stage.s5>.card3{height:auto;min-height:260px}
+@media (max-height:700px){.stage.s5>.grow5{min-height:170px!important;padding-top:16px;padding-bottom:16px}.stage.s5>.vault{min-height:240px!important}.stage.s5 .qt{font-size:clamp(21px,6.6vw,27px)!important}}
+.stage.s5>.card3{flex:1 1 auto;max-height:min(54svh,520px)}
+.stage.s5>.vault{margin-bottom:16px}
+.stage.s5 .card3 .ctx{font-size:clamp(23px,7vw,32px)!important;line-height:1.18}

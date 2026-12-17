@@ -2,20 +2,20 @@
 const T={
 de:{title:'Schätz mal!',tag:'Keiner weiß es genau – wer liegt am nächsten dran?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',roundsT:'Anzahl Fragen',
 howT:'So geht’s',howB:'Eine Frage erscheint, z. B. „Wie hoch ist der Mount Everest?“. Alle sagen ihre Schätzung laut. Dann wird aufgelöst – wer am nächsten dran war, bekommt einen Punkt.',start:'Spiel starten',errP:'Füge mindestens 2 Spieler hinzu.',
-no:'FRAGE {n} / {r}',qT:'Schätzfrage',sayHint:'Jeder sagt laut seine Schätzung.',reveal:'Auflösen',nobody:'Keiner nah dran',end:'Spiel beenden',closest:'Wer war am nächsten dran?',
+no:'Frage {n} / {r}',qT:'Schätzfrage',sayHint:'Jeder sagt laut seine Schätzung.',reveal:'Auflösen',nobody:'Keiner nah dran',end:'Spiel beenden',closest:'Wer war am nächsten dran?',
 overE:'Spiel vorbei',won:'{n} hat das beste Gefühl!',tie:'Gleichstand!',settings:'Einstellungen',again:'Nochmal'},
 tr:{title:'Tahmin Et!',tag:'Kimse tam bilmiyor – en yakın kim?',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',dup:'zaten var.',optT:'AYARLAR',roundsT:'Soru sayısı',
 howT:'Nasıl oynanır?',howB:'Bir soru çıkar, mesela „Everest kaç metre?“. Herkes tahminini yüksek sesle söyler. Sonra cevap açılır – en yakın olan 1 puan alır.',start:'Oyunu başlat',errP:'En az 2 oyuncu ekle.',
-no:'SORU {n} / {r}',qT:'Tahmin sorusu',sayHint:'Herkes tahminini yüksek sesle söylesin.',reveal:'Cevabı göster',nobody:'Kimse yaklaşamadı',end:'Oyunu bitir',closest:'En yakın kimdi?',
+no:'Soru {n} / {r}',qT:'Tahmin sorusu',sayHint:'Herkes tahminini yüksek sesle söylesin.',reveal:'Cevabı göster',nobody:'Kimse yaklaşamadı',end:'Oyunu bitir',closest:'En yakın kimdi?',
 overE:'Oyun bitti',won:'En iyi tahminci: {n}!',tie:'Berabere!',settings:'Ayarlar',again:'Tekrar oyna'},
 en:{title:'Guess it!',tag:'Nobody knows exactly – who gets closest?',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',roundsT:'Number of questions',
 howT:'How to play',howB:'A question appears, like “How tall is Mount Everest?”. Everyone says their guess out loud. Then the answer is revealed – whoever was closest gets a point.',start:'Start game',errP:'Add at least 2 players.',
-no:'QUESTION {n} / {r}',qT:'Guessing question',sayHint:'Everyone says their guess out loud.',reveal:'Reveal',nobody:'Nobody was close',end:'End game',closest:'Who was closest?',
+no:'Question {n} / {r}',qT:'Guessing question',sayHint:'Everyone says their guess out loud.',reveal:'Reveal',nobody:'Nobody was close',end:'End game',closest:'Who was closest?',
 overE:'Game over',won:'{n} has the best instinct!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_guess',T,def:{players:[],rounds:10},views:['setup','play','over']});
 const {$,esc,S}=N;let G=null,anim=null;
 const Q=GUESS.trim().split('\n').map(l=>{const a=l.split('|');return {v:+a[0],u:{de:a[1],tr:a[2],en:a[3]},q:{de:a[4],tr:a[5],en:a[6]}}});
-const fmt=v=>v.toLocaleString(N.L==='tr'?'tr-TR':N.L==='en'?'en-GB':'de-AT');
+const fmt=v=>v.toLocaleString(N.L==='tr'?'tr-TR':N.L==='en'?'en-GB':'de-AT',/^(Jahr|yıl|Yıl|year)$/.test($('aUnit').textContent)?{useGrouping:false}:{});
 function start(){if(S.players.length<2){$('err').textContent=N.t('errP');N.show('setup');return}$('err').textContent='';G={sc:Object.fromEntries(S.players.map(n=>[n,0])),n:0};next()}
 function paint(){const q=Q[G.q];$('qNo').textContent=N.t('no',{n:G.n,r:S.rounds});$('qTxt').textContent=q.q[N.L];$('aUnit').textContent=q.u[N.L];
   $('qGrid').innerHTML=Object.keys(G.sc).map(n=>`<button class="pt" data-p="${esc(n)}"><span class="n">${esc(n)}</span><small style="opacity:.7;font-weight:800">${G.sc[n]} ★</small></button>`).join('');
