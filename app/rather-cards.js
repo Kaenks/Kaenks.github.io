@@ -29,7 +29,17 @@ de:{f:`…beim Film als Erstes einschlafen?
 …einen Streit mit einem Kind verlieren?
 …alle Geburtstage auswendig wissen?
 …um 5 Uhr morgens freiwillig aufstehen?
-…beim Versteckspiel nie gefunden werden?`,
+…beim Versteckspiel nie gefunden werden?
+…mit dem Staubsauger reden?
+…eine Reise planen und die Pässe vergessen?
+…beim Kochen alles anbrennen lassen?
+…ein Tier mit nach Hause bringen?
+…jeden Geburtstag vergessen?
+…bei einer Quizshow gewinnen?
+…im falschen Zug einsteigen?
+…über die eigenen Füße stolpern?
+…ein Geheimversteck für Süßes haben?
+…Bürgermeister werden?`,
 p:`…eine Nachricht an die falsche Person schicken?
 …den Ex um 3 Uhr nachts anschreiben?
 …heimlich das Profil vom Schwarm stalken?
@@ -59,7 +69,17 @@ p:`…eine Nachricht an die falsche Person schicken?
 …ein Tattoo bereuen?
 …in einer Prüfung spicken?
 …„bin unterwegs“ schreiben und noch im Bett liegen?
-…mit Fremden in der Bahn Freundschaft schließen?`},
+…mit Fremden in der Bahn Freundschaft schließen?
+…nach einer Stunde schon heimgehen wollen?
+…„nur noch eine Folge“ sagen und bis 4 Uhr schauen?
+…den Ex stalken und aus Versehen liken?
+…für ein Essen quer durchs Land fahren?
+…in einer Realityshow mitmachen?
+…eine Rede halten, ohne gefragt zu werden?
+…die Gruppe in Schwierigkeiten bringen?
+…den Türsteher überreden?
+…spontan ein Tattoo machen lassen?
+…mit 60 noch tanzen gehen?`},
 tr:{f:`…filmde ilk uyuyakalır?
 …markette kaybolur?
 …son pizza dilimini gizlice yer?
@@ -89,7 +109,17 @@ tr:{f:`…filmde ilk uyuyakalır?
 …bir çocukla tartışmayı kaybeder?
 …herkesin doğum gününü ezbere bilir?
 …sabah 5’te gönüllü kalkar?
-…saklambaçta hiç bulunmaz?`,
+…saklambaçta hiç bulunmaz?
+…elektrikli süpürgeyle konuşur?
+…tatil planlayıp pasaportları unutur?
+…yemek yaparken her şeyi yakar?
+…eve hayvan getirir?
+…her doğum gününü unutur?
+…bir bilgi yarışmasını kazanır?
+…yanlış trene biner?
+…kendi ayağına takılıp düşer?
+…gizli bir abur cubur deposu saklar?
+…belediye başkanı olur?`,
 p:`…yanlış kişiye mesaj atar?
 …gece 3’te eski sevgilisine yazar?
 …hoşlandığı kişinin profilini gizlice inceler?
@@ -119,7 +149,17 @@ p:`…yanlış kişiye mesaj atar?
 …dövmesinden pişman olur?
 …sınavda kopya çeker?
 …„yoldayım“ yazıp hâlâ yatakta olur?
-…trende yabancılarla arkadaş olur?`},
+…trende yabancılarla arkadaş olur?
+…bir saat sonra eve gitmek ister?
+…„son bir bölüm“ deyip sabaha kadar izler?
+…eski sevgilisine bakarken yanlışlıkla beğeni atar?
+…bir yemek için ülkenin öbür ucuna gider?
+…bir reality şova katılır?
+…kimse istemeden konuşma yapar?
+…grubun başını derde sokar?
+…kapıdaki görevliyi ikna eder?
+…anında karar verip dövme yaptırır?
+…60 yaşında hâlâ dansa gider?`},
 en:{f:`…fall asleep first during a movie?
 …get lost in the supermarket?
 …secretly eat the last slice of pizza?
@@ -149,7 +189,17 @@ en:{f:`…fall asleep first during a movie?
 …lose an argument to a child?
 …know everyone’s birthday by heart?
 …get up at 5 a.m. voluntarily?
-…never be found in hide and seek?`,
+…never be found in hide and seek?
+…talk to the vacuum cleaner?
+…plan a trip and forget the passports?
+…burn everything while cooking?
+…bring an animal home?
+…forget every birthday?
+…win a quiz show?
+…get on the wrong train?
+…trip over their own feet?
+…have a secret stash of sweets?
+…become mayor?`,
 p:`…send a message to the wrong person?
 …text their ex at 3 a.m.?
 …secretly stalk their crush’s profile?
@@ -179,5 +229,15 @@ p:`…send a message to the wrong person?
 …regret a tattoo?
 …cheat on a test?
 …text “on my way” while still in bed?
-…make friends with strangers on the train?`}
+…make friends with strangers on the train?
+…want to go home after an hour?
+…say “just one more episode” and watch until 4 a.m.?
+…check on their ex and accidentally like a post?
+…travel across the country for a meal?
+…join a reality show?
+…give a speech without being asked?
+…get the whole group into trouble?
+…talk the bouncer round?
+…get a tattoo on the spot?
+…still go dancing at 60?`}
 };

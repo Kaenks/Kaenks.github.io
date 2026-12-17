@@ -32,5 +32,5 @@ function over(){cancelAnimationFrame(anim);const list=Object.entries(G.sc).sort(
   $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(G.sc,' ★');N.show('over');N.fanfare()}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{N.renderSetup();N.show('setup')};
 $('hm').innerHTML=KK_ART('guess','','art hm');$('oArt').innerHTML=KK_ART('cup');
-N.renderSetup();N.show('setup');
+if(window.KO&&KO.code)KK_ON3('guess',{N,Q,fmt:(v,u)=>v.toLocaleString(N.L==='tr'?'tr-TR':N.L==='en'?'en-GB':'de-AT',/^(jahr|yıl|year)$/i.test(u)?{useGrouping:false}:{maximumFractionDigits:2}),cfg:()=>({rounds:S.rounds}),setCfg:c=>{S.rounds=+c.rounds||S.rounds}});else{N.renderSetup();N.show('setup');}
 })();

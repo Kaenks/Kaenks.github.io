@@ -1,5 +1,5 @@
 (()=>{
-KK.injectOwn('hot',HOT,['_']);
+if(!(window.KO&&KO.code))KK.injectOwn('hot',HOT,['_']);
 const T={
 de:{title:'Heißer Stuhl',tag:'Einer sitzt auf dem heißen Stuhl – alle anderen fragen.',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',timeT:'Sekunden pro Person',roundsT:'Runden',
 howT:'So geht’s',howB:'Wer auf dem heißen Stuhl sitzt, muss Fragen ehrlich beantworten, solange die Zeit läuft. Die anderen lesen die Fragen vor. Wer eine Frage nicht beantworten will, kann einmal kneifen – das wird gezählt. Am Ende gewinnt, wer am wenigsten gekniffen hat.',start:'Spiel starten',errP:'Füge mindestens 2 Spieler hinzu.',
@@ -42,5 +42,5 @@ function over(){cancelAnimationFrame(raf);const sc=Object.fromEntries(G.order.ma
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{cancelAnimationFrame(raf);N.renderSetup();N.show('setup')};
 const ob=$('back').onclick;$('back').onclick=()=>{cancelAnimationFrame(raf);ob()};
 $('hm').innerHTML=KK_ART('hot','','art hm');$('oArt').innerHTML=KK_ART('cup');
-N.renderSetup();N.show('setup');
+if(window.KO&&KO.code)KK_ON3('hot',{N,Q,cfg:()=>({time:S.time,rounds:S.rounds}),setCfg:c=>{S.time=+c.time||S.time;S.rounds=+c.rounds||S.rounds}});else{N.renderSetup();N.show('setup');}
 })();

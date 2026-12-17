@@ -78,6 +78,23 @@ KO.leave=async code=>{const d=await KO.db();const room=await d.get(R(code));if(!
 KO.watch=async(code,cb)=>{const d=await KO.db();return d.watch(R(code),cb)};
 KO.players=room=>Object.entries((room&&room.players)||{}).map(([id,p])=>Object.assign({id},p)).sort((a,b)=>(a.j||0)-(b.j||0));
 KO.name=(room,id)=>{const p=room&&room.players&&room.players[id];return p?p.name:'?'};
+/* ---------- 5.8: stay in the game ---------- */
+/* after changing pages the server can mark the old connection as "gone" late – then this phone would look offline although it is here */
+let hT=0;KO.heal=(code,room)=>{const me=room&&room.players&&room.players[KO.uid];if(!me||me.on!==false||Date.now()-hT<1500)return;hT=Date.now();
+  KO.db().then(d=>{const p=R(code)+'/players/'+KO.uid+'/on';d.onDisc(p,false);return d.set(p,true)}).catch(()=>{})};
+/* remember the lobby for two hours, so the app can offer the way back */
+KO.remember=c=>KK.set('kk_lastroom',JSON.stringify({c,at:Date.now()}));KO.forget=()=>KK.set('kk_lastroom','null');
+KO.last=()=>{const l=KK.json('kk_lastroom',null);return l&&l.c&&Date.now()-l.at<72e5?l.c:''};
+/* is that lobby still there and am I still in it? */
+KO.lastOk=async()=>{const c=KO.last();if(!c)return '';try{const d=await KO.db(),m=await d.get(R(c)+'/meta');if(!m||await d.get(R(c)+'/ban/'+KO.uid)){KO.forget();return ''}return c}catch(e){return ''}};
+/* connection gone for a moment: say so, reconnect by itself, say when it is back */
+let wOn=false,wT=null,wEl=null,wWas=false;
+KO.watchNet=()=>{if(wOn)return;wOn=true;const X={de:['Verbindung weg – wir verbinden neu …','Wieder verbunden ✓'],tr:['Bağlantı koptu – yeniden bağlanıyoruz …','Yeniden bağlandı ✓'],en:['Connection lost – reconnecting …','Back online ✓']}[KK.lang()]||['…','✓'];
+  const show=(t,ok)=>{if(!wEl){wEl=document.createElement('div');wEl.setAttribute('role','status');wEl.style.cssText='position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:9600;padding:12px 18px;border-radius:999px;background:rgba(44,44,46,.96);color:#fff;font:600 15px -apple-system,Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;pointer-events:none';document.body.appendChild(wEl)}wEl.textContent=t;wEl.style.color=ok?'#30d158':'#fff';wEl.style.display=''};
+  KO.db().then(d=>d.onConn(c=>{const b=document.getElementById('koBadge');if(b)b.classList.toggle('off',!c);clearTimeout(wT);if(c){if(wEl&&wEl.style.display!=='none'){show(X[1],true);wT=setTimeout(()=>{wEl.style.display='none'},1800)}wWas=true}else if(wWas)wT=setTimeout(()=>show(X[0]),2500)})).catch(()=>{})};
+/* every online game, also for "next game" on the end screen */
+KO.PAGES={slf:'slf.html',tod:'tod.html',chain:'chain.html',imp:'impostor.html',rather:'rather.html',lie:'lie.html',wave:'wave.html',pan:'mime-on.html',never:'never.html',guess:'guess.html',emoji:'emoji.html',hot:'hot.html',bomb:'bomb.html'};
+KO.next=async g=>{if(!KO.code||!KO.PAGES[g])return;await KO.setMeta(KO.code,{game:g,status:'play',cfg:null});await KO.setSt(KO.code,null);location.href=KO.url(KO.PAGES[g],KO.code)};
 /* ---------- block, kick, report ---------- */
 KO.blocked=()=>{try{const b=JSON.parse(KK.get('kk_block','{}'));return b&&typeof b==='object'?b:{}}catch(e){return {}}};
 KO.isBlocked=id=>!!KO.blocked()[id];
@@ -97,9 +114,9 @@ let ahT=null;KO.autoHost=(code,room)=>{clearTimeout(ahT);if(!room||!room.meta)re
   ahT=setTimeout(async()=>{const d=await KO.db();d.tx(R(code)+'/meta',m=>{const hp=room.players[m.host];if(hp&&hp.on)return;m.host=KO.uid;return m})},h?6000:500)};
 
 /* standard wiring for an online game page: join, watch, leave to lobby when the host ends the game */
-KO.boot=(gid,sync)=>{const C=KO.code;const lobby=()=>{location.href=KO.url('lobby.html',C)};
+KO.boot=(gid,sync)=>{const C=KO.code;KO.remember(C);KO.watchNet();const lobby=()=>{location.href=KO.url('lobby.html',C)};
   KO.join(C).then(()=>KO.watch(C,r=>{if(!r||!r.meta){lobby();return}if(r.meta.status!=='play'||r.meta.game!==gid){lobby();return}
-    if(!(r.players&&r.players[KO.uid])){KO.join(C).catch(lobby);return}KO.autoHost(C,r);KO.badge(C,r);KO.reactions(C,r);KO.penSync(C,r);sync(r)})).catch(lobby);return lobby};
+    if(!(r.players&&r.players[KO.uid])){KO.join(C).catch(lobby);return}KO.room=r;KO.heal(C,r);KO.autoHost(C,r);KO.badge(C,r);document.documentElement.classList.toggle('kohost',KO.isHost(r));KO.reactions(C,r);KO.penSync(C,r);sync(r)})).catch(lobby);return lobby};
 KO.online=(room,id)=>!!(room&&room.players&&room.players[id]&&room.players[id].on);
 KO.mk=(tag,cls,ref,where)=>{const e=document.createElement(tag);e.className=cls;if(ref)ref[where||'after'](e);return e};
 /* ---------- shared online UI ---------- */

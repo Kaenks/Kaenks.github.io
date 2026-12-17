@@ -64,7 +64,7 @@ const css=`.kf-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:fle
 .kf-code{border-radius:26px;padding:16px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16)}
 .kf-code b{display:block;font:900 clamp(34px,11vw,46px)/1.15 Unbounded,"Arial Black",sans-serif;letter-spacing:.12em;background:linear-gradient(90deg,#00e08a,#9ffbff,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kf-code p{margin:6px 0 10px;font-size:13px;color:rgba(235,235,245,.65);font-weight:600}
-.kf-btns{display:flex;gap:8px;justify-content:center}.kf-btns button,.kf-sm{min-height:40px;padding:0 16px;border-radius:999px;font:800 14px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.kf-qr:not(:empty){width:min(60vw,220px);margin:14px auto 2px;padding:14px;border-radius:22px;background:#fff}.kf-qr svg{display:block;width:100%;height:auto}.kf-btns{display:flex;gap:8px;justify-content:center}.kf-btns button,.kf-sm{min-height:40px;padding:0 16px;border-radius:999px;font:800 14px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
 .kf-add{display:flex;gap:8px}.kf-add input{flex:1;min-width:0;font:800 18px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:0 14px;min-height:50px;outline:0}
 .kf-add input::placeholder{letter-spacing:0;text-transform:none;font-weight:600;color:rgba(235,235,245,.4)}
 .kf-add button{min-height:50px;padding:0 18px;border-radius:18px;font:800 15px Inter,system-ui,sans-serif;color:#00241a;background:linear-gradient(90deg,#00e08a,#7dffc4);border:0}
@@ -101,7 +101,7 @@ KF.open=async(inviteRoom)=>{if(view)return;invRoom=inviteRoom||null;
   build();paint()};
 function build(){if(!view)return;const b=view.querySelector('.kf-body');const c=KF.code();
   b.innerHTML=`${invRoom?`<div class="kf-lb">${esc(t('invMode',{c:invRoom}))}</div>`:''}
-  <div class="kf-lb">${esc(t('codeL'))}</div><div class="kf-code"><b>${esc(c)}</b><p>${esc(t('codeH'))}</p><div class="kf-btns"><button data-a="share">${esc(t('share'))}</button><button data-a="copy">${esc(t('copy'))}</button></div></div>
+  <div class="kf-lb">${esc(t('codeL'))}</div><div class="kf-code"><b>${esc(c)}</b><p>${esc(t('codeH'))}</p><div class="kf-btns"><button data-a="share">${esc(t('share'))}</button><button data-a="copy">${esc(t('copy'))}</button><button data-a="qr">QR</button></div><div class="kf-qr"></div></div>
   <div class="kf-lb">${esc(t('addL'))}</div><form class="kf-add"><input maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${esc(t('addPh'))}"><button type="submit">${esc(t('add'))}</button></form><div class="kf-err"></div>
   <div class="kf-tabs"><button data-tab="f" class="${tab==='f'?'on':''}">${esc(t('tabF'))}</button><button data-tab="r" class="${tab==='r'?'on':''}">${esc(t('tabR'))}</button></div>
   <div class="kf-lb kf-ll"></div><div class="kf-list"></div>`;
@@ -110,6 +110,10 @@ function build(){if(!view)return;const b=view.querySelector('.kf-body');const c=
   b.querySelector('.kf-add').onsubmit=async e=>{e.preventDefault();err.className='kf-err';err.textContent='';if(inp.value.length<6){err.textContent=t('errNF');return}
     const btn=b.querySelector('.kf-add button');btn.disabled=true;try{const n=await addFriend(inp.value);inp.value='';err.className='kf-err ok';err.textContent=t('addedT',{n});KK.vib()&&navigator.vibrate&&navigator.vibrate(30)}catch(x){err.textContent=x.message&&x.message.length<80?x.message:t('errNet')}btn.disabled=false};
   b.querySelector('[data-a=share]').onclick=async()=>{const txt=t('shareT',{c}),url=new URL('index.html',location.href).href.split('#')[0]+'#add='+c;if(navigator.share){try{await navigator.share({title:'Känks',text:txt,url});return}catch(x){if(x&&x.name==='AbortError')return}}cp(txt+' '+url,b.querySelector('[data-a=copy]'))};
+  /* friends scan this with the camera and are asked to add you */
+  b.querySelector('[data-a=qr]').onclick=async()=>{const h=b.querySelector('.kf-qr');if(h.innerHTML){h.innerHTML='';return}
+    if(!window.qrcode)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='qrcode.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).catch(()=>{});if(!window.qrcode)return;
+    const q=qrcode(0,'M');q.addData(new URL('index.html',location.href).href.split(/[?#]/)[0]+'#add='+c);q.make();h.innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})};
   b.querySelector('[data-a=copy]').onclick=e=>cp(c,e.target);
   b.querySelector('.kf-list').onclick=async e=>{const btn=e.target.closest('[data-f]');if(!btn)return;const fid=btn.dataset.f,a=btn.dataset.a;
     if(a==='join'){const u=users[fid];if(u&&u.r)location.href=KO.url('lobby.html',u.r);return}

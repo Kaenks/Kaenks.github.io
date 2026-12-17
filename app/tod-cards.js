@@ -54,7 +54,17 @@ Was war dein peinlichster Moment in der Öffentlichkeit?
 Welche Gewohnheit von dir würde hier niemand vermuten?
 Was ist das Wertvollste, das du besitzt?
 Welchen Fehler würdest du gern ungeschehen machen?
-Was war das Beste, das dir dieses Jahr passiert ist?`,
+Was war das Beste, das dir dieses Jahr passiert ist?
+Welche Nachricht hast du zuletzt gelöscht, bevor du sie abgeschickt hast?
+Was war dein schlimmster Haarschnitt?
+Bei wem aus dieser Runde würdest du dich entschuldigen – und wofür?
+Was tust du, wenn dich garantiert niemand sieht?
+Welchen Rat gibst du gern, hältst dich aber selbst nicht daran?
+Was ist das Teuerste, das du je verloren hast?
+Worauf bist du heimlich neidisch?
+Was war dein peinlichster Versprecher?
+Wann hast du zuletzt so getan, als hättest du alles verstanden?
+Welche Gewohnheit von dir nervt andere am meisten?`,
 p:`Mach 10 Kniebeugen und zähl laut auf Türkisch.
 Imitiere jemanden aus dieser Runde – die anderen raten, wer es ist.
 Sprich die nächsten zwei Runden mit einem Akzent deiner Wahl.
@@ -109,7 +119,17 @@ Mach 30 Sekunden Beatbox.
 Spiel eine Szene aus deinem Lieblingsfilm nach.
 Rufe laut „Ich liebe Brokkoli!“ aus dem Fenster oder in den Flur.
 Lass die Runde dir ein Wort sagen, und rappe 15 Sekunden darüber.
-Mach eine 20-Sekunden-Werbung für das Getränk vor dir.`,
+Mach eine 20-Sekunden-Werbung für das Getränk vor dir.
+Erklär 30 Sekunden lang, warum du Präsident werden solltest.
+Sprich bis zu deinem nächsten Zug nur im Flüsterton.
+Mach jedem in der Runde ein ehrliches Kompliment.
+Stell ein Tier dar, bis jemand es errät.
+Sing den Refrain deines Lieblingslieds, ohne den Text zu benutzen.
+Steh 30 Sekunden auf einem Bein und zähl rückwärts.
+Erzähl einen Witz. Wenn niemand lacht, noch einen.
+Mach die Person links von dir 20 Sekunden lang nach.
+Tu 20 Sekunden lang so, als wärst du in Zeitlupe.
+Moderiere 30 Sekunden lang live, was die anderen gerade tun.`,
 tw:`Wen aus dieser Runde würdest du am ehesten daten?
 Was war dein peinlichster Flirtversuch?
 Hast du schon mal jemanden heimlich gestalkt? Wen (ungefähr)?
@@ -214,7 +234,17 @@ Herkesin önünde yaşadığın en utanç verici an neydi?
 Burada kimsenin tahmin etmeyeceği bir alışkanlığın ne?
 Sahip olduğun en değerli şey ne?
 Keşke hiç yapmasaydım dediğin hata ne?
-Bu yıl başına gelen en güzel şey neydi?`,
+Bu yıl başına gelen en güzel şey neydi?
+Göndermeden önce en son hangi mesajı sildin?
+En kötü saç kesimin hangisiydi?
+Bu gruptan kimden, ne için özür dilerdin?
+Kimsenin görmediğinden eminsen ne yaparsın?
+Hangi öğüdü verip kendin uygulamazsın?
+Kaybettiğin en pahalı şey neydi?
+Gizlice neyi kıskanıyorsun?
+En utanç verici dil sürçmen neydi?
+En son ne zaman her şeyi anlamış gibi yaptın?
+Hangi alışkanlığın başkalarını en çok sinir eder?`,
 p:`10 squat yap ve yüksek sesle Almanca say.
 Bu gruptan birini taklit et – diğerleri kim olduğunu tahmin etsin.
 Sonraki iki tur boyunca istediğin bir aksanla konuş.
@@ -269,7 +299,17 @@ En iyi dans hareketini göster.
 En sevdiğin filmden bir sahne canlandır.
 Pencereden ya da koridora „Brokoliyi seviyorum!“ diye bağır.
 Grup sana bir kelime söylesin, onun hakkında 15 saniye rap yap.
-Önündeki içecek için 20 saniyelik bir reklam yap.`,
+Önündeki içecek için 20 saniyelik bir reklam yap.
+Neden başkan olman gerektiğini 30 saniye anlat.
+Bir sonraki sırana kadar sadece fısılda.
+Gruptaki herkese içten bir iltifat et.
+Biri bilene kadar bir hayvanı canlandır.
+En sevdiğin şarkının nakaratını sözsüz söyle.
+30 saniye tek ayak üstünde dur ve geriye say.
+Bir fıkra anlat. Kimse gülmezse bir tane daha.
+Solundaki kişiyi 20 saniye taklit et.
+20 saniye ağır çekimdeymiş gibi davran.
+Diğerlerinin ne yaptığını 30 saniye canlı yayın gibi anlat.`,
 tw:`Bu gruptan en çok kiminle sevgili olurdun?
 En utanç verici flört girişimin neydi?
 Hiç birini gizlice stalkladın mı? Kimi (aşağı yukarı)?
@@ -374,7 +414,17 @@ What was your most embarrassing moment in public?
 Which habit of yours would nobody here guess?
 What’s the most valuable thing you own?
 Which mistake would you like to undo?
-What’s the best thing that happened to you this year?`,
+What’s the best thing that happened to you this year?
+Which message did you last delete before sending it?
+What was your worst haircut?
+Who in this group would you apologise to – and what for?
+What do you do when you’re sure nobody can see you?
+Which advice do you give but never follow yourself?
+What’s the most expensive thing you’ve ever lost?
+What are you secretly jealous of?
+What was your most embarrassing slip of the tongue?
+When did you last pretend to have understood everything?
+Which of your habits annoys others the most?`,
 p:`Do 10 squats and count out loud in Turkish.
 Impersonate someone in this group – the others guess who.
 Talk in an accent of your choice for the next two rounds.
@@ -429,7 +479,17 @@ Beatbox for 30 seconds.
 Act out a scene from your favourite film.
 Shout “I love broccoli!” out of the window or into the hallway.
 Let the group give you a word and rap about it for 15 seconds.
-Do a 20-second commercial for the drink in front of you.`,
+Do a 20-second commercial for the drink in front of you.
+Explain for 30 seconds why you should be president.
+Only whisper until your next turn.
+Give everyone in the group an honest compliment.
+Act out an animal until someone guesses it.
+Sing the chorus of your favourite song without using the words.
+Stand on one leg for 30 seconds and count backwards.
+Tell a joke. If nobody laughs, tell another one.
+Imitate the person on your left for 20 seconds.
+Pretend to be in slow motion for 20 seconds.
+Commentate live for 30 seconds on what the others are doing.`,
 tw:`Who in this group would you most likely date?
 What was your most embarrassing attempt at flirting?
 Have you ever secretly stalked someone online? Who (roughly)?

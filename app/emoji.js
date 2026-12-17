@@ -56,5 +56,5 @@ function over(){stopT();const list=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),t
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{N.renderSetup();N.show('setup')};
 {const ob=$('back').onclick;$('back').onclick=()=>{stopT();ob()}}
 $('hm').innerHTML=KK_ART('emoji','','art hm');$('oArt').innerHTML=KK_ART('cup');
-N.renderSetup();N.show('setup');
+if(window.KO&&KO.code){paintCats();KK_ON3('emoji',{N,ALL,cfg:()=>({rounds:S.rounds,cats:S.cats.length?S.cats:CATS}),setCfg:c=>{S.rounds=+c.rounds||S.rounds;if(Array.isArray(c.cats))S.cats=c.cats}})}else{N.renderSetup();N.show('setup');}
 })();

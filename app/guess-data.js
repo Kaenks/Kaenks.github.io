@@ -34,4 +34,10 @@ window.GUESS=`206|Knochen|kemik|bones|Wie viele Knochen hat ein erwachsener Mens
 6|Beine|bacak|legs|Wie viele Beine hat ein Insekt?|Bir böceğin kaç bacağı vardır?|How many legs does an insect have?
 330|m|m|m|Wie hoch ist der Eiffelturm (ca.)?|Eyfel Kulesi yaklaşık kaç metredir?|About how tall is the Eiffel Tower?
 1923|Jahr|yıl|year|In welchem Jahr wurde die Republik Türkei gegründet?|Türkiye Cumhuriyeti hangi yıl kuruldu?|In which year was the Republic of Turkey founded?
-1995|Jahr|yıl|year|In welchem Jahr trat Österreich der EU bei?|Avusturya Avrupa Birliği’ne hangi yıl katıldı?|In which year did Austria join the EU?`;
+1995|Jahr|yıl|year|In welchem Jahr trat Österreich der EU bei?|Avusturya Avrupa Birliği’ne hangi yıl katıldı?|In which year did Austria join the EU?
+1912|Jahr|yıl|year|In welchem Jahr sank die Titanic?|Titanik hangi yıl battı?|In which year did the Titanic sink?
+2007|Jahr|yıl|year|In welchem Jahr kam das erste iPhone heraus?|İlk iPhone hangi yıl çıktı?|In which year was the first iPhone released?
+1453|Jahr|yıl|year|In welchem Jahr eroberten die Osmanen Konstantinopel?|İstanbul hangi yıl fethedildi?|In which year did the Ottomans conquer Constantinople?
+384400|km|km|km|Wie weit ist der Mond im Schnitt von der Erde entfernt?|Ay, Dünya’dan ortalama ne kadar uzaktadır?|How far away is the Moon from Earth on average?
+5137|m|m|m|Wie hoch ist der Berg Ararat?|Ağrı Dağı kaç metredir?|How high is Mount Ararat?
+24|Rippen|kaburga|ribs|Wie viele Rippen hat ein Mensch normalerweise?|Bir insanın normalde kaç kaburgası vardır?|How many ribs does a person normally have?`;

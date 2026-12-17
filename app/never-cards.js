@@ -29,7 +29,17 @@ de:{f:`…einen ganzen Tag im Bett verbracht.
 …mich vor einem Film so gefürchtet, dass ich das Licht anlassen musste.
 …ein Tier gerettet.
 …einen Wettbewerb gewonnen.
-…die Hausaufgaben vom Hund fressen lassen (oder so getan).`,
+…die Hausaufgaben vom Hund fressen lassen (oder so getan).
+…einen ganzen Film auf dem Handy geschaut.
+…beim Verstecken eingeschlafen.
+…einem Straßenmusiker Geld gegeben.
+…Salz statt Zucker in etwas getan.
+…bei einem Feueralarm einfach weitergemacht.
+…einen Brief mit der Hand geschrieben.
+…meinen Schlüssel gesucht, obwohl ich ihn in der Hand hatte.
+…im Regen getanzt.
+…ein Lied selbst geschrieben.
+…das letzte Stück Kuchen heimlich gegessen.`,
 p:`…eine Nachricht an die falsche Person geschickt.
 …jemanden geghostet.
 …so getan, als wäre ich krank, um nicht hinzumüssen.
@@ -59,7 +69,17 @@ p:`…eine Nachricht an die falsche Person geschickt.
 …mich in einer Umkleide eingeschlossen.
 …im Bus oder Zug eingeschlafen und die Station verpasst.
 …einen Influencer angeschrieben.
-…mich in einen Charakter aus einer Serie verliebt.`},
+…mich in einen Charakter aus einer Serie verliebt.
+…eine Sprachnachricht über fünf Minuten geschickt.
+…jemandem zugewinkt, der gar nicht mich gemeint hat.
+…den Namen von jemandem vergessen und mich durchgemogelt.
+…eine Story nur für eine bestimmte Person gepostet.
+…mir im Kopf schon die Hochzeit mit meinem Schwarm vorgestellt.
+…auf „Alle Cookies akzeptieren“ getippt, ohne zu wissen, was das ist.
+…so getan, als würde ich telefonieren, um jemandem auszuweichen.
+…ein Outfit wegen einer einzigen Person angezogen.
+…aus Versehen ein uraltes Foto geliket.
+…über einen Witz gelacht, den ich nicht verstanden habe.`},
 tr:{f:`…bütün günü yatakta geçirmedim.
 …sinemada sessizken yüksek sesle gülmedim.
 …sormadan eve hayvan getirmedim.
@@ -89,7 +109,17 @@ tr:{f:`…bütün günü yatakta geçirmedim.
 …bir filmden o kadar korkmadım ki ışığı açık bırakayım.
 …bir hayvanı kurtarmadım.
 …bir yarışma kazanmadım.
-…ödevimi köpek yedi demedim (ya da öyle yapmadım).`,
+…ödevimi köpek yedi demedim (ya da öyle yapmadım).
+…koca bir filmi telefondan izlemedim.
+…saklambaç oynarken uyuyakalmadım.
+…bir sokak müzisyenine para vermedim.
+…bir şeye şeker yerine tuz koymadım.
+…yangın alarmı çalarken işime devam etmedim.
+…elle mektup yazmadım.
+…elimdeki anahtarı aramadım.
+…yağmurda dans etmedim.
+…kendim bir şarkı yazmadım.
+…son dilim pastayı gizlice yemedim.`,
 p:`…yanlış kişiye mesaj atmadım.
 …birini ghostlamadım.
 …gitmemek için hasta numarası yapmadım.
@@ -119,7 +149,17 @@ p:`…yanlış kişiye mesaj atmadım.
 …soyunma kabininde kilitli kalmadım.
 …otobüste ya da trende uyuyup durağı kaçırmadım.
 …bir influencer’a mesaj atmadım.
-…bir dizi karakterine âşık olmadım.`},
+…bir dizi karakterine âşık olmadım.
+…beş dakikadan uzun sesli mesaj atmadım.
+…bana el sallamayan birine el sallamadım.
+…birinin adını unutup durumu idare etmedim.
+…sırf belli bir kişi görsün diye hikâye paylaşmadım.
+…hoşlandığım kişiyle düğünümü hayal etmedim.
+…ne olduğunu bilmeden „Tüm çerezleri kabul et“e basmadım.
+…birinden kaçmak için telefonla konuşuyormuş gibi yapmadım.
+…tek bir kişi için kıyafet seçmedim.
+…yanlışlıkla çok eski bir fotoğrafı beğenmedim.
+…anlamadığım bir şakaya gülmedim.`},
 en:{f:`…spent a whole day in bed.
 …laughed out loud in a silent cinema.
 …brought a pet home without asking.
@@ -149,7 +189,17 @@ en:{f:`…spent a whole day in bed.
 …been so scared of a movie I left the light on.
 …rescued an animal.
 …won a competition.
-…blamed the dog for my homework (or pretended to).`,
+…blamed the dog for my homework (or pretended to).
+…watched a whole film on my phone.
+…fallen asleep while playing hide and seek.
+…given money to a street musician.
+…put salt in something instead of sugar.
+…just carried on during a fire alarm.
+…written a letter by hand.
+…looked for my keys while holding them.
+…danced in the rain.
+…written my own song.
+…secretly eaten the last piece of cake.`,
 p:`…sent a message to the wrong person.
 …ghosted someone.
 …faked being sick to get out of something.
@@ -179,5 +229,15 @@ p:`…sent a message to the wrong person.
 …got locked in a changing room.
 …fallen asleep on the bus or train and missed my stop.
 …messaged an influencer.
-…fallen for a character from a series.`}
+…fallen for a character from a series.
+…sent a voice message longer than five minutes.
+…waved at someone who wasn’t waving at me.
+…forgotten someone’s name and bluffed my way through.
+…posted a story just for one particular person.
+…imagined my wedding with my crush.
+…tapped “Accept all cookies” without knowing what they are.
+…pretended to be on the phone to avoid someone.
+…picked an outfit because of one single person.
+…accidentally liked a really old photo.
+…laughed at a joke I didn’t get.`}
 };

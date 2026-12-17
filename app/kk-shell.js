@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
-de:{onS:'Jeder spielt am eigenen Handy.',onNew:'Neue Lobby',onNewB:'Erstellen, Code teilen, losspielen.',onMk:'Lobby erstellen',onCode:'Hast du einen Code?',onJoin:'Beitreten',onErr:'Der Code hat 4 Zeichen.',onOff:'Du bist offline. Für Online-Spiele brauchst du Internet.',onInv:'Freunde hinzufügen',home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiele & Kategorien',cats:'Kategorien',results:'Ergebnisse',noRes:'Keine Spiele gefunden.',play:'Spielen',back:'Kategorien',
+de:{onBk:'Zurück in deine Lobby',onS:'Jeder spielt am eigenen Handy.',onNew:'Neue Lobby',onNewB:'Erstellen, Code teilen, losspielen.',onMk:'Lobby erstellen',onCode:'Hast du einen Code?',onJoin:'Beitreten',onErr:'Der Code hat 4 Zeichen.',onOff:'Du bist offline. Für Online-Spiele brauchst du Internet.',onInv:'Freunde hinzufügen',home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiele & Kategorien',cats:'Kategorien',results:'Ergebnisse',noRes:'Keine Spiele gefunden.',play:'Spielen',back:'Kategorien',
  c_new:'Neu',c_online:'Online spielen',c_two:'Zu zweit',c_group:'Gruppen',c_teams:'Teams',c_party:'Party-Modus',c_fav:'Favoriten',c_all:'Alle Spiele',openLobby:'Lobby öffnen',openLobbyB:'Jeder spielt am eigenen Handy',
  ebNew:'NEU BEI KÄNKS',ebParty:'MEHRERE SPIELE AM STÜCK',ebPick:'KÄNKS EMPFIEHLT',
  myFr:'Meine Freunde',join:'Beitreten',frGet:'Loslegen',frGetB:'Schau, was deine Freunde spielen, und lade sie mit einem Tipp in deine Lobby ein.',frAdd:'Freunde hinzufügen',frPlay:'Zusammen spielen',frLobby:'Lobby erstellen',frLobbyB:'Code teilen, jeder spielt am eigenen Handy',frRank:'Rangliste der Woche',frRankB:'Wer hat diese Woche die meisten Siege?',frCode:'Mein Freundescode',frCodeB:'Teilen oder Code eines Freundes eingeben',meSub:'Profil ansehen',
@@ -12,7 +12,7 @@ de:{onS:'Jeder spielt am eigenen Handy.',onNew:'Neue Lobby',onNewB:'Erstellen, C
  asView:'Foto ansehen',asFig:'Figur auswählen',asLib:'Foto auswählen',asCam:'Foto aufnehmen',asDel:'Foto entfernen',cancel:'Abbrechen',done:'Fertig',figT:'Figur auswählen',
  eName:'Name',eNamePh:'Dein Name',eUser:'Benutzername',eUserPh:'benutzername',eBirth:'Geburtsdatum',eLang:'Sprache',eNotif:'Neuigkeiten anzeigen',eNote:'Dein Profil wird nur auf diesem Gerät gespeichert. In der Lobby sehen deine Freunde deinen Namen und deine Figur.',ePhoto:'Bild bearbeiten',
  errName:'Gib bitte deinen Namen ein.',errUser:'Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen, _ und .',errBirth:'Bitte gib ein gültiges Geburtsdatum ein.',saved:'Profil gespeichert ✓',photoErr:'Das Bild konnte nicht geladen werden.',profNew:'Profil erstellen'},
-tr:{onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
+tr:{onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
  c_new:'Yeni',c_online:'Online oyna',c_two:'İki kişilik',c_group:'Gruplar',c_teams:'Takımlar',c_party:'Parti modu',c_fav:'Favoriler',c_all:'Tüm oyunlar',openLobby:'Lobi aç',openLobbyB:'Herkes kendi telefonunda oynar',
  ebNew:'KÄNKS’TE YENİ',ebParty:'ARKA ARKAYA OYUNLAR',ebPick:'KÄNKS ÖNERİYOR',
  myFr:'Arkadaşlarım',join:'Katıl',frGet:'Başla',frGetB:'Arkadaşlarının ne oynadığını gör ve tek dokunuşla lobine davet et.',frAdd:'Arkadaş ekle',frPlay:'Birlikte oyna',frLobby:'Lobi oluştur',frLobbyB:'Kodu paylaş, herkes kendi telefonunda oynar',frRank:'Haftanın sıralaması',frRankB:'Bu hafta en çok kim kazandı?',frCode:'Arkadaş kodum',frCodeB:'Paylaş ya da arkadaşının kodunu gir',meSub:'Profili gör',
@@ -20,7 +20,7 @@ tr:{onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, ko
  asView:'Fotoğrafı gör',asFig:'Figür seç',asLib:'Fotoğraf seç',asCam:'Fotoğraf çek',asDel:'Fotoğrafı kaldır',cancel:'Vazgeç',done:'Bitti',figT:'Figür seç',
  eName:'İsim',eNamePh:'Adın',eUser:'Kullanıcı adı',eUserPh:'kullaniciadi',eBirth:'Doğum tarihi',eLang:'Dil',eNotif:'Yenilikleri göster',eNote:'Profilin sadece bu cihazda kaydedilir. Arkadaşların lobide ismini ve figürünü görür.',ePhoto:'Resmi düzenle',
  errName:'Lütfen adını yaz.',errUser:'Kullanıcı adı: 3–20 karakter, sadece harf, rakam, _ ve .',errBirth:'Lütfen geçerli bir doğum tarihi gir.',saved:'Profil kaydedildi ✓',photoErr:'Resim yüklenemedi.',profNew:'Profil oluştur'},
-en:{onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
+en:{onBk:'Back to your lobby',onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
  c_new:'New',c_online:'Play online',c_two:'For two',c_group:'Groups',c_teams:'Teams',c_party:'Party mode',c_fav:'Favourites',c_all:'All games',openLobby:'Open a lobby',openLobbyB:'Everyone plays on their own phone',
  ebNew:'NEW ON KÄNKS',ebParty:'SEVERAL GAMES IN A ROW',ebPick:'KÄNKS PICK',
  myFr:'My friends',join:'Join',frGet:'Get started',frGetB:'See what your friends are playing and invite them to your lobby with one tap.',frAdd:'Add friends',frPlay:'Play together',frLobby:'Create a lobby',frLobbyB:'Share the code, everyone plays on their own phone',frRank:'Weekly leaderboard',frRankB:'Who has the most wins this week?',frCode:'My friend code',frCodeB:'Share it or enter a friend’s code',meSub:'View profile',
@@ -113,6 +113,7 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .asf button{width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;display:none;place-items:center;background:rgba(235,235,245,.35);color:#1c1c1e}
 .asf button svg{width:13px;height:13px}.asf.has button{display:grid}
 .osb{margin:-4px 2px 0;font:400 17px/1.4 var(--sf);color:rgba(235,235,245,.6)}
+.obk .ame{margin-top:16px;text-decoration:none;border-radius:26px;background:#1c1c1e;box-sizing:border-box}.okd{width:12px;height:12px;margin:0 6px;border-radius:50%;background:#30d158;box-shadow:0 0 0 5px rgba(48,209,88,.2)}
 .olc{position:relative;overflow:hidden;margin-top:18px;padding:22px 20px 20px;border-radius:28px;background:linear-gradient(150deg,#ff375f,#bf5af2 58%,#5e5ce6)}
 .olc>svg{position:absolute;right:-18px;top:-18px;width:130px;height:130px;opacity:.28;stroke-width:1.4}
 .olc b{display:block;font:800 26px/1.15 var(--sf);letter-spacing:-.01em}.olc span{display:block;margin-top:5px;max-width:74%;font:500 15px/1.35 var(--sf);opacity:.92}
@@ -284,7 +285,7 @@ if(!INDEX){if(/lobby\.html/.test(location.pathname)){tabbar('online');const s2=d
 /* ================= index ================= */
 const K=window.KKI;
 document.body.classList.add('ap');
-const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb'];
+const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot'];
 /* hero (Arcade) */
 const main=document.querySelector('main.wrap');
 const hero=document.createElement('section');hero.className='ahero homeOnly';hero.id='ahero';
@@ -313,12 +314,13 @@ const onGo=q=>{const b=pgOn.querySelector(q.new?'#onMk':'#onJn');if(!(KK.profile
   if(b){b.disabled=true;b.classList.add('ld')}const u=new URLSearchParams(q);if(window.KO&&KO.mock)u.set('mock','1');location.href='lobby.html?'+u};
 const onErr=m=>{const e=pgOn.querySelector('.oer');if(e)e.textContent=m};
 function onFriends(){const b=pgOn.querySelector('#onFr');if(b)b.innerHTML=friendsList()||`<div class="acard arows" style="margin-top:14px"><button class="arw" type="button" data-kf="1"><span class="ri">${IC.addP}</span><span class="rt"><b>${esc(t('onInv'))}</b></span>${IC.chev}</button></div>`}
-function paintOnline(){pgOn.innerHTML=`<div class="atop"><h1>${esc(t('online'))}</h1><button class="aav" type="button" aria-label="Profile"></button></div><p class="osb">${esc(t('onS'))}</p>
+function paintOnline(){pgOn.innerHTML=`<div class="atop"><h1>${esc(t('online'))}</h1><button class="aav" type="button" aria-label="Profile"></button></div><p class="osb">${esc(t('onS'))}</p><div class="obk"></div>
   <div class="olc">${IC.online}<b>${esc(t('onNew'))}</b><span>${esc(t('onNewB'))}</span><button type="button" id="onMk">${esc(t('onMk'))}</button></div>
   <form class="ojc" autocomplete="off"><label for="onCd">${esc(t('onCode'))}</label><div><input id="onCd" maxlength="4" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="····"><button type="submit" id="onJn">${esc(t('onJoin'))}</button></div><p class="oer" role="alert"></p></form><div id="onFr"></div>`;
   const i=pgOn.querySelector('#onCd'),go=()=>{const c=window.KO?KO.clean(i.value):i.value;if(c.length!==4){onErr(t('onErr'));return}i.blur();onGo({room:c})};
   i.oninput=()=>{const v=window.KO?KO.clean(i.value):i.value;if(v!==i.value)i.value=v;onErr('');if(v.length===4)go()};pgOn.querySelector('form').onsubmit=e=>{e.preventDefault();go()};
-  pgOn.querySelector('#onMk').onclick=()=>onGo({new:'1'});onFriends();paintAv()}
+  pgOn.querySelector('#onMk').onclick=()=>onGo({new:'1'});onFriends();paintAv();
+  if(window.KO&&KO.last&&KO.last())KO.lastOk().then(c=>{const b=pgOn.querySelector('.obk');if(c&&b)b.innerHTML=`<a class="acard ame" href="lobby.html?room=${encodeURIComponent(c)}${KO.mock?'&mock=1':''}"><span class="okd"></span><span class="mt"><b>${esc(t('onBk'))}</b><small>${esc(c)}</small></span>${IC.chev}</a>`})}
 pgOn.addEventListener('click',e=>{if(!e.target.closest('a.jn')&&e.target.closest('[data-kf]'))openFriends()});
 addEventListener('pageshow',e=>{if(e.persisted&&document.body.dataset.tab==='online')paintOnline()});
 const AR=g=>window.KK_ART?KK_ART(g):'';

@@ -39,7 +39,20 @@ Was bereust du am meisten?
 Welche Person würdest du gern einmal treffen?
 Was ist das Kindischste, das du noch machst?
 Worüber kannst du stundenlang reden?
-Was ist dein Plan für die nächsten 5 Jahre?`,
+Was ist dein Plan für die nächsten 5 Jahre?
+Was würdest du mit einer Million als Erstes machen?
+Welcher Satz macht dich sofort wütend?
+Wann warst du das letzte Mal richtig stolz auf dich?
+Was denken Leute oft Falsches über dich?
+Welche Regel würdest du sofort abschaffen?
+Welches Lied beschreibt gerade dein Leben?
+Wer aus dieser Runde kennt dich am besten?
+Was hast du noch nie jemandem hier erzählt?
+Welche Eigenschaft hättest du gern von deinem besten Freund?
+Was war dein bester Zufall?
+Worauf könntest du nie verzichten?
+Welcher Geruch erinnert dich an deine Kindheit?
+Womit kann man dich sofort aufheitern?`,
 tr:`En büyük hayalin ne?
 Yardıma ihtiyacın olsa bu gruptan kimi arardın?
 Geçen yılki en utanç verici anın neydi?
@@ -79,7 +92,20 @@ En çok neye pişmansın?
 Bir kez tanışmak istediğin kişi kim?
 Hâlâ yaptığın en çocukça şey ne?
 Saatlerce hangi konuda konuşabilirsin?
-Önümüzdeki 5 yıl için planın ne?`,
+Önümüzdeki 5 yıl için planın ne?
+Bir milyonun olsa ilk ne yapardın?
+Hangi cümle seni anında sinirlendirir?
+En son ne zaman kendinle gerçekten gurur duydun?
+İnsanlar hakkında en çok neyi yanlış düşünüyor?
+Hangi kuralı hemen kaldırırdın?
+Şu an hayatını hangi şarkı anlatıyor?
+Bu gruptan seni en iyi kim tanıyor?
+Buradaki kimseye daha önce anlatmadığın şey ne?
+En yakın arkadaşının hangi özelliği sende olsun isterdin?
+Başına gelen en güzel tesadüf neydi?
+Neden asla vazgeçemezsin?
+Hangi koku sana çocukluğunu hatırlatır?
+Seni anında ne neşelendirir?`,
 en:`What’s your biggest dream?
 Who here would you call if you needed help?
 What was your most embarrassing moment last year?
@@ -119,4 +145,17 @@ What do you regret most?
 Who would you love to meet once?
 What’s the most childish thing you still do?
 What could you talk about for hours?
-What’s your plan for the next 5 years?`};
+What’s your plan for the next 5 years?
+What’s the first thing you’d do with a million?
+Which sentence makes you angry straight away?
+When were you last really proud of yourself?
+What do people often get wrong about you?
+Which rule would you scrap immediately?
+Which song describes your life right now?
+Who in this group knows you best?
+What have you never told anyone here?
+Which of your best friend’s qualities would you like to have?
+What was your best coincidence?
+What could you never give up?
+Which smell reminds you of your childhood?
+What cheers you up instantly?`};
