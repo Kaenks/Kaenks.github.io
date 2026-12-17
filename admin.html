@@ -134,6 +134,11 @@
     </section>
 
     <section class="card">
+      <h2>Fehler in der App <span class="pill" id="errCount">0</span></h2>
+      <div class="list" id="errors"></div>
+    </section>
+
+    <section class="card">
       <h2>Alle Spieler <input type="search" id="q" placeholder="Name suchen…"></h2>
       <div class="tbl">
         <table>
@@ -152,7 +157,7 @@
       <p style="color:var(--mut);font-size:12px;margin-top:10px">Namen gibt es nur von Spielern, die in Känks ein Profil angelegt haben. Alle anderen stehen als „Anonym“ da.</p>
     </section>
 
-    <footer>Känks Dashboard v2.2</footer>
+    <footer>Känks Dashboard v2.3</footer>
   </div>
 </div>
 
@@ -183,7 +188,7 @@ const colors = ["#b14cff","#27e6ff","#3dff9a","#ff4d8d","#ffd36b","#7c8cff","#ff
 const colorFor = s => colors[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0) % colors.length];
 const dayKey = d => { d = d || new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const weekKey = d => { d=d||new Date(); const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const n=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n); const y=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return t.getUTCFullYear()+"-W"+Math.ceil(((t-y)/DAY+1)/7); };
-const GAME = {esc:"Letzter Zug",slf:"Stopp!",hot:"Heißer Stuhl",guess:"Schätz mal!",emoji:"Emoji-Rätsel",lie:"Lügendetektor",chain:"Kategorien-Kette",wave:"Gedankenwelle",bolt:"Wortblitz",rather:"Wer würde eher…?",never:"Ich hab noch nie…",imp:"Impostor",bomb:"Bombe",who:"Wer bin ich?",pan:"Quiet Cinema",tabu:"Psst!",tod:"Wahrheit oder Pflicht",party:"Party-Modus"};
+const GAME = {draw:"Kritzelkönig",wolf:"Nachtdorf",five:"Schnell, 3!",esc:"Letzter Zug",slf:"Stopp!",hot:"Heißer Stuhl",guess:"Schätz mal!",emoji:"Emoji-Rätsel",lie:"Lügendetektor",chain:"Kategorien-Kette",wave:"Gedankenwelle",bolt:"Wortblitz",rather:"Wer würde eher…?",never:"Ich hab noch nie…",imp:"Impostor",bomb:"Bombe",who:"Wer bin ich?",pan:"Quiet Cinema",tabu:"Psst!",tod:"Wahrheit oder Pflicht",party:"Party-Modus"};
 const PLAT = {ios:"iPhone",android:"Android",mac:"Mac",windows:"Windows",other:"Andere"};
 const gname = g => GAME[g] || g || "–";
 function ago(t){
@@ -278,6 +283,16 @@ function render(){
     <div class="row"><div class="av" style="background:#ff453a">!</div>
     <div class="m"><b>${esc(r.n||"?")}${cnt[r.to]>1 ? ` · ${cnt[r.to]}× gemeldet` : ""}</b><small>${esc(WHY[r.w]||r.w||"–")} · von ${esc(r.by||"?")}${r.r ? " · Lobby "+esc(r.r) : ""}</small></div>
     <div class="r">${ago(r.at)}</div></div>`).join("") : `<div class="empty">Keine Meldungen 🎉</div>`;
+
+  // Fehler: gleiche Meldungen zusammengefasst, neueste zuerst
+  const em = {};
+  Object.entries(U).forEach(([id,a]) => Object.values(a.err||{}).forEach(e => { if(!e||!e.m) return; const k = e.m+"|"+e.p; const o = em[k] || (em[k] = {m:e.m,p:e.p,w:e.w,v:e.v,at:0,n:0,ids:new Set(),pl:new Set()}); o.n += +e.n||1; o.ids.add(id); if(a.plat) o.pl.add(PLAT[a.plat]||a.plat); if((e.at||0)>o.at){ o.at=e.at; o.v=e.v; o.w=e.w; } }));
+  const el = Object.values(em).sort((a,b)=>b.at-a.at);
+  $("errCount").textContent = el.length;
+  $("errors").innerHTML = el.length ? el.slice(0,50).map(e => `
+    <div class="row"><div class="av" style="background:#ff9f0a">!</div>
+    <div class="m"><b style="white-space:normal">${esc(e.m)}</b><small>${esc(e.p)} · ${esc(e.w||"")} · v${esc(e.v||"?")} · ${[...e.pl].map(esc).join(", ")}</small></div>
+    <div class="r">${e.n}× · ${e.ids.size} Handy${e.ids.size>1?"s":""}<br>${ago(e.at)}</div></div>`).join("") : `<div class="empty">Keine Fehler 🎉</div>`;
 
   // Spieler-Tabelle
   const q = $("q").value.trim().toLowerCase();

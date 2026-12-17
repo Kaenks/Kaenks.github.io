@@ -16,14 +16,16 @@ howT:'How to play',howB:'Whoever’s in the hot seat has to answer honestly whil
 no:'Round {n} / {r}',readyHint:'Take a seat – it’s about to get hot!',startT:'Heat up the seat 🔥',skipP:'Skip',end:'End game',
 onSeat:'{n} is in the hot seat',askT:'Question for you',answered:'Answered – next',refuse:'Pass',stopT:'Stop the clock',timeUp:'Time’s up!',
 overE:'Game over',won:'{n} is the most honest!',tie:'Everyone equally honest!',settings:'Settings',again:'Play again',ans:'{a} ✓ · {k} passed'}};
-const N=NG({key:'kk_hot',T,def:{players:[],time:90,rounds:1},views:['setup','ready','play','over']});
+const N=NG({key:'kk_hot',T,def:{players:[],time:90,rounds:1,mood:'a'},views:['setup','ready','play','over']});
 const {$,esc,S}=N;let G=null,raf=null;
-const Q=()=>HOT[N.L].trim().split('\n');
+S.mood=KK.moodFix(S.mood,'a');
+/* family without the crush question; couple and 18+ mostly their own cards plus the best general ones */
+const Q=()=>{const b=HOT[N.L].trim().split('\n'),x=(window.HOT_M||{})[N.L]||{};return S.mood==='f'?b.filter((_,i)=>i!==21):S.mood==='c'||S.mood==='x'?x[S.mood].split('\n').concat(b.filter((_,i)=>i>52||i%5===0)):b};
 function start(){if(S.players.length<2){$('err').textContent=N.t('errP');N.show('setup');return}$('err').textContent='';
   G={order:KK.ordered(S.players.slice()),i:0,a:Object.fromEntries(S.players.map(n=>[n,0])),k:Object.fromEntries(S.players.map(n=>[n,0]))};ready()}
 const who=()=>G.order[G.i%G.order.length];
 function ready(){if(G.i>=G.order.length*S.rounds){over();return}$('hNo').textContent=N.t('no',{n:Math.floor(G.i/G.order.length)+1,r:S.rounds});$('hWho').textContent=who();$('hArt').innerHTML=KK_ART('hot');N.show('ready')}
-function newQ(){G.q=N.draw('kk_hot_used',Q().length);$('pTxt').textContent=Q()[G.q];const el=$('pq');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
+function newQ(){G.q=N.draw('kk_hot_used'+(S.mood==='a'?'':'_'+S.mood),Q().length);$('pTxt').textContent=Q()[G.q];const el=$('pq');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
 function chips(){$('pChips').innerHTML=G.order.map(n=>`<span class="${n===who()?'now':''}">${esc(n)} · ${G.a[n]} ✓${G.k[n]?' · '+G.k[n]+' ✕':''}</span>`).join('')}
 $('hStart').onclick=()=>{$('pWho').textContent=N.t('onSeat',{n:who()});newQ();chips();N.show('play');G.t0=performance.now();cancelAnimationFrame(raf);let last=-1;N.tone(220,.3,.12,'sawtooth');N.buzz(60);
   const loop=now=>{const left=Math.max(0,S.time*1000-(now-G.t0)),s=Math.ceil(left/1000);$('pTime').textContent=s;$('pTime').classList.toggle('low',s<=10);$('pBar').style.width=(left/(S.time*10))+'%';
@@ -42,5 +44,5 @@ function over(){cancelAnimationFrame(raf);const sc=Object.fromEntries(G.order.ma
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{cancelAnimationFrame(raf);N.renderSetup();N.show('setup')};
 const ob=$('back').onclick;$('back').onclick=()=>{cancelAnimationFrame(raf);ob()};
 $('hm').innerHTML=KK_ART('hot','','art hm');$('oArt').innerHTML=KK_ART('cup');
-if(window.KO&&KO.code)KK_ON3('hot',{N,Q,cfg:()=>({time:S.time,rounds:S.rounds}),setCfg:c=>{S.time=+c.time||S.time;S.rounds=+c.rounds||S.rounds}});else{N.renderSetup();N.show('setup');}
+if(window.KO&&KO.code)KK_ON3('hot',{N,Q,cfg:()=>({time:S.time,rounds:S.rounds,mood:S.mood}),setCfg:c=>{S.mood=c.mood||S.mood;S.time=+c.time||S.time;S.rounds=+c.rounds||S.rounds}});else{N.renderSetup();N.show('setup');}
 })();

@@ -285,6 +285,49 @@ boom(u){return `<defs>${common(u)}
  <path d="M100 40l10 26 26-14-8 28 30 4-26 16 20 22-30-4 2 30-22-20-16 26-6-30-28 12 14-28-28-6 26-14-16-26 30 8z" fill="#ffb020"/>
  <circle cx="100" cy="100" r="46" fill="url(#x${u})"/>
  <g fill="#2a1a14" opacity=".75" filter="url(#g${u})"><circle cx="40" cy="160" r="12"/><circle cx="164" cy="164" r="10"/><circle cx="170" cy="40" r="7"/></g>`},
+draw(u){return `<defs>${common(u)}
+ ${lg('pp'+u,[[0,'#ffffff'],[1,'#d9dcee']],0,0,1,1)}${lg('pb'+u,[[0,'#ffd35c'],[.5,'#ff9a1f'],[1,'#e0521a']],0,0,1,0)}${lg('pe'+u,[[0,'#ff9ac0'],[1,'#ff375f']],0,0,1,0)}</defs>
+ ${base(u,'#ff7a3d')}
+ <g filter="url(#v${u})">
+  <rect x="30" y="38" width="118" height="134" rx="20" fill="#12101c" transform="rotate(-7 89 105) translate(5 8)"/>
+  <rect x="30" y="38" width="118" height="134" rx="20" fill="url(#pp${u})" transform="rotate(-7 89 105)"/>
+ </g>
+ <g transform="rotate(-7 89 105)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path d="M56 128V96l28-24 28 24v32z" stroke="#0a84ff"/><path d="M76 128v-18h16v18" stroke="#ff375f"/><circle cx="122" cy="64" r="9" stroke="#ffb020"/><path d="M48 148q14-10 26 0t26 0 26 0" stroke="#30d158"/></g>
+ <g filter="url(#v${u})" transform="rotate(38 140 108)">
+  <rect x="126" y="20" width="30" height="18" rx="7" fill="url(#pe${u})"/><rect x="126" y="36" width="30" height="10" fill="#b9bdd0"/>
+  <rect x="126" y="46" width="30" height="84" fill="url(#pb${u})"/><path d="M126 130h30l-15 34z" fill="#ffe3bd"/><path d="M135.500 151h11L141 164z" fill="#1a1a22"/>
+ </g>
+ ${star(172,44,9,'#ffe08a')}${star(30,60,6,'#9ad8ff')}${star(58,182,5,'#ffb0c8')}`},
+wolf(u){return `<defs>${common(u)}
+ ${rg('mo'+u,[[0,'#ffffff'],[.6,'#dfe4ff'],[1,'#9aa6e8']],.38,.32,.8)}${lg('wf'+u,[[0,'#5a6390'],[.55,'#2a2f52'],[1,'#0c0e20']],0,0,0,1)}${lg('wi'+u,[[0,'#c9d0f2'],[1,'#7a83b4']],0,0,0,1)}${rg('we'+u,[[0,'#fff'],[.35,'#ffd60a'],[1,'#ff9f0a',0]],.5,.5,.5)}</defs>
+ ${base(u,'#7c8cff')}
+ <circle cx="104" cy="84" r="76" fill="#aab6ff" opacity=".35" filter="url(#a${u})"/>
+ <g filter="url(#v${u})"><circle cx="104" cy="84" r="68" fill="url(#mo${u})"/></g>
+ <g fill="#8f9be0" opacity=".5"><circle cx="140" cy="58" r="10"/><circle cx="72" cy="44" r="7"/><circle cx="150" cy="96" r="6"/></g>
+ <g filter="url(#v${u})">
+  <path d="M50 40l26 34q24-8 48 0l26-34q10 30 4 56l16 22-20 2 6 20-22-4q-12 30-34 50-22-20-34-50l-22 4 6-20-20-2 16-22q-6-26 4-56z" fill="url(#wf${u})"/>
+  <path d="M58 60l14 20q-8 4-11 12-5-14-3-32zM142 60l-14 20q8 4 11 12 5-14 3-32z" fill="#e58fa8" opacity=".75"/>
+  <path d="M100 96q12 0 16 16l18 14q-4 22-16 32-6 16-18 26-12-10-18-26-12-10-16-32l18-14q4-16 16-16z" fill="url(#wi${u})"/>
+  <path d="M86 140q14-9 28 0-2 14-14 18-12-4-14-18z" fill="#12142b"/><path d="M100 158v10M100 168q-9 8-17 3M100 168q9 8 17 3" stroke="#12142b" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
+ <circle cx="76" cy="114" r="13" fill="url(#we${u})"/><circle cx="124" cy="114" r="13" fill="url(#we${u})"/>
+ <path d="M64 105q14 0 24 14-16 3-24-14zM136 105q-14 0-24 14 16 3 24-14z" fill="#ffe36b"/><circle cx="78" cy="113" r="3.600" fill="#1a1020"/><circle cx="122" cy="113" r="3.600" fill="#1a1020"/>
+ <path d="M92 144q5-3 9-2" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+ ${star(28,40,7)}${star(182,36,6,'#cfd6ff')}${star(20,140,5,'#cfd6ff')}`},
+five(u){return `<defs>${common(u)}
+ ${rg('f1'+u,[[0,'#eafff7'],[.35,'#4df0b8'],[1,'#067a55']],.34,.26,.9)}${rg('f2'+u,[[0,'#17332b'],[1,'#04130e']],.5,.4,.7)}${lg('f3'+u,[[0,'#f2f4ff'],[1,'#8a90ac']],0,0,1,1)}</defs>
+ ${base(u,'#2ee6a6')}
+ <g filter="url(#v${u})">
+  <rect x="88" y="14" width="24" height="22" rx="7" fill="url(#f3${u})"/><rect x="76" y="8" width="48" height="14" rx="7" fill="url(#f3${u})"/>
+  <rect x="146" y="38" width="22" height="16" rx="6" fill="url(#f3${u})" transform="rotate(42 157 46)"/>
+  <circle cx="104" cy="112" r="70" fill="#03241a"/><circle cx="100" cy="106" r="70" fill="url(#f1${u})"/>
+ </g>
+ <circle cx="100" cy="106" r="53" fill="url(#f2${u})"/>
+ <path d="M100 60a46 46 0 1 1-43.700 31.800" fill="none" stroke="#ff375f" stroke-width="9" stroke-linecap="round"/>
+ <text x="100" y="126" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="54" fill="#fff">3</text>
+ <path d="M48 82q10-28 36-38" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6" filter="url(#g${u})"/>
+ <g stroke="#2ee6a6" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M14 84h14M8 108h16M14 132h14"/></g>
+ ${star(178,82,8,'#c8ffe9')}${star(170,150,6)}`},
 cup(u){return `<defs>${common(u)}
  ${lg('c'+u,[[0,'#fff6c0'],[.45,'#ffc21a'],[1,'#c46a00']],0,0,1,1)}
  ${lg('d'+u,[[0,'#d98500'],[1,'#6a3a00']])}</defs>

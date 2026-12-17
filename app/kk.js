@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'5.9.0',
+  VERSION:'6.0.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -15,7 +15,7 @@ window.KK={
   setPlayers(a){KK.set('kk_players',JSON.stringify((a||[]).slice(0,16)))},
 
   /* ---------- all games (id → page) ---------- */
-  GAMES:{esc:'escape.html',slf:'slf.html',hot:'hot.html',wave:'wave.html',bolt:'blitz.html',guess:'guess.html',emoji:'emoji.html',lie:'lie.html',chain:'chain.html',rather:'rather.html',never:'never.html',who:'who.html',bomb:'bomb.html',imp:'impostor.html',pan:'pantomime.html',tabu:'psst.html',tod:'tod.html'},
+  GAMES:{draw:'draw.html',wolf:'wolf.html',five:'five.html',esc:'escape.html',slf:'slf.html',hot:'hot.html',wave:'wave.html',bolt:'blitz.html',guess:'guess.html',emoji:'emoji.html',lie:'lie.html',chain:'chain.html',rather:'rather.html',never:'never.html',who:'who.html',bomb:'bomb.html',imp:'impostor.html',pan:'pantomime.html',tabu:'psst.html',tod:'tod.html'},
 
   /* ---------- custom words (used by Impostor & Wer bin ich?) ---------- */
   custom(){const a=KK.json('kk_custom',[]);return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,200):[]},
@@ -101,6 +101,26 @@ window.KK={
 /* ---------- anonymous usage statistics (queued here, sent by kk-stats.js) ---------- */
 KK.day=(d)=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 KK.statsOk=()=>{if(KK.get('kk_anon','1')==='0')return false;const a=+((KK.profile()||{}).age||0);return !(a&&a<14)};
+/* errors: the phone keeps the last few (what went wrong, which page, which version – no names) and sends them with the anonymous statistics */
+(()=>{const skip=/ResizeObserver|Script error|ransition|AbortError|NotAllowedError|Load failed|Failed to fetch|NetworkError|permission_denied/i;
+  const log=(m,w)=>{try{if(!KK.statsOk())return;m=String(m||'?').replace(/https?:\/\/\S+\//g,'').slice(0,160);if(skip.test(m))return;const p=(location.pathname.split('/').pop()||'index.html').slice(0,30)+(/[?&]room=/.test(location.search)?' (online)':'');w=String(w||'').replace(/https?:\/\/\S+\//g,'').replace(/\?v=[\d.]+/g,'').slice(0,80);
+    const q=KK.json('kk_errq',[]),o=q.find(e=>e.m===m&&e.p===p);if(o){o.n=(o.n||1)+1;o.at=Date.now()}else q.push({m,p,w,v:KK.VERSION,at:Date.now(),n:1});KK.set('kk_errq',JSON.stringify(q.slice(-8)))}catch(e){}};
+  addEventListener('error',e=>{if(e&&e.message)log(e.message,(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0))});
+  addEventListener('unhandledrejection',e=>{const r=e&&e.reason;log(r&&(r.message||r.name)||r,r&&r.stack?String(r.stack).split('\n')[1]:'')});KK.logErr=log})();
+/* 6.0 mood: f = family, a = friends, c = couple, x = 18+. The small decks are mixed with the normal ones, so nothing repeats quickly */
+KK.MOODT={de:{moodT:'Stimmung',mo_f:'👨‍👩‍👧 Familie',mo_a:'🎉 Freunde',mo_c:'❤️ Pärchen',mo_x:'🔞 Ab 18',xT:'Nur ab 18',xB:'Diese Karten sind frech. Sind alle in der Runde mindestens 18?',xY:'Ja, alle 18+',xN:'Nein',xNo:'Diese Karten gibt es erst ab 18.'},
+ tr:{moodT:'Ortam',mo_f:'👨‍👩‍👧 Aile',mo_a:'🎉 Arkadaşlar',mo_c:'❤️ Çiftler',mo_x:'🔞 18+',xT:'Sadece 18+',xB:'Bu kartlar cüretkâr. Herkes en az 18 yaşında mı?',xY:'Evet, herkes 18+',xN:'Hayır',xNo:'Bu kartlar 18 yaşından itibaren.'},
+ en:{moodT:'Mood',mo_f:'👨‍👩‍👧 Family',mo_a:'🎉 Friends',mo_c:'❤️ Couple',mo_x:'🔞 18+',xT:'18+ only',xB:'These cards are cheeky. Is everyone in the group at least 18?',xY:'Yes, everyone’s 18+',xN:'No',xNo:'These cards are for 18 and over.'}};
+KK.moodDeck=m=>{const r=Math.random();return m==='f'?'f':m==='p'?'p':m==='c'?(r<.6?'c':r<.85?'f':'p'):m==='x'?(r<.7?'x':'p'):r<.5?'f':'p'};
+/* pick one that did not come up recently (remembers about three quarters of the list) */
+KK.fresh=(key,a)=>{let u=KK.json(key,[]);if(!Array.isArray(u))u=[];let p=a.filter(x=>!u.includes(x));if(!p.length){u=u.filter(x=>a.includes(x)).slice(-Math.floor(a.length/4));p=a.filter(x=>!u.includes(x));if(!p.length)p=a}const x=p[Math.floor(Math.random()*p.length)];u.push(x);KK.set(key,JSON.stringify(u.slice(-500)));return x};
+KK.DIFFT={de:{diffT:'Schwierigkeit',dif_e:'Leicht',dif_m:'Mittel',dif_h:'Schwer'},tr:{diffT:'Zorluk',dif_e:'Kolay',dif_m:'Orta',dif_h:'Zor'},en:{diffT:'Difficulty',dif_e:'Easy',dif_m:'Medium',dif_h:'Hard'}};
+KK.adultOk=()=>{try{return sessionStorage.getItem('kk_adult')==='1'}catch(e){return false}};
+/* saved 18+ choice only counts after the question was answered in this visit; never in online lobbies, where phones of strangers are in the room */
+KK.moodFix=(m,d)=>m==='x'&&(!KK.adultOk()||/[?&]room=/.test(location.search))?d:m;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-adult]');if(!b||KK.adultOk())return;e.preventDefault();e.stopImmediatePropagation();
+  const T=KK.MOODT[KK.lang()],age=+((KK.profile()||{}).age||0);if(age&&age<18){KK.toast('🔞 '+T.xNo);return}
+  KK.confirmLeave(()=>{try{sessionStorage.setItem('kk_adult','1')}catch(x){}b.click()},null,{t:T.xT,b:T.xB,go:T.xY,no:T.xN,calm:1})},true);
 KK.anQueue=(game)=>{try{if(!KK.statsOk())return;const q=KK.json('kk_anq',{}),d=KK.day();q[d]=q[d]||{};q[d][game]=(q[d][game]||0)+1;KK.set('kk_anq',JSON.stringify(q))}catch(e){}};
 /* ---------- tonight's highlights (games, wins, dares, penalties) ---------- */
 KK.night=()=>{const n=KK.json('kk_night',null);if(!n||!Array.isArray(n.ev)||Date.now()-(n.last||0)>8*3600e3)return {start:Date.now(),last:Date.now(),ev:[]};return n};
@@ -130,7 +150,7 @@ KK._nightDraw=async(TH)=>{const L=KK.lang(),s=KK.nightStats();const T={de:{t:'HI
     x.fillStyle='#fff';let fs=64;x.font=`900 ${fs}px Unbounded, Arial Black, sans-serif`;let b=String(big);while(x.measureText(b).width>640&&fs>30){fs-=2;x.font=`900 ${fs}px Unbounded, Arial Black, sans-serif`}x.fillText(b,570,y+150);
     x.font='600 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.75)';let sm=String(small||'');while(x.measureText(sm).width>760&&sm.length>4)sm=sm.slice(0,-2)+'…';x.fillText(sm,570,y+206);y+=285};
   if(s.mvp)card(T.mvp,'👑 '+s.mvp[0],f('w',{n:s.mvp[1]}),'#ffd400','🏆');
-  if(s.fav){const names={de:{slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},tr:{slf:'Dur!',hot:'Sıcak Koltuk',guess:'Tahmin et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',rather:'Kim daha çok…?',never:'Ben hiç…',imp:'Impostor',bomb:'Bomba',who:'Ben kimim?',pan:'Sessiz Sinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},en:{slf:'Stop!',hot:'Hot Seat',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',wave:'Same Wave',bolt:'Word Flash',rather:'Who would rather…?',never:'Never have I ever',imp:'Impostor',bomb:'Bomb',who:'Who am I?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}}[L]||{};card(T.fav,names[s.fav[0]]||s.fav[0],s.fav[1]+'×','#ff4fd8','🎮')}
+  if(s.fav){const names={de:{draw:'Kritzelkönig',wolf:'Nachtdorf',five:'Schnell, 3!',slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},tr:{draw:'Çizim Kralı',wolf:'Gece Köyü',five:'Çabuk, 3 tane!',slf:'Dur!',hot:'Sıcak Koltuk',guess:'Tahmin et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',rather:'Kim daha çok…?',never:'Ben hiç…',imp:'Impostor',bomb:'Bomba',who:'Ben kimim?',pan:'Sessiz Sinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},en:{draw:'Doodle King',wolf:'Night Village',five:'Quick, 3!',slf:'Stop!',hot:'Hot Seat',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',wave:'Same Wave',bolt:'Word Flash',rather:'Who would rather…?',never:'Never have I ever',imp:'Impostor',bomb:'Bomb',who:'Who am I?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}}[L]||{};card(T.fav,names[s.fav[0]]||s.fav[0],s.fav[1]+'×','#ff4fd8','🎮')}
   if(s.dare)card(T.dare,s.dare[0],f('d',{n:s.dare[1]}),'#ff7a00','🔥');
   if(s.pen&&y<1560)card(T.pen,(s.pen.e||'💀')+' '+(s.pen.sh||''),s.pen.who?f('for',{n:s.pen.who}):'','#ff2d55','💀');
   x.font='700 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.65)';x.fillText(T.foot,540,1850);
@@ -211,7 +231,7 @@ KK.face=n=>{const p=KK.profile()||{},me=p.name&&String(n).toLowerCase()===String
   return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_ART&&p.av?KK_ART(p.av):e}</span>`};
 
 /* 5.7 sound: one instrument per game – start, buttons, next card, win. Everything is made on the phone, no files. */
-KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262]};
+KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262],draw:['triangle',[0,4,7,9],392],wolf:['sine',[0,3,7,8],196],five:['triangle',[0,7,12,14],349]};
   const gid=(Object.entries(KK.GAMES||{}).find(([,v])=>v===location.pathname.split('/').pop())||[])[0],menu=!gid&&/(^|\/)(index|lobby)?(\.html)?$/.test(location.pathname),P=V[gid]||(menu?['sine',[0,4,7,12],466]:null);let ac=null,bus=null;
   const A=()=>{if(!KK.snd())return null;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
       if(!bus||bus.context!==KK.audio.ctx()){bus=ac.createGain();bus.gain.value=.9;const n=Math.floor(ac.sampleRate*1.1),b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}const v=ac.createConvolver();v.buffer=b;const w=ac.createGain();w.gain.value=.22;bus.connect(ac.destination);bus.connect(v);v.connect(w);w.connect(ac.destination)}return ac}catch(e){return null}};

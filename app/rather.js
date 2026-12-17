@@ -15,9 +15,9 @@ howT:'How to play',howB:'A question appears. Tap “3, 2, 1 – Point!” and ev
 pre:'Who would rather…',q:'Question {n} / {r}',roundsT:'Number of questions',count:'3, 2, 1 – Point!',go:'POINT!',skip:'Other question',end:'End game',voteE:'The vote',voteH:'Who got caught?',tie2:'It’s a tie',none:'Nobody',
 overE:'Game over',won:'{n} would do anything!',tie:'Tie at the top!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_rather',T,def:{players:[],mode:'a',rounds:10},views:['setup','play','vote','over']});
-const {$,esc,S}=N;let G=null;
-function pickQ(){const m=S.mode==='a'?(Math.random()<.5?'f':'p'):S.mode;const n=N.lines(RATHER_CARDS,'de',m).length;return {m,i:N.draw('kk_rather_used_'+m,n)}}
-function start(){if(S.players.length<3){$('err').textContent=N.t('errP');N.show('setup');return}$('err').textContent='';G={sc:Object.fromEntries(S.players.map(n=>[n,0])),n:0};next()}
+const {$,esc,S}=N;if(S.mode==='p')S.mode='a';S.mode=KK.moodFix(S.mode,'a');let G=null;
+function pickQ(){const m=KK.moodDeck(S.mode);const n=N.lines(RATHER_CARDS,'de',m).length;return {m,i:N.draw('kk_rather_used_'+m,n)}}
+function start(){if(S.players.length<(S.mode==='c'?2:3)){$('err').textContent=N.t('errP');N.show('setup');return}$('err').textContent='';G={sc:Object.fromEntries(S.players.map(n=>[n,0])),n:0};next()}
 function paint(){$('rNo').textContent=N.t('q',{n:G.n,r:S.rounds});$('rTxt').textContent=N.lines(RATHER_CARDS,N.L,G.q.m)[G.q.i].replace(/^…/,'');
   $('rChips').innerHTML=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]).map(([n,s])=>`<span>${esc(n)} · ${s}</span>`).join('');$('vTxt').textContent=N.t('pre')+' '+$('rTxt').textContent}
 function anim(){const el=$('rq');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
@@ -53,10 +53,10 @@ function online(){
   const act=fn=>KO.act(C,x=>{if(!x||x.g!=='rather')return;return fn(x)});
   const lobby=KO.boot('rather',r=>{room=r;sync()});$('back').onclick=lobby;
   const lines=(lang,m)=>N.lines(BASE,BASE[lang]?lang:'de',m);
-  function pick(x){const m=x.mode==='a'?(Math.random()<.5?'f':'p'):x.mode,n=lines('de',m).length;x.used=x.used||{};let u=(x.used[m]||[]).slice();let pool=[...Array(n).keys()].filter(i=>!u.includes(i));if(!pool.length){u=[];pool=[...Array(n).keys()]}const i=pool[Math.floor(Math.random()*pool.length)];u.push(i);x.used[m]=u;return {m,i}}
+  function pick(x){const m=KK.moodDeck(x.mode),n=lines('de',m).length;x.used=x.used||{};let u=(x.used[m]||[]).slice();let pool=[...Array(n).keys()].filter(i=>!u.includes(i));if(!pool.length){u=[];pool=[...Array(n).keys()]}const i=pool[Math.floor(Math.random()*pool.length)];u.push(i);x.used[m]=u;return {m,i}}
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{mode:S.mode,rounds:S.rounds}});N.applyLang()});
-  function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<3){$('err').textContent=N.t('errP');return}$('err').textContent='';
-    const x={g:'rather',seq:1,order:KK.ordered(ids),sc:{},n:1,rounds:S.rounds,mode:S.mode,phase:'q',votes:{},used:{}};ids.forEach(id=>x.sc[id]=0);x.reader=x.order[0];x.q=pick(x);KO.setSt(C,x)}
+  function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<(S.mode==='c'?2:3)){$('err').textContent=N.t('errP');return}$('err').textContent='';
+    const x={g:'rather',seq:1,order:KK.ordered(ids),sc:{},n:1,rounds:S.rounds,mode:S.mode,phase:'q',votes:{},used:KO.used('rather',{})};ids.forEach(id=>x.sc[id]=0);x.reader=x.order[0];x.q=pick(x);KO.setSt(C,x)}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
   $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
   const canRead=()=>st&&(st.reader===KO.uid||(host()&&!on(st.reader)));

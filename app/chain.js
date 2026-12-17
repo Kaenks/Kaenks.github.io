@@ -67,7 +67,7 @@ function online(){
   function nextAlive(s){const a=ids(s);let i=a.indexOf(s.cur);for(let k=1;k<=a.length;k++){const n=a[(i+k)%a.length];if((s.lv||{})[n]>0)return n}return s.cur}
   const act=(fn,who)=>KO.act(C,s=>{if(!s||s.g!=='chain')return;return fn(s)});
   function newGame(){const list=KO.players(room).filter(p=>p.on).map(p=>p.id);if(list.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
-    const s={g:'chain',seq:1,order:KK.ordered(list),lv:{},dead:false,phase:'play',dur:S.time*1000,lives:S.lives,snd:S.snd,used:[]};list.forEach(id=>s.lv[id]=S.lives);s.cur=s.order[0];s.c=drawC(s);s.t0=KO.now()+1200;KO.setSt(C,s)}
+    const s={g:'chain',seq:1,order:KK.ordered(list),lv:{},dead:false,phase:'play',dur:S.time*1000,lives:S.lives,snd:S.snd,used:KO.used('chain',[])};list.forEach(id=>s.lv[id]=S.lives);s.cur=s.order[0];s.c=drawC(s);s.t0=KO.now()+1200;KO.setSt(C,s)}
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!KO.isHost(room))return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{lives:S.lives,time:S.time,snd:S.snd}});N.applyLang()});
   $('go').onclick=()=>{if(KO.isHost(room))newGame()};$('again').onclick=()=>{if(KO.isHost(room))newGame()};
   $('toSetup').onclick=async()=>{if(!KO.isHost(room)){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};

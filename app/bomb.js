@@ -57,7 +57,7 @@ function buzz(p){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(p)}catch(e
 
 /* prompts */
 function newPrompt(){const types=Object.keys(S.ty).filter(k=>S.ty[k]);const ty=pick(types);
-  if(ty==='cat')return{ty,v:pick(CATS)};if(ty==='sit')return{ty,v:Math.floor(Math.random()*SIT.de.length)};if(ty==='start')return{ty,v:pick(LET[L].split(''))};return{ty,v:pick(SYL[L])}}
+  if(ty==='cat')return{ty,v:KK.fresh('kk_bomb_c',CATS)};if(ty==='sit')return{ty,v:KK.fresh('kk_bomb_s',[...SIT.de.keys()])};if(ty==='start')return{ty,v:KK.fresh('kk_bomb_l_'+L,LET[L].split(''))};return{ty,v:KK.fresh('kk_bomb_y_'+L,SYL[L])}}
 function promptText(p){if(p.ty==='sit')return SIT[L][p.v];return p.ty==='cat'?t('pCat',{c:CN[p.v][LANGS.indexOf(L)]}):p.ty==='start'?t('pStart',{l:p.v}):t('pSyl',{s:p.v})}
 
 /* bomb art: glossy sphere + curling fuse that burns without showing the time */
@@ -147,7 +147,7 @@ $('back').onclick=()=>{if(G){G.running=false;cancelAnimationFrame(raf);TB&&TB.st
 document.addEventListener('visibilitychange',()=>{if(!G||VIEW!=='tick')return;if(document.hidden){G.running=false;cancelAnimationFrame(raf);TB&&TB.stop()}else{G.running=true;G.last=performance.now();TB&&TB.resume();loop()}});
 function rerender(){if(!G)return;if(VIEW==='ready')paintReady();else if(VIEW==='tick')paintTick();else if(VIEW==='boom')$('bLives').innerHTML=livesHTML()}
 $('hm').innerHTML=KK_ART('bomb','','art hm');$('burst').innerHTML=KK_ART('boom');$('wArt').innerHTML=KK_ART('cup');
-if(window.KO&&KO.code)online();else{renderSetup();show('setup')}
+if(window.KO&&KO.code){applyLang();online()}else{renderSetup();show('setup')}
 
 /* ================= online: the bomb jumps from phone to phone ================= */
 function online(){

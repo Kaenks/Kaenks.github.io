@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schnell, 3!</title>
+<link rel="stylesheet" href="inter.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#2ee6a6;--acc2:#8affd1;--accInk:#00261a;--glow:rgba(46,230,166,.45);--c1:#0f8a63;--c2:#04291d}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(46,230,166,.32),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(138,125,255,.25),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,176,32,.18),transparent 70%)}
+.f5r{position:relative;width:132px;height:132px;margin:18px auto 0}.f5r svg{width:100%;height:100%;transform:rotate(-90deg)}.f5r circle{fill:none;stroke-width:10}.f5r .a{stroke:rgba(255,255,255,.12)}.f5r .b{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:314}
+.f5r b{position:absolute;inset:0;display:grid;place-items:center;font:800 54px/1 var(--sf);font-variant-numeric:tabular-nums}.f5r.low .b{stroke:#ff375f}.f5r.low b{color:#ff375f}
+@media (max-height:620px){.f5r{width:88px;height:88px}.f5r b{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="diffT"></span><div class="seg" data-k="diff"><button data-v="e" data-i="dif_e"></button><button data-v="m" data-i="dif_m"></button><button data-v="h" data-i="dif_h"></button></div><span class="sub" data-i="diffS"></span></div>
+      <div class="li col"><span class="lab" data-i="roundsT"></span><div class="seg" data-k="rounds"><button data-v="3">3</button><button data-v="5">5</button><button data-v="8">8</button></div></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="stage hide" id="ready">
+  <div class="eyebrow" id="rNo"></div>
+  <div id="rArt" style="width:96px;margin:14px auto 12px"></div>
+  <h2 class="tname" id="rWho"></h2>
+  <p class="hint" id="rHint"></p>
+  <div class="chipsb" id="rSc"></div>
+  <div class="acts"><button class="main limeb" id="rGo" data-i="letsgo"></button><button class="glass" id="rEnd" data-i="end"></button></div>
+</section>
+<section class="stage hide" id="play">
+  <div class="qcard" id="qc"><small data-i="name3"></small><div class="qt" id="qTxt"></div></div>
+  <div class="f5r" id="ring"><svg viewBox="0 0 110 110"><circle class="a" cx="55" cy="55" r="50"/><circle class="b" id="arc" cx="55" cy="55" r="50"/></svg><b id="sec"></b></div>
+  <p class="hint" id="pHint"></p>
+  <div class="acts"><button class="main limeb" id="bYes" data-i="yes"></button><button class="glass" id="bNo" data-i="no3"></button></div>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script src="five-data.js"></script>
+<script src="five.js"></script>
+<script src="kk-try.js"></script>
+<script src="kk-setup.js"></script>
+</body>
+</html>

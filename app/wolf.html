@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nachtdorf</title>
+<link rel="stylesheet" href="inter.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#7c8cff;--acc2:#b9a5ff;--accInk:#0a0a2a;--glow:rgba(124,140,255,.45);--c1:#2b2f7a;--c2:#0a0b24}
+.bg{background:radial-gradient(45% 30% at 80% 8%,rgba(200,210,255,.28),transparent 70%),radial-gradient(60% 40% at 10% 40%,rgba(60,50,160,.45),transparent 70%),radial-gradient(60% 32% at 50% 100%,rgba(20,30,90,.6),transparent 70%);transition:filter 1.2s}
+body.day .bg{filter:hue-rotate(160deg) brightness(1.5)}
+.wrole{width:100%;max-width:440px;margin:14px auto 0;padding:18px 20px;border-radius:28px;background:#1c1c1e;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;text-align:start}
+.wrole i{grid-row:1/3;font:normal 46px/1 var(--sf)}.wrole b{font:800 22px/1.15 var(--sf)}.wrole small{font:400 15px/1.35 var(--sf);color:rgba(235,235,245,.7)}
+.wask{margin:18px auto 12px;max-width:400px;font:600 18px/1.35 var(--sf);text-wrap:balance}.wres{width:100%;max-width:440px;margin:16px auto 0;padding:16px;border-radius:22px;background:#2c2c2e;font:600 17px/1.35 var(--sf)}
+.wbig{font-size:84px;line-height:1;margin:18px auto 14px;min-height:84px}.wt{font:800 46px/1 var(--sf);font-variant-numeric:tabular-nums;margin:6px auto 12px}.wdead{text-decoration:line-through;opacity:.55}
+.pgrid .pt{min-height:60px;align-content:center;text-align:center;font-size:17px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="timeT"></span><div class="seg" data-k="time"><button data-v="120">2 min</button><button data-v="180">3 min</button><button data-v="300">5 min</button><button data-v="0">∞</button></div></div>
+      <div class="li col"><span class="lab" data-i="wolvesT"></span><div class="seg" data-k="wolves"><button data-v="0" data-i="auto"></button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+      <div class="li"><label class="lab" for="seer"><span data-i="r_seer"></span><span class="sub" data-i="s_seer"></span></label><input type="checkbox" class="sw" id="seer" checked></div>
+      <div class="li"><label class="lab" for="guard"><span data-i="r_guard"></span><span class="sub" data-i="s_guard"></span></label><input type="checkbox" class="sw" id="guard" checked></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="stage hide" id="pass">
+  <div class="eyebrow" id="pNo"></div>
+  <div id="pArt" style="width:96px;margin:14px auto 12px"></div>
+  <h2 class="tname" id="pWho"></h2>
+  <p class="hint" data-i="alone"></p>
+  <div class="acts"><button class="main limeb" id="pGo"></button></div>
+</section>
+<section class="stage hide" id="act">
+  <div class="wrole" id="aRole"></div>
+  <p class="wask" id="aAsk"></p>
+  <div class="pgrid" id="aGrid"></div>
+  <div class="wres hide" id="aRes"></div>
+  <div class="acts"><button class="main limeb" id="aOk" data-i="hide"></button></div>
+</section>
+<section class="stage hide" id="news">
+  <div class="eyebrow" id="nE"></div>
+  <div class="wbig" id="nIc"></div>
+  <h2 class="tname" id="nT"></h2>
+  <p class="hint" id="nB"></p>
+  <div class="acts"><button class="main limeb" id="nGo" data-i="next"></button></div>
+</section>
+<section class="stage hide" id="talk">
+  <div class="eyebrow" data-i="talkE"></div>
+  <div class="wt" id="tT"></div>
+  <p class="hint" data-i="talkB"></p>
+  <div class="pgrid" id="tGrid"></div>
+  <div class="acts"><button class="main limeb" id="tOk"></button><button class="glass" id="tNone" data-i="nobody"></button></div>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="ng.js"></script>
+<script src="wolf.js"></script>
+<script src="kk-try.js"></script>
+<script src="kk-setup.js"></script>
+</body>
+</html>

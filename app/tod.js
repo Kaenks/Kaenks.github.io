@@ -11,6 +11,7 @@ optT:'EINSTELLUNGEN',pickT:'Wer ist dran?',pkB:'🍾 Flasche',pkR:'🎰 Roulette
 en:{title:'Truth or dare',tag:'Spill the secrets, show some nerve.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',howT:'How to play',howB:'Whoever’s turn it is picks “Truth” or “Dare”. Truth: answer honestly. Dare: do the task. Done gives 1 point. You can draw a different card once per turn. Chicken out and you spin the penalty wheel!',start:'Start game',errP:'Add at least 2 players.',dup:'already exists.',
 optT:'SETTINGS',pickT:'Who’s up?',pkB:'🍾 Bottle',pkR:'🎰 Roulette',pkO:'🔢 In order',spiceT:'Spice',spM:'😇 Easy',spF:'😈 Cheeky',nextT:'Next: {n}',whoT:'Who’s up?',turn:'Your turn',truth:'Truth',dare:'Dare',done:'Done ✓',other:'Other card',chicken:'Chicken out',end:'End game',overE:'Game over',won:'{n} wins!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
 const DEF={players:[],pick:'bottle',spice:'mild'};
+for(const l in T)Object.assign(T[l],KK.MOODT[l]);
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('kk_tod')||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
 {const sp=KK.players();if(sp)S.players=sp.slice(0,16);}
 let L='de';try{const k=localStorage.getItem('kk_lang');if(T[k])L=k;else{const n=(navigator.language||'de').slice(0,2);L=T[n]?n:'en'}}catch(e){}
@@ -19,6 +20,7 @@ const t=(k,o)=>{let s=T[L][k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let G=null,VIEW='setup';
 function show(id){VIEW=id;['setup','choose','card','over'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
+S.spice=KK.moodFix(S.spice,'frech');
 function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(S[g.dataset.k])===b.dataset.v)))}
 document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;S[g.dataset.k]=b.dataset.v;renderSetup()});
@@ -29,9 +31,11 @@ $('addF').onsubmit=e=>{e.preventDefault();let msg='';$('pName').value.split(',')
 $('pList').onclick=e=>{const b=e.target.closest('[data-del]');if(b){S.players.splice(+b.dataset.del,1);renderSetup()}};
 let ac=null;function tone(f,d,v,type,delay){if(!KK.snd())return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(delay||0);o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(v||.1,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
 function buzz(p){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
-const lines=(L2,k)=>{const C=window.TOD_CARDS[L2];let a=C[k].trim().split('\n');if(S.spice==='frech'&&C[k+'w'])a=a.concat(C[k+'w'].trim().split('\n'));return a.map(x=>x.trim()).filter(Boolean)};
+/* mild = family, frech = friends, c = couple (with the mild cards), x = 18+ (with the cheeky cards) */
+const deckOf=(C,k,sp)=>({mild:[k],frech:[k,k+'w'],c:[k+'c',k],x:[k+'x',k+'w']}[sp]||[k]).flatMap(d=>(C[d]||'').trim().split('\n'));
+const lines=(L2,k)=>{const C=window.TOD_CARDS[L2];return deckOf(C,k,S.spice).map(x=>x.trim()).filter(Boolean)};
 function draw(k){const key='kk_tod_u_'+k+'_'+S.spice+'_'+L;let used=[];try{used=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-  const n=lines(L,k).length;let pool=[...Array(n).keys()].filter(i=>!used.includes(i));if(!pool.length){used=[];pool=[...Array(n).keys()]}
+  const n=lines(L,k).length;let pool=[...Array(n).keys()].filter(i=>!used.includes(i));if(!pool.length){used=used.filter(i=>i<n).slice(-Math.floor(n/4));pool=[...Array(n).keys()].filter(i=>!used.includes(i))}
   const i=pool[Math.floor(Math.random()*pool.length)];used.push(i);try{localStorage.setItem(key,JSON.stringify(used))}catch(e){}return i}
 function start(){if(S.players.length<2){$('err').textContent=t('errP');show('setup');return}$('err').textContent='';G={sc:Object.fromEntries(S.players.map(n=>[n,0])),order:KK.ordered(S.players.slice()),i:0,cur:null,last:null};next()}
 const who=()=>G.cur;
@@ -54,7 +58,7 @@ $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{renderS
 $('back').onclick=()=>{if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
 function rerender(){if(!G)return;if(VIEW==='card')paintCard();else if(VIEW==='choose'&&G.cur)choose()}
 $('hm').innerHTML=KK_ART('tod','','art hm');$('oArt').innerHTML=KK_ART('cup');
-if(window.KO&&KO.code)online();else{renderSetup();show('setup')}
+if(window.KO&&KO.code){applyLang();online()}else{renderSetup();show('setup')}
 
 /* ================= online: every player on their own phone ================= */
 function online(){
@@ -66,7 +70,7 @@ function online(){
   $('toSetup').removeAttribute('data-i');
   const lobby=()=>{location.href=KO.url('lobby.html',C)};
   $('back').onclick=lobby;
-  const linesO=(k,sp)=>{const c=BASE[L]||BASE.de;let a=c[k].trim().split('\n');if(sp==='frech'&&c[k+'w'])a=a.concat(c[k+'w'].trim().split('\n'));return a.map(x=>x.trim()).filter(Boolean)};
+  const linesO=(k,sp)=>{const c=BASE[L]||BASE.de;return deckOf(c,k,sp).map(x=>x.trim()).filter(Boolean)};
   function drawO(s,k){const kk=k==='t'?'t':'p',key=kk+s.spice,n=linesO(kk,s.spice).length;s.used=s.used||{};let used=(s.used[key]||[]).slice();let pool=[...Array(n).keys()].filter(i=>!used.includes(i));if(!pool.length){used=[];pool=[...Array(n).keys()]}
     const i=pool[Math.floor(Math.random()*pool.length)];used.push(i);s.used[key]=used;return i}
   function nextTurn(s){const ids=(s.order||[]).filter(id=>room.players&&room.players[id]);s.seq=(s.seq||0)+1;
@@ -76,7 +80,7 @@ function online(){
   /* guarded actions: only the current player (or the host where noted) can change the game */
   const act=(fn,hostOk)=>KO.act(C,s=>{if(!s||s.g!=='tod')return;const ok=s.cur===KO.uid||(hostOk&&KO.isHost(room));if(!ok)return;return fn(s)});
   function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=t('errP');return}
-    const s={g:'tod',seq:0,order:KK.ordered(ids),sc:{},i:0,cur:null,last:null,pick:S.pick,spice:S.spice,used:{}};ids.forEach(id=>s.sc[id]=0);KO.setSt(C,nextTurn(s))}
+    const s={g:'tod',seq:0,order:KK.ordered(ids),sc:{},i:0,cur:null,last:null,pick:S.pick,spice:S.spice,used:KO.used('tod',{})};ids.forEach(id=>s.sc[id]=0);KO.setSt(C,nextTurn(s))}
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!KO.isHost(room))return;S[g.dataset.k]=b.dataset.v;save();KO.setMeta(C,{cfg:{pick:S.pick,spice:S.spice}});applyLang()});
   $('go').onclick=()=>{if(KO.isHost(room))newGame()};$('again').onclick=()=>{if(KO.isHost(room))newGame()};
   $('toSetup').onclick=async()=>{if(!KO.isHost(room)){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};

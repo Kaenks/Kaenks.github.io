@@ -285,7 +285,7 @@ if(!INDEX){if(/lobby\.html/.test(location.pathname)){tabbar('online');const s2=d
 /* ================= index ================= */
 const K=window.KKI;
 document.body.classList.add('ap');
-const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot'];
+const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw'];
 /* hero (Arcade) */
 const main=document.querySelector('main.wrap');
 const hero=document.createElement('section');hero.className='ahero homeOnly';hero.id='ahero';

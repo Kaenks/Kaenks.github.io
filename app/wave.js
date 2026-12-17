@@ -134,7 +134,7 @@ function online(){
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{mode:S.mode,goal:S.goal}});paintSetup()});
   $('shuf').classList.add('hide');
   function newGame(){const ids=KK.ordered(KO.players(room).filter(p=>p.on).map(p=>p.id));const solo=S.mode==='solo';if(ids.length<(solo?3:4)){$('err').textContent=o('errMin');return}$('err').textContent='';
-    const x={g:'wave',solo,goal:S.goal,sc:[0,0],ps:[0,0],team:Math.random()<.5?0:1,used:[]};if(solo){x.order=ids;x.i=0;x.ps2={};ids.forEach(id=>x.ps2[id]=0)}else x.tm=[ids.filter((_,i)=>i%2===0),ids.filter((_,i)=>i%2===1)];
+    const x={g:'wave',solo,goal:S.goal,sc:[0,0],ps:[0,0],team:Math.random()<.5?0:1,used:KO.used('wave',[])};if(solo){x.order=ids;x.i=0;x.ps2={};ids.forEach(id=>x.ps2[id]=0)}else x.tm=[ids.filter((_,i)=>i%2===0),ids.filter((_,i)=>i%2===1)];
     KO.setSt(C,turnX(x))}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
   $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};

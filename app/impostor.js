@@ -6,19 +6,20 @@ const CATS=['animal','food','object','place','job','sport','film','action','part
 if(window.KK_ADD_PACKS)KK_ADD_PACKS(W,CN,CATS);
 {const cw=KK.custom();if(cw.length>=3){W.custom={e:cw.map(x=>{x=x.replace(/[|;]/g,' ');return x+'|'+x+'|'+x}).join(';'),m:'',h:''};CN.custom=['Kendi kelimelerin','Eigene Wörter','Your words'];CATS.unshift('custom')}}
 const T={
-tr:{tag:'Herkes kelimeyi biliyor – biri hariç. Kim o?',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',setT:'AYARLAR',impN:'Impostor sayısı',timeT:'Tartışma süresi',hint:'Impostor’a ipucu',hintS:'Impostor kategoriyi görür',catsT:'KATEGORİLER',howT:'Nasıl oynanır?',howB:'Telefon sırayla dolaşır. Herkes gizli kelimeyi görür, Impostor ise görmez. Sırayla kelimeyle ilgili tek bir şey söyleyin – çok açık olmadan. Sonra tartışın ve Impostor’u oylayın.',start:'Oyunu başlat',errP:'En az 3 oyuncu ekle.',errI:'Impostor sayısı için daha fazla oyuncu gerekli.',errC:'En az bir kategori seç.',dup:'zaten var.',
+tr:{diffS:'Gizli kelimenin ne kadar zor olduğunu belirler.',tag:'Herkes kelimeyi biliyor – biri hariç. Kim o?',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',setT:'AYARLAR',impN:'Impostor sayısı',timeT:'Tartışma süresi',hint:'Impostor’a ipucu',hintS:'Impostor kategoriyi görür',catsT:'KATEGORİLER',howT:'Nasıl oynanır?',howB:'Telefon sırayla dolaşır. Herkes gizli kelimeyi görür, Impostor ise görmez. Sırayla kelimeyle ilgili tek bir şey söyleyin – çok açık olmadan. Sonra tartışın ve Impostor’u oylayın.',start:'Oyunu başlat',errP:'En az 3 oyuncu ekle.',errI:'Impostor sayısı için daha fazla oyuncu gerekli.',errC:'En az bir kategori seç.',dup:'zaten var.',
 passTo:'Telefonu ver:',hold:'Görmek için basılı tut',holdS:'Kimse bakmasın!',holdA:'Gizli rolü görmek için basılı tut',nextP:'Gördüm, devam',nextLast:'Herkes gördü – başla',youImp:'Sen Impostor’sun!',impHint:'İpucu: {c}',impNo:'Belli etme ve kelimeyi tahmin et.',
 talkT:'Tartışma başladı',starts:'{n} başlıyor',disc:'tartışma',pause:'Durdur',cont:'Devam',toVote:'Oylamaya geç',tipT:'Kural',tipB:'Sırayla kelimeyle ilgili tek bir kelime ya da cümle söyleyin. Impostor dikkatlice dinleyip uyum sağlamaya çalışır.',
 voteE:'Oylama',voteT:'Impostor kim?',reveal:'Açıkla',caught:'Yakalandı!',escaped:'Kaçtı!',caughtT:'{n} gerçekten Impostor’du.',escT:'{n} masum. Impostor: {i}',wordWas:'Gizli kelime',scoreT:'PUANLAR',settings:'Ayarlar',again:'Yeni tur'},
-de:{tag:'Alle kennen das Wort – bis auf einen. Wer ist es?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',setT:'EINSTELLUNGEN',impN:'Anzahl Impostor',timeT:'Diskussionszeit',hint:'Tipp für den Impostor',hintS:'Der Impostor sieht die Kategorie',catsT:'KATEGORIEN',howT:'So geht’s',howB:'Das Handy geht reihum. Alle sehen das geheime Wort – nur der Impostor nicht. Reihum sagt jeder ein Wort dazu, ohne zu viel zu verraten. Dann diskutiert ihr und stimmt ab, wer der Impostor ist.',start:'Spiel starten',errP:'Füge mindestens 3 Spieler hinzu.',errI:'Für so viele Impostor braucht ihr mehr Spieler.',errC:'Wähle mindestens eine Kategorie.',dup:'gibt es schon.',
+de:{diffS:'Bestimmt, wie schwer das geheime Wort ist.',tag:'Alle kennen das Wort – bis auf einen. Wer ist es?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',setT:'EINSTELLUNGEN',impN:'Anzahl Impostor',timeT:'Diskussionszeit',hint:'Tipp für den Impostor',hintS:'Der Impostor sieht die Kategorie',catsT:'KATEGORIEN',howT:'So geht’s',howB:'Das Handy geht reihum. Alle sehen das geheime Wort – nur der Impostor nicht. Reihum sagt jeder ein Wort dazu, ohne zu viel zu verraten. Dann diskutiert ihr und stimmt ab, wer der Impostor ist.',start:'Spiel starten',errP:'Füge mindestens 3 Spieler hinzu.',errI:'Für so viele Impostor braucht ihr mehr Spieler.',errC:'Wähle mindestens eine Kategorie.',dup:'gibt es schon.',
 passTo:'Gib das Handy an',hold:'Gedrückt halten zum Ansehen',holdS:'Niemand anderes schaut hin!',holdA:'Gedrückt halten, um die geheime Rolle zu sehen',nextP:'Gesehen, weiter',nextLast:'Alle haben’s gesehen – los',youImp:'Du bist der Impostor!',impHint:'Tipp: {c}',impNo:'Lass dir nichts anmerken und errate das Wort.',
 talkT:'Die Diskussion läuft',starts:'{n} fängt an',disc:'Diskussion',pause:'Pause',cont:'Weiter',toVote:'Zur Abstimmung',tipT:'Regel',tipB:'Reihum sagt jeder ein Wort oder einen kurzen Satz zum Begriff. Der Impostor hört genau zu und versucht, nicht aufzufallen.',
 voteE:'Abstimmung',voteT:'Wer ist der Impostor?',reveal:'Aufdecken',caught:'Erwischt!',escaped:'Entkommen!',caughtT:'{n} war wirklich der Impostor.',escT:'{n} ist unschuldig. Impostor: {i}',wordWas:'Das geheime Wort',scoreT:'PUNKTE',settings:'Einstellungen',again:'Neue Runde'},
-en:{tag:'Everyone knows the word – except one. Who is it?',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',setT:'SETTINGS',impN:'Number of impostors',timeT:'Discussion time',hint:'Hint for the impostor',hintS:'The impostor sees the category',catsT:'CATEGORIES',howT:'How to play',howB:'Pass the phone around. Everyone sees the secret word – except the impostor. Take turns saying one thing about it without giving too much away. Then discuss and vote for the impostor.',start:'Start game',errP:'Add at least 3 players.',errI:'You need more players for that many impostors.',errC:'Choose at least one category.',dup:'already exists.',
+en:{diffS:'Sets how hard the secret word is.',tag:'Everyone knows the word – except one. Who is it?',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',setT:'SETTINGS',impN:'Number of impostors',timeT:'Discussion time',hint:'Hint for the impostor',hintS:'The impostor sees the category',catsT:'CATEGORIES',howT:'How to play',howB:'Pass the phone around. Everyone sees the secret word – except the impostor. Take turns saying one thing about it without giving too much away. Then discuss and vote for the impostor.',start:'Start game',errP:'Add at least 3 players.',errI:'You need more players for that many impostors.',errC:'Choose at least one category.',dup:'already exists.',
 passTo:'Pass the phone to',hold:'Press and hold to look',holdS:'Nobody else looks!',holdA:'Press and hold to see your secret role',nextP:'Seen it, next',nextLast:'Everyone’s seen it – go',youImp:'You are the impostor!',impHint:'Hint: {c}',impNo:'Don’t give yourself away and guess the word.',
 talkT:'Discussion time',starts:'{n} starts',disc:'discussion',pause:'Pause',cont:'Resume',toVote:'Go to vote',tipT:'Rule',tipB:'Take turns saying one word or a short phrase about the word. The impostor listens closely and tries to blend in.',
 voteE:'Vote',voteT:'Who is the impostor?',reveal:'Reveal',caught:'Caught!',escaped:'Got away!',caughtT:'{n} really was the impostor.',escT:'{n} is innocent. Impostor: {i}',wordWas:'The secret word',scoreT:'SCORES',settings:'Settings',again:'New round'}};
-const DEF={players:[],imp:1,time:180,hint:true,cats:['animal','food','object','place','job'],scores:{}};
+const DEF={diff:'m',players:[],imp:1,time:180,hint:true,cats:['animal','food','object','place','job'],scores:{}};
+for(const l in T)Object.assign(T[l],KK.DIFFT[l]);
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('kk_imp')||'{}'))}catch(e){S={...DEF}}
 {const sp=KK.players();if(sp)S.players=sp.slice(0,12);else if(!S.players.length){try{const q=JSON.parse(localStorage.getItem('qc_v6')||'{}');if(Array.isArray(q.players))S.players=q.players.map(p=>p.n).slice(0,12)}catch(e){}}}
 let L='de';try{const k=localStorage.getItem('kk_lang');if(T[k])L=k;else{const n=(navigator.language||'de').slice(0,2);L=T[n]?n:'en'}}catch(e){}
@@ -43,7 +44,7 @@ function renderSetup(){
 if(document.querySelector('.lang'))document.querySelector('.lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;L=b.dataset.lang;try{localStorage.setItem('kk_lang',L)}catch(e){}renderSetup();rerender()};
 $('addF').onsubmit=e=>{e.preventDefault();let msg='';$('pName').value.split(',').map(x=>x.trim().slice(0,20)).filter(Boolean).forEach(v=>{if(S.players.some(n=>n.toLowerCase()===v.toLowerCase()))msg=`"${v}" ${t('dup')}`;else if(S.players.length<12)S.players.push(v)});$('pName').value='';$('err').textContent=msg;renderSetup();$('pName').focus()};
 $('pList').onclick=e=>{const b=e.target.closest('[data-del]');if(b){S.players.splice(+b.dataset.del,1);renderSetup()}};
-document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(b){S[g.dataset.k]=+b.dataset.v;renderSetup()}});
+document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(b){S[g.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;renderSetup()}});
 $('hint').onchange=e=>{S.hint=e.target.checked;save()};
 $('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];renderSetup()};
 
@@ -54,8 +55,8 @@ function buzz(p){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(p)}catch(e
 /* round */
 function pickWord(){
   let used=[];try{used=JSON.parse(localStorage.getItem('kk_imp_used')||'[]')}catch(e){}
-  let all=[];S.cats.forEach(c=>['e','m'].forEach(l=>((W[c]||{})[l]||'').split(';').filter(Boolean).forEach(x=>{const[tr,de,en]=x.split('|');all.push({tr,de,en,c})})));
-  let p=all.filter(w=>!used.includes(w.tr));if(!p.length){used=[];p=all}
+  let all=[];S.cats.forEach(c=>({e:['e'],h:['m','h']}[S.diff]||['e','m']).forEach(l=>((W[c]||{})[l]||'').split(';').filter(Boolean).forEach(x=>{const[tr,de,en]=x.split('|');all.push({tr,de,en,c})})));
+  let p=all.filter(w=>!used.includes(w.tr));if(!p.length){used=used.slice(-40);p=all.filter(w=>!used.includes(w.tr));if(!p.length)p=all}
   const w=p[Math.floor(Math.random()*p.length)];used.push(w.tr);try{localStorage.setItem('kk_imp_used',JSON.stringify(used.slice(-400)))}catch(e){}
   return w;
 }
@@ -115,7 +116,7 @@ $('toSetup').onclick=()=>{renderSetup();show('setup')};
 $('back').onclick=()=>{clearInterval(timer);if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
 function rerender(){if(!R)return;if(VIEW==='pass')showPass();else if(VIEW==='talk')paintTalk();else if(VIEW==='vote')paintVote();else if(VIEW==='result')paintResult()}
 $('hm').innerHTML=KK_ART('imp','','art hm');$('lockM').innerHTML=KK_ART('imp');
-if(window.KO&&KO.code)online();else{renderSetup();show('setup')}
+if(window.KO&&KO.code){applyLang();online()}else{renderSetup();show('setup')}
 
 /* ================= online: everyone sees their own secret role ================= */
 function online(){
@@ -131,10 +132,10 @@ function online(){
   const act=fn=>KO.act(C,x=>{if(!x||x.g!=='imp')return;return fn(x)});
   const lobby=KO.boot('imp',r=>{room=r;sync()});$('back').onclick=lobby;
   /* setup (host only) */
-  document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;S[g.dataset.k]=+b.dataset.v;cfg()});
+  document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;S[g.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;cfg()});
   $('hint').onchange=e=>{if(!host()){e.target.checked=S.hint;return}S.hint=e.target.checked;cfg()};
   $('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b||!host())return;const c=b.dataset.cat;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];cfg()};
-  function cfg(){try{localStorage.setItem('kk_imp',JSON.stringify(S))}catch(e){}KO.setMeta(C,{cfg:{imp:S.imp,time:S.time,hint:S.hint,cats:S.cats}});paintSetup()}
+  function cfg(){try{localStorage.setItem('kk_imp',JSON.stringify(S))}catch(e){}KO.setMeta(C,{cfg:{imp:S.imp,time:S.time,hint:S.hint,diff:S.diff,cats:S.cats}});paintSetup()}
   function newRound(keep){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);
     if(ids.length<3){$('err').textContent=t('errP');return}if(ids.length-S.imp<2){$('err').textContent=t('errI');return}if(!S.cats.length){$('err').textContent=t('errC');return}$('err').textContent='';
     const sc=keep&&st&&st.sc?st.sc:{};ids.forEach(id=>{if(sc[id]==null)sc[id]=0});
@@ -151,7 +152,7 @@ function online(){
     x.sc=x.sc||{};if(caught)x.order.forEach(id=>{if(!x.imps.includes(id)){x.sc[id]=(x.sc[id]||0)+1;x.gain[id]=1}});else x.imps.forEach(id=>{x.sc[id]=(x.sc[id]||0)+2;x.gain[id]=2});x.phase='result';x.seq++;return x}
   $('reveal').onclick=()=>{if(!myVote||!st||st.phase!=='vote')return;const v=myVote;act(x=>{if(x.phase!=='vote')return;x.votes=x.votes||{};if(x.votes[KO.uid])return;x.votes[KO.uid]=v;const need=x.order.filter(id=>on(id));if(need.every(id=>x.votes[id]))return finish(x);x.seq++;return x})};
   force.onclick=()=>{if(host())act(x=>{if(x.phase!=='vote'||!Object.keys(x.votes||{}).length)return;return finish(x)})};
-  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.imp=c.imp||S.imp;S.time=c.time!=null?c.time:S.time;S.hint=!!c.hint;S.cats=c.cats||S.cats}
+  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.imp=c.imp||S.imp;S.time=c.time!=null?c.time:S.time;S.hint=!!c.hint;S.diff=c.diff||S.diff;S.cats=c.cats||S.cats}
     applyLang();document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',String(S[g.dataset.k])===b.dataset.v);b.disabled=!h}));
     $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');$('hint').checked=S.hint;$('hint').disabled=!h;
     $('cats').innerHTML=CATS.map(c=>`<button class="pill" data-cat="${c}" aria-pressed="${S.cats.includes(c)}" ${h?'':'disabled'}>${esc(cname(c))}</button>`).join('');

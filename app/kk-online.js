@@ -75,7 +75,12 @@ KO.leave=async code=>{const d=await KO.db();const room=await d.get(R(code));if(!
   /* hand over the host first – after leaving, the database rules no longer let this phone change the lobby */
   if(room.meta&&room.meta.host===KO.uid){const nh=others.find(p=>p.on)||others[0];await d.set(R(code)+'/meta/host',nh.id)}
   await d.set(R(code)+'/players/'+KO.uid,null)};
-KO.watch=async(code,cb)=>{const d=await KO.db();return d.watch(R(code),cb)};
+/* texts from other phones never reach the page as code, whatever someone puts into the database */
+const safe=v=>{if(typeof v==='string')return v.replace(/</g,'‹');if(Array.isArray(v))return v.map(safe);if(v&&typeof v==='object'){const o={};for(const k in v)if(!/[<>"'&]/.test(k))o[k]=safe(v[k]);return o}return v};
+KO.watch=async(code,cb)=>{const d=await KO.db();return d.watch(R(code),v=>{v=safe(v);keepUsed(v);cb(v)})};
+/* cards already seen online: the host phone remembers them, so the next round and the next evening start with fresh ones */
+let uK='';const keepUsed=r=>{const s=r&&r.st;if(!s||!s.used||!s.g||!KO.isHost(r))return;const j=JSON.stringify(s.used);if(j===uK)return;uK=j;KK.set('kk_onu_'+s.g,j)};
+KO.used=(g,d)=>{const u=KK.json('kk_onu_'+g,d);return u&&typeof u==='object'&&Array.isArray(u)===Array.isArray(d)?u:d};
 KO.players=room=>Object.entries((room&&room.players)||{}).map(([id,p])=>Object.assign({id},p)).sort((a,b)=>(a.j||0)-(b.j||0));
 KO.name=(room,id)=>{const p=room&&room.players&&room.players[id];return p?p.name:'?'};
 /* ---------- 5.8: stay in the game ---------- */
@@ -93,7 +98,7 @@ KO.watchNet=()=>{if(wOn)return;wOn=true;const X={de:['Verbindung weg – wir ver
   const show=(t,ok)=>{if(!wEl){wEl=document.createElement('div');wEl.setAttribute('role','status');wEl.style.cssText='position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:9600;padding:12px 18px;border-radius:999px;background:rgba(44,44,46,.96);color:#fff;font:600 15px -apple-system,Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;pointer-events:none';document.body.appendChild(wEl)}wEl.textContent=t;wEl.style.color=ok?'#30d158':'#fff';wEl.style.display=''};
   KO.db().then(d=>d.onConn(c=>{const b=document.getElementById('koBadge');if(b)b.classList.toggle('off',!c);clearTimeout(wT);if(c){if(wEl&&wEl.style.display!=='none'){show(X[1],true);wT=setTimeout(()=>{wEl.style.display='none'},1800)}wWas=true}else if(wWas)wT=setTimeout(()=>show(X[0]),2500)})).catch(()=>{})};
 /* every online game, also for "next game" on the end screen */
-KO.PAGES={slf:'slf.html',tod:'tod.html',chain:'chain.html',imp:'impostor.html',rather:'rather.html',lie:'lie.html',wave:'wave.html',pan:'mime-on.html',never:'never.html',guess:'guess.html',emoji:'emoji.html',hot:'hot.html',bomb:'bomb.html'};
+KO.PAGES={slf:'slf.html',tod:'tod.html',chain:'chain.html',imp:'impostor.html',rather:'rather.html',lie:'lie.html',wave:'wave.html',pan:'mime-on.html',never:'never.html',guess:'guess.html',emoji:'emoji.html',hot:'hot.html',draw:'draw.html',bomb:'bomb.html'};
 KO.next=async g=>{if(!KO.code||!KO.PAGES[g])return;await KO.setMeta(KO.code,{game:g,status:'play',cfg:null});await KO.setSt(KO.code,null);location.href=KO.url(KO.PAGES[g],KO.code)};
 /* ---------- block, kick, report ---------- */
 KO.blocked=()=>{try{const b=JSON.parse(KK.get('kk_block','{}'));return b&&typeof b==='object'?b:{}}catch(e){return {}}};
@@ -128,6 +133,7 @@ KO.t=(k,o)=>{let s=(TT[L]||TT.de)[k]||k;if(o)for(const x in o)s=s.split('{'+x+'}
 if(KO.code){document.documentElement.classList.add('ko');const st=document.createElement('style');st.textContent=`html.ko .kp-row,html.ko .kp-ohint,html.ko #addF,html.ko .chip .x,html.ko .kp-drag-hint{display:none!important}
 .kowait{min-height:22px;margin:12px auto 0;text-align:center;font-weight:800;font-size:15px;color:var(--mut,#aaa)}.kowait:empty{display:none}
 .kowait.me{color:#c6ff3d;text-shadow:0 0 16px rgba(198,255,61,.5)}
+html.ko [data-adult]{display:none!important}
 html.ko button:disabled{opacity:.42;filter:saturate(.5)}
 
 .koskip{display:block;margin:12px auto 0;min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:rgba(255,45,85,.22);border:1px solid rgba(255,45,85,.55)}

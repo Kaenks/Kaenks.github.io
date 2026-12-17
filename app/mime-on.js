@@ -43,7 +43,7 @@ function pick(x){const all=parsed();x.used=x.used||[];let pool=all.filter(w=>!x.
 function setActor(x){const ti=x.turn%x.teams.length,tm=x.teams[ti].filter(id=>room.players[id]);const pos=(x.pos[ti]||0)%Math.max(1,tm.length);x.actor=tm[pos]||x.teams[ti][0];x.ti=ti}
 function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
   const ord=N.shuffle(ids.slice()),mode=ids.length>=4?'t':'s';const teams=mode==='t'?[ord.filter((_,i)=>i%2===0),ord.filter((_,i)=>i%2===1)]:ord.map(id=>[id]);
-  const x={g:'pan',seq:1,mode,teams,sc:teams.map(()=>0),pos:{},turn:0,total:(S.rounds||2)*teams.length,dur:(S.time||60)*1000,phase:'ready',log:[],used:[]};setActor(x);KO.setSt(C,x)}
+  const x={g:'pan',seq:1,mode,teams,sc:teams.map(()=>0),pos:{},turn:0,total:(S.rounds||2)*teams.length,dur:(S.time||60)*1000,phase:'ready',log:[],used:KO.used('pan',[])};setActor(x);KO.setSt(C,x)}
 $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
 $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
 const isActor=()=>st&&st.actor===KO.uid;

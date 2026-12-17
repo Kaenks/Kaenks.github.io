@@ -498,3 +498,13 @@ html.rm .stage,html.rm #setup{animation:none!important}
 .stage.s5>.grow5:has(+button.low5){margin-bottom:16px}
 .bstage .beye{margin-bottom:8px!important}.bstage #rWho{margin-bottom:10px!important}
 @media (max-height:880px){.bstage #rBomb{max-height:38svh}}
+.acts>button:only-child{grid-column:1/-1}
+:root[data-game=wolf] .wbig{margin-bottom:22px}
+/* 6.0: mood = four big tiles */
+.ks-sh .seg.mood{display:grid!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;width:100%!important}
+.ks-sh .seg.mood button{width:auto!important;min-width:0!important;min-height:58px!important;border-radius:18px!important;font:600 17px/1.2 var(--sf)!important;background:rgba(118,118,128,.24)!important;box-shadow:none!important}
+.ks-sh .seg.mood button.on{background:color-mix(in srgb,var(--acc) 42%,#2c2c2e)!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
+.ks-sh .seg.mood::before,.ks-sh .seg.mood::after{display:none!important}
+#on3>.eyebrow.top5~.o3n:last-child{margin-bottom:auto!important}
+@media (min-width:361px){.ks-pills{gap:7px!important}.ks-pills>*{padding:0 11px!important;font-size:14.5px!important;gap:6px!important}.ks-pills svg{width:16px;height:16px}}
+@media (max-height:620px){.stage .dpad{--dh:342px}}

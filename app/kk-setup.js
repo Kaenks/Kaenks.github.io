@@ -1,16 +1,16 @@
 /* Känks: simple Apple-style game setup (rows that open sheets) + "leave game?" dialog */
 (()=>{
 const L=KK.lang();
-const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'Kategorien',on:'An',off:'Aus',sel:'{n} ausgewählt',done:'Fertig',back:'Zurück',leaveT:'Spiel verlassen?',leaveB:'Euer Spielstand geht verloren, wenn ihr jetzt rausgeht.',stay:'Weiterspielen',leave:'Verlassen',opt:'Einstellungen',howS:'So geht’s',online:'Online spielen',more:'Mehr Einstellungen',less:'Weniger anzeigen',edit:'Bearbeiten',add:'Neu',need:'Noch {n} nötig',own:'Eigene Fragen',endL:'Beenden',endT:'Spiel beenden?',endB:'Ihr seht dann gleich, wer gewonnen hat.'},
-  tr:{goal:'Hedef',how:'Nasıl oynanır',players:'Oyuncular',teams:'Takımlar',cats:'Kategoriler',on:'Açık',off:'Kapalı',sel:'{n} seçili',done:'Tamam',back:'Geri',leaveT:'Oyundan çık?',leaveB:'Şimdi çıkarsanız oyun durumu kaybolur.',stay:'Oynamaya devam',leave:'Çık',opt:'Ayarlar',howS:'Nasıl oynanır',online:'Online oyna',more:'Diğer ayarlar',less:'Daha az göster',edit:'Düzenle',add:'Ekle',need:'{n} kişi daha gerekli',own:'Kendi soruların',endL:'Bitir',endT:'Oyun bitsin mi?',endB:'Hemen kimin kazandığını görürsünüz.'},
-  en:{goal:'Goal',how:'How to play',players:'Players',teams:'Teams',cats:'Categories',on:'On',off:'Off',sel:'{n} selected',done:'Done',back:'Back',leaveT:'Leave the game?',leaveB:'Your game progress will be lost if you leave now.',stay:'Keep playing',leave:'Leave',opt:'Settings',howS:'How to play',online:'Play online',more:'More settings',less:'Show less',edit:'Edit',add:'Add',need:'{n} more needed',own:'Your own questions',endL:'End',endT:'End the game?',endB:'You’ll see right away who won.'}}[L]||{};
+const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'Kategorien',on:'An',off:'Aus',sel:'{n} ausgewählt',done:'Fertig',back:'Zurück',leaveT:'Spiel verlassen?',leaveB:'Euer Spielstand geht verloren, wenn ihr jetzt rausgeht.',stay:'Weiterspielen',leave:'Verlassen',opt:'Einstellungen',howS:'So geht’s',online:'Online',more:'Mehr Einstellungen',less:'Weniger anzeigen',edit:'Bearbeiten',add:'Neu',need:'Noch {n} nötig',own:'Eigene Fragen',endL:'Beenden',endT:'Spiel beenden?',endB:'Ihr seht dann gleich, wer gewonnen hat.'},
+  tr:{goal:'Hedef',how:'Nasıl oynanır',players:'Oyuncular',teams:'Takımlar',cats:'Kategoriler',on:'Açık',off:'Kapalı',sel:'{n} seçili',done:'Tamam',back:'Geri',leaveT:'Oyundan çık?',leaveB:'Şimdi çıkarsanız oyun durumu kaybolur.',stay:'Oynamaya devam',leave:'Çık',opt:'Ayarlar',howS:'Nasıl oynanır',online:'Online',more:'Diğer ayarlar',less:'Daha az göster',edit:'Düzenle',add:'Ekle',need:'{n} kişi daha gerekli',own:'Kendi soruların',endL:'Bitir',endT:'Oyun bitsin mi?',endB:'Hemen kimin kazandığını görürsünüz.'},
+  en:{goal:'Goal',how:'How to play',players:'Players',teams:'Teams',cats:'Categories',on:'On',off:'Off',sel:'{n} selected',done:'Done',back:'Back',leaveT:'Leave the game?',leaveB:'Your game progress will be lost if you leave now.',stay:'Keep playing',leave:'Leave',opt:'Settings',howS:'How to play',online:'Online',more:'More settings',less:'Show less',edit:'Edit',add:'Add',need:'{n} more needed',own:'Your own questions',endL:'End',endT:'End the game?',endB:'You’ll see right away who won.'}}[L]||{};
 
 /* 5.5: one calm start screen for every game: figure, players, the one or two settings that matter, start button always at the thumb */
 const GID=(Object.entries(KK.GAMES||{}).find(([,f])=>f===location.pathname.split('/').pop())||[])[0]||'';
-const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot'];
-const MIN={imp:3,lie:3,rather:3,tabu:4,wave:4};
+const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw'];
+const MIN={imp:3,lie:3,rather:3,tabu:4,wave:4,wolf:4};
 /* settings that stay visible; everything else waits behind "more settings" */
-const PIN={pan:['modeT','diffT'],who:['catsT'],imp:['impN','catsT'],tod:['spiceT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT'],never:['modeT'],rather:['modeT'],bolt:['goalT'],chain:['livesT'],hot:['timeT'],lie:['modeT'],emoji:['catsT'],slf:['catsT']};
+const PIN={pan:['modeT','diffT'],who:['catsT'],imp:['impN','diffT','catsT'],tod:['moodT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT','diffT'],never:['moodT'],rather:['moodT'],bolt:['goalT'],chain:['livesT'],hot:['moodT','timeT'],lie:['modeT'],emoji:['diffT','catsT'],slf:['catsT'],draw:['diffT','timeT'],wolf:['timeT','wolvesT'],five:['diffT','roundsT']};
 const PAL=['#ff2d8f','#22d3ff','#c6ff3d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#f5d90a','#b45cff','#ff8fab','#00e0c6','#ffa94d','#7cf29a','#e879f9'];
 const colOf=n=>{let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return PAL[h%PAL.length]};
 /* Apple Settings look for every game setup (Känks 5) */
@@ -59,7 +59,7 @@ body:has(#setup:not(.hide)) .bg{opacity:.45}
 #setup.ks5 .big h1{position:relative;z-index:1;font-size:32px!important;text-wrap:balance}
 #setup.ks5 .big p{max-width:320px;margin:6px auto 0;text-wrap:balance}
 .ks-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
-.ks-pills>*{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:0;border-radius:999px;color:#fff;text-decoration:none;background:rgba(120,120,128,.28);font:600 15px var(--sf)}
+.ks-pills>*{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:0;border-radius:999px;color:#fff;text-decoration:none;background:rgba(120,120,128,.28);font:600 15px var(--sf)}
 .ks-pills>*:active{transform:scale(.96)}
 .ks-pills svg{width:17px;height:17px;flex:none}
 .ks-pl{display:block;width:100%;margin:22px 0 0;padding:14px 12px 14px;border:0;border-radius:26px;background:#1c1c1e;color:#fff;cursor:pointer;min-height:0}
@@ -93,7 +93,7 @@ html.ko .ks-pl .ed,html.ko .ks-avs .add,html.ko #kkFav{display:none}
 `;
 
 const t=(k,o)=>{let v=T[k]||k;for(const x in o||{})v=v.split('{'+x+'}').join(o[x]);return v};
-const EMO={pickT:'🍾',spiceT:'🌶️',livesT:'❤️',timeT:'⏱️',sndT:'🔊',impN:'🕵️',hint:'💡',catsT:'🗂️',modeT:'🎭',roundsT:'🔁',goalT:'🏁',fuseT:'💣',tiltT:'📱',invT:'🔄',diffT:'🎚️',ty_cat:'🗂️',ty_start:'🔤',ty_sit:'🎬',teamsT:'👥',taskT:'🧩',ty_syl:'🔡',gamesT:'🎲',playersT:'👥',howT:'📖',setT:'⚙️',optT:'⚙️'};
+const EMO={pickT:'🍾',spiceT:'🌶️',livesT:'❤️',timeT:'⏱️',sndT:'🔊',impN:'🕵️',wolvesT:'🐺',r_seer:'🔮',r_guard:'🛡️',moodT:'🎭',hint:'💡',catsT:'🗂️',modeT:'🎭',roundsT:'🔁',goalT:'🏁',fuseT:'💣',tiltT:'📱',invT:'🔄',diffT:'🎚️',ty_cat:'🗂️',ty_start:'🔤',ty_sit:'🎬',teamsT:'👥',taskT:'🧩',ty_syl:'🔡',gamesT:'🎲',playersT:'👥',howT:'📖',setT:'⚙️',optT:'⚙️'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css=`.ks-list{margin:22px 0 10px;border-radius:26px;overflow:hidden;background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.1);backdrop-filter:blur(16px) saturate(200%) brightness(1.1);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),inset -1px -1px .8px -.6px rgba(255,255,255,.3),0 10px 30px rgba(0,0,0,.25)}
 .ks-row{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0 16px 0 18px;background:none;border:0;color:#fff;text-align:start;font:600 17px Inter,system-ui,sans-serif;position:relative;cursor:pointer}
@@ -122,7 +122,7 @@ const css=`.ks-list{margin:22px 0 10px;border-radius:26px;overflow:hidden;backgr
 .ks-card h3{margin:0 0 8px;font:800 22px/1.2 Inter,system-ui,sans-serif}.ks-card p{margin:0 0 20px;color:rgba(235,235,245,.75);font-size:16px;line-height:1.4}
 .ks-card .b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ks-card .b button{min-height:54px;border-radius:999px;border:0;font:800 16px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3)}
-.ks-card .b .stay{background:color-mix(in srgb,var(--acc,#8f6bff) 70%,rgba(255,255,255,.15))}.ks-card .b .go{color:#ff8a9a;background:rgba(255,45,85,.18)}`;
+.ks-card .b .stay{background:color-mix(in srgb,var(--acc,#8f6bff) 70%,rgba(255,255,255,.15))}.ks-card .b .go{color:#ff8a9a;background:rgba(255,45,85,.18)}.ks-card .b .go.calm{color:#fff;background:rgba(255,255,255,.14)}.ks-sh .seg.mood{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:0;background:none}.ks-sh .seg.mood button{min-height:56px;border-radius:16px;font-size:16px;background:rgba(118,118,128,.24)}.ks-sh .seg.mood button.on{background:color-mix(in srgb,var(--acc) 55%,#3a3a3c);box-shadow:inset 0 0 0 2px var(--acc)}.ks-sh .seg.mood button.hide{display:none}`;
 function swipe(sh,close){let y0=null,dy=0,drag=false,t0=0,x0=0;
   sh.addEventListener('touchstart',e=>{if(sh.scrollTop>2||e.target.closest('input,textarea')){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;drag=false;t0=Date.now()},{passive:true});
   sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);if(!drag){if(d>8&&dx<d)drag=true;else{if(d<-4||dx>12)y0=null;return}}dy=Math.max(0,d);if(e.cancelable)e.preventDefault();sh.style.transition='none';sh.style.transform='translateY('+dy+'px)'},{passive:false});
@@ -136,12 +136,13 @@ function sheet(title,nodes){const ov=document.createElement('div');ov.className=
 const rows=[];let list=null,plBox=null,plSheet=null;
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const plN=c=>{if(c.dataset.n)return c.dataset.n;const x=[...c.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return (x?x.textContent:'').trim()};
-const minP=()=>{if(GID==='wave'&&document.querySelector('[data-k=mode] button.on[data-v=solo]'))return 3;if(GID==='tabu'&&document.querySelector('[data-k=tc] button.on[data-v="0"]'))return 2;return /party\.html/.test(location.pathname)?3:MIN[GID]||2};
+const minP=()=>{if(GID==='wave'&&document.querySelector('[data-k=mode] button.on[data-v=solo]'))return 3;if(GID==='tabu'&&document.querySelector('[data-k=tc] button.on[data-v="0"]'))return 2;return /party\.html/.test(location.pathname)?3:(GID==='rather'&&document.querySelector('[data-k=mode] button.on[data-v=c]')?2:MIN[GID])||2};
 function head(S,at,how,pl){const ps=document.createElement('div');ps.className='ks-pills';
   if(how){const s=sheet(t('howS'),[how]),src=how.querySelector('[data-i="howB"]'),ol=document.createElement('ol');ol.className='ks-steps';how.classList.add('ks-howg');how.after(ol);
     /* the rules as short numbered steps */
     const steps=()=>{const out=[];(src?src.textContent:'').replace(/([.!?…])\s+/g,'$1\n').split('\n').forEach(x=>{if(!x)return;const l=out.length-1;if(l>=0&&(out[l].length<16||/(^|\s)\p{L}\.$/u.test(out[l])))out[l]+=' '+x;else out.push(x)});ol.innerHTML=out.map(x=>`<li><span>${esc(x)}</span></li>`).join('')};const b=document.createElement('button');b.type='button';b.className='ks-how';b.innerHTML=ic('<path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/>')+esc(t('howS'));b.onclick=()=>{steps();s.open()};ps.appendChild(b)}
   if(!window.KS_HEAD&&ONLINE.includes(GID)&&GID!=='slf'&&!(window.KO&&KO.code)){const a=document.createElement('a');a.href='lobby.html?g='+GID;a.innerHTML=ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 8v8M21 8v8"/>')+esc(t('online'));ps.appendChild(a)}
+  if(KK.tryBtn)KK.tryBtn(ps);
   if(at===list)list.before(ps);else at.appendChild(ps);
   if(pl){plSheet=sheet(t('players'),[pl]);plBox=document.createElement('div');plBox.className='ks-pl';list.before(plBox);
     plBox.onclick=e=>{const add=e.target.closest('.add');if(document.documentElement.classList.contains('ko'))return;plSheet.open();if(add){const i=document.getElementById('pName');if(i)i.focus()}}}
@@ -165,9 +166,16 @@ function value(r){if(r.kind==='players'){const n=document.querySelectorAll('#pLi
   const sc=r.src;const on=sc.querySelector('.seg button.on, .seg .on');if(on)return on.textContent.trim();
   const pills=sc.querySelectorAll('.pills [aria-pressed], .pills button');if(pills.length){const n=[...pills].filter(p=>p.getAttribute('aria-pressed')==='true'||p.classList.contains('on')).length;return t('sel',{n})}
   const sws=sc.querySelectorAll('input.sw');if(sws.length>1)return t('sel',{n:[...sws].filter(x=>x.checked).length});const tm=sc.querySelectorAll('.tm li, .team');if(tm.length)return '';return ''}
-function refresh(){paintPl();rows.forEach(r=>{if(r.inline){r.el.classList.toggle('hide',!!r.src.closest('.hide:not(.ks-ov)'));return}if(r.act)return;const hid=r.src.classList.contains('hide')||r.src.closest('.hide:not(.ks-ov)');const h=!!hid&&r.kind!=='players'&&r.kind!=='how';if(r.el.classList.contains('hide')!==h)r.el.classList.toggle('hide',h);const v=r.el.querySelector('.v');if(v){const nv=value(r);if(v.textContent!==nv)v.textContent=nv}})}
-const cap=s=>{s=String(s||'').trim();return s&&s===s.toUpperCase()&&/[A-ZÄÖÜ]/.test(s)?s.split(' ').map(w=>w.charAt(0)+w.slice(1).toLowerCase()).join(' '):s};
-function addRow(r){r.label=cap(String(r.label||'').split(' · ')[0]);if(r.label.length>26&&r.emo==='🏁')r.label=t('goal');const b=document.createElement(r.inline?'label':'button');b.className='ks-row';if(!r.inline)b.type='button';
+function refresh(){paintPl();rows.forEach(r=>{relabel(r);if(r.inline){r.el.classList.toggle('hide',!!r.src.closest('.hide:not(.ks-ov)'));return}if(r.act)return;const hid=r.src.classList.contains('hide')||r.src.closest('.hide:not(.ks-ov)');const h=!!hid&&r.kind!=='players'&&r.kind!=='how';if(r.el.classList.contains('hide')!==h)r.el.classList.toggle('hide',h);const v=r.el.querySelector('.v');if(v){const nv=value(r);if(v.textContent!==nv)v.textContent=nv}})}
+/* "SPIELE WÄHLEN" → "Spiele wählen": lower case by the rules of the language (Turkish I/ı, İ/i), German nouns keep their capital */
+const LOC=L==='tr'?'tr-TR':L==='en'?'en-GB':'de-AT';
+const cap=s=>{s=String(s||'').trim().replace(/\s*\([^)]*\)$/,'');if(!s||s!==s.toLocaleUpperCase(LOC)||!/\p{Lu}/u.test(s))return s;const l=s.toLocaleLowerCase(LOC);const x=l.charAt(0).toLocaleUpperCase(LOC)+l.slice(1);return L==='de'?x.replace(/(eigene )(.)/i,(m,a,b)=>a+b.toUpperCase()):x};
+/* names for the case that a game has not written its own text yet */
+const FALL={catsT:t('cats'),teamsT:t('teams'),playersT:t('players'),goalT:t('goal'),howT:t('howS')};
+/* the name always comes from the game itself and is read again on every change – online games get their texts late, and the language can change */
+const name=r=>{let l=cap(String((r.lab?r.lab():r.label)||'').split(' · ')[0]);if(l.length>26&&r.emo==='🏁')l=t('goal');return l||FALL[r.key]||''};
+const relabel=r=>{if(!r.lab)return;const n=name(r);if(n===r.label)return;r.label=n;const l=r.el.querySelector('.l');if(l)l.textContent=n;if(r.sheet)r.sheet.ov.querySelector('h2').textContent=n};
+function addRow(r){r.label=name(r);const b=document.createElement(r.inline?'label':'button');b.className='ks-row';if(!r.inline)b.type='button';
   b.innerHTML=`<span class="e" style="--tc:${TCOL[rows.length%TCOL.length]}">${r.emo}</span><span class="l">${esc(r.label)}</span>${r.inline?'':'<span class="v"></span><svg class="c" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'}`;
   if(r.inline){b.appendChild(r.input);r.el=b}else if(r.act){r.el=b}else{const s=sheet(r.label,[r.src]);b.onclick=()=>s.open();r.el=b;r.sheet=s;
     /* a plain choice closes itself: tap, pick, done */
@@ -180,11 +188,11 @@ function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||w
   S.classList.add('ks5');head(S,big||list,how,pl);
   grps.forEach(g=>{if(g===how||g===pl)return;const gk=keyOf(g.querySelector(':scope > .gt'))||'';const lis=[...g.querySelectorAll('.li')].filter(li=>!li.closest('.teams'));
     const hasTeams=g.querySelector('.teams, #teams, .tm');const nSw=lis.filter(li=>li.querySelector('input.sw')&&!li.querySelector('.seg,.pills')).length;
-    if(hasTeams||!lis.length||nSw>=3){addRow({kind:'grp',key:gk,emo:EMO[gk]||(hasTeams?'👥':'⚙️'),label:(g.querySelector('.gt')||{}).textContent||t('opt'),src:g});return}
+    if(hasTeams||!lis.length||nSw>=3){addRow({kind:'grp',key:gk,emo:EMO[gk]||(hasTeams?'👥':'⚙️'),lab:()=>(g.querySelector('.gt')||{}).textContent||'',src:g});return}
     lis.forEach(li=>{const lab=li.querySelector('.lab');const k=lab?keyOf(lab)||(lab.dataset&&lab.dataset.i)||'':gk;const sw=li.querySelector('input.sw,input[type=checkbox]');const seg=li.querySelector('.seg,.pills');
-      const label=(lab?(()=>{const c=lab.cloneNode(true);c.querySelectorAll('.sub,small').forEach(x=>x.remove());return c.textContent})():'')||(g.querySelector('.gt')||{}).textContent||t('opt');const lk=lab?keyOf(lab):k;
-      if(sw&&!seg){const wrap=document.createElement('span');wrap.className='ks-sw';addRow({kind:'sw',key:lk,inline:true,emo:EMO[lk]||'⚙️',label:label.trim(),input:sw,src:li});li.classList.add('ks-gone');return}
-      if(lab)lab.classList.add('ks-lab');addRow({kind:'li',key:lk||gk,emo:EMO[lk]||EMO[gk]||'⚙️',label:label.trim(),src:li})});
+      const gt=g.querySelector('.gt'),txt=()=>{if(!lab)return gt?gt.textContent:'';const c=lab.cloneNode(true);c.querySelectorAll('.sub,small').forEach(x=>x.remove());return c.textContent.trim()||(gt&&gt.dataset.i!=='optT'?gt.textContent:'')};const lk=lab?keyOf(lab):k;
+      if(sw&&!seg){const wrap=document.createElement('span');wrap.className='ks-sw';addRow({kind:'sw',key:lk,inline:true,emo:EMO[lk]||'⚙️',lab:txt,input:sw,src:li});li.classList.add('ks-gone');return}
+      if(lab)lab.classList.add('ks-lab');addRow({kind:'li',key:lk||gk,emo:EMO[lk]||EMO[gk]||'⚙️',lab:txt,src:li})});
     if(![...g.querySelectorAll('.li')].some(li=>!li.classList.contains('ks-gone')&&li.closest('.grp')===g))g.classList.add('ks-gone')});
   const own=document.querySelector('.kp-row [data-k=own]');if(own){own.classList.add('ks-own');addRow({kind:'act',key:'own',emo:'✏️',label:t('own'),src:own,act:()=>own.click()})}
   fold();
@@ -217,7 +225,7 @@ function playUi(){const ko=document.documentElement.classList.contains('ko'),hd=
 let allow=false;
 function inGame(){const S=document.getElementById('setup');if(!S)return false;const vis=e=>e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';
   if(vis(S))return false;if(['over','win','result'].some(id=>vis(document.getElementById(id))))return false;return true}
-KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const stay=()=>{d.remove();if(onStay)onStay()};const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(X.t||t('leaveT'))}</h3><p>${esc(X.b||t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(t('stay'))}</button><button class="go" type="button">${esc(X.go||t('leave'))}</button></div></div>`;
+KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const stay=()=>{d.remove();if(onStay)onStay()};const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(X.t||t('leaveT'))}</h3><p>${esc(X.b||t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(X.no||t('stay'))}</button><button class="go${X.calm?' calm':''}" type="button">${esc(X.go||t('leave'))}</button></div></div>`;
   if(!document.getElementById('ksCss2')){const st=document.createElement('style');st.id='ksCss2';st.textContent=css;document.head.appendChild(st)}
   document.body.appendChild(d);try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}
   d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave()}};

@@ -95,7 +95,7 @@ function online(){
   function prep(x){x.teller=teller(x);pickTp(x);x.ans=null;x.lie=-1;x.votes={};x.res=null;x.phase='prep';x.seq=(x.seq||0)+1;return x}
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{mode:S.mode,rounds:S.rounds}});N.applyLang()});
   function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
-    const x={g:'lie',order:KK.ordered(ids),sc:{},i:0,rounds:S.rounds,mode:S.mode,used:{}};ids.forEach(id=>x.sc[id]=0);KO.setSt(C,prep(x))}
+    const x={g:'lie',order:KK.ordered(ids),sc:{},i:0,rounds:S.rounds,mode:S.mode,used:KO.used('lie',{})};ids.forEach(id=>x.sc[id]=0);KO.setSt(C,prep(x))}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
   $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
   const isT=()=>st&&st.teller===KO.uid;

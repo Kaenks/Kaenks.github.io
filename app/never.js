@@ -15,8 +15,8 @@ howT:'How to play',howB:'A card is read out. Anyone who has done it taps their n
 pre:'Never have I ever…',k:'Card {n}',tapHint:'Done it? Tap your name.',next:'Next card',skip:'Other card',end:'End game',
 overE:'Game over',won:'{n} has the cleanest record!',tie:'Several angels left!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_never',T,def:{players:[],mode:'a',lives:5},views:['setup','play','over']});
-const {$,esc,S}=N;let G=null;
-function pickQ(){const m=S.mode==='a'?(Math.random()<.5?'f':'p'):S.mode;const n=N.lines(NEVER_CARDS,'de',m).length;return {m,i:N.draw('kk_never_used_'+m,n)}}
+const {$,esc,S}=N;if(S.mode==='p')S.mode='a';S.mode=KK.moodFix(S.mode,'a');let G=null;
+function pickQ(){const m=KK.moodDeck(S.mode);const n=N.lines(NEVER_CARDS,'de',m).length;return {m,i:N.draw('kk_never_used_'+m,n)}}
 function start(){if(S.players.length<2){$('err').textContent=N.t('errP');N.show('setup');return}$('err').textContent='';
   G={lv:Object.fromEntries(S.players.map(n=>[n,S.lives||5])),n:0,hit:new Set()};next()}
 const alive=()=>Object.keys(G.lv).filter(n=>G.lv[n]>0);
@@ -50,10 +50,10 @@ function online(){
   const act=fn=>KO.act(C,x=>{if(!x||x.g!=='never')return;return fn(x)});
   const lobby=KO.boot('never',r=>{room=r;sync()});$('back').onclick=lobby;
   const lines=(lang,m)=>N.lines(BASE,BASE[lang]?lang:'de',m);
-  function pick(x){const m=x.mode==='a'?(Math.random()<.5?'f':'p'):x.mode,n=lines('de',m).length;x.used=x.used||{};let u=(x.used[m]||[]).slice();let pool=[...Array(n).keys()].filter(i=>!u.includes(i));if(!pool.length){u=[];pool=[...Array(n).keys()]}const i=pool[Math.floor(Math.random()*pool.length)];u.push(i);x.used[m]=u;return {m,i}}
+  function pick(x){const m=KK.moodDeck(x.mode),n=lines('de',m).length;x.used=x.used||{};let u=(x.used[m]||[]).slice();let pool=[...Array(n).keys()].filter(i=>!u.includes(i));if(!pool.length){u=[];pool=[...Array(n).keys()]}const i=pool[Math.floor(Math.random()*pool.length)];u.push(i);x.used[m]=u;return {m,i}}
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{mode:S.mode,lives:S.lives}});N.applyLang()});
   function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
-    const x={g:'never',seq:1,order:KK.ordered(ids),lv:{},hit:{},n:1,lives:S.lives||5,mode:S.mode,phase:'q',used:{}};ids.forEach(id=>x.lv[id]=x.lives);x.reader=x.order[0];x.q=pick(x);KO.setSt(C,x)}
+    const x={g:'never',seq:1,order:KK.ordered(ids),lv:{},hit:{},n:1,lives:S.lives||5,mode:S.mode,phase:'q',used:KO.used('never',{})};ids.forEach(id=>x.lv[id]=x.lives);x.reader=x.order[0];x.q=pick(x);KO.setSt(C,x)}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
   $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
   const canRead=()=>st&&(st.reader===KO.uid||(host()&&!on(st.reader)));

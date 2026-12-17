@@ -42,7 +42,8 @@ KF.ready=()=>started;
 /* ---------- add / remove / invite ---------- */
 async function addFriend(code){code=cleanCode(code);const d=await KO.db();const fid=await d.get('codes/'+code);
   if(!fid)throw new Error(t('errNF'));if(fid===KO.uid)throw new Error(t('errSelf'));if(fr[fid])throw new Error(t('errDup'));
-  await d.set('users/'+KO.uid+'/fr/'+fid,true);await d.set('users/'+fid+'/fr/'+KO.uid,true);const u=await d.get('users/'+fid);return u&&u.n||code}
+  /* their side first: only then may this phone read their name */
+  await d.set('users/'+fid+'/fr/'+KO.uid,true);await d.set('users/'+KO.uid+'/fr/'+fid,true);const u=await d.get('users/'+fid);return u&&u.n||code}
 KF.addByCode=async c=>{await ensureCode();await start();const n=await addFriend(c);return n};
 KF.drop=fid=>{removeFriend(fid).catch(()=>{})};
 async function removeFriend(fid){const d=await KO.db();await d.set('users/'+KO.uid+'/fr/'+fid,null);await d.set('users/'+fid+'/fr/'+KO.uid,null)}
