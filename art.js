@@ -328,6 +328,22 @@ five(u){return `<defs>${common(u)}
  <path d="M48 82q10-28 36-38" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6" filter="url(#g${u})"/>
  <g stroke="#2ee6a6" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M14 84h14M8 108h16M14 132h14"/></g>
  ${star(178,82,8,'#c8ffe9')}${star(170,150,6)}`},
+vamp(u){return `<defs>${common(u)}
+ ${rg('mo'+u,[[0,'#ffffff'],[.6,'#ffdfe6'],[1,'#e88aa4']],.38,.32,.8)}${rg('sk'+u,[[0,'#ffffff'],[.6,'#d9dcf2'],[1,'#8b8fb8']],.4,.3,.8)}${lg('cp'+u,[[0,'#3a0a16'],[1,'#0c0206']],0,0,0,1)}${lg('cr'+u,[[0,'#ff4d6d'],[1,'#8a0d24']],0,0,0,1)}${lg('hr'+u,[[0,'#4a4668'],[1,'#0d0b18']],0,0,0,1)}${rg('we'+u,[[0,'#fff'],[.35,'#ff375f'],[1,'#ff375f',0]],.5,.5,.5)}</defs>
+ ${base(u,'#ff375f')}
+ <g filter="url(#v${u})"><circle cx="104" cy="84" r="68" fill="url(#mo${u})"/></g>
+ <g fill="#d9607f" opacity=".4"><circle cx="146" cy="50" r="9"/><circle cx="62" cy="46" r="7"/></g>
+ <g filter="url(#v${u})">
+  <path d="M26 186q4-38 22-52-12-24-8-52 18 20 34 48h52q16-28 34-48 4 28-8 52 18 14 22 52z" fill="url(#cp${u})"/>
+  <path d="M58 138q-8-18-8-34 16 14 26 34l24 48zM142 138q8-18 8-34-16 14-26 34l-24 48z" fill="url(#cr${u})"/>
+  <path d="M60 94l-14-14q2 26 18 34zM140 94l14-14q-2 26-18 34z" fill="url(#sk${u})"/>
+  <path d="M60 84q0-34 40-34t40 34v22q0 30-40 52-40-22-40-52z" fill="url(#sk${u})"/>
+  <path d="M56 96q-8-58 44-58t44 58q-6-20-20-26-14 0-24 18-10-18-24-18-14 6-20 26z" fill="url(#hr${u})"/>
+ </g>
+ <circle cx="82" cy="104" r="13" fill="url(#we${u})"/><circle cx="118" cy="104" r="13" fill="url(#we${u})"/>
+ <path d="M70 97q14 0 22 11-14 4-22-11zM130 97q-14 0-22 11 14 4 22-11z" fill="#ff375f"/><circle cx="83" cy="103" r="3" fill="#1a0510"/><circle cx="117" cy="103" r="3" fill="#1a0510"/>
+ <path d="M82 128q18 10 36 0" stroke="#5a1226" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M87 130l4 12 4-10zM105 132l4 10 4-12z" fill="#fff"/>
+ ${star(28,40,7,'#ffd0da')}${star(182,36,6,'#ffd0da')}`},
 cup(u){return `<defs>${common(u)}
  ${lg('c'+u,[[0,'#fff6c0'],[.45,'#ffc21a'],[1,'#c46a00']],0,0,1,1)}
  ${lg('d'+u,[[0,'#d98500'],[1,'#6a3a00']])}</defs>
@@ -339,6 +355,8 @@ cup(u){return `<defs>${common(u)}
  <path d="M100 52l7 13 14 2-10 10 2 14-13-7-13 7 2-14-10-10 14-2z" fill="#fff" opacity=".95"/>
  <path d="M68 44q0 28 13 44" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6" filter="url(#g${u})"/></g>`}
 };
-window.KK_ART_G=(id,mood)=>A[id]?A[id]('k'+(++N),mood):'';
+/* in Turkish the werewolf game is known as Vampir Köylü */
+const tr=()=>(window.KK&&KK.lang?KK.lang():document.documentElement.lang)==='tr';
+window.KK_ART_G=(id,mood)=>(id==='wolf'&&tr()&&(id='vamp'),A[id])?A[id]('k'+(++N),mood):'';
 window.KK_ART=(id,mood,cls)=>`<svg class="${cls||'art'}" viewBox="0 0 200 200" aria-hidden="true">${window.KK_ART_G(id,mood)}</svg>`;
 })();

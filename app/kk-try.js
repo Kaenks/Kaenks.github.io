@@ -76,9 +76,9 @@ tod:`tap~Şişe dönüyor~🍾~Çevir~Seni gösteriyor!
 two~Hangisi?~Doğruluk mu cesaret mi?~Doğruluk|Cesaret~Yap – ya da cezayı al.`,
 draw:`hold~Kelimeyi sadece sen görürsün~Ev 🏠~Kartı basılı tut~Şimdi çiziyorsun. Konuşmak ve harf yok.
 pick~İlk kim „ev“ dedi?~🏠~Azra|Emre|Lena~Bilene 2 puan, çizene 1 puan.`,
-wolf:`hold~Rolünü sadece sen görürsün~🐺 Kurt adam~Kartı basılı tut~Bunu kimse bilmemeli!
-pick~Gece gizlice bir kurban seçersin~🌙 Kimi alıyorsun?~Azra|Emre|Lena~Sabah o kişi oyundan çıkar.
-pick~Gündüz herkes oylar~☀️ Kurt adam kim?~Azra|Emre|Lena~Tüm kurt adamlar gidince köy kazanır.`,
+wolf:`hold~Rolünü sadece sen görürsün~🧛 Vampir~Kartı basılı tut~Bunu kimse bilmemeli!
+pick~Gece gizlice bir kurban seçersin~🌙 Kimi ısırıyorsun?~Azra|Emre|Lena~Sabah o kişi oyundan çıkar.
+pick~Gündüz herkes oylar~☀️ Vampir kim?~Azra|Emre|Lena~Tüm vampirler gidince köy kazanır.`,
 five:`tap~5 saniye. Başla!~3 çizgili hayvan söyle~„Zebra, kaplan, arı!“~Başardın! +1 ★
 two~Çok mu yavaş?~3 dondurma çeşidi söyle~Başardı|Başaramadı~Başaramazsa sıradaki kişi puanı çalabilir.`},
 en:{
