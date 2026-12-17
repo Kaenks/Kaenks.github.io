@@ -79,12 +79,12 @@ const SN=['knock','scare','smash','clunk','pickup','beep','wrong','tick','whispe
 let ac=null,master=null,amb=null,heartSrc=null;const BUF={};
 function initAudio(){if(!sndOn)return;
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=1.6;const comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination)}
+  try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(!master||master.context!==KK.audio.ctx()){master=ac.createGain();master.gain.value=.75;const comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination)}
     if(ac.state!=='running')ac.resume();const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}
   if(!amb){amb=new Audio('esc/snd/ambient.m4a');amb.loop=true;amb.preload='auto';amb.setAttribute('playsinline','')}
   amb.volume=.85;amb.currentTime=0;const p=amb.play();if(p&&p.catch)p.catch(()=>{});
   SN.forEach(n=>{if(BUF[n])return;BUF[n]='loading';fetch('esc/snd/'+n+'.m4a').then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>{BUF[n]=b}).catch(()=>{BUF[n]=null})})}
-function play(n,vol,rate,loop){if(!sndOn)return null;const b=BUF[n];
+function play(n,vol,rate,loop){if(!sndOn)return null;if(master&&master.context!==KK.audio.ctx()){master=ac.createGain();master.gain.value=.75;master.connect(ac.destination)}const b=BUF[n];
   if(ac&&b&&typeof b==='object'){try{if(ac.state!=='running')ac.resume();const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate||1;s.loop=!!loop;g.gain.value=vol==null?1:vol;s.connect(g);g.connect(master);s.start();return s}catch(e){}}
   try{const a=new Audio('esc/snd/'+n+'.m4a');a.volume=Math.min(1,vol==null?1:vol);a.play().catch(()=>{})}catch(e){}return null}
 function stopAll(){try{amb&&amb.pause()}catch(e){}if(heartSrc){try{heartSrc.stop()}catch(e){}heartSrc=null}}

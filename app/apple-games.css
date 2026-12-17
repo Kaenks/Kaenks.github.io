@@ -280,7 +280,7 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 .pn-ov .pk-tmr.run i{background:rgba(255,69,58,.4)!important}
 
 /* ================= 5.6 – while playing: one big card, buttons at the thumb ================= */
-.stage.s5:not(.hide){display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top) - 54px);padding-top:8px;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+.stage.s5:not(.hide){display:flex;flex-direction:column;min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 54px);padding-top:8px;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
 .stage.s5>*{flex:none}
 .stage.s5>.acts,.stage.s5>.acts3,.stage.s5>.btns,.stage.s5>.lr,.stage.s5>.row2,.stage.s5>.picks,.stage.s5>.pgrid,.stage.s5>.votes,.stage.s5>.score,.stage.s5>.ends,.stage.s5>.dialw,.stage.s5>.vgrid,.stage.s5>.pcard,.stage.s5>.card3,.stage.s5>.vault,.stage.s5>.tbar,.stage.s5>.meta2,.stage.s5>.flames,.stage.s5>.tips{width:100%}
 .stage.s5>.grow5{flex:1 1 auto;max-height:min(54svh,520px)}
@@ -295,7 +295,7 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 .one5{grid-column:1/-1}
 .hdr .endP{width:auto!important;min-width:0;padding:0 15px!important;border-radius:999px!important;font:600 15px var(--sf)!important}
 /* Quiet Cinema */
-:root[data-game=pantomime] #play:not(.hide){display:flex;flex-direction:column;align-items:center;min-height:calc(100svh - env(safe-area-inset-top) - 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+:root[data-game=pantomime] #play:not(.hide){display:flex;flex-direction:column;align-items:center;min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
 :root[data-game=pantomime] #play>.acts{margin-top:auto;width:100%}
 :root[data-game=pantomime] #play>.mini{width:100%}
 .stage.s5>.low5.hide+.acts{margin-top:auto}
@@ -361,12 +361,12 @@ body:has(.pk-undo) #koRx{display:none}
 /* who am I: full-screen halves */
 .px{width:44px!important;height:44px!important}
 /* bomb */
-.bstage{min-height:calc(100svh - env(safe-area-inset-top) - 54px)!important;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px)!important}
+.bstage{min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 54px)!important;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px)!important}
 .chips2{margin-top:16px!important}
 /* small captions: no shouting */
 .qcard small,.card3 small,.pk-hint,.pk-hand small,.ring small,.btask small{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:14px!important}
 /* ---------- end of game ---------- */
-.e57:not(.hide){display:flex!important;flex-direction:column;align-items:center;min-height:calc(100svh - env(safe-area-inset-top) - 54px)!important;padding:0 18px calc(env(safe-area-inset-bottom) + 18px)!important}
+.e57:not(.hide){display:flex!important;flex-direction:column;align-items:center;min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 54px)!important;padding:0 18px calc(env(safe-area-inset-bottom) + 18px)!important}
 .e57>*{flex:none}
 .e57>[id$=Art]{width:132px!important;margin:8px auto 0!important}
 .e57 .tname,.e57 .winn{font:800 30px/1.12 var(--sf)!important;margin:8px auto 0!important;text-wrap:balance;max-width:340px;color:#fff!important}
@@ -389,7 +389,7 @@ body:has(.pk-undo) #koRx{display:none}
 .e57h{display:none!important}
 @media (max-height:700px){.e57>[id$=Art]{width:92px!important}.e57 .tname{font-size:25px!important}.e57 .kp-rate{margin:14px auto}.e57 .sb{margin-top:14px!important}.e57 .kp-acts{margin-top:16px}}
 /* Quiet Cinema: ready button at the thumb */
-:root[data-game=pantomime] #turn:not(.hide){display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top) - 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 18px)!important}
+:root[data-game=pantomime] #turn:not(.hide){display:flex;flex-direction:column;min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 18px)!important}
 :root[data-game=pantomime] #turn>#ready{margin-top:auto;min-height:56px;width:100%}
 :root[data-game=pantomime] .jk,:root[data-game=pantomime] .mini{margin-top:12px!important}
 :root[data-game=pantomime] .jk button,:root[data-game=pantomime] .mini button{min-height:44px!important}
@@ -467,3 +467,34 @@ html.rm .stage,html.rm #setup{animation:none!important}
 .kohost .e57 .kp-rate{display:none}
 @media (max-height:880px){.e57>[id$=Art]{width:96px!important;margin-top:2px!important}.e57 .kp-rate{margin:14px auto}.e57 .sb{margin-top:16px!important}.e57 .sb li{min-height:48px;padding:6px 16px!important}.e57 .kp-acts{margin-top:18px}}
 @media (max-height:620px){.e57>[id$=Art]{display:none}}
+
+/* 5.9: nothing touches – at least 12px between any two things on a game screen, 16px above the buttons, however long the text gets */
+.stage.s5>.low5:not(button):not(.picks),.stage.s5>.low5.hide+.acts{padding-top:16px!important}
+.stage.s5>.hint{margin-bottom:4px!important}
+.stage.s5>.eyebrow,.stage.s5>#tNo,.stage.s5>#hNo,.stage.s5>#sNo,.stage.s5>#rRound,.stage.s5>#tTeam,.stage.s5>#rTeam,.stage.s5>#tAv,.stage.s5>.seat{margin-bottom:12px!important}
+.stage.s5>#passName,.stage.s5>#rWho,.stage.s5>#tWho,.stage.s5>#hArt,.stage.s5>#rArt{margin-bottom:12px!important}
+.stage.s5>#hArt,.stage.s5>#rArt,.stage.s5>#rBomb,.stage.s5>.beye+#rWho{margin-top:12px!important}
+.stage.s5>.meta2{margin-top:12px!important}
+:root[data-game=pantomime] #tAv,:root[data-game=pantomime] #tTeam{margin-bottom:12px!important}
+:root[data-game=emoji] #eHint:has(.tip){display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px!important}
+:root[data-game=emoji] .tip{margin:0!important;text-align:start;max-width:100%}
+/* end screen: both buttons side by side on every phone, so nothing is cut off */
+.e57 .kp-main{grid-template-columns:1fr 1fr!important}
+.e57 .kp-main #again{order:2;min-height:54px!important;font-size:17px!important}.e57 .kp-main button{min-height:54px!important;font-size:15.5px!important;padding:0 8px!important}
+.e57 .kp-main button:only-child{grid-column:1/-1}
+@media (max-height:700px){.e57>[id$=Art]{display:none!important}.e57 .kp-acts{margin-top:14px}.e57 .kp-acts i{width:48px;height:48px}.e57 .kp-rate{margin:10px auto}
+  .stage.s5>#rArt,.stage.s5>#tArt{width:84px!important;max-height:84px}
+  :root[data-game=pantomime] #play .ring{width:min(58vw,205px)!important}}
+@media (max-height:620px){.e57 .kp-rate{display:none}}
+:root[data-game=pantomime] #play .ring{margin-bottom:16px!important}
+.stage.s5>.ring{margin-top:16px!important;margin-bottom:12px!important}
+.stage.s5>#rBoard{margin-bottom:16px!important}
+.stage.s5>.cslot{margin-top:12px!important;margin-bottom:12px!important}
+.stage.s5>.qcard+.sol,.stage.s5>.qcard+.ans{margin-top:12px!important}
+@media (max-height:880px){.e57>[id$=Art]{width:82px!important}.e57 .kp-rate{margin:12px auto!important}}
+.stage.s5>#rTeam{margin-bottom:14px!important}
+.who #rArt,.stage.s5>#rArt+#rWho,.stage.s5>#tArt+#tTeam{margin-top:16px!important}
+.stage.s5>button.low5{padding-top:0!important;padding-bottom:0!important}
+.stage.s5>.grow5:has(+button.low5){margin-bottom:16px}
+.bstage .beye{margin-bottom:8px!important}.bstage #rWho{margin-bottom:10px!important}
+@media (max-height:880px){.bstage #rBomb{max-height:38svh}}

@@ -51,7 +51,7 @@ body:has(#setup:not(.hide)) .bg{opacity:.45}
 .ks-sh input.sw:checked{background:#30d158}
 .ks-sh input.sw:checked::after{transform:translateX(20px)}
 .ks-card{background:rgba(44,44,46,.92)!important}
-#setup.ks5:not(.hide){display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top) - 54px)}
+#setup.ks5:not(.hide){display:flex;flex-direction:column;min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 54px)}
 #setup.ks5::before{content:"";position:fixed;left:0;right:0;top:0;height:46svh;z-index:-1;pointer-events:none;background:radial-gradient(90% 100% at 50% 0%,color-mix(in srgb,var(--acc) 46%,transparent),transparent 72%)}
 #setup.ks5 .big{padding:0;display:grid;justify-items:center;text-align:center}
 #setup.ks5 #hm{width:132px!important;height:132px!important;margin:-14px auto 8px!important;display:grid;place-items:center}

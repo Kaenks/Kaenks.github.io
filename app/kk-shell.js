@@ -99,7 +99,7 @@ const CSS=`
 .aav svg{width:128%;height:128%;margin-top:14%}.aav img,.kav-img{width:100%;height:100%;object-fit:cover;display:block}
 .aav:active{transform:scale(.92)}
 /* pages */
-.apg{display:none;min-height:100svh;padding:0 18px calc(env(safe-area-inset-bottom) + 110px);max-width:600px;margin:0 auto;color:#fff;font-family:var(--sf)}
+.apg{display:none;min-height:var(--H,100svh);padding:0 18px calc(env(safe-area-inset-bottom) + 110px);max-width:600px;margin:0 auto;color:#fff;font-family:var(--sf)}
 body[data-tab=friends] #pgFr,body[data-tab=search] #pgSr,body[data-tab=online] #pgOn{display:block}
 body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=search] .homeOnly{display:none!important}
 .atop{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 18px) 2px 8px}

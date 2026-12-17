@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'5.8.1',
+  VERSION:'5.9.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -212,15 +212,15 @@ KK.face=n=>{const p=KK.profile()||{},me=p.name&&String(n).toLowerCase()===String
 
 /* 5.7 sound: one instrument per game – start, buttons, next card, win. Everything is made on the phone, no files. */
 KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262]};
-  const gid=(Object.entries(KK.GAMES||{}).find(([,v])=>v===location.pathname.split('/').pop())||[])[0],P=V[gid];let ac=null,bus=null;
-  const A=()=>{if(!KK.snd())return null;try{if(!ac||ac.state==='closed'){ac=new(window.AudioContext||window.webkitAudioContext)();bus=null}if(ac.state==='suspended')ac.resume();
-      if(!bus){bus=ac.createGain();bus.gain.value=.9;const n=Math.floor(ac.sampleRate*1.1),b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}const v=ac.createConvolver();v.buffer=b;const w=ac.createGain();w.gain.value=.22;bus.connect(ac.destination);bus.connect(v);v.connect(w);w.connect(ac.destination)}return ac}catch(e){return null}};
+  const gid=(Object.entries(KK.GAMES||{}).find(([,v])=>v===location.pathname.split('/').pop())||[])[0],menu=!gid&&/(^|\/)(index|lobby)?(\.html)?$/.test(location.pathname),P=V[gid]||(menu?['sine',[0,4,7,12],466]:null);let ac=null,bus=null;
+  const A=()=>{if(!KK.snd())return null;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+      if(!bus||bus.context!==KK.audio.ctx()){bus=ac.createGain();bus.gain.value=.9;const n=Math.floor(ac.sampleRate*1.1),b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}const v=ac.createConvolver();v.buffer=b;const w=ac.createGain();w.gain.value=.22;bus.connect(ac.destination);bus.connect(v);v.connect(w);w.connect(ac.destination)}return ac}catch(e){return null}};
   const note=(f,at,len,vol,type)=>{const a=A();if(!a)return;try{const t=a.currentTime+at,o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*7),t);lp.frequency.exponentialRampToValueAtTime(Math.max(300,f*1.6),t+len);
       o.type=type;o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2.003;const g2=a.createGain();g2.gain.value=.28;o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(bus);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.start(t);o2.start(t);o.stop(t+len+.02);o2.stop(t+len+.02)}catch(e){}};
-  const hz=i=>P[2]*Math.pow(2,P[1][i]/12),loud={sine:.16,triangle:.15,square:.05,sawtooth:.06};
+  const hz=i=>P[2]*Math.pow(2,P[1][i]/12),loud={sine:.16,triangle:.15,square:.07,sawtooth:.11};
   const S={start(){if(P)P[1].forEach((_,i)=>note(hz(i),i*.085,.55,loud[P[0]],P[0]))},tap(){if(P)note(hz(0)*2,0,.09,loud[P[0]]*.45,P[0])},card(){if(P){note(hz(1),0,.16,loud[P[0]]*.6,P[0]);note(hz(2),.06,.24,loud[P[0]]*.6,P[0])}},
     win(){if(P){[0,1,2,3,2,3].forEach((k,i)=>note(hz(k)*(i>3?2:1),i*.11,.6,loud[P[0]],P[0]));[0,1,2].forEach(k=>note(hz(k),.72,1.5,loud[P[0]]*.8,P[0]))}}};
-  if(P)document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b||b.disabled)return;if(b.id==='go'||b.id==='again')S.start();else if(b.matches('.main,.done,.pri')&&!b.closest('.ks-ov,.sheet'))S.card();else S.tap()},true);
+  if(P)document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b||b.disabled||b.id==='sSndT')return;if(menu)S.tap();else if(b.id==='go'||b.id==='again')S.start();else if(b.matches('.main,.done,.pri')&&!b.closest('.ks-ov,.sheet'))S.card();else S.tap()},true);
   return S})();
 
 /* 5.5: heart on the start screen of every game (favourites show up on the home screen) */
@@ -238,31 +238,54 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
   new MutationObserver(f).observe(c,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 
-/* Känks sound: one shared audio context per page that is also heard when the iPhone is on silent,
-   gets unlocked by the first tap and wakes up again after a call, Siri or switching apps */
+/* 5.9: in the installed iPhone app 100svh is too short by the height of the status bar – use the real screen height */
+(()=>{if(!/iPhone/.test(navigator.userAgent))return;const f=()=>{const st=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,H=Math.max(screen.width,screen.height),d=H-innerHeight,r=document.documentElement.style;
+  if(st&&innerHeight>innerWidth&&d>=0&&d<90)r.setProperty('--H',H+'px');else r.removeProperty('--H')};f();addEventListener('resize',f);addEventListener('pageshow',f)})();
+
+/* Känks sound (5.9): one audio output per page for everything that makes a sound.
+   Games get a stand-in object instead of the real AudioContext: if the iPhone leaves the real one hanging (after a call, Siri,
+   Bluetooth, switching apps), the next tap builds a new one and nobody has to notice. Everything runs through one louder output.
+   Never keep nodes of your own longer than one sound without checking node.context===KK.audio.ctx(). */
 (()=>{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  let ctx=null,unlocked=false,keep=null;
-  const loud=()=>{try{if(navigator.audioSession){if(navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';return true}}catch(e){}return false};
-  const get=()=>{loud();if(!ctx||ctx.state==='closed'){ctx=new AC();unlocked=false}return ctx};
-  const Shared=function(){return get()};Shared.prototype=AC.prototype;
-  window.AudioContext=window.webkitAudioContext=Shared;
-  /* iOS before 16.4 has no audioSession: a silent looping clip has the same effect */
-  const oldIOS=!navigator.audioSession&&/iPhone|iPad|iPod/.test(navigator.userAgent);
-  const silence=()=>{const n=4000,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
-    w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
-    const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.loop=true;a.setAttribute('playsinline','');return a};
+  const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const page=location.pathname.split('/').pop().replace('.html','')||'index',isGame=!/^(index|lobby|creator|datenschutz|escape)$/.test(page);
+  let ctx=null,out=null,keep=null,force=isGame||page==='escape',seen=null,rebuilt=-9e9;
+  /* games: heard even when the iPhone is on silent. Menus: quiet clicks that leave the music of other apps alone */
+  const loud=()=>{try{const w=force?'playback':'ambient',s=navigator.audioSession;if(s&&s.type!==w)s.type=w}catch(e){}};
+  const get=()=>{if(!ctx||ctx.state==='closed'){loud();ctx=new AC();seen=null;
+      out=ctx.createGain();out.gain.value=2.6;const c=ctx.createDynamicsCompressor();c.threshold.value=-9;c.knee.value=6;c.ratio.value=14;c.attack.value=.002;c.release.value=.12;const e=ctx.createGain();e.gain.value=.82;out.connect(c);c.connect(e);e.connect(ctx.destination)}return ctx};
+  const stand=new Proxy({},{get(_,k){const c=get();if(k==='destination')return out;const v=c[k];return typeof v==='function'?v.bind(c):v},set(_,k,v){get()[k]=v;return true}});
+  window.AudioContext=window.webkitAudioContext=function(){get();return stand};
   const resume=()=>{if(ctx&&ctx.state!=='running'&&ctx.state!=='closed'){try{const p=ctx.resume();p&&p.catch&&p.catch(()=>{})}catch(e){}}};
-  /* only game pages open the audio on the first tap; menus leave the music of other apps alone, the escape room starts its own */
-  const isGame=()=>!/(^|\/)(index|lobby|creator|escape)?(\.html)?$/.test(location.pathname);
+  /* a short wav made on the phone: silence (keeps the media channel open) or the second half of the sound test */
+  const wav=(sec,f)=>{const R=22050,n=Math.floor(R*sec),b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+    w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+    if(f)for(let i=0;i<n;i++)v.setInt16(44+i*2,f(i/R)*32000,true);
+    const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.setAttribute('playsinline','');return a};
+  /* the silent clip also makes the volume buttons change the game volume instead of the ringer */
+  const hold=()=>{if(!IOS||!force)return;if(!keep){keep=wav(1);keep.loop=true}if(keep.paused){const p=keep.play();p&&p.catch&&p.catch(()=>{})}};
+  const kick=()=>{const s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start(0)};
   const wake=()=>{
-    if(!KK.snd()){try{keep&&keep.pause()}catch(e){}return}
-    if(!ctx&&!isGame())return;
-    try{get();resume();
-      if(!unlocked){const s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start(0);unlocked=ctx.state==='running'}
-      if(oldIOS){keep=keep||silence();if(keep.paused){const p=keep.play();p&&p.catch&&p.catch(()=>{})}}
-    }catch(e){}};
-  ['touchend','pointerup','click','keydown'].forEach(n=>document.addEventListener(n,wake,{capture:true,passive:true}));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){try{keep&&keep.pause()}catch(e){}}else resume()});
-  window.addEventListener('pageshow',resume);
+    if(!KK.snd()&&page!=='escape'){try{keep&&keep.pause()}catch(e){}return}
+    if(page==='creator'||page==='datenschutz'||(page==='escape'&&!ctx))return;
+    try{loud();get();
+      const now=performance.now();
+      if(!seen){seen={t:now,ct:ctx.currentTime};kick()}
+      else if(now-seen.t>700){
+        /* asked to run at the last tap and still standing still: start over with a fresh one */
+        if((ctx.state!=='running'||ctx.currentTime-seen.ct<.05)&&now-rebuilt>2500){rebuilt=now;const old=ctx;ctx=null;try{old.close().catch(()=>{})}catch(e){}get();kick()}
+        seen={t:now,ct:ctx.currentTime}}
+      resume();hold()}catch(e){}};
+  ['touchend','pointerup','click','keydown'].forEach(n=>window.addEventListener(n,wake,{capture:true,passive:true}));
+  const pause=()=>{seen=null;try{keep&&keep.pause()}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else{resume();if(KK.snd()&&keep)hold()}});
+  window.addEventListener('pagehide',pause);window.addEventListener('pageshow',resume);
+  KK.audio={ctx:get,
+    /* settings > test sound: first the way the games use, then a normal sound file. Tells what the phone says about it. */
+    test(){force=true;loud();get();resume();kick();const t0=ctx.currentTime,a=stand;
+      [523,659,784,1047].forEach((f,i)=>{const t=t0+.05+i*.16,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)});
+      let file='?';const N=[1047,784,659,523],c=wav(2,x=>{x-=1.1;if(x<0)return 0;const i=Math.min(3,Math.floor(x/.18)),u=x-i*.18;return Math.sin(6.2832*N[i]*x)*Math.exp(-u*9)*Math.min(1,u*200)*.6});
+      try{const p=c.play();p&&p.then&&p.then(()=>file='ok',e=>file=e&&e.name||'err')}catch(e){file='err'}
+      return new Promise(r=>setTimeout(()=>r({state:ctx.state,runs:ctx.currentTime-t0>.3,file,type:navigator.audioSession?navigator.audioSession.type:'-'}),2300))}};
 })();
