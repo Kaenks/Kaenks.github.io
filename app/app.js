@@ -94,8 +94,14 @@ function renderSetup(){
   $('aiBox').classList.toggle('hide',!(window.claude&&claude.use));
   $('ai').checked=S.ai&&!!SAMPLE;$('ai').disabled=!SAMPLE;$('aiSub').textContent=SAMPLE?t('aiOn'):t('aiNA');
   $('sum').textContent=`${T()} ${t('secs')} · ${S.rounds} ${t('rnd')}`;
-  renderHome();save();
+  paintTeams();renderHome();save();
 }
+/* start screen: one line per team, a tap opens the names */
+let q7s=null;
+function paintTeams(){const box=$('q7t');if(!box||!KK.setupSheet)return;if(!q7s){q7s=KK.setupSheet(t('players'),[$('q7g')]);box.onclick=e=>{const c=e.target.closest('[data-c]');if(c){S.tc=+c.dataset.c;renderSetup();return}if(e.target.closest('.tr'))q7s.open()}}
+  const ch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  const row=(c,a,n,ps,min)=>`<button type="button" class="tr" style="--c:${c}"><span class="a">${a}</span><span class="x"><b>${esc(n)}</b><small class="${ps.length<min?'low':''}">${ps.length?esc(ps.map(p=>p.n).join(', ')):esc(t('none'))}</small></span>${ch}</button>`;
+  box.innerHTML=`<div class="seg tcr">${[0,2,3,4].map(n=>`<button type="button" data-c="${n}" class="${n===S.tc?'on':''}">${n?n+' Teams':'Solo'}</button>`).join('')}</div>`+(S.tc===0?row('#8a7dff','👥',t('players')+' · '+S.players.length,S.players,2):Array.from({length:S.tc},(_,k)=>row(COL[k],S.avs[k],S.teams[k],S.players.filter(p=>p.t===k),2)).join(''))}
 if(document.querySelector('.lang'))document.querySelector('.lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===S.lang)return;const old=S.lang,nw=b.dataset.lang;
   S.teams=S.teams.map((n,i)=>LANGS.some(l=>TXT[l].defT[i]===n)?TXT[nw].defT[i]:n);if(S.sub===nw)S.sub=old;S.lang=nw;try{localStorage.setItem('kk_lang',nw)}catch(e){}renderSetup();rerenderView()};
 $('tList').onsubmit=e=>{e.preventDefault();const f=e.target.closest('[data-add]');if(!f)return;const k=+f.dataset.add,inp=f.querySelector('input');
@@ -356,7 +362,7 @@ $('shareB').onclick=()=>{if(!G)return;const cv=shareImage();
   try{cv.toBlob(async b=>{try{const f=new File([b],'quiet-cinema.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Quiet Cinema'});return}}catch(e){if(e&&e.name==='AbortError')return}fallback()},'image/png')}catch(e){fallback()}};
 
 /* ---------- start ---------- */
-applySkin();renderSetup();show(start0());
+applySkin();renderSetup();show(start0());addEventListener('load',()=>setTimeout(()=>{paintTeams();document.querySelector('#q7g .seg').classList.add('hide');const l=document.querySelector('.ks-list');if(l)l.before($('q7t'))},30));
 setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>$('splash').classList.add('hide'),600)},matchMedia('(prefers-reduced-motion: reduce)').matches?50:1000);
 if(window.claude&&claude.use)claude.use('sample').then(s=>{SAMPLE=s||null;renderSetup()}).catch(()=>{});
 })();

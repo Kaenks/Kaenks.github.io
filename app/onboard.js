@@ -7,7 +7,7 @@ de:{hello:'Hallo',helloB:'Partyspiele für dich und deine Freunde – ohne Werbu
  nameT:'Wie heißt du?',nameB:'So sehen dich deine Freunde in der Lobby.',name:'Name',namePh:'Dein Name',user:'Benutzername',userPh:'benutzername',userF:'Mit deinem Benutzernamen finden dich deine Freunde. 3–20 Zeichen: Buchstaben, Zahlen, _ und .',
  birthT:'Wann hast du Geburtstag?',birthB:'Damit passen wir Fragen und Aufgaben an dein Alter an. Dein Geburtsdatum sieht niemand.',birth:'Geburtsdatum',
  picT:'Dein Profilbild',picB:'Nimm ein Foto auf, wähl eins aus oder nimm eine Känks-Figur.',cam:'Foto aufnehmen',lib:'Foto auswählen',orFig:'ODER EINE FIGUR',
- srcT:'Wie hast du von Känks erfahren?',srcB:'Das hilft uns sehr – danke! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Freunde & Familie',appstore:'App Store',google:'Google-Suche',other:'Sonstiges'},otherPh:'Wo denn? (optional)',
+ srcT:'Wie hast du von Känks erfahren?',srcB:'Ein Tipp, dann geht’s los. 🙏',skip:'Überspringen',youT:'Wer bist du?',youB:'Deinen Geburtstag sieht niemand.',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Freunde & Familie',appstore:'App Store',google:'Google-Suche',other:'Sonstiges'},otherPh:'Wo denn? (optional)',
  thT:'Wähle dein Design',thB:'Tippe auf eine Farbe – du siehst sie sofort. Später findest du sie unter „Darstellung“.',th:{neon:'Neon',gold:'Gold Night',ice:'Ice Blue',sunset:'Sunset',forest:'Forest',mono:'Mono'},
  doneT:'Alles bereit, {n}!',doneB:'Viel Spaß mit Känks. Lad deine Freunde ein und leg los.',go:'Los geht’s',next:'Weiter',back:'Zurück',
  errName:'Gib bitte deinen Namen ein.',errUser:'Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen, _ und .',errBirth:'Bitte gib dein Geburtsdatum ein.',errBirth2:'Das Datum stimmt nicht ganz.',errSrc:'Wähle eine Antwort aus.',photoErr:'Das Bild konnte nicht geladen werden.'},
@@ -16,7 +16,7 @@ tr:{hello:'Merhaba',helloB:'Sen ve arkadaşların için parti oyunları – rekl
  nameT:'Adın ne?',nameB:'Arkadaşların seni lobide böyle görür.',name:'İsim',namePh:'Adın',user:'Kullanıcı adı',userPh:'kullaniciadi',userF:'Arkadaşların seni kullanıcı adınla bulur. 3–20 karakter: harf, rakam, _ ve .',
  birthT:'Doğum günün ne zaman?',birthB:'Soruları ve görevleri yaşına göre ayarlarız. Doğum tarihini kimse görmez.',birth:'Doğum tarihi',
  picT:'Profil resmin',picB:'Fotoğraf çek, bir tane seç ya da bir Känks figürü al.',cam:'Fotoğraf çek',lib:'Fotoğraf seç',orFig:'YA DA BİR FİGÜR',
- srcT:'Känks’i nereden duydun?',srcB:'Bu bize çok yardımcı oluyor – teşekkürler! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Arkadaşlar & aile',appstore:'App Store',google:'Google araması',other:'Diğer'},otherPh:'Nereden? (isteğe bağlı)',
+ srcT:'Känks’i nereden duydun?',srcB:'Tek dokunuş, sonra başlıyoruz. 🙏',skip:'Atla',youT:'Sen kimsin?',youB:'Doğum gününü kimse görmez.',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Arkadaşlar & aile',appstore:'App Store',google:'Google araması',other:'Diğer'},otherPh:'Nereden? (isteğe bağlı)',
  thT:'Tasarımını seç',thB:'Bir renge dokun – hemen görürsün. Sonra „Görünüm“ altında bulursun.',th:{neon:'Neon',gold:'Altın Gece',ice:'Buz Mavisi',sunset:'Gün Batımı',forest:'Orman',mono:'Mono'},
  doneT:'Her şey hazır, {n}!',doneB:'Känks’in tadını çıkar. Arkadaşlarını davet et ve başla.',go:'Başlayalım',next:'Devam',back:'Geri',
  errName:'Lütfen adını yaz.',errUser:'Kullanıcı adı: 3–20 karakter, sadece harf, rakam, _ ve .',errBirth:'Lütfen doğum tarihini gir.',errBirth2:'Bu tarih pek doğru değil.',errSrc:'Bir cevap seç.',photoErr:'Resim yüklenemedi.'},
@@ -25,7 +25,7 @@ en:{hello:'Hello',helloB:'Party games for you and your friends – no ads, no su
  nameT:'What’s your name?',nameB:'This is how your friends see you in the lobby.',name:'Name',namePh:'Your name',user:'Username',userPh:'username',userF:'Friends find you by your username. 3–20 characters: letters, numbers, _ and .',
  birthT:'When’s your birthday?',birthB:'We use it to fit questions and dares to your age. Nobody sees your birthday.',birth:'Birthday',
  picT:'Your profile picture',picB:'Take a photo, choose one or pick a Känks figure.',cam:'Take photo',lib:'Choose photo',orFig:'OR A FIGURE',
- srcT:'How did you hear about Känks?',srcB:'This helps us a lot – thank you! 🙏',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Friends & family',appstore:'App Store',google:'Google search',other:'Other'},otherPh:'Where? (optional)',
+ srcT:'How did you hear about Känks?',srcB:'One tap and you’re in. 🙏',skip:'Skip',youT:'Who are you?',youB:'Nobody sees your birthday.',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Friends & family',appstore:'App Store',google:'Google search',other:'Other'},otherPh:'Where? (optional)',
  thT:'Choose your look',thB:'Tap a colour – you’ll see it right away. Later you’ll find it under “Appearance”.',th:{neon:'Neon',gold:'Gold Night',ice:'Ice Blue',sunset:'Sunset',forest:'Forest',mono:'Mono'},
  doneT:'All set, {n}!',doneB:'Have fun with Känks. Invite your friends and start playing.',go:'Let’s go',next:'Continue',back:'Back',
  errName:'Please enter your name.',errUser:'Username: 3–20 characters, only letters, numbers, _ and .',errBirth:'Please enter your birthday.',errBirth2:'That date doesn’t look right.',errSrc:'Choose an answer.',photoErr:'The picture could not be loaded.'}};
@@ -82,10 +82,11 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 @keyframes opop{from{transform:scale(.3);opacity:0}}@keyframes odraw{to{stroke-dashoffset:0}}
 .onb .oerr{min-height:20px;margin:14px 16px 0;color:#ff453a;font:500 15px ${SF};text-align:center}
 .onb .ofoot{padding:10px 22px calc(env(safe-area-inset-bottom) + 16px)}
+.onb .olg{display:flex;justify-content:center;gap:8px;margin-top:28px}.onb .olg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(120,120,128,.28);color:#fff;font:600 15px ${SF}}.onb .olg button.on{background:#fff;color:#000}
 .onb .ogo{display:block;width:100%;max-width:520px;margin:0 auto;min-height:56px;border-radius:999px;border:0;font:600 18px ${SF};color:#fff;background:var(--o);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 30px color-mix(in srgb,var(--o) 35%,transparent)}
 .onb .ogo:active{transform:scale(.97)}
 .onb.out{animation:oout .45s ease forwards}@keyframes oout{to{opacity:0;transform:scale(1.04)}}`;
-const STEPS=['hello','lang','name','birth','pic','src','theme','done'];
+const STEPS=['hello','name','pic','src']; /* 5.7: four short steps instead of eight; colours live in Settings */
 let el=null,step=0,D=null,H=null,dir=1,userTouched=false;
 const t=(k,o)=>{let v=(T[D.lang]||T.de)[k];if(o)for(const x in o)v=String(v).split('{'+x+'}').join(o[x]);return v};
 const art=a=>window.KK_ART?KK_ART(a):'';
@@ -104,13 +105,12 @@ function open(hooks){H=hooks||{};if(el)return;const st=document.createElement('s
 function avHTML(){const p=KK.photo?KK.photo():'';return p?`<img src="${p}" alt="">`:art(D.av)}
 function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   el.querySelector('.obk').classList.toggle('off',step===0||S==='done');el.querySelector('.obk').setAttribute('aria-label',t('back'));
-  el.querySelector('.ogo').textContent=S==='hello'?t('start'):S==='done'?t('go'):t('next');let h='';
-  if(S==='hello')h=`<div class="ohero" style="margin-top:9vh"><img class="oicon" src="icon.png" alt=""></div><div class="ohello">${esc(t('hello'))}</div><p class="osub">${esc(t('helloB'))}</p>`;
-  if(S==='lang')h=`<div class="ohero">🌍</div><h1>${esc(t('langT'))}</h1><p class="osub">${esc(t('langB'))}</p><div class="ogl">${[['de','🇩🇪','Deutsch'],['tr','🇹🇷','Türkçe'],['en','🇬🇧','English']].map(([k,f,n])=>`<button class="orw" data-l="${k}" type="button"><span class="e">${f}</span><span class="n">${n}</span><span class="ck">${D.lang===k?'✓':''}</span></button>`).join('')}</div>`;
-  if(S==='name')h=`<div class="ohero">👋</div><h1>${esc(t('nameT'))}</h1><p class="osub">${esc(t('nameB'))}</p>
+  el.querySelector('.ogo').textContent=S==='hello'?t('start'):S==='src'&&!D.src?t('skip'):S==='src'?t('go'):t('next');let h='';
+  if(S==='hello')h=`<div class="ohero" style="margin-top:9vh"><img class="oicon" src="icon.png" alt=""></div><div class="ohello">${esc(t('hello'))}</div><p class="osub">${esc(t('helloB'))}</p><div class="olg" role="group">${[['de','Deutsch'],['tr','Türkçe'],['en','English']].map(([k,n])=>`<button type="button" data-l="${k}" class="${D.lang===k?'on':''}">${n}</button>`).join('')}</div>`;
+  if(S==='name'){const today=new Date().toISOString().slice(0,10);h=`<h1 style="margin-top:8px">${esc(t('youT'))}</h1><p class="osub">${esc(t('youB'))}</p>
     <div class="ogl"><div class="orw"><label for="oName">${esc(t('name'))}</label><input id="oName" maxlength="20" autocomplete="nickname" placeholder="${esc(t('namePh'))}" value="${esc(D.name)}" enterkeyhint="next"></div>
-    <div class="orw"><label for="oUser">${esc(t('user'))}</label><span class="at">@</span><input id="oUser" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${esc(t('userPh'))}" value="${esc(D.user)}" enterkeyhint="done"></div></div>
-    <p class="ofn">${esc(t('userF'))}</p>`;
+    <div class="orw"><label for="oUser">${esc(t('user'))}</label><span class="at">@</span><input id="oUser" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${esc(t('userPh'))}" value="${esc(D.user)}" enterkeyhint="done"></div>
+    <div class="orw"><label for="oBirth">${esc(t('birth'))}</label><input id="oBirth" type="date" min="1920-01-01" max="${today}" value="${esc(D.birth)}"></div></div>`}
   if(S==='birth'){const today=new Date().toISOString().slice(0,10);h=`<div class="ohero">🎂</div><h1>${esc(t('birthT'))}</h1><p class="osub">${esc(t('birthB'))}</p>
     <div class="ogl"><div class="orw"><label for="oBirth">${esc(t('birth'))}</label><input id="oBirth" type="date" min="1920-01-01" max="${today}" value="${esc(D.birth)}"></div></div>`}
   if(S==='pic')h=`<div class="ohero"><button class="oav" type="button" id="oAv">${avHTML()}</button></div><h1>${esc(t('picT'))}</h1><p class="osub">${esc(t('picB'))}</p>
@@ -127,17 +127,16 @@ function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   b.querySelectorAll('[data-av]').forEach(x=>x.onclick=()=>{D.av=x.dataset.av;if(KK.setPhoto)KK.setPhoto('');vib();paint()});
   b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{if(!KK.pickPhoto)return;KK.pickPhoto(x.dataset.p==='cam',d=>{if(!d){err(t('photoErr'));return}try{KK.setPhoto(d);vib([20,30,20]);paint()}catch(e){err(t('photoErr'))}})});
   if(q('#oAv'))q('#oAv').onclick=()=>{const l=b.querySelector('[data-p=lib]');if(l)l.click()};
-  b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{D.src=x.dataset.s;vib();b.querySelectorAll('[data-s]').forEach(y=>y.querySelector('.ck').textContent=y===x?'✓':'');q('#oSrcW').style.display=D.src==='other'?'':'none';if(D.src==='other')q('#oSrcTxt').focus();err()});
+  b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{D.src=x.dataset.s;vib();el.querySelector('.ogo').textContent=t('go');if(D.src!=='other')setTimeout(()=>{if(el&&STEPS[step]==='src')next()},260);b.querySelectorAll('[data-s]').forEach(y=>y.querySelector('.ck').textContent=y===x?'✓':'');q('#oSrcW').style.display=D.src==='other'?'':'none';if(D.src==='other')q('#oSrcTxt').focus();err()});
   b.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{D.theme=x.dataset.th;KK.set('kk_theme',D.theme);if(H.applyLook)H.applyLook();setTint();vib();b.querySelectorAll('[data-th]').forEach(y=>y.classList.toggle('on',y===x))});
   const nm=q('#oName'),us=q('#oUser');
   if(nm){nm.oninput=()=>{if(!userTouched)us.value=nm.value.trim()?userFrom(nm.value.trim()):''};nm.onkeydown=e=>{if(e.key==='Enter')us.focus()};if(!D.name)setTimeout(()=>nm.focus(),350)}
-  if(us){us.oninput=()=>{userTouched=true;const v=us.value.replace(/[^A-Za-z0-9_.]/g,'');if(v!==us.value)us.value=v};us.onkeydown=e=>{if(e.key==='Enter'){us.blur();next()}}}}
+  if(us){us.oninput=()=>{userTouched=true;const v=us.value.replace(/[^A-Za-z0-9_.]/g,'');if(v!==us.value)us.value=v};us.onkeydown=e=>{if(e.key==='Enter'){us.blur();const bd=q('#oBirth');if(bd&&!bd.value)bd.focus();else next()}}}}
 function save(){const q=s=>el.querySelector(s);if(q('#oName'))D.name=q('#oName').value.trim().slice(0,20);if(q('#oUser'))D.user=q('#oUser').value.trim();if(q('#oBirth'))D.birth=q('#oBirth').value;if(q('#oSrcTxt'))D.srcTxt=q('#oSrcTxt').value.trim().slice(0,60)}
 function next(){save();const S=STEPS[step],e=el.querySelector('.oerr');
   if(S==='name'){if(!D.name){e.textContent=t('errName');el.querySelector('#oName').focus();return}if(!D.user)D.user=userFrom(D.name);if(!userOk(D.user)){e.textContent=t('errUser');el.querySelector('#oUser').focus();return}}
-  if(S==='birth'){if(!D.birth){e.textContent=t('errBirth');return}const a=ageOf(D.birth);if(a!=null&&(a<4||a>110)){e.textContent=t('errBirth2');return}}
-  if(S==='src'&&!D.src){e.textContent=t('errSrc');return}
-  if(S==='done'){finish();return}
+  if(S==='name'){if(!D.birth){e.textContent=t('errBirth');return}const a=ageOf(D.birth);if(a!=null&&(a<4||a>110)){e.textContent=t('errBirth2');return}}
+  if(S==='src'){finish();return}
   step++;vib();paint();if(STEPS[step]==='done'){try{KK.vib()&&navigator.vibrate&&navigator.vibrate([30,40,60])}catch(x){}}}
 function finish(){const age=ageOf(D.birth);const pr=Object.assign({},KK.profile()||{},{name:D.name,user:D.user,birth:D.birth||null,av:D.av,age:age});if(pr.notif===undefined)pr.notif=true;KK.setProfile(pr);
   const pl=KK.players()||[];if(D.name&&!pl.some(n=>n.toLowerCase()===D.name.toLowerCase())){pl.unshift(D.name);KK.setPlayers(pl)}

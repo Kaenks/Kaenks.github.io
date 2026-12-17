@@ -205,28 +205,41 @@ KK.confetti=burst;
 
 /* ---------- share card ---------- */
 function shareCard(){KK.sharePicker(drawWin,'kaenks-sieg')}
-async function drawWin(TH){const title=document.title,win=($('#oWin')||$('#wWho')||$('#win')||{}).textContent||'';
-  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,TH.bg[0]);g.addColorStop(1,TH.bg[2]);x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  [[TH.glow[1],200,260],[TH.glow[0],900,420],[TH.glow[2],520,1250]].forEach(([col,px,py])=>{const r=x.createRadialGradient(px,py,0,px,py,520);r.addColorStop(0,col+'88');r.addColorStop(1,col+'00');x.fillStyle=r;x.fillRect(0,0,1080,1350)});
-  if(gameId&&window.KK_ART){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="560" height="560">${KK_ART_G(gameId)}</svg>`;
-    await new Promise(r=>{const im=new Image();im.onload=()=>{x.drawImage(im,260,250,560,560);r()};im.onerror=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
-  x.textAlign='center';x.fillStyle=TH.acc[0];x.font='900 46px Unbounded, Arial Black, sans-serif';x.fillText('KÄNKS',540,150);
-  x.fillStyle=TH.acc[2];x.font='800 40px Inter, Arial, sans-serif';x.fillText(t('won',{g:title}).toUpperCase(),540,900);
-  x.fillStyle='#fff';x.font='900 70px Unbounded, Arial Black, sans-serif';const words=win.split(' ');let line='',y=1000;words.forEach(w=>{const tst=line?line+' '+w:w;if(x.measureText(tst).width>960){x.fillText(line,540,y);line=w;y+=86}else line=tst});x.fillText(line,540,y);
-  x.fillStyle='rgba(235,235,245,.7)';x.font='600 34px Inter, Arial, sans-serif';x.fillText(t('made'),540,1270);
+/* story format (9:16) for Instagram and TikTok: game, winner, podium */
+async function drawWin(TH){const el=$('.kp-end:not(.hide)')||document,win=(el.querySelector('#oWin,#wWho,#win .winn,#rTitle')||{}).textContent||'';const W=1080,H=1920;
+  const rows=[...el.querySelectorAll('#sb li')].slice(0,3).map(l=>({n:(l.querySelector('.nm')||{}).textContent||'',s:(l.querySelector('b')||{}).textContent||''})).filter(r=>r.n);
+  const name=((document.querySelector('#setup .big h1')||{}).textContent||document.title).replace(/­/g,'').trim();
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),SF='-apple-system,"SF Pro Display",Inter,Arial,sans-serif';
+  x.fillStyle=TH.bg[2];x.fillRect(0,0,W,H);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,TH.bg[0]);g.addColorStop(1,TH.bg[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  [[TH.glow[1],120,380,760],[TH.glow[0],980,620,760],[TH.glow[2],540,1820,700]].forEach(([col,px,py,r0])=>{const r=x.createRadialGradient(px,py,0,px,py,r0);r.addColorStop(0,col+'77');r.addColorStop(1,col+'00');x.fillStyle=r;x.fillRect(0,0,W,H)});
+  x.textAlign='center';x.fillStyle='#fff';x.font='800 54px '+SF;x.fillText('Känks',540,250);
+  if(gameId&&window.KK_ART_G){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="560" height="560">${KK_ART_G(gameId)}</svg>`;
+    await new Promise(r=>{const im=new Image();im.onload=()=>{x.drawImage(im,270,300,540,540);r()};im.onerror=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+  x.fillStyle='rgba(255,255,255,.72)';x.font='600 44px '+SF;x.fillText(name,540,930);
+  const fit=(txt,max,size,min,wt)=>{let f=size;do{x.font=`${wt} ${f}px ${SF}`;f-=4}while(x.measureText(txt).width>max&&f>min);return f};
+  x.fillStyle='#fff';const ws=win.split(' ');let l1=win,l2='';x.font='800 92px '+SF;if(x.measureText(win).width>920&&ws.length>1){let k=1;while(k<ws.length&&x.measureText(ws.slice(0,k+1).join(' ')).width<=920)k++;l1=ws.slice(0,k).join(' ');l2=ws.slice(k).join(' ')}
+  fit(l1.length>l2.length?l1:l2||l1,920,92,48,800);x.fillText(l1,540,l2?1030:1060);if(l2)x.fillText(l2,540,1134);
+  let y=1210;const MED=['#ffd60a','#d1d1d6','#d08b4c'];
+  rows.forEach((r,i)=>{x.fillStyle='rgba(255,255,255,.11)';x.beginPath();x.roundRect(110,y,860,122,40);x.fill();x.fillStyle=MED[i];x.beginPath();x.arc(186,y+61,36,0,7);x.fill();x.fillStyle='#000';x.font='800 40px '+SF;x.textAlign='center';x.fillText(String(i+1),186,y+75);
+    x.textAlign='left';x.fillStyle='#fff';let n=r.n;fit(n,500,46,30,600);x.fillText(n,252,y+77);x.textAlign='right';x.font='700 44px '+SF;x.fillText(r.s,930,y+77);y+=142});
+  x.textAlign='center';x.fillStyle='rgba(255,255,255,.65)';x.font='600 38px '+SF;x.fillText('kaenks.github.io',540,1760);
   return c}
 
 /* ---------- end-of-game extras: confetti + share + forfeit wheel ---------- */
 const ends=['#over','#win','#result'].map(s=>$(s)).filter(e=>e&&e.tagName==='SECTION');
-ends.forEach(el=>{let was=false;const chk=()=>{const v=vis(el)||!el.classList.contains('hide')&&getComputedStyle(el).display!=='none';if(v&&!was){burst(160);addActs(el)}was=v};new MutationObserver(chk).observe(el,{attributes:true,attributeFilter:['class','style']});chk()});
-function addActs(el){if(el.querySelector('.kp-acts'))return;el.classList.add('kp-end');const d=document.createElement('div');d.className='kp-acts';d.innerHTML=`<button data-k="wheel" class="kp-pen">💀 ${esc(t('wheel'))}</button>`;
-  if(KK.nightStats&&KK.nightStats().g>=1){const nb=document.createElement('button');nb.dataset.k='night';nb.className='kp-night';nb.textContent=({de:'🌙 Highlights',tr:'🌙 Gece özeti',en:'🌙 Highlights'}[L]||t('night'));d.appendChild(nb)}
-  const own=el.querySelector('#shareB');if(own){own.removeAttribute('style');own.className='kp-share';d.appendChild(own)}else{const sb=document.createElement('button');sb.dataset.k='share';sb.className='kp-share';sb.textContent='📤 '+(d.querySelector('.kp-night')?t('share'):({de:'Teilen',tr:'Paylaş',en:'Share'}[L]||t('share')));d.appendChild(sb)}
+ends.forEach(el=>{let was=false;const chk=()=>{const v=vis(el)||!el.classList.contains('hide')&&getComputedStyle(el).display!=='none';if(v&&!was){burst(160);addActs(el);if(!['never','rather','guess','hot','lie','emoji','chain','bolt','wave','slf'].includes(gameId))KK.sfx&&KK.sfx.win()}was=v};new MutationObserver(chk).observe(el,{attributes:true,attributeFilter:['class','style']});chk()});
+const EI={pen:'<circle cx="9" cy="11" r="1.5" fill="currentColor"/><circle cx="15" cy="11" r="1.5" fill="currentColor"/><path d="M12 3a8 8 0 0 0-5 14.2V20.5h10v-3.3A8 8 0 0 0 12 3zM10.4 20.5v-2.2M13.6 20.5v-2.2"/>',share:'<path d="M12 15V4M8 7.5l4-4 4 4M7 11.5H5v9h14v-9h-2"/>',night:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',set:'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/>'};
+const ETX={de:{pen:'Strafe',share:'Teilen',night:'Highlights',set:'Anpassen',other:'Anderes Spiel'},tr:{pen:'Ceza',share:'Paylaş',night:'Öne çıkanlar',set:'Ayarla',other:'Başka oyun'},en:{pen:'Penalty',share:'Share',night:'Highlights',set:'Adjust',other:'Another game'}}[L]||{};
+/* tiles for the extras, one big button for the next round, a quiet one for another game */
+function addActs(el){if(el.querySelector('.kp-acts'))return;el.classList.add('kp-end','e57');const ko=root.classList.contains('ko');
+  const tile=(k,i)=>`<button type="button" data-k="${k}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EI[i]}</svg></i><span>${esc(ETX[i])}</span></button>`;
+  const d=document.createElement('div');d.className='kp-acts';const set=el.querySelector('#toSetup'),own=el.querySelector('#shareB');if(own)own.style.display='none';
+  d.innerHTML=tile('wheel','pen')+tile(own?'own':'share','share')+(KK.nightStats&&KK.nightStats().g>=1?tile('night','night'):'')+(set&&!ko?tile('set','set'):'');
   const row=el.querySelector('.row2,.wrow,.acts');if(row)row.classList.add('kp-main');el.insertBefore(d,row||null);
-  const fb=document.createElement('div');fb.className='kp-rate';fb.innerHTML=`<span>${esc(t('rate'))}</span><button data-r="u" aria-label="👍">👍</button><button data-r="d" aria-label="👎">👎</button>`;if(row)row.after(fb);else el.appendChild(fb);
+  if(row&&set&&!ko){set.classList.add('e57h');const o=document.createElement('button');o.type='button';o.className='glass e57o';o.textContent=ETX.other;o.onclick=()=>{location.href='index.html'};row.appendChild(o)}
+  const fb=document.createElement('div');fb.className='kp-rate';fb.innerHTML=`<span>${esc(t('rate'))}</span><button data-r="u" aria-label="👍">👍</button><button data-r="d" aria-label="👎">👎</button>`;d.after(fb);
   fb.onclick=e=>d.onclick(e);
-  d.onclick=e=>{const r=e.target.closest('[data-r]');if(r&&gameId){const R=KK.json('kk_rate',{}),x=R[gameId]||(R[gameId]={u:0,d:0});x[r.dataset.r]++;KK.set('kk_rate',JSON.stringify(R));r.parentNode.querySelectorAll('button').forEach(q=>{q.disabled=true;q.classList.toggle('on',q===r)});KK.toast(t('thanks'));try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}return}const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='night'){KK.nightCard();return}if(b.dataset.k==='share')shareCard();else{const r=KK._lastRec;const losers=r&&r.players?r.players.filter(p=>!(r.winners||[]).includes(p)):[];if(KK.penaltyFor)KK.penaltyFor(losers.length&&losers.length<(r.players||[]).length?losers:[]);KK.flag('wheel')}}}
+  d.onclick=e=>{const r=e.target.closest('[data-r]');if(r&&gameId){const R=KK.json('kk_rate',{}),x=R[gameId]||(R[gameId]={u:0,d:0});x[r.dataset.r]++;KK.set('kk_rate',JSON.stringify(R));r.parentNode.querySelectorAll('button').forEach(q=>{q.disabled=true;q.classList.toggle('on',q===r)});KK.toast(t('thanks'));try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}return}const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='night'){KK.nightCard();return}if(b.dataset.k==='set'){set.click();return}if(b.dataset.k==='own'){own.click();return}if(b.dataset.k==='share')shareCard();else{const r=KK._lastRec;const losers=r&&r.players?r.players.filter(p=>!(r.winners||[]).includes(p)):[];if(KK.penaltyFor)KK.penaltyFor(losers.length&&losers.length<(r.players||[]).length?losers:[]);KK.flag('wheel')}}}
 
 /* ---------- rules in 15 seconds (first visit of a game) ---------- */
 if(gameId&&KK.get('kk_seen_'+gameId,'0')!=='1'&&(!navigator.webdriver||KK.get('kk_rules_test','0')==='1'))setTimeout(()=>{const hb=document.querySelector('[data-i="howB"]');const txt=hb&&hb.textContent.trim();if(!txt||document.querySelector('.pk-ov,.kp-ov'))return;

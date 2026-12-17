@@ -43,6 +43,7 @@ KF.ready=()=>started;
 async function addFriend(code){code=cleanCode(code);const d=await KO.db();const fid=await d.get('codes/'+code);
   if(!fid)throw new Error(t('errNF'));if(fid===KO.uid)throw new Error(t('errSelf'));if(fr[fid])throw new Error(t('errDup'));
   await d.set('users/'+KO.uid+'/fr/'+fid,true);await d.set('users/'+fid+'/fr/'+KO.uid,true);const u=await d.get('users/'+fid);return u&&u.n||code}
+KF.addByCode=async c=>{await ensureCode();await start();const n=await addFriend(c);return n};
 KF.drop=fid=>{removeFriend(fid).catch(()=>{})};
 async function removeFriend(fid){const d=await KO.db();await d.set('users/'+KO.uid+'/fr/'+fid,null);await d.set('users/'+fid+'/fr/'+KO.uid,null)}
 async function invite(fid,c){const d=await KO.db(),me=KO.me();await d.set('inv/'+fid+'/'+KO.uid,{n:me.name||'?',av:me.av||'imp',r:c,at:KO.now()})}
@@ -108,7 +109,7 @@ function build(){if(!view)return;const b=view.querySelector('.kf-body');const c=
   const inp=b.querySelector('.kf-add input'),err=b.querySelector('.kf-err');inp.oninput=()=>{const v=cleanCode(inp.value);if(v!==inp.value)inp.value=v};
   b.querySelector('.kf-add').onsubmit=async e=>{e.preventDefault();err.className='kf-err';err.textContent='';if(inp.value.length<6){err.textContent=t('errNF');return}
     const btn=b.querySelector('.kf-add button');btn.disabled=true;try{const n=await addFriend(inp.value);inp.value='';err.className='kf-err ok';err.textContent=t('addedT',{n});KK.vib()&&navigator.vibrate&&navigator.vibrate(30)}catch(x){err.textContent=x.message&&x.message.length<80?x.message:t('errNet')}btn.disabled=false};
-  b.querySelector('[data-a=share]').onclick=async()=>{const txt=t('shareT',{c}),url=new URL('index.html',location.href).href;if(navigator.share){try{await navigator.share({title:'Känks',text:txt,url});return}catch(x){if(x&&x.name==='AbortError')return}}cp(txt+' '+url,b.querySelector('[data-a=copy]'))};
+  b.querySelector('[data-a=share]').onclick=async()=>{const txt=t('shareT',{c}),url=new URL('index.html',location.href).href.split('#')[0]+'#add='+c;if(navigator.share){try{await navigator.share({title:'Känks',text:txt,url});return}catch(x){if(x&&x.name==='AbortError')return}}cp(txt+' '+url,b.querySelector('[data-a=copy]'))};
   b.querySelector('[data-a=copy]').onclick=e=>cp(c,e.target);
   b.querySelector('.kf-list').onclick=async e=>{const btn=e.target.closest('[data-f]');if(!btn)return;const fid=btn.dataset.f,a=btn.dataset.a;
     if(a==='join'){const u=users[fid];if(u&&u.r)location.href=KO.url('lobby.html',u.r);return}

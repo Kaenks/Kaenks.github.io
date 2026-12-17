@@ -10,7 +10,7 @@ const GID=(Object.entries(KK.GAMES||{}).find(([,f])=>f===location.pathname.split
 const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb'];
 const MIN={imp:3,lie:3,rather:3,tabu:4,wave:4};
 /* settings that stay visible; everything else waits behind "more settings" */
-const PIN={who:['catsT'],imp:['impN','catsT'],tod:['spiceT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT'],never:['modeT'],rather:['modeT'],bolt:['goalT'],chain:['livesT'],hot:['timeT'],lie:['modeT'],emoji:['catsT'],slf:['catsT']};
+const PIN={pan:['modeT','diffT'],who:['catsT'],imp:['impN','catsT'],tod:['spiceT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT'],never:['modeT'],rather:['modeT'],bolt:['goalT'],chain:['livesT'],hot:['timeT'],lie:['modeT'],emoji:['catsT'],slf:['catsT']};
 const PAL=['#ff2d8f','#22d3ff','#c6ff3d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#f5d90a','#b45cff','#ff8fab','#00e0c6','#ffa94d','#7cf29a','#e879f9'];
 const colOf=n=>{let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return PAL[h%PAL.length]};
 /* Apple Settings look for every game setup (Känks 5) */
@@ -141,7 +141,7 @@ function head(S,at,how,pl){const ps=document.createElement('div');ps.className='
   if(how){const s=sheet(t('howS'),[how]),src=how.querySelector('[data-i="howB"]'),ol=document.createElement('ol');ol.className='ks-steps';how.classList.add('ks-howg');how.after(ol);
     /* the rules as short numbered steps */
     const steps=()=>{const out=[];(src?src.textContent:'').replace(/([.!?…])\s+/g,'$1\n').split('\n').forEach(x=>{if(!x)return;const l=out.length-1;if(l>=0&&(out[l].length<16||/(^|\s)\p{L}\.$/u.test(out[l])))out[l]+=' '+x;else out.push(x)});ol.innerHTML=out.map(x=>`<li><span>${esc(x)}</span></li>`).join('')};const b=document.createElement('button');b.type='button';b.className='ks-how';b.innerHTML=ic('<path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/>')+esc(t('howS'));b.onclick=()=>{steps();s.open()};ps.appendChild(b)}
-  if(ONLINE.includes(GID)&&GID!=='slf'&&!(window.KO&&KO.code)){const a=document.createElement('a');a.href='lobby.html?g='+GID;a.innerHTML=ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 8v8M21 8v8"/>')+esc(t('online'));ps.appendChild(a)}
+  if(!window.KS_HEAD&&ONLINE.includes(GID)&&GID!=='slf'&&!(window.KO&&KO.code)){const a=document.createElement('a');a.href='lobby.html?g='+GID;a.innerHTML=ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 8v8M21 8v8"/>')+esc(t('online'));ps.appendChild(a)}
   if(at===list)list.before(ps);else at.appendChild(ps);
   if(pl){plSheet=sheet(t('players'),[pl]);plBox=document.createElement('div');plBox.className='ks-pl';list.before(plBox);
     plBox.onclick=e=>{const add=e.target.closest('.add');if(document.documentElement.classList.contains('ko'))return;plSheet.open();if(add){const i=document.getElementById('pName');if(i)i.focus()}}}
@@ -151,9 +151,9 @@ function head(S,at,how,pl){const ps=document.createElement('div');ps.className='
 let plKey='';
 function paintPl(){if(!plBox)return;const g=document.getElementById('plG');plBox.classList.toggle('hide',!!(g&&g.classList.contains('hide')));const ns=[...document.querySelectorAll('#pList .chip')].map(plN).filter(Boolean),ko=document.documentElement.classList.contains('ko'),miss=Math.max(0,minP()-ns.length),k=ns.join('|')+miss+ko;if(k===plKey)return;plKey=k;
   const max=ko?10:9,cut=ns.length>max?max-1:ns.length;
-  plBox.innerHTML=`<div class="h"><span>${esc(t('players'))}</span>${miss?`<span class="n low">${esc(t('need',{n:miss}))}</span>`:`<span class="n">${ns.length}</span>`}${ns.length?`<button class="ed" type="button">${esc(t('edit'))}</button>`:''}</div><div class="ks-avs">${ns.slice(0,cut).map(n=>`<button type="button" style="--c:${colOf(n)}"><i>${esc([...n][0].toUpperCase())}</i><span>${esc(n)}</span></button>`).join('')}${cut<ns.length?`<button type="button" class="rest"><i>+${ns.length-cut}</i><span>&nbsp;</span></button>`:''}<button type="button" class="add"><i>${ic('<path d="M12 5v14M5 12h14"/>')}</i><span>${esc(t('add'))}</span></button></div>`}
+  plBox.innerHTML=`<div class="h"><span>${esc(t('players'))}</span>${miss?`<span class="n low">${esc(t('need',{n:miss}))}</span>`:`<span class="n">${ns.length}</span>`}${ns.length?`<button class="ed" type="button">${esc(t('edit'))}</button>`:''}</div><div class="ks-avs">${ns.slice(0,cut).map(n=>`<button type="button" style="--c:${colOf(n)}"><i>${KK.face(n)}</i><span>${esc(n)}</span></button>`).join('')}${cut<ns.length?`<button type="button" class="rest"><i>+${ns.length-cut}</i><span>&nbsp;</span></button>`:''}<button type="button" class="add"><i>${ic('<path d="M12 5v14M5 12h14"/>')}</i><span>${esc(t('add'))}</span></button></div>`}
 /* keep one or two settings in view, fold the rest away */
-function fold(){const pin=PIN[GID];if(!pin)return;const rest=rows.filter(r=>!pin.includes(r.key));if(rest.length<2)return;
+function fold(){const pin=(PIN[GID]||[]).concat('own');if(!PIN[GID])return;const rest=rows.filter(r=>!pin.includes(r.key));if(rest.length<2)return;
   rows.filter(r=>pin.includes(r.key)).reverse().forEach(r=>list.prepend(r.el));rest.forEach(r=>{r.el.classList.add('ks-x');list.appendChild(r.el)});
   [...list.children].forEach((e,i)=>{const x=e.querySelector('.e');if(x)x.style.setProperty('--tc',TCOL[i%TCOL.length])});
   const b=document.createElement('button');b.type='button';b.className='ks-row ks-more';b.setAttribute('aria-expanded','false');b.innerHTML=`<span class="e" style="--tc:#636366">${ic('<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/>')}</span><span class="l"></span><svg class="c" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
@@ -165,8 +165,8 @@ function value(r){if(r.kind==='players'){const n=document.querySelectorAll('#pLi
   const sc=r.src;const on=sc.querySelector('.seg button.on, .seg .on');if(on)return on.textContent.trim();
   const pills=sc.querySelectorAll('.pills [aria-pressed], .pills button');if(pills.length){const n=[...pills].filter(p=>p.getAttribute('aria-pressed')==='true'||p.classList.contains('on')).length;return t('sel',{n})}
   const sws=sc.querySelectorAll('input.sw');if(sws.length>1)return t('sel',{n:[...sws].filter(x=>x.checked).length});const tm=sc.querySelectorAll('.tm li, .team');if(tm.length)return '';return ''}
-function refresh(){paintPl();rows.forEach(r=>{if(r.inline||r.act)return;const hid=r.src.classList.contains('hide')||r.src.closest('.hide:not(.ks-ov)');const h=!!hid&&r.kind!=='players'&&r.kind!=='how';if(r.el.classList.contains('hide')!==h)r.el.classList.toggle('hide',h);const v=r.el.querySelector('.v');if(v){const nv=value(r);if(v.textContent!==nv)v.textContent=nv}})}
-const cap=s=>{s=String(s||'').trim();return s&&s===s.toUpperCase()&&/[A-ZÄÖÜ]/.test(s)?s.charAt(0)+s.slice(1).toLowerCase():s};
+function refresh(){paintPl();rows.forEach(r=>{if(r.inline){r.el.classList.toggle('hide',!!r.src.closest('.hide:not(.ks-ov)'));return}if(r.act)return;const hid=r.src.classList.contains('hide')||r.src.closest('.hide:not(.ks-ov)');const h=!!hid&&r.kind!=='players'&&r.kind!=='how';if(r.el.classList.contains('hide')!==h)r.el.classList.toggle('hide',h);const v=r.el.querySelector('.v');if(v){const nv=value(r);if(v.textContent!==nv)v.textContent=nv}})}
+const cap=s=>{s=String(s||'').trim();return s&&s===s.toUpperCase()&&/[A-ZÄÖÜ]/.test(s)?s.split(' ').map(w=>w.charAt(0)+w.slice(1).toLowerCase()).join(' '):s};
 function addRow(r){r.label=cap(String(r.label||'').split(' · ')[0]);if(r.label.length>26&&r.emo==='🏁')r.label=t('goal');const b=document.createElement(r.inline?'label':'button');b.className='ks-row';if(!r.inline)b.type='button';
   b.innerHTML=`<span class="e" style="--tc:${TCOL[rows.length%TCOL.length]}">${r.emo}</span><span class="l">${esc(r.label)}</span>${r.inline?'':'<span class="v"></span><svg class="c" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'}`;
   if(r.inline){b.appendChild(r.input);r.el=b}else if(r.act){r.el=b}else{const s=sheet(r.label,[r.src]);b.onclick=()=>s.open();r.el=b;r.sheet=s;
@@ -176,7 +176,7 @@ function addRow(r){r.label=cap(String(r.label||'').split(' · ')[0]);if(r.label.
 function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||window.KS_OFF)return;const grps=[...S.querySelectorAll(':scope > .grp')];if(!grps.length||!document.getElementById('go'))return;S.dataset.ks='1';
   const st=document.createElement('style');st.textContent=css+APPLE;document.head.appendChild(st);
   list=document.createElement('div');list.className='ks-list';const big=S.querySelector('.big');(big||grps[0]).after?(big?big.after(list):grps[0].before(list)):0;
-  const how=grps.find(g=>g.querySelector('[data-i="howT"]'));const pl=grps.find(g=>g.querySelector('#pList'));
+  const how=window.KS_HEAD?null:grps.find(g=>g.querySelector('[data-i="howT"]'));const pl=grps.find(g=>g.querySelector('#pList'));
   S.classList.add('ks5');head(S,big||list,how,pl);
   grps.forEach(g=>{if(g===how||g===pl)return;const gk=keyOf(g.querySelector(':scope > .gt'))||'';const lis=[...g.querySelectorAll('.li')].filter(li=>!li.closest('.teams'));
     const hasTeams=g.querySelector('.teams, #teams, .tm');const nSw=lis.filter(li=>li.querySelector('input.sw')&&!li.querySelector('.seg,.pills')).length;
@@ -199,19 +199,19 @@ function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||w
 /* a single second button gets the full width */
 const one5=()=>document.querySelectorAll('.stage.s5 .acts').forEach(a=>{const g=[...a.querySelectorAll('button:not(.main):not(.end5)')];if(a.querySelector('.main')&&g.length===1)g[0].classList.add('one5')});
 function playUi(){const ko=document.documentElement.classList.contains('ko'),hd=document.querySelector('.hdr .wrap');
-  const sts=[...document.querySelectorAll('section.stage')].filter(s=>!['over','result','end','load'].includes(s.id)&&!s.querySelector('.s5x'));
+  const sts=[...document.querySelectorAll('section.stage')].filter(s=>!['over','result','load'].includes(s.id)&&!s.querySelector('.s5x'));
   sts.forEach(s=>{const kids=[...s.children],act=kids.filter(k=>k.matches('.acts,.acts3,.btns,.lr,.row2,.picks')||k.matches('button.pri')).pop();if(!act)return;s.classList.add('s5');
     const card=kids.find(k=>k.matches('.qcard,.card3,.vault,.pcard'));if(card)card.classList.add('grow5');else{const f=kids.find(k=>!k.matches('.score'));if(f&&f!==act)f.classList.add('top5')}
     /* scores sit above the buttons, never below them */
     let x=act.nextElementSibling;while(x){const n=x.nextElementSibling;if(!x.matches('button,style,script'))act.before(x);x=n}
     const g=act.previousElementSibling;(g&&g.matches('.pgrid')?g:act).classList.add('low5')});
   if(ko||!hd){one5();return}
-  const ends=[...document.querySelectorAll('.stage.s5 [data-i="end"]')];if(!ends.length){one5();return}
-  const st=b=>b.closest('.stage');ends.forEach(b=>b.classList.add('end5'));one5();
+  const ends=[...document.querySelectorAll('.stage.s5 [data-i="end"],#play:not(.stage) [data-i="end"]')];if(!ends.length){one5();return}
+  const st=b=>b.closest('section');ends.forEach(b=>b.classList.add('end5'));one5();
   const p=document.createElement('button');p.type='button';p.className='ib glass endP hide';p.textContent=t('endL');hd.appendChild(p);
   const cur=()=>ends.find(b=>!st(b).classList.contains('hide')&&!b.classList.contains('hide')&&!b.disabled);
   const upd=()=>p.classList.toggle('hide',!cur());
-  p.onclick=()=>{const b=cur();if(b)KK.confirmLeave(()=>{const c=cur();if(c)c.click()},null,{t:t('endT'),b:t('endB'),go:t('endL')})};
+  p.onclick=()=>{const b=cur();if(b)KK.confirmLeave(()=>{const c=cur();if(c){c.click();if(c.classList.contains('sure'))c.click()}},null,{t:t('endT'),b:t('endB'),go:t('endL')})};
   const mo=new MutationObserver(upd);new Set(ends.map(st)).forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['class']}));ends.forEach(b=>mo.observe(b,{attributes:true,attributeFilter:['class','disabled']}));upd()}
 /* ---------- leave-game dialog ---------- */
 let allow=false;
@@ -222,7 +222,11 @@ KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const stay=()=>{d.remove();if(onSta
   document.body.appendChild(d);try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}
   d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave()}};
 KK.leaveNow=()=>{const b=document.getElementById('back')||document.getElementById('cBack');if(!b){location.href='index.html';return}allow=true;try{b.click()}finally{allow=false}};
-document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');if(!b||allow||window.KS_OFF)return;if(!inGame())return;e.preventDefault();e.stopImmediatePropagation();
+document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');if(!b||allow||window.KS_OFF||GID==='pan')return;if(!inGame())return;e.preventDefault();e.stopImmediatePropagation();
   KK.confirmLeave(()=>{allow=true;b.click();allow=false})},true);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{build();playUi()},0));else setTimeout(()=>{build();playUi()},0);
+KK.setupSheet=sheet;
+/* whoever gets the phone is shown with a face */
+function faces(){const M={who:['rWho','rArt'],wave:['tWho','tArt'],imp:['passName',null]}[GID];if(!M)return;const n=document.getElementById(M[0]);let a=M[1]&&document.getElementById(M[1]);if(!n)return;if(!a){a=document.createElement('div');n.before(a)}a.style.cssText='width:96px;margin:14px auto 12px';
+  const f=()=>{const v=n.textContent.trim();if(v&&a.dataset.n!==v){a.dataset.n=v;a.innerHTML=KK.face(v)}else if(v&&!a.querySelector('.face'))a.innerHTML=KK.face(v)};new MutationObserver(f).observe(n,{childList:true,characterData:true,subtree:true});if(M[1])new MutationObserver(f).observe(a,{childList:true});f()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{build();if(GID!=='pan'){playUi();faces()}},0));else setTimeout(()=>{build();if(GID!=='pan'){playUi();faces()}},0);
 })();

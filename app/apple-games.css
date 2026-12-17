@@ -158,7 +158,7 @@ button.bno,button.dan{--bc:#ff453a;color:#fff!important}
 .pri::before,.pri::after,.limeb::before,.main::before,.passb::before{display:none!important}
 
 /* ---- secondary (clear) glass ---- */
-button.glass:not(.ib):not(.pri):not(.main),.row2 .glass,.acts .glass,a.glass,.tbtn,.bskip,.pk-btn.sec,.kp-b.sec,.kp-acts button:not(.kp-pen):not(.kp-night),.kp-row button,.pn-tiers button:not(.on),.sec.glass,.shuf,.undo,.ks-bk{
+button.glass:not(.ib):not(.pri):not(.main),.row2 .glass,.acts .glass,a.glass,.tbtn,.bskip,.pk-btn.sec,.kp-b.sec,.kp-row button,.pn-tiers button:not(.on),.sec.glass,.shuf,.undo,.ks-bk{
   background:var(--lgClear)!important;color:#fff!important;border:0!important;border-radius:999px;
   -webkit-backdrop-filter:var(--lgBlur)!important;backdrop-filter:var(--lgBlur)!important;box-shadow:var(--lgRim)!important;font-family:var(--sf)!important;font-weight:600!important;text-shadow:none!important}
 button.glass.on,.glass.on{background:color-mix(in srgb,var(--acc) 30%,rgba(255,255,255,.06))!important;box-shadow:inset 0 0 0 1.5px var(--acc),var(--lgRim)!important}
@@ -253,15 +253,6 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 .kp-end .tot,.kp-end .gt{margin:12px auto 0!important;color:var(--mut)!important;font:500 15px var(--sf)!important}
 
 /* extras: Strafe · Highlight · Teilen – 2 equal columns, last odd one full width */
-.kp-end .kp-acts{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;width:100%;max-width:var(--endW)!important;margin:24px auto 0!important;flex-wrap:nowrap}
-.kp-end .kp-acts>button{min-width:0!important;width:100%;min-height:52px!important;height:auto;padding:6px 14px!important;margin:0!important;border-radius:999px!important;
-  font:600 16px/1.15 var(--sf)!important;letter-spacing:-.01em;white-space:normal;text-wrap:balance;display:flex;align-items:center;justify-content:center;gap:6px;flex:none!important}
-.kp-end .kp-acts>button:last-child:nth-child(odd){grid-column:1/-1}
-.kp-end .kp-acts>button.kp-pen,.kp-end .kp-acts>button.kp-night{color:#fff!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 76%,#fff) 0%,var(--bc) 52%,color-mix(in srgb,var(--bc) 86%,#000) 100%)!important;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.5),0 12px 24px -14px var(--bc)!important}
-.kp-end .kp-acts>button.kp-pen{--bc:#ff453a}
-.kp-end .kp-acts>button.kp-night{--bc:#5e5ce6}
 
 /* main row: Einstellungen | Nochmal – always equal halves, same height */
 .kp-end .kp-main{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;width:100%;max-width:var(--endW)!important;margin:12px auto 0!important;padding:0!important}
@@ -315,3 +306,155 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 .stage.s5>.card3{flex:1 1 auto;max-height:min(54svh,520px)}
 .stage.s5>.vault{margin-bottom:16px}
 .stage.s5 .card3 .ctx{font-size:clamp(23px,7vw,32px)!important;line-height:1.18}
+
+/* ================= 5.7 – one spacing system for every screen =================
+   grid of 4: 8 between small things, 12 between buttons, 16–24 between groups; touch targets 44+; nothing on top of anything */
+.hdr .ib,.ib.glass{width:44px;height:44px;min-height:44px}
+.hdr .endP{height:44px!important;min-height:44px!important}
+.hdr .wrap{gap:8px;min-height:44px}
+/* scores: one line, swipeable */
+.chipsb,.lv,.chips2{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:8px!important;width:100%;max-width:440px!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 1px!important;margin-left:auto!important;margin-right:auto!important;flex:none}
+.chipsb::-webkit-scrollbar,.lv::-webkit-scrollbar,.chips2::-webkit-scrollbar{display:none}
+.chipsb>span,.lv>span,.chips2>span{flex:none;padding:8px 13px!important;font:600 14px/1.2 var(--sf)!important;white-space:nowrap}
+.chipsb>:first-child,.lv>:first-child,.chips2>:first-child{margin-left:auto}.chipsb>:last-child,.lv>:last-child,.chips2>:last-child{margin-right:auto}
+/* button groups */
+.stage.s5>.acts,.stage.s5>.acts3,.stage.s5>.btns,.stage.s5>.lr,.stage.s5>.row2,.pbot,.acts{gap:12px!important}
+.stage.s5>.pgrid,.stage.s5>.vgrid{gap:12px!important}
+.stage.s5>.low5+.acts{margin-top:16px}
+.acts .main,.acts3 .done,.stage.s5>button.pri{min-height:56px!important}
+.acts button:not(.main),.acts3 button:not(.done),.row2 button,.pbot button:not(.main){min-height:50px!important}
+.hint{margin-top:16px!important;margin-bottom:0!important;text-wrap:balance}
+.stage.s5>.chipsb{margin-top:16px!important}
+/* undo lives next to the back button, never on top of something else */
+.pk-undo{left:calc(50% - min(50%,280px) + 70px)!important;bottom:auto!important;top:calc(env(safe-area-inset-top) + 10px)!important;transform:none!important;min-height:44px;padding:0 16px;font:600 15px var(--sf)!important;box-shadow:var(--rim)!important;animation:u57 .25s ease both!important}
+.pk-undo:active{transform:scale(.96)!important}@keyframes u57{from{opacity:0;transform:translateX(-8px)}}
+/* emoji reactions: in the top bar as well */
+#koRx{right:auto!important;left:calc(50% - min(50%,280px) + 70px)!important;top:calc(env(safe-area-inset-top) + 10px)!important;flex-direction:row!important}
+#koRx>button{width:44px!important;height:44px!important;min-height:44px!important}
+#koBadge{top:calc(env(safe-area-inset-top) + 17px)!important}
+body:has(.pk-undo) #koRx{display:none}
+/* overlays: button always at the bottom */
+.pk-ov{padding-left:18px!important;padding-right:18px!important;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)!important}
+.pk-in{display:flex!important;flex-direction:column;align-items:center;min-height:100%;gap:16px!important;padding-top:56px}
+.pk-in>:first-child{margin-top:auto}
+.pk-in>.pk-btn:not(.sec){margin-top:auto;flex:none;min-height:56px;height:auto}
+.pk-in>.pk-btn.sec{flex:none;min-height:50px;height:auto}
+.pk-x,.pk-quit{width:44px!important;height:44px!important;top:calc(env(safe-area-inset-top) + 10px)!important}
+.pn-tiers{flex-wrap:nowrap!important;gap:8px!important}.pn-tiers button{min-height:44px!important}
+/* vote rows */
+.vr .nm{text-align:start!important;padding-left:6px}
+.vr .opts button{min-height:44px!important;padding:0 14px!important}
+.votes{display:grid;gap:12px!important}
+/* header of the two full-screen games follows the same bar */
+:root[data-game=chain] .hdr,:root[data-game=blitz] .hdr{position:relative;z-index:31}
+:root[data-game=chain] #play,:root[data-game=blitz] #play{padding:calc(env(safe-area-inset-top) + 66px) 18px calc(env(safe-area-inset-bottom) + 18px)!important}
+#cBack,#bBack{display:none!important}
+.ctop,.ptop{max-width:440px;width:100%;margin:0 auto}
+.ccat,.ptop .cat{border-radius:24px!important;padding:14px 18px!important;text-align:center!important}
+.ccat small,.cat small{font:600 13px var(--sf)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mut)!important}
+.ccat b,.cat b{font:700 22px/1.2 var(--sf)!important;margin-top:3px}
+.rnd{font:500 14px var(--sf)!important;letter-spacing:0!important;margin-top:12px!important}
+.tapz{min-height:76px!important}
+.cnext{background:none!important;box-shadow:none!important;margin-top:16px!important;font:500 15px var(--sf)!important}
+.cslot{height:60px!important;margin-top:8px!important}.cslot .undo{min-height:44px}
+.pbot{max-width:440px;width:100%;margin:0 auto}
+/* who am I: full-screen halves */
+.px{width:44px!important;height:44px!important}
+/* bomb */
+.bstage{min-height:calc(100svh - env(safe-area-inset-top) - 54px)!important;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px)!important}
+.chips2{margin-top:16px!important}
+/* small captions: no shouting */
+.qcard small,.card3 small,.pk-hint,.pk-hand small,.ring small,.btask small{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:14px!important}
+/* ---------- end of game ---------- */
+.e57:not(.hide){display:flex!important;flex-direction:column;align-items:center;min-height:calc(100svh - env(safe-area-inset-top) - 54px)!important;padding:0 18px calc(env(safe-area-inset-bottom) + 18px)!important}
+.e57>*{flex:none}
+.e57>[id$=Art]{width:132px!important;margin:8px auto 0!important}
+.e57 .tname,.e57 .winn{font:800 30px/1.12 var(--sf)!important;margin:8px auto 0!important;text-wrap:balance;max-width:340px;color:#fff!important}
+.e57 .sb,.e57 #oBoard{width:100%;max-width:440px!important;margin:20px auto 0!important}
+.e57 .sb li{min-height:52px;padding:8px 16px!important}
+.e57 .sb li:first-child .r{background:linear-gradient(180deg,#ffd60a,#ff9f0a)!important;color:#000!important}
+.e57 .bspacer{display:none}
+.e57 .kp-acts{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%;max-width:440px;margin:24px auto 0}
+.e57 .kp-acts button{min-width:0!important;min-height:0!important;display:grid!important;justify-items:center;gap:7px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff!important;font:500 13px/1.2 var(--sf)!important}
+.e57 .kp-acts button>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e57 .kp-acts i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(120,120,128,.28)}.e57 .kp-acts i svg{width:25px;height:25px}
+.e57 .kp-acts button:active i{background:rgba(120,120,128,.5)}
+.e57 .kp-rate{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto 20px;font:400 15px var(--sf)!important}
+.e57 .kp-rate button{width:48px;min-width:0;height:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:rgba(120,120,128,.24);font-size:19px}
+.e57 .kp-rate button.on{background:color-mix(in srgb,#30d158 35%,transparent);box-shadow:inset 0 0 0 2px #30d158}.e57 .kp-rate button:disabled:not(.on){opacity:.35}
+.e57 .kp-main{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;width:100%;max-width:440px!important;margin:auto auto 0!important}
+.e57 .kp-main.hide{display:none!important}
+.e57 .kp-main button{width:100%;min-height:50px!important;margin:0!important}
+.e57 .kp-main #again{order:-1;min-height:56px!important;font-size:18px!important}
+.e57h{display:none!important}
+@media (max-height:700px){.e57>[id$=Art]{width:92px!important}.e57 .tname{font-size:25px!important}.e57 .kp-rate{margin:14px auto}.e57 .sb{margin-top:14px!important}.e57 .kp-acts{margin-top:16px}}
+/* Quiet Cinema: ready button at the thumb */
+:root[data-game=pantomime] #turn:not(.hide){display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top) - 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 18px)!important}
+:root[data-game=pantomime] #turn>#ready{margin-top:auto;min-height:56px;width:100%}
+:root[data-game=pantomime] .jk,:root[data-game=pantomime] .mini{margin-top:12px!important}
+:root[data-game=pantomime] .jk button,:root[data-game=pantomime] .mini button{min-height:44px!important}
+:root[data-game=pantomime] #play>.acts button{min-height:56px!important}
+:root[data-game=pantomime] .mtag{margin-top:12px!important}:root[data-game=pantomime] #play .ring{margin-top:20px!important}
+:root[data-game=pantomime] #turn>.card,:root[data-game=pantomime] #turn>.board{width:100%}
+:root[data-game=pantomime] .hdr .ib.glass{width:44px;height:44px;min-height:44px}
+.pn-wrap{margin-top:18px}
+.e57 .eyebrow{margin-top:0!important}
+
+.e57>[id$=Art]{width:112px!important}
+.stage.s5>.sb,.stage.s5>.wl,.stage.s5>.tsb,.stage.s5>.turnsc{width:100%;max-width:440px}
+#kkToast{white-space:nowrap;max-width:calc(100vw - 150px);overflow:hidden;text-overflow:ellipsis}
+/* ---------- 5.7: gentle change between screens ---------- */
+.stage:not(.hide),#setup:not(.hide){animation:s57 .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes s57{from{opacity:0;translate:0 10px}}
+html.rm .stage,html.rm #setup{animation:none!important}
+@media (prefers-reduced-motion:reduce){.stage,#setup{animation:none!important}}
+/* ---------- Quiet Cinema start screen ---------- */
+.q7t{display:grid;gap:8px;margin-top:22px}
+.q7t .tcr{margin:0 0 4px}
+.q7t .tr{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 14px 8px 10px;border:0;border-radius:22px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 34%,#1c1c1e),#1c1c1e 70%);color:#fff;text-align:start}
+.q7t .tr .a{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 40%,#2c2c2e)}
+.q7t .tr .x{flex:1;min-width:0}.q7t .tr b{display:block;font:600 17px var(--sf)}.q7t .tr small{display:block;margin-top:1px;font:400 14px var(--sf);color:rgba(235,235,245,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q7t .tr small.low{color:#ff9f0a}
+.q7t .tr>svg{flex:none;width:13px;height:13px;color:rgba(235,235,245,.35)}
+.face{display:grid;place-items:center;border-radius:50%;overflow:hidden;width:100%;aspect-ratio:1;color:#fff;font:700 44px var(--sf);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff),color-mix(in srgb,var(--c) 82%,#000))}
+.face svg{width:128%;height:128%;margin-top:14%}.face img{width:100%;height:100%;object-fit:cover}
+.ks-avs i .face{font-size:20px}
+.pk-hand .av{overflow:hidden}.pk-hand .av .face{font-size:52px}
+
+:root[data-game=pantomime] main#setup{padding-bottom:0!important}
+.q7l .led{padding:0 14px 14px}.q7l .led:empty{display:none}
+#kkToast{left:calc(50% - min(50%,280px) + 70px)!important;right:auto!important;max-width:calc(100vw - 88px);border-radius:999px!important;min-height:44px}
+#kkToast{--tx:0%}
+/* ---------- small iPhones: everything that matters stays visible ---------- */
+.stage.s5>.chipsb+.acts3,.acts3{gap:12px}.pk-tmr{margin-bottom:12px!important}
+.stage.s5>.grow5~.hint{margin-top:12px!important}
+.chipsb,.lv,.chips2{-webkit-mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent)}
+.chipsb.fits,.lv.fits,.chips2.fits{-webkit-mask:none;mask:none}
+@media (max-height:740px){
+  .e57 .kp-main{position:sticky;bottom:0;z-index:4;grid-template-columns:1fr 1fr!important;margin:auto -18px 0!important;width:calc(100% + 36px);max-width:none!important;padding:14px 18px calc(env(safe-area-inset-bottom) + 14px);margin-bottom:calc(-1*(env(safe-area-inset-bottom) + 18px))!important;background:linear-gradient(180deg,transparent,#000 34%)}
+  .e57 .kp-main button{font-size:15px!important;padding:0 8px!important}.e57 .kp-main #again{order:2;min-height:50px!important;font-size:16px!important}
+  .e57 .sb li{min-height:44px}
+}
+@media (max-height:620px){
+  .stage.s5:not(.hide){padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+  .stage.s5>.grow5{min-height:104px!important;margin-top:8px!important;padding:12px 16px!important}
+  .stage.s5 .qt,.stage.s5 .card3 .ctx{font-size:19px!important}
+  .stage.s5 .em{font-size:46px!important}
+  .stage.s5>.hint{display:none}
+  .stage.s5>.pgrid{gap:8px!important}.stage.s5 .pt{min-height:48px!important;padding:6px 12px!important}
+  .stage.s5>.low5+.acts{margin-top:10px}.stage.s5>.grow5~.low5{padding-top:10px}
+  .stage.s5>.acts,.stage.s5>.acts3,.stage.s5>.btns{gap:8px!important}
+  .acts .main,.acts3 .done,.stage.s5>button.pri{min-height:50px!important}
+  .acts button:not(.main),.acts3 button:not(.done){min-height:44px!important}
+  .stage.s5>.ans{padding:8px!important;margin-top:8px!important}.stage.s5>.ans b{font-size:34px!important}.stage.s5>.sol{padding:8px!important;margin-top:8px!important}
+  .stage.s5>.vault{min-height:200px!important}.stage.s5>.tips{display:none}
+  .stage.s5>.votes{gap:8px!important}
+  .stage.s5>[style*="width:min"]{max-width:110px}
+  :root[data-game=pantomime] #play .ring{width:min(58vw,190px)!important;margin-top:10px!important}:root[data-game=pantomime] .mtag{margin-top:6px!important}
+  :root[data-game=pantomime] #turn .bigav{display:none}
+  .bwrap{max-height:150px}.bname{font-size:24px!important}
+  .cslot{height:52px!important}
+  #score .sb{display:none}
+}
+@media (max-width:360px){.pk-undo{width:44px;padding:0 0 0 14px!important;overflow:hidden;white-space:nowrap;letter-spacing:24px;text-align:left}}
+@media (max-height:740px){.e57 .kp-main{padding:14px 18px calc(env(safe-area-inset-bottom) + 14px)!important;box-sizing:border-box}}
+@media (max-height:620px){.e57>[id$=Art]{display:none}.cslot{margin-bottom:8px}}

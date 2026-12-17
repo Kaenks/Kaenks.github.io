@@ -24,7 +24,7 @@ function start(){if(S.players.length<2){$('err').textContent=N.t('errP');N.show(
 const who=()=>G.order[G.i%G.order.length];
 function ready(){if(G.i>=G.order.length*S.rounds){over();return}$('hNo').textContent=N.t('no',{n:Math.floor(G.i/G.order.length)+1,r:S.rounds});$('hWho').textContent=who();$('hArt').innerHTML=KK_ART('hot');N.show('ready')}
 function newQ(){G.q=N.draw('kk_hot_used',Q().length);$('pTxt').textContent=Q()[G.q];const el=$('pq');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
-function chips(){$('pChips').innerHTML=G.order.map(n=>`<span${n===who()?' style="border-color:var(--acc)"':''}>${esc(n)} · ${esc(N.t('ans',{a:G.a[n],k:G.k[n]}))}</span>`).join('')}
+function chips(){$('pChips').innerHTML=G.order.map(n=>`<span class="${n===who()?'now':''}">${esc(n)} · ${G.a[n]} ✓${G.k[n]?' · '+G.k[n]+' ✕':''}</span>`).join('')}
 $('hStart').onclick=()=>{$('pWho').textContent=N.t('onSeat',{n:who()});newQ();chips();N.show('play');G.t0=performance.now();cancelAnimationFrame(raf);let last=-1;N.tone(220,.3,.12,'sawtooth');N.buzz(60);
   const loop=now=>{const left=Math.max(0,S.time*1000-(now-G.t0)),s=Math.ceil(left/1000);$('pTime').textContent=s;$('pTime').classList.toggle('low',s<=10);$('pBar').style.width=(left/(S.time*10))+'%';
     if(s!==last&&s<=5&&s>0){N.tone(880,.06,.08,'square');last=s}

@@ -6,7 +6,7 @@
 <title>Quiet Cinema</title>
 <link rel="stylesheet" href="inter.css">
 <link rel="stylesheet" href="fonts.css">
-<style>
+<style>@view-transition{navigation:auto}
 /* VOICE: a first-party Apple app — quiet, confident, nothing extra
    IDEA: iOS 26 Liquid Glass — every surface is a pane of frosted glass over a living wallpaper
    PICTURE: on stage, one glass disc holding the word, wrapped by a thin ring timer
@@ -166,7 +166,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   <style>body:has(#setup:not(.hide)) #helpB{display:none}@media (max-width:360px){.p5>*{padding:0 11px!important;font-size:14px!important}}.b5{text-align:center;padding:0!important}.b5 .l5{width:124px;height:124px;margin:-14px auto 6px}.b5 .l5 svg{width:100%;height:100%}.b5 h1{font-size:32px!important}.b5 p{margin:6px 0 0;color:rgba(235,235,245,.6);font-size:17px}
   .p5{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.p5>*{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;background:rgba(120,120,128,.28);color:#fff;font-weight:600;font-size:15px;text-decoration:none}</style>
 
-  <div class="grp">
+  <div class="q7t" id="q7t"></div>
+  <div class="grp5" id="q7g">
     <div class="seg glass" id="tCount" style="padding:4px"><button data-tc="0"></button><button data-tc="2"></button><button data-tc="3"></button><button data-tc="4"></button></div>
     <div class="box glass" style="margin-top:12px">
       <div id="tList"></div>
@@ -177,7 +178,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   <div class="grp">
     <div class="gt" data-i="modeT"></div>
     <div class="box glass">
-      <div class="li col"><div class="seg" data-k="mode"><button data-v="mime" data-i="m_mime"></button><button data-v="talk" data-i="m_talk"></button><button data-v="draw" data-i="m_draw"></button><button data-v="mix" data-i="m_mix"></button></div><span class="mh" id="modeHint"></span></div>
+      <div class="li col"><span class="lab" data-i="modeT"></span><div class="seg" data-k="mode"><button data-v="mime" data-i="m_mime"></button><button data-v="talk" data-i="m_talk"></button><button data-v="draw" data-i="m_draw"></button><button data-v="mix" data-i="m_mix"></button></div><span class="mh" id="modeHint"></span></div>
       <div class="li col"><span class="lab" data-i="diffT"></span><div class="seg" data-k="diff"><button data-v="e" data-i="d_e"></button><button data-v="m" data-i="d_m"></button><button data-v="h" data-i="d_h"></button><button data-v="x" data-i="d_x"></button></div></div>
       <div class="li"><label class="lab" for="tg_kids"><span data-i="kids"></span><span class="sub" data-i="kidsS"></span></label><input type="checkbox" class="sw" id="tg_kids" data-t="kids"></div>
       <div class="li"><label class="lab" for="tg_blitz"><span data-i="blitz"></span><span class="sub" data-i="blitzS"></span></label><input type="checkbox" class="sw" id="tg_blitz" data-t="blitz"></div>
@@ -192,9 +193,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     </div>
   </div>
 
-  <details class="more glass" id="moreD">
-    <summary><span data-i="more"></span><span class="sum" id="sum"></span></summary>
-    <div class="li col bt"><span class="lab" data-i="time"></span><div class="seg" data-k="time"><button data-v="45">45 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button><button data-v="120">120 s</button></div></div>
+  <div class="grp"><div class="gt" data-i="more"></div><div class="box glass">
+    <div class="li col"><span class="lab" data-i="time"></span><div class="seg" data-k="time"><button data-v="45">45 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button><button data-v="120">120 s</button></div></div>
     <div class="li col"><span class="lab" data-i="rounds"></span><div class="seg" data-k="rounds"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button></div></div>
     <div class="li col"><span class="lab" data-i="pass"></span><div class="seg" data-k="pass"><button data-v="0" data-i="noPen"></button><button data-v="1" data-i="pen"></button></div></div>
     <div class="li"><label class="lab" for="tg_joker"><span data-i="joker"></span><span class="sub" data-i="jokerS"></span></label><input type="checkbox" class="sw" id="tg_joker" data-t="joker"></div>
@@ -204,12 +204,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
     <div class="li col"><span class="lab" data-i="sndT"></span><div class="seg" data-k="snd"><button data-v="off" data-i="snd_off"></button><button data-v="beep" data-i="snd_beep"></button><button data-v="tick" data-i="snd_tick"></button><button data-v="drum" data-i="snd_drum"></button></div></div>
     <div class="li col"><span class="lab" data-i="skinT"></span><div class="seg" data-k="skin"><button data-v="glass" data-i="sk_glass"></button><button data-v="cinema" data-i="sk_cinema"></button><button data-v="neon">Neon</button><button data-v="xmas" data-i="sk_xmas"></button></div></div>
     <div class="li col"><span class="lab" data-i="fsT"></span><div class="seg" data-k="fs"><button data-v="n" data-i="fs_n"></button><button data-v="l" data-i="fs_l"></button></div></div>
-    <div class="lt" data-i="catsT"></div>
-    <div class="pills" id="cats"></div>
-    <div class="lt" data-i="listsT"></div>
-    <div class="pills" id="lists"></div>
-    <div class="led" id="led"></div>
-  </details>
+  </div></div>
+  <div class="grp"><div class="gt" data-i="catsT"></div><div class="box glass"><div class="pills" id="cats" style="padding:14px"></div></div></div>
+  <div class="grp"><div class="gt" data-i="listsT"></div><div class="box glass q7l"><div class="pills" id="lists" style="padding:14px"></div><div class="led" id="led"></div></div></div>
+  <span class="hide" id="sum"></span>
 
   <p class="err" id="err" role="alert"></p>
   <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
@@ -222,7 +220,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .bigav{width:76px;height:76px;min-height:76px;margin:10px auto 0;font-size:40px;--c:var(--tc)}
 .tname{font-size:clamp(26px,7.5vw,36px);font-weight:800;margin:8px 0 4px;text-shadow:0 0 40px color-mix(in srgb,var(--c,#007aff) 55%,transparent)}
 .card{border-radius:32px;padding:22px;margin:22px auto 0;max-width:420px}
-.card p{margin:0 0 18px;font-size:17px}
+.card p{margin:0;font-size:17px}
 .wishb{margin:0 0 18px}
 .wishb .q{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:8px}
 .wishb .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -247,9 +245,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
   <div class="eyebrow"><span data-i="actor"></span>: <b id="tActor" style="color:var(--ink)"></b></div>
   <div class="card glass">
     <div class="wishb hide" id="wish"><div class="q" data-i="wishQ"></div><div class="two" id="wishBtns"></div></div>
-    <p id="give"></p><button class="pri" id="ready" data-i="ready"></button>
+    <p id="give"></p>
   </div>
   <div class="board" id="sbMini"></div>
+  <button class="pri" id="ready" data-i="ready"></button>
 </section>
 
 <section class="stage hide" id="load">
@@ -444,6 +443,8 @@ button.glass:not(.ib):active{transform:scale(.97);background:linear-gradient(180
 <script src="words.js"></script>
 <script src="art.js"></script>
 <script src="i18n.js"></script>
+<script>window.KS_HEAD=1</script>
 <script src="app.js"></script>
+<script src="kk-setup.js"></script>
 </body>
 </html>

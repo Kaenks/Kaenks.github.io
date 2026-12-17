@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'5.6.0',
+  VERSION:'5.7.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -70,8 +70,8 @@ window.KK={
 
   /* ---------- toast ---------- */
   toast(msg){let el=document.getElementById('kkToast');
-    if(!el){el=document.createElement('div');el.id='kkToast';el.style.cssText='position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:999;max-width:92vw;padding:12px 18px;border-radius:999px;color:#fff;font:700 14px/1.3 Inter,system-ui,sans-serif;background:linear-gradient(180deg,rgba(60,44,90,.85),rgba(26,18,40,.9));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);text-align:center;pointer-events:none';document.body.appendChild(el)}
-    el.textContent=msg;requestAnimationFrame(()=>{el.style.transform='translate(-50%,0)'});clearTimeout(KK._tt);KK._tt=setTimeout(()=>{el.style.transform='translate(-50%,-140%)'},2800)},
+    if(!el){el=document.createElement('div');el.id='kkToast';el.style.cssText='position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(var(--tx,-50%),-180%);z-index:999;max-width:92vw;padding:12px 18px;border-radius:999px;color:#fff;font:700 14px/1.3 Inter,system-ui,sans-serif;background:linear-gradient(180deg,rgba(60,44,90,.85),rgba(26,18,40,.9));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);text-align:center;pointer-events:none';document.body.appendChild(el)}
+    el.textContent=msg;requestAnimationFrame(()=>{el.style.transform='translate(var(--tx,-50%),0)'});clearTimeout(KK._tt);KK._tt=setTimeout(()=>{el.style.transform='translate(var(--tx,-50%),-180%)'},2800)},
 
   /* ---------- party mode ---------- */
   own(g){return KK.json('kk_own_'+g,{})},
@@ -204,6 +204,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const l=document.createElement('link');l.rel='stylesheet';l.href='apple-games.css?v='+KK.VERSION;const add=()=>document.head.appendChild(l);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();
 
+/* a face for every player: your own photo or figure, a coloured initial for everyone else */
+KK.faceCol=n=>{const P=['#ff2d8f','#22d3ff','#7bd32d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#e0b400','#b45cff','#ff8fab','#00cdb4','#ffa94d','#4fcf72','#e879f9'];let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return P[h%P.length]};
+KK.face=n=>{const p=KK.profile()||{},me=p.name&&String(n).toLowerCase()===String(p.name).toLowerCase();let ph='';try{ph=localStorage.getItem('kk_photo')||''}catch(e){}
+  const e=String([...String(n||'?')][0]||'?').toUpperCase().replace(/[<>&"]/g,'');
+  return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_ART&&p.av?KK_ART(p.av):e}</span>`};
+
+/* 5.7 sound: one instrument per game – start, buttons, next card, win. Everything is made on the phone, no files. */
+KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262]};
+  const gid=(Object.entries(KK.GAMES||{}).find(([,v])=>v===location.pathname.split('/').pop())||[])[0],P=V[gid];let ac=null,bus=null;
+  const A=()=>{if(!KK.snd())return null;try{if(!ac||ac.state==='closed'){ac=new(window.AudioContext||window.webkitAudioContext)();bus=null}if(ac.state==='suspended')ac.resume();
+      if(!bus){bus=ac.createGain();bus.gain.value=.9;const n=Math.floor(ac.sampleRate*1.1),b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}const v=ac.createConvolver();v.buffer=b;const w=ac.createGain();w.gain.value=.22;bus.connect(ac.destination);bus.connect(v);v.connect(w);w.connect(ac.destination)}return ac}catch(e){return null}};
+  const note=(f,at,len,vol,type)=>{const a=A();if(!a)return;try{const t=a.currentTime+at,o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(9000,f*7),t);lp.frequency.exponentialRampToValueAtTime(Math.max(300,f*1.6),t+len);
+      o.type=type;o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2.003;const g2=a.createGain();g2.gain.value=.28;o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(bus);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.start(t);o2.start(t);o.stop(t+len+.02);o2.stop(t+len+.02)}catch(e){}};
+  const hz=i=>P[2]*Math.pow(2,P[1][i]/12),loud={sine:.16,triangle:.15,square:.05,sawtooth:.06};
+  const S={start(){if(P)P[1].forEach((_,i)=>note(hz(i),i*.085,.55,loud[P[0]],P[0]))},tap(){if(P)note(hz(0)*2,0,.09,loud[P[0]]*.45,P[0])},card(){if(P){note(hz(1),0,.16,loud[P[0]]*.6,P[0]);note(hz(2),.06,.24,loud[P[0]]*.6,P[0])}},
+    win(){if(P){[0,1,2,3,2,3].forEach((k,i)=>note(hz(k)*(i>3?2:1),i*.11,.6,loud[P[0]],P[0]));[0,1,2].forEach(k=>note(hz(k),.72,1.5,loud[P[0]]*.8,P[0]))}}};
+  if(P)document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b||b.disabled)return;if(b.id==='go'||b.id==='again')S.start();else if(b.matches('.main,.done,.pri')&&!b.closest('.ks-ov,.sheet'))S.card();else S.tap()},true);
+  return S})();
+
 /* 5.5: heart on the start screen of every game (favourites show up on the home screen) */
 (()=>{const f=location.pathname.split('/').pop(),id=(Object.entries(KK.GAMES||{}).find(([,v])=>v===f)||[])[0];if(!id)return;
   const run=()=>{const sc=document.getElementById('setup'),hd=document.querySelector('.hdr .wrap');if(!sc||!hd||document.getElementById('kkFav'))return;
@@ -212,6 +231,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const paint=()=>{const on=has();b.setAttribute('aria-pressed',on);b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="${on?'#ff375f':'none'}" stroke="${on?'#ff375f':'currentColor'}" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S3.5 15.2 3.5 9.300C3.5 6.6 5.5 4.6 8 4.600c1.7 0 3.1.9 4 2.2.9-1.3 2.3-2.2 4-2.2 2.5 0 4.5 2 4.5 4.7 0 5.9-8.5 11-8.5 11z"/></svg>`};
     b.onclick=()=>{const l=KK.json('kk_fav',[]);KK.set('kk_fav',JSON.stringify(has()?l.filter(x=>x!==id):[...l,id]));paint();try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
     paint();hd.appendChild(b);const vis=()=>b.classList.toggle('hide',sc.classList.contains('hide'));vis();new MutationObserver(vis).observe(sc,{attributes:true,attributeFilter:['class']})};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
+
+/* 5.7: score chips in one tidy line – the player whose turn it is scrolls into view */
+(()=>{const run=()=>document.querySelectorAll('.chipsb,.lv,.chips2').forEach(c=>{const f=()=>{const n=c.querySelector('.now,.on');c.classList.toggle('fits',c.scrollWidth<=c.clientWidth+1);if(n)c.scrollTo({left:n.offsetLeft-c.offsetLeft-(c.clientWidth-n.offsetWidth)/2,behavior:'smooth'})};
+  new MutationObserver(f).observe(c,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 
 /* Känks sound: one shared audio context per page that is also heard when the iPhone is on silent,
