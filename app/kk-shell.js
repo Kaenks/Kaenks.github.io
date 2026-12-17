@@ -335,7 +335,7 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').re
 function paintSearch(){const q=norm($('aQ').value.trim());$('aSf').classList.toggle('has',!!q);
   if(!q&&!curCat){$('aCatW').classList.remove('hide');$('aRes').classList.add('hide');return}
   $('aCatW').classList.add('hide');$('aRes').classList.remove('hide');$('aBk').classList.toggle('hide',!curCat||!!q);
-  let list,title;if(q){list=K.GAMES.filter(g=>norm(gName(g)+' '+gDesc(g)+' '+g.id).includes(q));title=t('results')}
+  let list,title;if(q){list=K.GAMES.filter(g=>norm(gName(g)+' '+gDesc(g)+' '+g.id+' '+(KK.ALIAS[g.id]||'')).includes(q));title=t('results')}
   else{const c=CATS.find(x=>x[0]===curCat);list=K.GAMES.filter(c[3]);title=t('c_'+curCat)}
   $('aResT').textContent=title;
   let h=(!q&&curCat==='online')?`<a class="arow" href="#online" style="--c:#30d158"><span class="ai" style="font-size:30px">🌐</span><span class="at"><b>${esc(t('openLobby'))}</b><small>${esc(t('openLobbyB'))}</small></span><span class="ag">${esc(t('online'))}</span></a>`:'';

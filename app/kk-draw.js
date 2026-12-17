@@ -1,4 +1,4 @@
-/* Känks drawing pad: used by "Kritzelkönig" on one phone and online. Strokes are kept as [colour, size, x,y,x,y …] in a 1000 × 1200 grid,
+/* Känks drawing pad: used by "Doodle King" on one phone and online. Strokes are kept as [colour, size, x,y,x,y …] in a 1000 × 1200 grid,
    so they look the same on every phone. */
 window.KK_PAD=(()=>{
 const COL=['#111114','#ff375f','#ff9f0a','#ffd60a','#30d158','#0a84ff','#bf5af2','#8b5a2b','#ffffff'],SZ=[9,20,44];
