@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'6.0.3',
+  VERSION:'6.1.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -123,6 +123,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   KK.confirmLeave(()=>{try{sessionStorage.setItem('kk_adult','1')}catch(x){}b.click()},null,{t:T.xT,b:T.xB,go:T.xY,no:T.xN,calm:1})},true);
 /* other words people search for */
 KK.ALIAS={wolf:'werwolf werwölfe mafia vampir köylü kurt adam werewolf dorf gece village',draw:'doodle king malen zeichnen kritzeln montagsmaler çizim çizmek resim drawing draw paint',five:'5 sekunden 5 saniye 5 seconds drei 3'};
+/* game names in every language */
+KK.NAMES={de:{draw:'Doodle King',wolf:'Werwolf',five:'Schnell, 3!',slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},tr:{draw:'Doodle King',wolf:'Vampir Köylü',five:'Çabuk, 3 tane!',slf:'Dur!',hot:'Sıcak Koltuk',guess:'Tahmin et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',rather:'Kim daha çok…?',never:'Ben hiç…',imp:'Impostor',bomb:'Bomba',who:'Ben kimim?',pan:'Sessiz Sinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},en:{draw:'Doodle King',wolf:'Werewolf',five:'Quick, 3!',slf:'Stop!',hot:'Hot Seat',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',wave:'Same Wave',bolt:'Word Flash',rather:'Who would rather…?',never:'Never have I ever',imp:'Impostor',bomb:'Bomb',who:'Who am I?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}};
 KK.anQueue=(game)=>{try{if(!KK.statsOk())return;const q=KK.json('kk_anq',{}),d=KK.day();q[d]=q[d]||{};q[d][game]=(q[d][game]||0)+1;KK.set('kk_anq',JSON.stringify(q))}catch(e){}};
 /* ---------- tonight's highlights (games, wins, dares, penalties) ---------- */
 KK.night=()=>{const n=KK.json('kk_night',null);if(!n||!Array.isArray(n.ev)||Date.now()-(n.last||0)>8*3600e3)return {start:Date.now(),last:Date.now(),ev:[]};return n};
@@ -152,7 +154,7 @@ KK._nightDraw=async(TH)=>{const L=KK.lang(),s=KK.nightStats();const T={de:{t:'HI
     x.fillStyle='#fff';let fs=64;x.font=`900 ${fs}px Unbounded, Arial Black, sans-serif`;let b=String(big);while(x.measureText(b).width>640&&fs>30){fs-=2;x.font=`900 ${fs}px Unbounded, Arial Black, sans-serif`}x.fillText(b,570,y+150);
     x.font='600 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.75)';let sm=String(small||'');while(x.measureText(sm).width>760&&sm.length>4)sm=sm.slice(0,-2)+'…';x.fillText(sm,570,y+206);y+=285};
   if(s.mvp)card(T.mvp,'👑 '+s.mvp[0],f('w',{n:s.mvp[1]}),'#ffd400','🏆');
-  if(s.fav){const names={de:{draw:'Doodle King',wolf:'Werwolf',five:'Schnell, 3!',slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},tr:{draw:'Doodle King',wolf:'Vampir Köylü',five:'Çabuk, 3 tane!',slf:'Dur!',hot:'Sıcak Koltuk',guess:'Tahmin et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',rather:'Kim daha çok…?',never:'Ben hiç…',imp:'Impostor',bomb:'Bomba',who:'Ben kimim?',pan:'Sessiz Sinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},en:{draw:'Doodle King',wolf:'Werewolf',five:'Quick, 3!',slf:'Stop!',hot:'Hot Seat',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',wave:'Same Wave',bolt:'Word Flash',rather:'Who would rather…?',never:'Never have I ever',imp:'Impostor',bomb:'Bomb',who:'Who am I?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}}[L]||{};card(T.fav,names[s.fav[0]]||s.fav[0],s.fav[1]+'×','#ff4fd8','🎮')}
+  if(s.fav){const names=KK.NAMES[L]||{};card(T.fav,names[s.fav[0]]||s.fav[0],s.fav[1]+'×','#ff4fd8','🎮')}
   if(s.dare)card(T.dare,s.dare[0],f('d',{n:s.dare[1]}),'#ff7a00','🔥');
   if(s.pen&&y<1560)card(T.pen,(s.pen.e||'💀')+' '+(s.pen.sh||''),s.pen.who?f('for',{n:s.pen.who}):'','#ff2d55','💀');
   x.font='700 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.65)';x.fillText(T.foot,540,1850);
@@ -230,7 +232,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 KK.faceCol=n=>{const P=['#ff2d8f','#22d3ff','#7bd32d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#e0b400','#b45cff','#ff8fab','#00cdb4','#ffa94d','#4fcf72','#e879f9'];let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return P[h%P.length]};
 KK.face=n=>{const p=KK.profile()||{},me=p.name&&String(n).toLowerCase()===String(p.name).toLowerCase();let ph='';try{ph=localStorage.getItem('kk_photo')||''}catch(e){}
   const e=String([...String(n||'?')][0]||'?').toUpperCase().replace(/[<>&"]/g,'');
-  return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_ART&&p.av?KK_ART(p.av):e}</span>`};
+  return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_AV?KK_AV(p.av,p.name):e}</span>`};
 
 /* 5.7 sound: one instrument per game – start, buttons, next card, win. Everything is made on the phone, no files. */
 KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262],draw:['triangle',[0,4,7,9],392],wolf:['sine',[0,3,7,8],196],five:['triangle',[0,7,12,14],349]};

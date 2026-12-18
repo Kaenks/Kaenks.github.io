@@ -123,6 +123,7 @@ button.rowA:active{background:rgba(255,255,255,.06)}
 #koBadge{background:rgba(44,44,46,.85)!important;border:0!important;font-weight:600!important}
 #koRx>button{background:rgba(120,120,128,.28)!important;border:0!important}
 #koRx .rxs{background:rgba(44,44,46,.92)!important;border:0!important}
+.qrsh .tvc input{width:100%;min-height:56px;margin-top:6px;border:0;border-radius:16px;background:rgba(120,120,128,.24);color:#fff;text-align:center;font:700 26px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;outline:0}.qrsh .tvc input::placeholder{font:500 17px var(--sf);letter-spacing:0;text-transform:none;color:rgba(235,235,245,.45)}.qrsh .tve{min-height:20px;margin:6px 0 0;color:#ff9f0a;font-size:14px}
 </style>
 </head>
 <body>
@@ -150,7 +151,7 @@ button.rowA:active{background:rgba(255,255,255,.06)}
 <main class="wrap hide" id="vRoom">
   <div class="rtop"><h1>Lobby</h1></div>
   <div class="codebox"><small data-i="codeShow"></small><div class="code" id="rCode"></div><div class="sub" data-i="codeHint"></div>
-    <div class="acts"><button id="share" type="button" data-i="share"></button><button id="copy" type="button" data-i="copy"></button></div><button class="frb qrb" id="qrBtn" type="button" data-i="qrB"></button><button class="frb" id="frInv" type="button" data-i="frInv"></button></div>
+    <div class="acts"><button id="share" type="button" data-i="share"></button><button id="copy" type="button" data-i="copy"></button></div><button class="frb qrb" id="qrBtn" type="button" data-i="qrB"></button><button class="frb" id="frInv" type="button" data-i="frInv"></button><button class="frb tvb" id="tvBtn" type="button" data-i="tvB"></button></div>
   <div class="sh3" id="plT"></div><div class="pl" id="pl"></div>
   <div id="gBox"><div class="sh3" data-i="gameT"></div><div class="games2" id="games"></div><p class="soon" data-i="soon"></p></div>
   <p class="err" id="err2" role="alert"></p>
@@ -161,6 +162,7 @@ button.rowA:active{background:rgba(255,255,255,.06)}
 
 <script src="kk.js"></script>
 <script src="art.js"></script>
+<script src="kk-face.js"></script>
 <script src="kk-fb.js"></script>
 <script src="kk-online.js"></script>
 <script src="kk-friends.js"></script>

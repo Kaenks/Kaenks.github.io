@@ -26,10 +26,11 @@ $('go').classList.add('hide');const wS=KO.mk('div','kowait',$('go')),wO=KO.mk('d
 const lobby=KO.boot(id,r=>{room=r;st=r.st&&r.st.g===id?r.st:null;if(!st){paintSetup();return}render()});$('back').onclick=lobby;
 const cfg=()=>X.cfg();
 document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:cfg()});N.applyLang()});
+document.querySelectorAll('#setup input.sw').forEach(i=>i.addEventListener('change',()=>{if(host())KO.setMeta(C,{cfg:cfg()})}));
 function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c)X.setCfg(c);N.applyLang();$('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
-  document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});view('setup')}
+  document.querySelectorAll('#setup .seg button,#setup input.sw').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});view('setup')}
 const draw=(x,n)=>{let u=(x.used||[]).slice();let p=[...Array(n).keys()].filter(i=>!u.includes(i));if(!p.length){u=[];p=[...Array(n).keys()]}const i=p[Math.floor(Math.random()*p.length)];u.push(i);x.used=u.slice(-400);return i};
-function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
+function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<(X.min||2)){$('err').textContent=N.t(X.errMin||'errP');return}$('err').textContent='';
   const x=Object.assign({g:id,seq:1,order:KK.ordered(ids),sc:{},n:1,used:KO.used(id,[])},cfg());ids.forEach(i=>x.sc[i]=0);M.init(x);KO.setSt(C,x)}
 $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
 $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
@@ -104,7 +105,51 @@ hot:{init(x){x.phase='w';x.i=0;x.a={};x.k={};x.order.forEach(i=>{x.a[i]=0;x.k[i]
   after(){cancelAnimationFrame(raf);if(st.phase!=='q')return;const f=()=>{const e=$('o3t');if(!st||st.phase!=='q'||!e)return;const l=Math.max(0,st.end-KO.now());e.textContent=Math.ceil(l/1000);if(l<=0){if(host())go('q',M.nextSeat);return}raf=requestAnimationFrame(f)};f()},
   nextSeat(x){x.i++;x.r=0;x.phase=x.i>=here(x).length*x.rounds?'over':'w'},
   click(a){if(a==='heat')act(x=>{if(x.phase!=='w'||!(M.seat(x)===KO.uid||host()))return;x.phase='q';x.r=0;x.q=draw(x,X.Q().length);x.end=KO.now()+x.time*1000;x.seq++;return x});
-    if(a==='yes'||a==='pass'){N.tone(a==='yes'?880:260,.1,.09,a==='yes'?'sine':'triangle');N.buzz(20);act(x=>{if(x.phase!=='q'||M.reader(x)!==KO.uid)return;const s=M.seat(x),k=a==='yes'?'a':'k';x[k][s]=(x[k][s]||0)+1;x.r=(x.r||0)+1;x.q=draw(x,X.Q().length);x.seq++;return x})}}}};
+    if(a==='yes'||a==='pass'){N.tone(a==='yes'?880:260,.1,.09,a==='yes'?'sine':'triangle');N.buzz(20);act(x=>{if(x.phase!=='q'||M.reader(x)!==KO.uid)return;const s=M.seat(x),k=a==='yes'?'a':'k';x[k][s]=(x[k][s]||0)+1;x.r=(x.r||0)+1;x.q=draw(x,X.Q().length);x.seq++;return x})}}},
+wolf:{
+  /* roles are dealt once; each phone only shows its own. Night choices go to st/na, votes to st/v */
+  init(x){const ids=x.order.slice(),n=ids.length,w=x.wolves||(n<7?1:n<12?2:3),d=Array(Math.min(w,Math.max(1,Math.floor((n-1)/2)))).fill('wolf');if(x.seer!==false)d.push('seer');if(x.guard!==false)d.push('guard');while(d.length<n)d.push('vil');
+    for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}x.r={};ids.forEach((u,i)=>x.r[u]=d[i]);x.dead={};x.n=0;M.night(x)},
+  night(x){x.n=(x.n||0)+1;x.phase='n';x.na={};x.v={};x.kill=null;x.out=null;x.sus=null},
+  alive:x=>here(x).filter(i=>!(x.dead||{})[i]),
+  role:(x,i)=>(x.r||{})[i]||'vil',
+  win(x){const a=M.alive(x),w=a.filter(i=>M.role(x,i)==='wolf').length;return !w?'vil':w*2>=a.length?'wolf':''},
+  grid(l,sel,off,cnt){return `<div class="pgrid wog">${l.map(i=>`<button class="pt${sel===i?' sel':''}" type="button" data-a="p${i}"${off===i?' disabled':''}><span class="n">${esc(nm(i))}</span>${cnt&&cnt[i]?`<small>${'●'.repeat(Math.min(cnt[i],6))}</small>`:''}</button>`).join('')}</div>`},
+  paint(){const x=st,me=KO.uid,al=M.alive(x),r=M.role(x,me),dead=!al.includes(me),na=x.na||{},v=x.v||{},T=N.t,ICN=X.IC,live2=al.filter(i=>KO.online(room,i));
+    document.body.classList.toggle('day',x.phase!=='n');
+    const card=`<div class="wrole"><i>${ICN[r]}</i><b>${esc(T('r_'+r))}</b><small>${esc(T('s_'+r))}</small></div>`;
+    if(x.phase==='n'){const done=live2.filter(i=>na[i]!=null).length,head=`<div class="eyebrow">🌙 ${esc(T('nightN',{n:x.n}))}</div>`,hb=host()?`<div class="acts low5"><button class="glass one5" type="button" data-a="night">${esc(T('oNight'))}</button>${endB()}</div>`:'';
+      if(dead)return head+`<div class="wbig">👻</div><p class="hint">${esc(T('oDead'))}</p><p class="o3n">${esc(T('ow',{a:done,b:live2.length}))}</p>`+hb;
+      const mine=na[me];let ask=T('q_'+r),extra='',l=al.filter(i=>i!==me),off=null;
+      if(r==='wolf'){const pk=al.filter(i=>i!==me&&M.role(x,i)==='wolf');l=al.filter(i=>M.role(x,i)!=='wolf');if(pk.length)extra=T('pack',{n:pk.map(nm).join(', ')})+pk.filter(i=>na[i]!=null).map(i=>' · '+T('want',{a:nm(i),b:nm(na[i])})).join('')}
+      if(r==='guard'){l=al;off=x.last;if(x.last)extra=T('twice')}
+      if(r==='seer'&&mine!=null)return head+card+`<div class="wres">${esc(T(M.role(x,mine)==='wolf'?'isW':'notW',{n:nm(mine)}))}</div><p class="o3n good">${esc(T('od'))} · ${esc(T('ow',{a:done,b:live2.length}))}</p>`+hb;
+      return head+card+`<p class="wask">${extra?`<small style="display:block;font-weight:500;opacity:.75;margin-bottom:6px">${esc(extra)}</small>`:''}${esc(ask)}</p>`+M.grid(l,mine,off)+`<p class="o3n${mine!=null?' good':''}">${mine!=null?esc(T('od'))+' · ':''}${esc(T('ow',{a:done,b:live2.length}))}</p>`+hb}
+    if(x.phase==='m'){const k=x.kill,b=k?`<div class="wbig">🪦</div><h2 class="tname">${esc(T('died',{n:nm(k)}))}</h2><p class="hint">${esc(T('was',{n:nm(k),r:X.rn(M.role(x,k))}))}${x.sus?' '+esc(T('sus',{n:nm(x.sus)})):''}</p>`:`<div class="wbig">🎉</div><h2 class="tname">${esc(T('safe'))}</h2><p class="hint">${esc(T('safeB'))}${x.sus?' '+esc(T('sus',{n:nm(x.sus)})):''}</p>`;
+      return `<div class="eyebrow">🌅 ${esc(T('nightN',{n:x.n}))}</div>`+b+(dead?'':`<p class="o3n">${esc(ICN[r]+' '+T('r_'+r))}</p>`)+(host()?`<div class="acts low5"><button class="main limeb" type="button" data-a="go">${esc(T('next'))}</button></div>`:wait())}
+    if(x.phase==='d'){const cnt={};Object.entries(v).forEach(([u,t])=>{if(al.includes(u)&&al.includes(t))cnt[t]=(cnt[t]||0)+1});const nv=live2.filter(i=>v[i]!=null).length;
+      return `<div class="eyebrow">${esc(T('talkE'))}</div>${x.end?`<div class="wt" id="wT"></div>`:''}<p class="hint">${esc(dead?T('oDead'):T('oVote'))}</p>`+(dead?M.grid(al,null,null,cnt).replace(/<button/g,'<button disabled'):M.grid(al.filter(i=>i!==me),v[me],null,cnt))+`<p class="o3n">${esc(T('oVotes',{a:nv,b:live2.length}))}</p>`+(host()?`<div class="acts low5"><button class="main limeb" type="button" data-a="vote">${esc(T('oEnd'))}</button></div>`:'')}
+    if(x.phase==='o'){const o=x.out;return `<div class="eyebrow">${esc(T('talkE'))}</div>`+(o?`<div class="wbig">${ICN[M.role(x,o)]}</div><h2 class="tname">${esc(T('out',{n:nm(o)}))}</h2><p class="hint">${esc(T('was',{n:nm(o),r:X.rn(M.role(x,o))}))}</p>`:`<div class="wbig">🤝</div><h2 class="tname">${esc(T('oTie'))}</h2><p class="hint">${esc(T('oNo'))}</p>`)+(host()?`<div class="acts low5"><button class="main limeb" type="button" data-a="go">${esc(T('next'))}</button></div>`:wait())}
+    return ''},
+  after(){cancelAnimationFrame(raf);const x=st;
+    /* the host phone moves on by itself once every phone that is still online has chosen */
+    if(host()){const al=M.alive(x),l=al.filter(i=>KO.online(room,i));if(x.phase==='n'&&l.length&&l.every(i=>(x.na||{})[i]!=null))setTimeout(()=>M.click('night'),700);if(x.phase==='d'&&l.length&&l.every(i=>(x.v||{})[i]!=null))setTimeout(()=>M.click('vote'),1400)}
+    if(x.phase==='d'&&x.end){let l0=-1;const f=()=>{const e=$('wT');if(!st||st.phase!=='d'||!e)return;const l=Math.max(0,Math.ceil((x.end-KO.now())/1000));e.textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');if(l!==l0){l0=l;if(l<=5&&l>0)N.tone(900,.07,.08)}if(!l){N.tone(300,.5,.15);return}raf=requestAnimationFrame(f)};f()}},
+  click(a){const x=st,me=KO.uid;
+    if(a[0]==='p'){const p=a.slice(1);if(!M.alive(x).includes(me))return;N.buzz(15);N.tone(440,.06,.04);if(x.phase==='n'){if(x.na&&x.na[me]!=null&&M.role(x,me)==='seer')return;put('na/'+me,p)}else if(x.phase==='d')put('v/'+me,(x.v||{})[me]===p?null:p);return}
+    if(a==='night')go('n',y=>{const al=M.alive(y),na=y.na||{},c={},s={};al.forEach(i=>{const t=na[i];if(t==null)return;if(M.role(y,i)==='wolf')c[t]=(c[t]||0)+1;if(M.role(y,i)==='vil')s[t]=(s[t]||0)+1});
+      const top=Object.entries(c).sort((p,q)=>q[1]-p[1]||(p[0]<q[0]?-1:1))[0],sav=al.filter(i=>M.role(y,i)==='guard').map(i=>na[i]).find(t=>t!=null)||null;y.last=sav;
+      const k=top&&top[0]!==sav&&al.includes(top[0])?top[0]:null;if(k){y.dead=Object.assign({},y.dead,{[k]:1})}y.kill=k;const sv=Object.entries(s).filter(e=>e[0]!==k).sort((p,q)=>q[1]-p[1])[0];y.sus=sv&&sv[1]>1?sv[0]:null;y.phase='m'});
+    if(a==='vote')go('d',y=>{const al=M.alive(y),c={};Object.entries(y.v||{}).forEach(([u,t])=>{if(al.includes(u)&&al.includes(t))c[t]=(c[t]||0)+1});const l=Object.entries(c).sort((p,q)=>q[1]-p[1]);
+      y.out=l.length&&(l.length<2||l[0][1]>l[1][1])?l[0][0]:null;if(y.out)y.dead=Object.assign({},y.dead,{[y.out]:1});y.phase='o'});
+    if(a==='go'){if(x.phase==='m')go('m',y=>{if(M.win(y)){y.phase='over';return}y.phase='d';y.v={};y.end=y.time?KO.now()+y.time*1000:0});
+      if(x.phase==='o')go('o',y=>{if(M.win(y)){y.phase='over';return}M.night(y)})}},
+  over(){const x=st,side=M.win(x)||(M.alive(x).some(i=>M.role(x,i)==='wolf')?'wolf':'vil'),ids=here(),win=ids.filter(i=>(M.role(x,i)==='wolf')===(side==='wolf'));document.body.classList.toggle('day',side!=='wolf');
+    if(recK!==x.seq){recK=x.seq;KK.record('wolf',{players:ids.map(nm),winners:win.map(nm)});N.fanfare()}
+    $('oArt').innerHTML=side==='wolf'?KK_ART('wolf'):KK_ART('cup');$('oWin').textContent=N.t(side==='wolf'?'wW':'wV');
+    $('sb').innerHTML=ids.slice().sort((a,b)=>win.includes(b)-win.includes(a)).map(i=>`<li><span class="r">${X.IC[M.role(x,i)]}</span><span class="nm${(x.dead||{})[i]?' wdead':''}">${esc(nm(i))}</span><b style="font-size:15px">${esc(N.t('r_'+M.role(x,i)))}</b></li>`).join('')}
+},
+};
 const M=GAMES[id];
 const msg=m=>{const e=$('o3m');if(e){e.textContent=m;e.classList.add('bad')}};
 function render(){if(st.phase==='over'){cancelAnimationFrame(raf);paintOver();return}
@@ -112,7 +157,8 @@ function render(){if(st.phase==='over'){cancelAnimationFrame(raf);paintOver();re
   const c0=fresh?null:sec.querySelector('.qcard');sec.innerHTML=M.paint();if(c0){const c=sec.querySelector('.qcard');if(c)c.style.animation='none'}else if(st.phase!=='w'&&id!=='draw')N.tone(660,.12,.07);
   const f=sec.querySelector('.o3f');if(f){const i=$('o3i');i.value=keep;f.onsubmit=e=>{e.preventDefault();if(i.value.trim())M.submit(i.value)};if(foc)i.focus()}
   view('on3');if(M.after)M.after()}
-function paintOver(){const sc={},ids=here();ids.forEach(i=>sc[nm(i)]=id==='hot'?(st.a[i]||0)*2-(st.k[i]||0)*3:st.sc[i]||0);const l=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=l.filter(x=>x[1]===l[0][1]);
+function paintOver(){if(M.over){M.over();$('toSetup').textContent=KO.t('lobby');document.querySelector('#over .row2').classList.toggle('hide',!host());wO.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});view('over');return}
+const sc={},ids=here();ids.forEach(i=>sc[nm(i)]=id==='hot'?(st.a[i]||0)*2-(st.k[i]||0)*3:st.sc[i]||0);const l=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=l.filter(x=>x[1]===l[0][1]);
   if(recK!==st.seq){recK=st.seq;KK.record(id,{players:Object.keys(sc),winners:top.map(x=>x[0])});N.fanfare()}
   $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=id==='hot'?ids.slice().sort((a,b)=>sc[nm(b)]-sc[nm(a)]).map((i,k)=>`<li><span class="r">${k+1}</span><span class="nm">${esc(nm(i))}</span><b style="font-size:15px">${st.a[i]||0} ✓ · ${st.k[i]||0} ✕</b></li>`).join(''):N.board(sc,' ★');
   $('toSetup').textContent=KO.t('lobby');document.querySelector('#over .row2').classList.toggle('hide',!host());wO.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});if(id==='draw')X.gal(pics);view('over')}

@@ -1,5 +1,9 @@
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* 6.1: quick page change, no tap delay, off-screen lists drawn only when needed */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s;animation-timing-function:ease-out}
+button,a,[role=button],input,label{touch-action:manipulation}
+.agrid>*,.arows>*,.kfig>*{content-visibility:auto;contain-intrinsic-size:auto 120px}
 /* Kanka shared Liquid Glass styles */
 :root{color-scheme:light dark;--ink:light-dark(#000,#fff);--mut:light-dark(rgba(60,60,67,.62),rgba(235,235,245,.6));--sep:light-dark(rgba(60,60,67,.14),rgba(255,255,255,.12));--acc:light-dark(#007aff,#0a84ff);--accTx:#fff;--red:light-dark(#ff3b30,#ff453a);--grn:light-dark(#34c759,#30d158);--g:light-dark(rgba(255,255,255,.5),rgba(44,44,50,.46));--gb:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.16));--fill:light-dark(rgba(120,120,128,.14),rgba(120,120,128,.26));--hl:inset 0 1px 1px light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22)),inset 0 -1px 1px light-dark(rgba(255,255,255,.35),rgba(255,255,255,.05)),0 10px 34px light-dark(rgba(30,40,80,.1),rgba(0,0,0,.4));--base:light-dark(#eef1f8,#050507);--b1:light-dark(#9cc8ff,#1f3d8a);--b2:light-dark(#ffb3d6,#6a1f5c);--b3:light-dark(#b2f0dc,#0f5a55);--b4:light-dark(#ffe1a8,#4a2a10)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}

@@ -68,7 +68,7 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 .onb .oav svg{width:128%;height:128%;margin-top:16%}.onb .oav img{width:100%;height:100%;object-fit:cover}
 .onb .ofig{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:4px}
 .onb .ofig button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;background:#2c2c2e}
-.onb .ofig button svg{width:130%;height:130%;margin-top:16%}
+.onb .ofig button svg{width:100%;height:100%}.onb .ofig .omk{font:300 30px/1 var(--sf);color:#fff;background:rgba(120,120,128,.3)}
 .onb .ofig button.on{box-shadow:0 0 0 3px var(--o)}
 .onb .orw svg.i{width:22px;height:22px;color:var(--o)}
 .onb .oth{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
@@ -89,7 +89,7 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 const STEPS=['hello','name','pic','src']; /* 5.7: four short steps instead of eight; colours live in Settings */
 let el=null,step=0,D=null,H=null,dir=1,userTouched=false;
 const t=(k,o)=>{let v=(T[D.lang]||T.de)[k];if(o)for(const x in o)v=String(v).split('{'+x+'}').join(o[x]);return v};
-const art=a=>window.KK_ART?KK_ART(a):'';
+const art=a=>window.KK_AV?KK_AV(a,D&&D.name):'';
 const vib=p=>{try{KK.vib()&&navigator.vibrate&&navigator.vibrate(p||12)}catch(e){}};
 const back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const userFrom=n=>KK.userFrom?KK.userFrom(n):String(n||'').replace(/[^A-Za-z0-9_.]+/g,'_').slice(0,16)+'_'+(10+Math.floor(Math.random()*90));
@@ -116,7 +116,7 @@ function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   if(S==='pic')h=`<div class="ohero"><button class="oav" type="button" id="oAv">${avHTML()}</button></div><h1>${esc(t('picT'))}</h1><p class="osub">${esc(t('picB'))}</p>
     <div class="ogl"><button class="orw" type="button" data-p="cam"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span class="n">${esc(t('cam'))}</span></button>
      <button class="orw" type="button" data-p="lib"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 16l5-4.5 4 3.5 3-2.5 5 4"/><circle cx="15.5" cy="9.5" r="1.6" fill="currentColor"/></svg><span class="n">${esc(t('lib'))}</span></button></div>
-    <div class="ogh">${esc(t('orFig'))}</div><div class="ofig">${AVS.map(a=>`<button type="button" data-av="${a}" class="${a===D.av&&!(KK.photo&&KK.photo())?'on':''}" aria-label="${a}">${art(a)}</button>`).join('')}</div>`;
+    <div class="ogh">${esc(t('orFig'))}</div><div class="ofig">${KK_FACES.PRE.slice(0,11).map(a=>`<button type="button" data-av="${a}" class="${a===D.av&&!(KK.photo&&KK.photo())?'on':''}" aria-label="${a}">${art(a)}</button>`).join('')}<button type="button" class="omk" data-mk="1" aria-label="+">+</button></div>`;
   if(S==='src')h=`<div class="ohero">💬</div><h1>${esc(t('srcT'))}</h1><p class="osub">${esc(t('srcB'))}</p><div class="ogl">${SRC.map(([k,e])=>`<button class="orw" data-s="${k}" type="button"><span class="e">${e}</span><span class="n">${esc(t('src')[k])}</span><span class="ck">${D.src===k?'✓':''}</span></button>`).join('')}</div>
     <div class="ogl" id="oSrcW" style="${D.src==='other'?'':'display:none'}"><div class="orw"><input id="oSrcTxt" maxlength="60" style="text-align:start" placeholder="${esc(t('otherPh'))}" value="${esc(D.srcTxt)}"></div></div>`;
   if(S==='theme')h=`<div class="ohero">🎨</div><h1>${esc(t('thT'))}</h1><p class="osub">${esc(t('thB'))}</p><div class="oth">${THEMES.map(([k,c1,c2])=>`<button type="button" data-th="${k}" class="${D.theme===k?'on':''}"><span class="osw" style="background:radial-gradient(120% 90% at 0% 0%,${c1},transparent 70%),radial-gradient(120% 90% at 100% 100%,${c2},transparent 70%),#1c1c1e"></span><span class="n">${esc(t('th')[k])}</span></button>`).join('')}</div>`;
@@ -125,6 +125,7 @@ function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   const q=s=>b.querySelector(s),err=m=>{q('.oerr').textContent=m||''};
   b.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{D.lang=x.dataset.l;KK.set('kk_lang',D.lang);if(H.setLang)H.setLang(D.lang);vib();paint()});
   b.querySelectorAll('[data-av]').forEach(x=>x.onclick=()=>{D.av=x.dataset.av;if(KK.setPhoto)KK.setPhoto('');vib();paint()});
+  b.querySelectorAll('[data-mk]').forEach(x=>x.onclick=()=>KK_FACES.edit(KK_FACES.of(D.av,D.name),c=>{D.av=c;if(KK.setPhoto)KK.setPhoto('');vib();paint()}));
   b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{if(!KK.pickPhoto)return;KK.pickPhoto(x.dataset.p==='cam',d=>{if(!d){err(t('photoErr'));return}try{KK.setPhoto(d);vib([20,30,20]);paint()}catch(e){err(t('photoErr'))}})});
   if(q('#oAv'))q('#oAv').onclick=()=>{const l=b.querySelector('[data-p=lib]');if(l)l.click()};
   b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{D.src=x.dataset.s;vib();el.querySelector('.ogo').textContent=t('go');if(D.src!=='other')setTimeout(()=>{if(el&&STEPS[step]==='src')next()},260);b.querySelectorAll('[data-s]').forEach(y=>y.querySelector('.ck').textContent=y===x?'✓':'');q('#oSrcW').style.display=D.src==='other'?'':'none';if(D.src==='other')q('#oSrcTxt').focus();err()});

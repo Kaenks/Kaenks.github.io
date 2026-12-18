@@ -9,7 +9,7 @@ de:{onBk:'Zurück in deine Lobby',onS:'Jeder spielt am eigenen Handy.',onNew:'Ne
  ebNew:'NEU BEI KÄNKS',ebParty:'MEHRERE SPIELE AM STÜCK',ebPick:'KÄNKS EMPFIEHLT',
  myFr:'Meine Freunde',join:'Beitreten',frGet:'Loslegen',frGetB:'Schau, was deine Freunde spielen, und lade sie mit einem Tipp in deine Lobby ein.',frAdd:'Freunde hinzufügen',frPlay:'Zusammen spielen',frLobby:'Lobby erstellen',frLobbyB:'Code teilen, jeder spielt am eigenen Handy',frRank:'Rangliste der Woche',frRankB:'Wer hat diese Woche die meisten Siege?',frCode:'Mein Freundescode',frCodeB:'Teilen oder Code eines Freundes eingeben',meSub:'Profil ansehen',
  gcFriends:'Freunde',gcAll:'Alle Freunde',gcAllB:'Liste, Status & Einladungen',gcAdd:'Freunde hinzufügen',gcRank:'Rangliste',gcOver:'Übersicht',gcGames:'Spiele',gcGamesB:'{n} gespielt',gcAch:'Abzeichen',gcAchB:'{n} von {m} erreicht',gcStreak:'Serie',gcStreakB:'{n} Tage in Folge',edit:'Profil bearbeiten',
- asView:'Foto ansehen',asFig:'Figur auswählen',asLib:'Foto auswählen',asCam:'Foto aufnehmen',asDel:'Foto entfernen',cancel:'Abbrechen',done:'Fertig',figT:'Figur auswählen',
+ asView:'Foto ansehen',asFig:'Figur gestalten',asLib:'Foto auswählen',asCam:'Foto aufnehmen',asDel:'Foto entfernen',cancel:'Abbrechen',done:'Fertig',figT:'Figur auswählen',
  eName:'Name',eNamePh:'Dein Name',eUser:'Benutzername',eUserPh:'benutzername',eBirth:'Geburtsdatum',eLang:'Sprache',eNotif:'Neuigkeiten anzeigen',eNote:'Dein Profil wird nur auf diesem Gerät gespeichert. In der Lobby sehen deine Freunde deinen Namen und deine Figur.',ePhoto:'Bild bearbeiten',
  errName:'Gib bitte deinen Namen ein.',errUser:'Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen, _ und .',errBirth:'Bitte gib ein gültiges Geburtsdatum ein.',saved:'Profil gespeichert ✓',photoErr:'Das Bild konnte nicht geladen werden.',profNew:'Profil erstellen'},
 tr:{onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
@@ -17,7 +17,7 @@ tr:{onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',o
  ebNew:'KÄNKS’TE YENİ',ebParty:'ARKA ARKAYA OYUNLAR',ebPick:'KÄNKS ÖNERİYOR',
  myFr:'Arkadaşlarım',join:'Katıl',frGet:'Başla',frGetB:'Arkadaşlarının ne oynadığını gör ve tek dokunuşla lobine davet et.',frAdd:'Arkadaş ekle',frPlay:'Birlikte oyna',frLobby:'Lobi oluştur',frLobbyB:'Kodu paylaş, herkes kendi telefonunda oynar',frRank:'Haftanın sıralaması',frRankB:'Bu hafta en çok kim kazandı?',frCode:'Arkadaş kodum',frCodeB:'Paylaş ya da arkadaşının kodunu gir',meSub:'Profili gör',
  gcFriends:'Arkadaşlar',gcAll:'Tüm arkadaşlar',gcAllB:'Liste, durum ve davetler',gcAdd:'Arkadaş ekle',gcRank:'Sıralama',gcOver:'Genel bakış',gcGames:'Oyunlar',gcGamesB:'{n} oynandı',gcAch:'Rozetler',gcAchB:'{m} rozetten {n} tanesi',gcStreak:'Seri',gcStreakB:'Üst üste {n} gün',edit:'Profili düzenle',
- asView:'Fotoğrafı gör',asFig:'Figür seç',asLib:'Fotoğraf seç',asCam:'Fotoğraf çek',asDel:'Fotoğrafı kaldır',cancel:'Vazgeç',done:'Bitti',figT:'Figür seç',
+ asView:'Fotoğrafı gör',asFig:'Figür oluştur',asLib:'Fotoğraf seç',asCam:'Fotoğraf çek',asDel:'Fotoğrafı kaldır',cancel:'Vazgeç',done:'Bitti',figT:'Figür seç',
  eName:'İsim',eNamePh:'Adın',eUser:'Kullanıcı adı',eUserPh:'kullaniciadi',eBirth:'Doğum tarihi',eLang:'Dil',eNotif:'Yenilikleri göster',eNote:'Profilin sadece bu cihazda kaydedilir. Arkadaşların lobide ismini ve figürünü görür.',ePhoto:'Resmi düzenle',
  errName:'Lütfen adını yaz.',errUser:'Kullanıcı adı: 3–20 karakter, sadece harf, rakam, _ ve .',errBirth:'Lütfen geçerli bir doğum tarihi gir.',saved:'Profil kaydedildi ✓',photoErr:'Resim yüklenemedi.',profNew:'Profil oluştur'},
 en:{onBk:'Back to your lobby',onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
@@ -25,7 +25,7 @@ en:{onBk:'Back to your lobby',onS:'Everyone plays on their own phone.',onNew:'Ne
  ebNew:'NEW ON KÄNKS',ebParty:'SEVERAL GAMES IN A ROW',ebPick:'KÄNKS PICK',
  myFr:'My friends',join:'Join',frGet:'Get started',frGetB:'See what your friends are playing and invite them to your lobby with one tap.',frAdd:'Add friends',frPlay:'Play together',frLobby:'Create a lobby',frLobbyB:'Share the code, everyone plays on their own phone',frRank:'Weekly leaderboard',frRankB:'Who has the most wins this week?',frCode:'My friend code',frCodeB:'Share it or enter a friend’s code',meSub:'View profile',
  gcFriends:'Friends',gcAll:'All friends',gcAllB:'List, status & invites',gcAdd:'Add friends',gcRank:'Leaderboard',gcOver:'Overview',gcGames:'Games',gcGamesB:'{n} played',gcAch:'Badges',gcAchB:'{n} of {m} earned',gcStreak:'Streak',gcStreakB:'{n} days in a row',edit:'Edit profile',
- asView:'View photo',asFig:'Choose a figure',asLib:'Choose photo',asCam:'Take photo',asDel:'Remove photo',cancel:'Cancel',done:'Done',figT:'Choose a figure',
+ asView:'View photo',asFig:'Create a character',asLib:'Choose photo',asCam:'Take photo',asDel:'Remove photo',cancel:'Cancel',done:'Done',figT:'Choose a figure',
  eName:'Name',eNamePh:'Your name',eUser:'Username',eUserPh:'username',eBirth:'Birthday',eLang:'Language',eNotif:'Show what’s new',eNote:'Your profile is only stored on this device. In the lobby, friends see your name and figure.',ePhoto:'Edit picture',
  errName:'Please enter your name.',errUser:'Username: 3–20 characters, only letters, numbers, _ and .',errBirth:'Please enter a valid birthday.',saved:'Profile saved ✓',photoErr:'The picture could not be loaded.',profNew:'Create profile'}};
 const t=(k,o)=>{let v=(T[KK.lang()]||T.de)[k]??T.de[k]??k;if(o)for(const x in o)v=String(v).split('{'+x+'}').join(o[x]);return v};
@@ -34,7 +34,7 @@ const vib=p=>{try{KK.vib()&&navigator.vibrate&&navigator.vibrate(p||10)}catch(e)
 /* ---------- profile helpers (shared with onboarding) ---------- */
 KK.photo=()=>KK.get('kk_photo','');
 KK.setPhoto=d=>{try{if(d)localStorage.setItem('kk_photo',d);else localStorage.removeItem('kk_photo')}catch(e){throw e}};
-KK.avatarHTML=pr=>{pr=pr||KK.profile()||{};const p=KK.photo();return p?`<img class="kav-img" src="${p}" alt="">`:(window.KK_ART?KK_ART(pr.av||'imp'):'')};
+KK.avatarHTML=pr=>{pr=pr||KK.profile()||{};const p=KK.photo();return p?`<img class="kav-img" src="${p}" alt="">`:(window.KK_AV?KK_AV(pr.av,pr.name):'')};
 KK.ageOf=b=>{if(!b)return null;const d=new Date(b+'T12:00:00');if(isNaN(d))return null;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a};
 KK.userOk=u=>/^[A-Za-z0-9_.]{3,20}$/.test(u||'');
 KK.userFrom=n=>{let u=String(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss').replace(/ı/g,'i').replace(/[^A-Za-z0-9_.]+/g,'_').replace(/^_+|_+$/g,'').slice(0,16);if(u.length<3)u=(u+'_kaenks').slice(0,16);return u+'_'+(10+Math.floor(Math.random()*90))};
@@ -249,7 +249,9 @@ function tabbar(active){tabNav=document.createElement('nav');tabNav.className='k
   document.body.appendChild(tabNav);
   const inn=tabNav.querySelector('.ktab-in'),lens=tabNav.querySelector('.klens'),items=[...tabNav.querySelectorAll('[data-tab]')];
   let cur=Math.max(0,TABS.findIndex(x=>x[0]===active)),x=0,vx=0,target=0,raf=null,press=false,drag=false,sx=0,lastX=0,lastT=0,pid=null,fromPtr=false;
-  const W=()=>items[0].offsetWidth,P=i=>items[i].offsetLeft,clamp=v=>Math.max(P(0),Math.min(P(items.length-1),v));
+  /* tab positions are measured once (and again when the screen size changes), not in every frame */
+  let geo=null;const meas=()=>{geo={w:items[0].offsetWidth,p:items.map(a=>a.offsetLeft)}};addEventListener('resize',()=>{geo=null});
+  const W=()=>(geo||(meas(),geo)).w,P=i=>(geo||(meas(),geo)).p[i],clamp=v=>Math.max(P(0),Math.min(P(items.length-1),v));
   const near=()=>{let b=0,d=1e9;items.forEach((a,i)=>{const e=Math.abs(P(i)-x);if(e<d){d=e;b=i}});return b};
   function draw(){lens.style.width=W()+'px';const st=Math.min(.42,Math.abs(vx)/1900),sc=press?1.13:1;
     lens.style.transform=`translateX(${x.toFixed(2)}px) scale(${(sc*(1+st)).toFixed(3)},${(sc*(1-st*.5)).toFixed(3)})`;
@@ -285,7 +287,7 @@ if(!INDEX){if(/lobby\.html/.test(location.pathname)){tabbar('online');const s2=d
 /* ================= index ================= */
 const K=window.KKI;
 document.body.classList.add('ap');
-const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw'];
+const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw','wolf'];
 /* hero (Arcade) */
 const main=document.querySelector('main.wrap');
 const hero=document.createElement('section');hero.className='ahero homeOnly';hero.id='ahero';
@@ -365,7 +367,7 @@ function paintFriends(){const pr=KK.profile()||{};const nm=pr.name||t('profNew')
    <button class="arw" type="button" data-kf="1"><span class="ri">${IC.qr}</span><span class="rt"><b>${esc(t('frCode'))}</b><small>${esc(t('frCodeB'))}</small></span>${IC.chev}</button></div>`;
   paintAv()}
 function friendsList(){const fl=window.KF&&KF.list?KF.list():[];if(!fl.length)return '';
-  return `<h2 class="ash">${esc(t('myFr'))} · ${fl.length}</h2><div class="acard arows">${fl.map(f=>`<div class="arw afr${f.on?' on':''}" role="button" tabindex="0" data-kf="1"><span class="fa">${AR(f.av)}<i></i></span><span class="rt"><b>${esc(f.n)}</b><small>${esc(f.status)}</small></span>${f.r?`<a class="jn" href="lobby.html?room=${encodeURIComponent(f.r)}">${esc(t('join'))}</a>`:IC.chev}</div>`).join('')}</div>`}
+  return `<h2 class="ash">${esc(t('myFr'))} · ${fl.length}</h2><div class="acard arows">${fl.map(f=>`<div class="arw afr${f.on?' on':''}" role="button" tabindex="0" data-kf="1"><span class="fa">${window.KK_AV?KK_AV(f.av,f.n):''}<i></i></span><span class="rt"><b>${esc(f.n)}</b><small>${esc(f.status)}</small></span>${f.r?`<a class="jn" href="lobby.html?room=${encodeURIComponent(f.r)}">${esc(t('join'))}</a>`:IC.chev}</div>`).join('')}</div>`}
 if(window.KF&&KF.sub)KF.sub(()=>{if(document.body.dataset.tab==='friends')paintFriends();if(document.body.dataset.tab==='online')onFriends()});
 pgFr.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;if(e.target.closest('#frMe')){openGC();return}if(e.target.closest('[data-kf]'))openFriends()});
 function openFriends(){const pr=KK.profile()||{};if(!pr.name){openEdit();return}if(window.KF)KF.open()}
@@ -384,7 +386,8 @@ const _render=K.render;
 new MutationObserver(()=>{paintTexts();paintAv()}).observe($('profB'),{childList:true});
 tabbar('home');
 const anav=document.createElement('div');anav.className='anav';anav.innerHTML='<b></b><button class="aav" type="button" aria-label="Profile"></button>';document.body.appendChild(anav);
-function navUpd(){const k=document.body.dataset.tab||'home';anav.querySelector('b').textContent=t(k);anav.classList.toggle('on',scrollY>(k==='home'?64:48))}
+/* runs at most once per frame and only touches the page when something changed */
+let nuK='',nuR=0;function navUpd(){if(nuR)return;nuR=requestAnimationFrame(()=>{nuR=0;const k=document.body.dataset.tab||'home',on=scrollY>(k==='home'?64:48),s=k+(on?1:0)+KK.lang();if(s===nuK)return;nuK=s;anav.querySelector('b').textContent=t(k);anav.classList.toggle('on',on)})}
 addEventListener('scroll',navUpd,{passive:true});
 paintTexts();paintAv();
 /* friends online dot */
@@ -435,10 +438,7 @@ function avatarMenu(){vib(10);const has=!!KK.photo();const o=document.createElem
     if(a==='fig')figPicker();if(a==='del'){KK.setPhoto('');refreshAll()}})}
 KK.avatarMenu=avatarMenu;
 function viewPhoto(){const p=KK.photo();if(!p)return;const v=document.createElement('div');v.className='kview';v.innerHTML=`<img src="${p}" alt=""><button class="gcx" type="button" aria-label="Close">${IC.x}</button>`;document.body.appendChild(v);v.onclick=()=>v.remove()}
-function figPicker(){const pr=KK.profile()||{};const cur=EP?EP.av:(pr.av||'imp');const o=document.createElement('div');o.className='ksh';o.style.zIndex=97;
-  o.innerHTML=`<div class="p"><div class="nb"><button type="button" data-x="1" aria-label="${esc(t('cancel'))}">${IC.x}</button><b>${esc(t('figT'))}</b><span></span></div><div class="kfig">${(K.AVS||[]).map(a=>`<button type="button" data-av="${a}" class="${a===cur&&!KK.photo()?'on':''}">${AR(a)}</button>`).join('')}</div></div>`;
-  document.body.appendChild(o);const close=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]')){close();return}const b=e.target.closest('[data-av]');if(!b)return;
-    const p=Object.assign({},KK.profile()||{},{av:b.dataset.av});KK.setProfile(p);if(EP)EP.av=b.dataset.av;KK.setPhoto('');vib([15,25,15]);close();refreshAll()})}
+function figPicker(){const pr=KK.profile()||{};const cur=EP?EP.av:pr.av;KK_FACES.edit(KK.photo()?KK_FACES.of(cur,pr.name):KK_FACES.of(cur,pr.name),c=>{const p=Object.assign({},KK.profile()||{},{av:c});KK.setProfile(p);if(EP)EP.av=c;KK.setPhoto('');vib([15,25,15]);refreshAll();try{window.KF&&KF.saveMe&&KF.saveMe()}catch(e){}})}
 
 /* ================= edit profile ================= */
 let EP=null,ed=null;

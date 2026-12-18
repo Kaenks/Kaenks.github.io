@@ -85,7 +85,7 @@ const css=`.kf-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:fle
 .kf-inv .kf-av{background:rgba(255,255,255,.2)}.kf-inv .kf-tx small{color:rgba(255,255,255,.85)}.kf-inv .kf-go{color:#000;background:#c6ff3d}.kf-inv .kf-x{color:#fff}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-const art=a=>window.KK_ART?KK_ART(a||'imp'):'';
+const art=(a,n)=>window.KK_AV?KK_AV(a,n):'';
 function swipe(ov,sh,close){let y0=null,x0=0,dy=0,t0=0,drag=false;
   sh.addEventListener('touchstart',e=>{if(sh.scrollTop>2||e.touches.length>1){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;t0=Date.now();drag=false},{passive:true});
   sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);if(!drag){if(d>8&&dx<d)drag=true;else{if(d<-4||dx>12)y0=null;return}}
@@ -128,19 +128,19 @@ function paint(){if(!view)return;const ll=view.querySelector('.kf-ll'),list=view
   list.innerHTML=ids.map(id=>{const u=users[id]||{},on=isOn(u);const status=on?(u.r?t('inLobby',{c:u.r}):t('online')):ago(u.s);
     let act='';if(invRoom){act=u.r===invRoom?'':`<button class="kf-go pink" data-f="${id}" data-a="inv" ${sent[id]?'disabled':''}>${esc(sent[id]?t('invited'):t('invite'))}</button>`}
     else if(on&&u.r&&u.r!==room)act=`<button class="kf-go" data-f="${id}" data-a="join">${esc(t('join'))}</button>`;
-    return `<div class="kf-f ${on?'on':''}"><div class="kf-av">${art(u.av)}<i></i></div><div class="kf-tx"><b>${esc(u.n||'…')}</b><small>${esc(status)}</small></div>${act}<button class="kf-x" data-f="${id}" data-a="rm" aria-label="${esc(t('remove'))}">×</button></div>`}).join('')}
+    return `<div class="kf-f ${on?'on':''}"><div class="kf-av">${art(u.av,u.n)}<i></i></div><div class="kf-tx"><b>${esc(u.n||'…')}</b><small>${esc(status)}</small></div>${act}<button class="kf-x" data-f="${id}" data-a="rm" aria-label="${esc(t('remove'))}">×</button></div>`}).join('')}
 function paintRank(ll,list){const wk=KK._week(),me=KO.me();ll.textContent=t('rT');
   const rows=[{id:KO.uid,n:me.name||'?',av:me.av,st:myStats(),you:true}].concat(Object.keys(fr).map(id=>{const u=users[id]||{};return {id,n:u.n||'…',av:u.av,st:u.st||{}}})).map(r=>{const s=r.st&&r.st.w===wk?r.st:{g:0,win:0,fav:''};return Object.assign(r,{g:s.g||0,win:s.win||0,fav:s.fav||'',lose:(s.g||0)-(s.win||0)})});
   rows.sort((a,b)=>(b.win-a.win)||(b.g-a.g)||String(a.n).localeCompare(String(b.n)));
   if(!rows.some(r=>r.g)){list.innerHTML=`<div class="kf-empty">${esc(t('rEmpty'))}<br><small style="opacity:.7">${esc(t('rHint'))}</small></div>`;return}
   const king=rows[0].win>0?rows[0].id:null,maxL=Math.max(...rows.map(r=>r.lose)),cand=maxL>0&&rows.filter(r=>r.lose===maxL).length===1?rows.find(r=>r.lose===maxL).id:null,unl=cand!==king?cand:null;
-  list.innerHTML=rows.map((r,i)=>`<div class="kf-f kf-r${r.you?' me':''}"><b class="kf-pos">${i+1}</b><div class="kf-av">${art(r.av)}</div><div class="kf-tx"><b>${esc(r.you?t('rYou')+' · '+r.n:r.n)}</b><small>${esc(t('rW',{w:r.win,g:r.g}))}${r.id===king?' · '+esc(t('rKing')):''}${r.id===unl?' · '+esc(t('rUnlucky')):''}</small></div>${r.fav?`<div class="kf-fav">${art(r.fav)}</div>`:''}</div>`).join('')+`<p style="text-align:center;font-size:12px;color:rgba(235,235,245,.5);margin:10px 0 0">${esc(t('rHint'))}</p>`}
+  list.innerHTML=rows.map((r,i)=>`<div class="kf-f kf-r${r.you?' me':''}"><b class="kf-pos">${i+1}</b><div class="kf-av">${art(r.av,r.n)}</div><div class="kf-tx"><b>${esc(r.you?t('rYou')+' · '+r.n:r.n)}</b><small>${esc(t('rW',{w:r.win,g:r.g}))}${r.id===king?' · '+esc(t('rKing')):''}${r.id===unl?' · '+esc(t('rUnlucky')):''}</small></div>${r.fav?`<div class="kf-fav">${art(r.fav)}</div>`:''}</div>`).join('')+`<p style="text-align:center;font-size:12px;color:rgba(235,235,245,.5);margin:10px 0 0">${esc(t('rHint'))}</p>`}
 setInterval(()=>{if(view)paint()},30000);
 /* ---------- incoming invites ---------- */
 let banner=null;
 async function showInv(){const now=KO.now();const list=Object.entries(invs||{}).filter(([id,v])=>v&&v.r&&!(KO.isBlocked&&KO.isBlocked(id))&&now-(v.at||0)<15*60e3&&!dismissed.has(id+v.at)&&v.r!==room).sort((a,b)=>b[1].at-a[1].at);
   if(banner){banner.remove();banner=null}if(!list.length)return;const [fid,v]=list[0];
-  const b=document.createElement('div');b.className='kf-inv';b.innerHTML=`<div class="kf-av">${art(v.av)}</div><div class="kf-tx"><b>${esc(t('invT',{n:v.n}))}</b><small>${esc(t('invB',{c:v.r}))}</small></div><button class="kf-go">${esc(t('join'))}</button><button class="kf-x" aria-label="${esc(t('later'))}">×</button>`;
+  const b=document.createElement('div');b.className='kf-inv';b.innerHTML=`<div class="kf-av">${art(v.av,v.n)}</div><div class="kf-tx"><b>${esc(t('invT',{n:v.n}))}</b><small>${esc(t('invB',{c:v.r}))}</small></div><button class="kf-go">${esc(t('join'))}</button><button class="kf-x" aria-label="${esc(t('later'))}">×</button>`;
   document.body.appendChild(b);banner=b;if(KK.vib()&&navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(e){}
   const drop=async()=>{dismissed.add(fid+v.at);b.remove();if(banner===b)banner=null;try{const d=await KO.db();await d.set('inv/'+KO.uid+'/'+fid,null)}catch(e){}};
   b.querySelector('.kf-go').onclick=async()=>{await drop();location.href=KO.url('lobby.html',v.r)};b.querySelector('.kf-x').onclick=drop}

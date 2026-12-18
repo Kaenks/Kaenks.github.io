@@ -7,7 +7,7 @@ const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'K
 
 /* 5.5: one calm start screen for every game: figure, players, the one or two settings that matter, start button always at the thumb */
 const GID=(Object.entries(KK.GAMES||{}).find(([,f])=>f===location.pathname.split('/').pop())||[])[0]||'';
-const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw'];
+const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw','wolf'];
 const MIN={imp:3,lie:3,rather:3,tabu:4,wave:4,wolf:4};
 /* settings that stay visible; everything else waits behind "more settings" */
 const PIN={pan:['modeT','diffT'],who:['catsT'],imp:['impN','diffT','catsT'],tod:['moodT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT','diffT'],never:['moodT'],rather:['moodT'],bolt:['goalT'],chain:['livesT'],hot:['moodT','timeT'],lie:['modeT'],emoji:['diffT','catsT'],slf:['catsT'],draw:['diffT','timeT'],wolf:['timeT','wolvesT'],five:['diffT','roundsT']};

@@ -62,7 +62,7 @@ const roundTxt=()=>N.t('round',{r:Math.floor(st.turn/st.teams.length)+1,n:Math.r
 function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.time=+c.time||S.time;S.rounds=+c.rounds||S.rounds}N.applyLang();
   $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
   document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
-function paintReady(){const me=isActor();$('rNo').textContent=roundTxt();$('rAv').innerHTML=KK_ART((room.players[st.actor]||{}).av||'pan');
+function paintReady(){const me=isActor();$('rNo').textContent=roundTxt();$('rAv').innerHTML=KK_AV((room.players[st.actor]||{}).av,(room.players[st.actor]||{}).name);
   $('rWho').textContent=me?N.t('you'):N.t('acts',{n:nm(st.actor)});const tm=$('rTm');tm.textContent=st.mode==='t'?tName(st,st.ti):'';tm.classList.toggle('hide',st.mode!=='t');tm.style.setProperty('--tc',TC[st.ti]||TC[0]);tm.style.color=st.mode==='t'&&st.ti===1?'#000':'#fff';
   $('rHint').textContent=me?N.t('youH'):N.t('wait',{n:nm(st.actor)});$('rGo').classList.toggle('hide',!ctrl());board($('rSb'));KO.turnPing(me);N.show('ready')}
 function sees(){if(isActor())return true;if(st.mode!=='t')return false;return teamOf(st,KO.uid)!==st.ti}
