@@ -71,10 +71,10 @@ function HAIR(i,u,h){
   case 11:return{f:[CAP.replace('C120 72 80 72 69 80','C120 74 80 74 69 80')],b:`<circle cx="100" cy="37" r="15" fill="url(#hg${u})"/>`,
     x:`<circle cx="100" cy="35" r="15" fill="url(#hg${u})"/>`+Lh('M89 28C94 21 106 21 111 28C105 25 95 25 89 32Z',.5)+`<path d="M86 42C92 46 108 46 114 42L113 46C107 49 93 49 87 46Z" fill="${dk}" opacity=".5"/>`+[78,90,110,122].map(x=>`<path d="M${x} 76C${x+(100-x)*.3} 62 ${x+(100-x)*.6} 52 ${100+(x-100)*.35} 46" stroke="${dk}" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>`).join('')};
   case 12:return{b:'M44 104C38 54 68 30 100 30S162 54 156 104C158 140 160 170 166 206H34C40 170 42 140 44 104Z',
-    f:['M56 98C52 58 74 34 100 34S148 58 144 98C138 72 122 56 100 52C78 56 62 72 56 98Z','M100 40C126 40 148 58 152 94C155 126 154 156 158 188C152 192 146 192 142 188C142 154 142 122 138 102C134 82 120 64 100 54Z','M100 40C74 40 52 58 48 94C45 126 46 156 42 188C48 192 54 192 58 188C58 154 58 122 62 102C66 82 80 64 100 54Z'],
+    f:['M56 98C52 58 74 34 100 34S148 58 144 98C138 74 124 62 100 62C76 62 62 74 56 98Z','M100 40C126 40 148 58 152 94C155 126 154 156 158 188C152 192 146 192 142 188C142 154 142 122 138 102C134 84 122 68 100 62Z','M100 40C74 40 52 58 48 94C45 126 46 156 42 188C48 192 54 192 58 188C58 154 58 122 62 102C66 84 78 68 100 62Z'],
     x:streak(144,80,90,4,4,1)+streak(56,80,90,-4,-4,1)+Lh('M104 40C124 42 142 54 148 76C138 62 122 50 104 46Z',.45)+Lh('M96 40C76 42 58 54 52 76C62 62 78 50 96 46Z',.35)};
   case 13:return{b:'M44 104C36 54 68 30 100 30S164 54 156 104C152 126 164 140 160 160C156 178 166 190 164 206H36C34 190 44 178 40 160C36 140 48 126 44 104Z',
-    f:['M56 98C52 58 74 34 100 34S148 58 144 98C138 72 122 56 100 52C78 56 62 72 56 98Z','M100 40C126 40 150 58 152 92C154 114 146 128 152 144C158 160 152 174 158 190C152 192 146 190 142 186C146 172 140 160 140 146C140 128 146 112 138 96C130 78 118 62 100 52Z','M100 40C74 40 50 58 48 92C46 114 54 128 48 144C42 160 48 174 42 190C48 192 54 190 58 186C54 172 60 160 60 146C60 128 54 112 62 96C70 78 82 62 100 52Z'],
+    f:['M56 98C52 58 74 34 100 34S148 58 144 98C138 74 124 62 100 62C76 62 62 74 56 98Z','M100 40C126 40 150 58 152 92C154 114 146 128 152 144C158 160 152 174 158 190C152 192 146 190 142 186C146 172 140 160 140 146C140 128 146 112 138 96C130 80 120 68 100 62Z','M100 40C74 40 50 58 48 92C46 114 54 128 48 144C42 160 48 174 42 190C48 192 54 190 58 186C54 172 60 160 60 146C60 128 54 112 62 96C70 80 80 68 100 62Z'],
     x:Lh('M104 40C124 42 142 54 148 76C138 62 122 50 104 46Z',.45)+Lh('M96 40C76 42 58 54 52 76C62 62 78 50 96 46Z',.35)+D('M146 100C150 116 144 128 148 142C142 130 144 116 142 104Z',.35)+D('M54 100C50 116 56 128 52 142C58 130 56 116 58 104Z',.35)};
   case 14:{const B=[[54,68,15],[72,46,15],[100,36,16],[128,46,15],[146,68,15],[44,96,14],[156,96,14],[40,124,14],[160,124,14],[42,152,14],[158,152,14],[46,180,14],[154,180,14],[60,196,12],[140,196,12]];
     return{b:B.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#hg${u})"/>`).join('')+`<path d="M40 90H160V206H40Z" fill="url(#hg${u})"/>`,
@@ -92,7 +92,7 @@ function HAIR(i,u,h){
 
 /* ---- beards (drawn inside the face's own shape, so they always fit the jaw) ---- */
 const MOU='M83 144C84 136 93 132 100 135C107 132 116 136 117 144C113 141 107 140 100 141C93 140 87 141 83 144Z';
-const FULL='M54 100H58C60 112 64 122 72 128C80 133 88 134 94 134C97 133 103 133 106 134C112 134 120 133 128 128C136 122 140 112 142 100H146L150 212H50Z';
+const FULL='M54 104H58C61 118 66 128 74 133C81 137 88 138 94 137C97 136 103 136 106 137C112 138 119 137 126 133C134 128 139 118 142 104H146L150 212H50Z';
 const SHORT='M56 104H60C62 116 68 126 76 131C84 135 92 136 100 136S116 135 124 131C132 126 138 116 140 104H144L150 212H50Z';
 const GOAT='M89 153C94 155.5 106 155.5 111 153C113 161 110 168 100 172C90 168 87 161 89 153Z';
 
@@ -152,8 +152,8 @@ function face(c,o2){o2=o2||{};const o=parse(c),u='k'+(++U).toString(36),[s0,s1,s
   /* hair layers */
   const hairBack=(H.b?(H.b[0]==='<'?H.b:`<path d="${H.b}" fill="url(#hg${u})"/>`):'')+(H.bx||'');
   const hf=H.f.map(d=>`<path d="${d}" fill="url(#hg${u})"${H.buzz?` opacity=".72" filter="url(#b03${u})"`:''}/>`).join('');
-  const fade=H.fade||H.side?`<path d="${CAP}" fill="url(#fd${u})" filter="url(#b05${u})" opacity="${H.side?1:.85}"/>`:'';
-  const hairShadow=H.f.length&&!H.buzz?`<g clip-path="url(#hd${u})"><g transform="${HX}${H.sq?' matrix(1 0 0 .9 0 10)':''}">${H.f.map(d=>`<path d="${d}" transform="translate(0 3.5)" fill="#3a1a0a" opacity=".28" filter="url(#b2${u})"/>`).join('')}</g></g>`:'';
+  const fade=H.fade||H.side?`<path d="${CAP}" fill="url(#fd${u})" filter="url(#b05${u})" opacity="${H.side?1:.92}"/>`:'';
+  const hairShadow=H.f.length&&!H.buzz?`<g clip-path="url(#hd${u})"><g transform="${HX}${H.sq?' matrix(1 0 0 .92 0 7.4)':''}">${H.f.map(d=>`<path d="${d}" transform="translate(0 3.5)" fill="#3a1a0a" opacity=".28" filter="url(#b2${u})"/>`).join('')}</g></g>`:'';
   /* hijab */
   const hjOut='M50 112C48 70 72 46 100 46S152 70 150 112C150 140 142 160 130 172L138 192C126 187 112 185 100 185S74 187 62 192L70 172C58 160 50 140 50 112Z',hjIn='M100 64C124 64 139 82 139 107C139 136 124 160 100 160S61 136 61 107C61 82 76 64 100 64Z';
   const hijB=hij?`<path d="M30 150C26 74 60 34 100 34S174 74 170 150C172 176 180 194 190 216H10C20 194 28 176 30 150Z" fill="url(#tg${u})"/>`:'';
@@ -167,7 +167,7 @@ function face(c,o2){o2=o2||{};const o=parse(c),u='k'+(++U).toString(36),[s0,s1,s
 <linearGradient id="hg${u}" gradientUnits="userSpaceOnUse" x1="80" y1="24" x2="110" y2="150"><stop offset="0" stop-color="${sh(h,.16)}"/><stop offset=".4" stop-color="${h}"/><stop offset="1" stop-color="${sh(h,-.28)}"/></linearGradient>
 <radialGradient id="cg${u}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="${sh(h,.18)}"/><stop offset=".6" stop-color="${h}"/><stop offset="1" stop-color="${sh(h,-.38)}"/></radialGradient>
 <linearGradient id="bd${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(h,.06)}"/><stop offset="1" stop-color="${sh(h,-.22)}"/></linearGradient>
-<linearGradient id="fd${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h}" stop-opacity=".95"/><stop offset=".45" stop-color="${h}" stop-opacity=".75"/><stop offset="1" stop-color="${h}" stop-opacity=".12"/></linearGradient>
+<linearGradient id="fd${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h}" stop-opacity="1"/><stop offset=".55" stop-color="${h}" stop-opacity=".85"/><stop offset="1" stop-color="${h}" stop-opacity=".3"/></linearGradient>
 <linearGradient id="tg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tL}"/><stop offset="1" stop-color="${sh(tc,-.12)}"/></linearGradient>
 <linearGradient id="ew${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4ddd6"/><stop offset=".5" stop-color="#fdfcfa"/><stop offset="1" stop-color="#f1ece6"/></linearGradient>
 <radialGradient id="ir${u}" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="${sh(ec,.35)}"/><stop offset=".55" stop-color="${ec}"/><stop offset="1" stop-color="${sh(ec,-.5)}"/></radialGradient>
@@ -178,7 +178,7 @@ function face(c,o2){o2=o2||{};const o=parse(c),u='k'+(++U).toString(36),[s0,s1,s
 <filter id="lc${u}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".85" k2=".18" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>
 <filter id="ds${u}" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3" result="o"/><feFlood flood-color="#1a0a00" flood-opacity=".3"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 ${blur('b03',.35)}${blur('b05',.6)}${blur('b1',1)}${blur('b15',1.6)}${blur('b2',2.2)}${blur('b4',4)}
-<mask id="rm${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="${head}" fill="#fff"/><path d="${head}" transform="translate(-6 3)" fill="#000"/></mask><mask id="rl${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="${head}" fill="#fff"/><path d="${head}" transform="translate(7 2)" fill="#000"/></mask>
+<mask id="rm${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="${head}" fill="#fff"/><path d="${head}" transform="translate(-3.2 1.5)" fill="#000"/></mask><mask id="rl${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="${head}" fill="#fff"/><path d="${head}" transform="translate(7 2)" fill="#000"/></mask>
 <clipPath id="cl${u}"><circle cx="100" cy="100" r="100"/></clipPath><mask id="hm${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect x="104" y="0" width="96" height="200" fill="#fff"/><path d="${head}" fill="#000" transform="${HX} translate(0 -2)"/></mask><clipPath id="hd${u}"><path d="${head}"/></clipPath>
 <clipPath id="ec${u}"><path d="${white}"/></clipPath><clipPath id="mc${u}"><path d="${ML}"/></clipPath><clipPath id="bs${u}"><path d="M100 80H122.5L120.5 110H100ZM125 80H140V110H123Z"/></clipPath>${bclip(bsc)}</defs>
 <g clip-path="url(#cl${u})">${o2.flat?'':`<rect width="200" height="200" fill="url(#bg${u})"/>`}
@@ -188,7 +188,7 @@ ${o.top===3||hij?'':`<path d="M86 138V170C86 175 82 178 77 180.5C90 184 110 184 
 ${o.top===3&&!hij?`<path d="M84 150C84 146 116 146 116 150L118 178C112 184 88 184 82 178Z" fill="url(#tg${u})"/><path d="M84 160C96 163 104 163 116 160M83 170C96 174 104 174 117 170" stroke="${tD}" stroke-width="2.2" fill="none" opacity=".45" stroke-linecap="round"/>`:''}
 ${ears}
 <g filter="url(#ls${u})"><path d="${head}" fill="url(#sk${u})"/></g>
-<ellipse cx="96" cy="72" rx="20" ry="9" fill="${s0}" opacity=".3" filter="url(#b4${u})"/>${o2.flat?'':`<rect width="200" height="200" fill="${sh(b1,.35)}" opacity=".75" mask="url(#rm${u})" filter="url(#b1${u})"/><rect width="200" height="200" fill="#fff" opacity=".18" mask="url(#rl${u})" filter="url(#b1${u})"/>`}
+<ellipse cx="96" cy="72" rx="20" ry="9" fill="${s0}" opacity=".3" filter="url(#b4${u})"/>${o2.flat?'':`<rect width="200" height="200" fill="${sh(b1,.45)}" opacity=".5" mask="url(#rm${u})" filter="url(#b15${u})"/><rect width="200" height="200" fill="#fff" opacity=".1" mask="url(#rl${u})" filter="url(#b15${u})"/>`}
 <ellipse cx="100" cy="157" rx="8" ry="3" fill="${s0}" opacity=".45" filter="url(#b15${u})"/>
 <circle cx="78" cy="130" r="13" fill="url(#ck${u})"/><circle cx="122" cy="130" r="13" fill="url(#ck${u})"/>
 ${hairShadow}
@@ -198,7 +198,7 @@ ${mouth}
 ${nose}
 ${eye}<g transform="matrix(-1 0 0 1 200 0)">${eye}</g>${shine(ex)}${shine(200-ex)}
 ${brow}<g transform="matrix(-1 0 0 1 200 0)">${brow}</g>
-<g transform="${HX}">${fade}<g${H.sq?' transform="matrix(1 0 0 .9 0 10)"':''}><g filter="url(#lh${u})">${hf}${H.xs||''}</g>${o2.flat||!H.f.length?'':H.f.map(d=>`<path d="${d}" fill="none" stroke="${sh(b1,.35)}" stroke-width="2.2" opacity=".55" mask="url(#hm${u})" filter="url(#b05${u})"/>`).join('')}${H.x||''}</g></g>
+<g transform="${HX}">${fade}<g${H.sq?' transform="matrix(1 0 0 .92 0 7.4)"':''}><g filter="url(#lh${u})">${hf}${H.xs||''}</g>${H.x||''}</g></g>
 ${hijF}${glasses}
 </g></svg>`.replace('clip-path="url(#nc'+u+')"','clip-path="url(#nc'+u+')"').replace('</defs>',`<clipPath id="nc${u}"><path d="M86 138V170C86 175 82 178 77 180.5C90 184 110 184 123 180.5C118 178 114 175 114 170V138Z"/></clipPath></defs>`)}
 

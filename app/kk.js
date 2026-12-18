@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'6.4.1',
+  VERSION:'6.5.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -312,4 +312,21 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
       let file='?';const N=[1047,784,659,523],c=wav(2,x=>{x-=1.1;if(x<0)return 0;const i=Math.min(3,Math.floor(x/.18)),u=x-i*.18;return Math.sin(6.2832*N[i]*x)*Math.exp(-u*9)*Math.min(1,u*200)*.6});
       try{const p=c.play();p&&p.then&&p.then(()=>file='ok',e=>file=e&&e.name||'err')}catch(e){file='err'}
       return new Promise(r=>setTimeout(()=>r({state:ctx.state,runs:ctx.currentTime-t0>.3,file,type:navigator.audioSession?navigator.audioSession.type:'-'}),2300))}};
+})();
+
+/* Games are protected against the edge swipe / back gesture: a swipe from the screen edge does nothing,
+   and a real "back" asks first instead of throwing everyone out of the game. */
+(()=>{const P=location.pathname;if(/(\/|index\.html|tv\.html|admin\.html|creator\.html)$/.test(P))return;
+  const T={de:['Spiel verlassen?','Der aktuelle Stand geht verloren.','Weiterspielen','Verlassen'],tr:['Oyundan çıkılsın mı?','Mevcut durum kaybolur.','Oynamaya devam','Çık'],en:['Leave the game?','The current game will be lost.','Keep playing','Leave']};
+  const L=()=>T[(window.KK&&KK.lang&&KK.lang())||'de']||T.de;let leaving=false,open=false;
+  try{document.documentElement.style.overscrollBehavior='none'}catch(e){}
+  document.addEventListener('touchstart',e=>{const t=e.touches&&e.touches[0];if(!t||e.touches.length>1)return;
+    if((t.clientX<24||t.clientX>innerWidth-24)&&!(e.target.closest&&e.target.closest('button,a,input,select,textarea,label,[role=button],[contenteditable]')))e.preventDefault()},{passive:false,capture:true});
+  const guard=()=>{try{if(!(history.state&&history.state.kkg))history.pushState({kkg:1},'')}catch(e){}};
+  const leave=()=>{leaving=true;const to=setTimeout(()=>location.href='index.html',400);try{history.go(-2)}catch(e){clearTimeout(to);location.href='index.html'}};
+  const ask=()=>{if(open)return;open=true;const t=L(),w=document.createElement('div');w.className='kgx';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<style>.kgx{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px;animation:kgxF .18s}.kgx>div{width:100%;max-width:340px;background:#1c1c1e;border-radius:26px;padding:22px 18px 16px;color:#fff;text-align:center;font-family:var(--sf,system-ui);box-shadow:0 20px 50px rgba(0,0,0,.5)}.kgx b{display:block;font:700 20px/1.25 var(--sf,system-ui)}.kgx p{margin:8px 0 18px;color:rgba(235,235,245,.7);font:400 15px/1.4 var(--sf,system-ui)}.kgx button{display:block;width:100%;min-height:50px;border:0;border-radius:16px;font:600 17px var(--sf,system-ui);margin-top:8px}.kgx .s{background:#fff;color:#000}.kgx .l{background:rgba(120,120,128,.26);color:#ff453a}@keyframes kgxF{from{opacity:0}}</style><div><b>${t[0]}</b><p>${t[1]}</p><button type="button" class="s">${t[2]}</button><button type="button" class="l">${t[3]}</button></div>`;
+    document.body.appendChild(w);const done=()=>{w.remove();open=false};w.querySelector('.s').onclick=done;w.querySelector('.l').onclick=()=>{done();leave()};w.onclick=e=>{if(e.target===w)done()}};
+  addEventListener('popstate',()=>{if(leaving)return;guard();ask()});
+  if(document.readyState==='complete')guard();else addEventListener('load',guard);
 })();
