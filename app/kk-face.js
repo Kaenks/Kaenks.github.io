@@ -6,7 +6,7 @@ const SKIN=[['#fde7d6','#f4cdb0','#dfa886'],['#f9dac1','#eebe9a','#d49873'],['#f
  ['#c68c5e','#aa7046','#8a5432'],['#ab7242','#8f5b31','#704420'],['#8c5832','#734526','#56331a'],['#6d4228','#58341e','#422515'],['#50301d','#402517','#2c190f']];
 const HC=['#1a1612','#32221a','#583824','#7e5535','#a57b4c','#dbb46d','#a8472b','#8f8d93','#e4e2e7','#e96aa6','#4a7bd8','#7c50c6'];
 const EC=['#3a2214','#6b3f1f','#8b6a2f','#4e8a52','#3c7bc8','#7f8c99','#7ab8e0'];
-const BG=[['#f2a7bd','#fbd9e2'],['#9cc7ee','#d6e9fa'],['#a9dbb0','#dcf2dd'],['#f5c27a','#fbe4bf'],['#c3b2f0','#e6ddfb'],['#f4ab90','#fbd8c9'],['#8fd8cc','#d0f1ea'],['#e9a5d8','#f8d6ef'],['#2d2d36','#4b4b58'],['#e4e4ea','#ffffff']];
+const BG=[['#140b2b','#6a3cf0'],['#05161f','#0fa3d8'],['#22061a','#e0287a'],['#061a10','#21b866'],['#1f0c02','#ff7a1a'],['#0b0b10','#3a3a48'],['#1a1402','#f2b705'],['#1b0326','#c03cff'],['#02181a','#00e0c6'],['#d9d9e2','#ffffff']];
 const SH=['#1f1f24','#f2efea','#8a8f98','#d94c5a','#3f6fc4','#263a66','#5ea866','#5d6440','#e7c25a','#c9a988'];
 const N={skin:10,shape:5,hair:18,hc:12,beard:7,eye:5,ec:7,brow:5,nose:5,mouth:5,gl:5,top:4,sh:10,bg:10},K=Object.keys(N);
 const D36=n=>n.toString(36);
@@ -94,7 +94,7 @@ function HAIR(i,u,h){
 const MOU='M83 144C84 136 93 132 100 135C107 132 116 136 117 144C113 141 107 140 100 141C93 140 87 141 83 144Z';
 const FULL='M54 100H58C60 112 64 122 72 128C80 133 88 134 94 134C97 133 103 133 106 134C112 134 120 133 128 128C136 122 140 112 142 100H146L150 212H50Z';
 const SHORT='M56 104H60C62 116 68 126 76 131C84 135 92 136 100 136S116 135 124 131C132 126 138 116 140 104H144L150 212H50Z';
-const GOAT='M90 150C94 152 106 152 110 150C112 159 110 166 100 170C90 166 88 159 90 150ZM84 143C83 150 86 157 91 161L94 157C90 153 88 148 88 144ZM116 143C117 150 114 157 109 161L106 157C110 153 112 148 112 144Z';
+const GOAT='M89 153C94 155.5 106 155.5 111 153C113 161 110 168 100 172C90 168 87 161 89 153Z';
 
 /* ---- feature styles ---- */
 const EYES=[[13.6,9.4,7,0],[14.4,11,8.2,0],[14,6.8,5,0],[13.6,9.4,7,1],[14.4,11,8.2,1]];
@@ -161,7 +161,7 @@ function face(c,o2){o2=o2||{};const o=parse(c),u='k'+(++U).toString(36),[s0,s1,s
   const ears=hij||o.hair===16?'':`<g transform="${HX}"><g filter="url(#ls${u})">${[0,1].map(m=>`<g${m?' transform="matrix(-1 0 0 1 200 0)"':''}><ellipse cx="${144.5}" cy="116" rx="7.2" ry="11.6" fill="${s1}"/><path d="M146 108C150 110 150.5 120 147 125C148 119 147.5 113 145 110Z" fill="${s2}" opacity=".9"/></g>`).join('')}</g></g>`;
   const vb=o2.vb||'14 18 172 172';
   return `<svg viewBox="${vb}" ${o2.cls?`class="${o2.cls}"`:''} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-<radialGradient id="bg${u}" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="${b1}"/><stop offset="1" stop-color="${b0}"/></radialGradient>
+<radialGradient id="bg${u}" cx=".5" cy=".42" r=".72"><stop offset="0" stop-color="${b1}"/><stop offset=".55" stop-color="${mix(b1,b0,.55)}"/><stop offset="1" stop-color="${b0}"/></radialGradient>
 <radialGradient id="sk${u}" cx=".46" cy=".4" r=".66"><stop offset="0" stop-color="${s0}"/><stop offset=".62" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></radialGradient>
 <linearGradient id="nk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(s2,-.12)}"/><stop offset=".5" stop-color="${s2}"/><stop offset="1" stop-color="${s1}"/></linearGradient>
 <linearGradient id="hg${u}" gradientUnits="userSpaceOnUse" x1="80" y1="24" x2="110" y2="150"><stop offset="0" stop-color="${sh(h,.16)}"/><stop offset=".4" stop-color="${h}"/><stop offset="1" stop-color="${sh(h,-.28)}"/></linearGradient>
@@ -171,14 +171,15 @@ function face(c,o2){o2=o2||{};const o=parse(c),u='k'+(++U).toString(36),[s0,s1,s
 <linearGradient id="tg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${tL}"/><stop offset="1" stop-color="${sh(tc,-.12)}"/></linearGradient>
 <linearGradient id="ew${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4ddd6"/><stop offset=".5" stop-color="#fdfcfa"/><stop offset="1" stop-color="#f1ece6"/></linearGradient>
 <radialGradient id="ir${u}" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="${sh(ec,.35)}"/><stop offset=".55" stop-color="${ec}"/><stop offset="1" stop-color="${sh(ec,-.5)}"/></radialGradient>
-<radialGradient id="ck${u}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a7a" stop-opacity=".22"/><stop offset="1" stop-color="#ff7a7a" stop-opacity="0"/></radialGradient>
+<radialGradient id="ck${u}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a7a" stop-opacity=".1"/><stop offset="1" stop-color="#ff7a7a" stop-opacity="0"/></radialGradient>
 <linearGradient id="sg${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#0d0f14"/></linearGradient>
 <filter id="ls${u}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="58"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".92" k2=".08" result="m"/><feSpecularLighting in="b" surfaceScale="7" specularConstant=".2" specularExponent="10" lighting-color="#fff6ee" result="s"><fePointLight x="70" y="20" z="190"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3=".6" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
 <filter id="lh${u}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="b"/><feDiffuseLighting in="b" surfaceScale="6" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="55"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".9" k2=".14" result="m"/><feSpecularLighting in="b" surfaceScale="6" specularConstant=".6" specularExponent="22" lighting-color="#fff" result="s"><fePointLight x="80" y="10" z="150"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3=".7" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
 <filter id="lc${u}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="60"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".85" k2=".18" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>
 <filter id="ds${u}" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3" result="o"/><feFlood flood-color="#1a0a00" flood-opacity=".3"/><feComposite in2="o" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 ${blur('b03',.35)}${blur('b05',.6)}${blur('b1',1)}${blur('b15',1.6)}${blur('b2',2.2)}${blur('b4',4)}
-<clipPath id="cl${u}"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="hd${u}"><path d="${head}"/></clipPath>
+<mask id="rm${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="${head}" fill="#fff"/><path d="${head}" transform="translate(-6 3)" fill="#000"/></mask><mask id="rl${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><path d="${head}" fill="#fff"/><path d="${head}" transform="translate(7 2)" fill="#000"/></mask>
+<clipPath id="cl${u}"><circle cx="100" cy="100" r="100"/></clipPath><mask id="hm${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect x="104" y="0" width="96" height="200" fill="#fff"/><path d="${head}" fill="#000" transform="${HX} translate(0 -2)"/></mask><clipPath id="hd${u}"><path d="${head}"/></clipPath>
 <clipPath id="ec${u}"><path d="${white}"/></clipPath><clipPath id="mc${u}"><path d="${ML}"/></clipPath><clipPath id="bs${u}"><path d="M100 80H122.5L120.5 110H100ZM125 80H140V110H123Z"/></clipPath>${bclip(bsc)}</defs>
 <g clip-path="url(#cl${u})">${o2.flat?'':`<rect width="200" height="200" fill="url(#bg${u})"/>`}
 ${hijB}<g transform="${HX}"><g filter="url(#lh${u})">${hairBack}</g></g>
@@ -187,7 +188,7 @@ ${o.top===3||hij?'':`<path d="M86 138V170C86 175 82 178 77 180.5C90 184 110 184 
 ${o.top===3&&!hij?`<path d="M84 150C84 146 116 146 116 150L118 178C112 184 88 184 82 178Z" fill="url(#tg${u})"/><path d="M84 160C96 163 104 163 116 160M83 170C96 174 104 174 117 170" stroke="${tD}" stroke-width="2.2" fill="none" opacity=".45" stroke-linecap="round"/>`:''}
 ${ears}
 <g filter="url(#ls${u})"><path d="${head}" fill="url(#sk${u})"/></g>
-<ellipse cx="96" cy="72" rx="20" ry="9" fill="${s0}" opacity=".3" filter="url(#b4${u})"/>
+<ellipse cx="96" cy="72" rx="20" ry="9" fill="${s0}" opacity=".3" filter="url(#b4${u})"/>${o2.flat?'':`<rect width="200" height="200" fill="${sh(b1,.35)}" opacity=".75" mask="url(#rm${u})" filter="url(#b1${u})"/><rect width="200" height="200" fill="#fff" opacity=".18" mask="url(#rl${u})" filter="url(#b1${u})"/>`}
 <ellipse cx="100" cy="157" rx="8" ry="3" fill="${s0}" opacity=".45" filter="url(#b15${u})"/>
 <circle cx="78" cy="130" r="13" fill="url(#ck${u})"/><circle cx="122" cy="130" r="13" fill="url(#ck${u})"/>
 ${hairShadow}
@@ -197,7 +198,7 @@ ${mouth}
 ${nose}
 ${eye}<g transform="matrix(-1 0 0 1 200 0)">${eye}</g>${shine(ex)}${shine(200-ex)}
 ${brow}<g transform="matrix(-1 0 0 1 200 0)">${brow}</g>
-<g transform="${HX}">${fade}<g${H.sq?' transform="matrix(1 0 0 .9 0 10)"':''}><g filter="url(#lh${u})">${hf}${H.xs||''}</g>${H.x||''}</g></g>
+<g transform="${HX}">${fade}<g${H.sq?' transform="matrix(1 0 0 .9 0 10)"':''}><g filter="url(#lh${u})">${hf}${H.xs||''}</g>${o2.flat||!H.f.length?'':H.f.map(d=>`<path d="${d}" fill="none" stroke="${sh(b1,.35)}" stroke-width="2.2" opacity=".55" mask="url(#hm${u})" filter="url(#b05${u})"/>`).join('')}${H.x||''}</g></g>
 ${hijF}${glasses}
 </g></svg>`.replace('clip-path="url(#nc'+u+')"','clip-path="url(#nc'+u+')"').replace('</defs>',`<clipPath id="nc${u}"><path d="M86 138V170C86 175 82 178 77 180.5C90 184 110 184 123 180.5C118 178 114 175 114 170V138Z"/></clipPath></defs>`)}
 
