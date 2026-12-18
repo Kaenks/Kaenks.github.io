@@ -101,6 +101,23 @@ esc(u){return `<defs>${common(u)}
  <path d="M60 176h80" stroke="#2a3138" stroke-width="6"/>
  <g opacity=".55" filter="url(#g${u})"><ellipse cx="100" cy="92" rx="6" ry="9" fill="#ff1f4b"/></g><circle cx="97" cy="90" r="2" fill="#fff" opacity=".8"/>
  <ellipse cx="68" cy="60" rx="10" ry="5" fill="#fff" opacity=".3" transform="rotate(-30 68 60)"/></g>`},
+hotel(u){return `<defs>${common(u)}
+ ${lg('k'+u,[[0,'#ffe6a3'],[.45,'#c8922e'],[1,'#5a3a0c']],0,0,1,1)}
+ ${lg('t'+u,[[0,'#5a0a14'],[.5,'#2a0309'],[1,'#120104']],0,0,1,1)}
+ ${rg('r'+u,[[0,'#fff'],[.35,'#ff4d63'],[1,'#ff1f4b',0]],.5,.5,.5)}</defs>
+ ${base(u,'#ff1f4b')}
+ <g filter="url(#v${u})">
+ <path d="M70 34q30-6 54 10l14 18-58 112q-6 10-18 6l-22-10q-10-6-6-18z" fill="url(#t${u})" transform="translate(6 8)" opacity=".5"/>
+ <path d="M70 34q30-6 54 10l14 18-58 112q-6 10-18 6l-22-10q-10-6-6-18z" fill="url(#t${u})"/>
+ <path d="M76 44q22-4 40 6" stroke="#ff6a7f" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+ <circle cx="108" cy="58" r="9" fill="#0a0103"/><circle cx="108" cy="58" r="9" fill="none" stroke="url(#k${u})" stroke-width="4"/>
+ <text x="0" y="0" transform="translate(84 132) rotate(-62)" text-anchor="middle" font-size="30" font-weight="900" fill="#ff2d4b" font-family="Inter,system-ui" filter="url(#g${u})">313</text>
+ <text x="0" y="0" transform="translate(84 132) rotate(-62)" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd1d8" font-family="Inter,system-ui">313</text>
+ <g transform="rotate(28 130 70)"><circle cx="130" cy="58" r="17" fill="none" stroke="url(#k${u})" stroke-width="7"/>
+ <rect x="126" y="74" width="9" height="74" rx="3" fill="url(#k${u})"/><path d="M135 120h14v8h-6v8h8v9h-16z" fill="url(#k${u})"/>
+ <path d="M128 80v60" stroke="#fff" stroke-width="2.5" opacity=".55" stroke-linecap="round"/></g>
+ <circle cx="150" cy="150" r="14" fill="url(#r${u})" filter="url(#G${u})" opacity=".8"/>
+ <ellipse cx="80" cy="52" rx="10" ry="4" fill="#fff" opacity=".25" transform="rotate(-20 80 52)"/></g>`},
 tabu(u){return `<defs>${common(u)}
  ${lg('t'+u,[[0,'#a6ffcf'],[.5,'#18d987'],[1,'#008a5c']],0,0,1,1)}
  ${lg('d'+u,[[0,'#005c3e'],[1,'#002417']])}

@@ -85,6 +85,23 @@ bomb(u){return `<defs>${common(u)}
  <path d="M136 48q14-26 34-16" stroke="#3a2a1a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M136 48q14-26 34-16" stroke="#b49a6a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4 3"/>
  <circle cx="170" cy="32" r="22" fill="url(#k${u})" filter="url(#G${u})"/><circle cx="170" cy="32" r="7" fill="#fff"/>
  <g fill="#ffe29a"><circle cx="186" cy="18" r="2"/><circle cx="156" cy="14" r="1.6"/><circle cx="188" cy="44" r="1.5"/><circle cx="178" cy="8" r="1.2"/></g></g>`},
+hotel(u){return `<defs>${common(u)}
+ ${lg('k'+u,[[0,'#ffe6a3'],[.45,'#c8922e'],[1,'#5a3a0c']],0,0,1,1)}
+ ${lg('t'+u,[[0,'#5a0a14'],[.5,'#2a0309'],[1,'#120104']],0,0,1,1)}
+ ${rg('r'+u,[[0,'#fff'],[.35,'#ff4d63'],[1,'#ff1f4b',0]],.5,.5,.5)}</defs>
+ ${base(u,'#ff1f4b')}
+ <g filter="url(#v${u})">
+ <path d="M70 34q30-6 54 10l14 18-58 112q-6 10-18 6l-22-10q-10-6-6-18z" fill="url(#t${u})" transform="translate(6 8)" opacity=".5"/>
+ <path d="M70 34q30-6 54 10l14 18-58 112q-6 10-18 6l-22-10q-10-6-6-18z" fill="url(#t${u})"/>
+ <path d="M76 44q22-4 40 6" stroke="#ff6a7f" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+ <circle cx="108" cy="58" r="9" fill="#0a0103"/><circle cx="108" cy="58" r="9" fill="none" stroke="url(#k${u})" stroke-width="4"/>
+ <text x="0" y="0" transform="translate(84 132) rotate(-62)" text-anchor="middle" font-size="30" font-weight="900" fill="#ff2d4b" font-family="Inter,system-ui" filter="url(#g${u})">313</text>
+ <text x="0" y="0" transform="translate(84 132) rotate(-62)" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd1d8" font-family="Inter,system-ui">313</text>
+ <g transform="rotate(28 130 70)"><circle cx="130" cy="58" r="17" fill="none" stroke="url(#k${u})" stroke-width="7"/>
+ <rect x="126" y="74" width="9" height="74" rx="3" fill="url(#k${u})"/><path d="M135 120h14v8h-6v8h8v9h-16z" fill="url(#k${u})"/>
+ <path d="M128 80v60" stroke="#fff" stroke-width="2.5" opacity=".55" stroke-linecap="round"/></g>
+ <circle cx="150" cy="150" r="14" fill="url(#r${u})" filter="url(#G${u})" opacity=".8"/>
+ <ellipse cx="80" cy="52" rx="10" ry="4" fill="#fff" opacity=".25" transform="rotate(-20 80 52)"/></g>`},
 tabu(u){return `<defs>${common(u)}
  ${lg('t'+u,[[0,'#a6ffcf'],[.5,'#18d987'],[1,'#008a5c']],0,0,1,1)}
  ${lg('d'+u,[[0,'#005c3e'],[1,'#002417']])}
