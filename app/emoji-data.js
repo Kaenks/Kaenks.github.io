@@ -1,5 +1,5 @@
 /* Emoji-Rätsel — cat|emojis|de|tr|en|hint
-   cat: s = Song (title, hint = artist), f = Film/Serie, w = Begriff, t = Türkische Serie, p = Promi, l = Länder & Städte, e = Essen & Trinken, g = Spiele, m = Marken & Apps, b = Berufe, c = Figuren; hint may be de~tr~en */
+   cat: s = Song (title, hint = artist), f = Film/Serie, w = Begriff, t = Türkische Serie, p = Promi, l = Länder & Städte, e = Essen & Trinken, g = Spiele, m = Marken & Apps, b = Berufe, c = Figuren, a = Anime; hint may be de~tr~en */
 window.EMOJI=`s|👁️🐯|Eye of the Tiger|Eye of the Tiger|Eye of the Tiger|Survivor
 s|☂️🌧️|Umbrella|Umbrella|Umbrella|Rihanna
 s|💜🌧️|Purple Rain|Purple Rain|Purple Rain|Prince
@@ -405,11 +405,11 @@ f|💃👑💌|Bridgerton|Bridgerton|Bridgerton|Serie~Dizi~Series
 f|🪖👶🟢|The Mandalorian|The Mandalorian|The Mandalorian|Serie~Dizi~Series
 f|🧽🍍🌊|SpongeBob Schwammkopf|Sünger Bob|SpongeBob SquarePants|Serie~Dizi~Series
 f|👴🧪👦🌀|Rick and Morty|Rick and Morty|Rick and Morty|Serie~Dizi~Series
-f|⚡🐭🔴⚪|Pokémon|Pokémon|Pokémon|Serie~Dizi~Series
-f|🏴‍☠️👒🍖|One Piece|One Piece|One Piece|Serie~Dizi~Series
-f|🍥🥷🦊|Naruto|Naruto|Naruto|Serie~Dizi~Series
-f|🐉🟠7️⃣|Dragon Ball|Dragon Ball|Dragon Ball|Serie~Dizi~Series
-f|🧱👹⚔️|Attack on Titan|Attack on Titan|Attack on Titan|Serie~Dizi~Series
+a|⚡🐭🔴⚪|Pokémon|Pokémon|Pokémon|Anime~Anime~Anime
+a|🏴‍☠️👒🍖|One Piece|One Piece|One Piece|Anime~Anime~Anime
+a|🍥🥷🦊|Naruto|Naruto|Naruto|Anime~Anime~Anime
+a|🐉🟠7️⃣|Dragon Ball|Dragon Ball|Dragon Ball|Anime~Anime~Anime
+a|🧱👹⚔️|Attack on Titan|Attack on Titan|Attack on Titan|Anime~Anime~Anime
 f|🐱🐭🧀|Tom und Jerry|Tom ve Jerry|Tom and Jerry|Serie~Dizi~Series
 f|🐶👻🚐|Scooby-Doo|Scooby-Doo|Scooby-Doo|Serie~Dizi~Series
 f|📱⬛🪞|Black Mirror|Black Mirror|Black Mirror|Serie~Dizi~Series
@@ -1280,7 +1280,7 @@ c|🦆👕🔵😡|Donald Duck|Donald Duck|Donald Duck|Zeichentrick~Çizgi film~
 c|🐻🍯🎈|Winnie Puuh|Winnie the Pooh|Winnie the Pooh|Zeichentrick~Çizgi film~Cartoon
 c|🐱🍝😴|Garfield|Garfield|Garfield|Comic~Çizgi roman~Comic
 c|🐶🛌🏠|Snoopy|Snoopy|Snoopy|Comic~Çizgi roman~Comic
-c|⚡🐭💛|Pikachu|Pikachu|Pikachu|Zeichentrick~Çizgi film~Cartoon
+a|⚡🐭💛|Pikachu|Pikachu|Pikachu|Anime-Figur~Anime karakteri~Anime character
 c|🐱🎀|Hello Kitty|Hello Kitty|Hello Kitty|Zeichentrick~Çizgi film~Cartoon
 c|🐰🥕|Bugs Bunny|Bugs Bunny|Bugs Bunny|Zeichentrick~Çizgi film~Cartoon
 c|🐦💨🐺|Road Runner|Bip Bip|Road Runner|Zeichentrick~Çizgi film~Cartoon
@@ -1317,8 +1317,8 @@ c|🐢👑🔥|Bowser|Bowser|Bowser|Videospiel~Video oyunu~Video game
 c|🐸☕|Kermit|Kermit|Kermit|Zeichentrick~Çizgi film~Cartoon
 c|🍩🍺💛|Homer Simpson|Homer Simpson|Homer Simpson|Zeichentrick~Çizgi film~Cartoon
 c|⭐🩷🪨|Patrick Star|Patrick Star|Patrick Star|Zeichentrick~Çizgi film~Cartoon
-c|🧒🐒☁️|Son Goku|Son Goku|Son Goku|Zeichentrick~Çizgi film~Cartoon
-c|👒🍖🤸|Ruffy|Luffy|Luffy|Zeichentrick~Çizgi film~Cartoon
+a|🧒🐒☁️|Son Goku|Son Goku|Son Goku|Anime-Figur~Anime karakteri~Anime character
+a|👒🍖🤸|Ruffy|Luffy|Luffy|Anime-Figur~Anime karakteri~Anime character
 c|🔴👧🐺|Rotkäppchen|Kırmızı Başlıklı Kız|Little Red Riding Hood|Märchen & Sagen~Masal~Fairy tale
 c|👦👧🍬🏠|Hänsel und Gretel|Hansel ve Gretel|Hansel and Gretel|Märchen & Sagen~Masal~Fairy tale
 c|🐱👢|Der gestiefelte Kater|Çizmeli Kedi|Puss in Boots|Märchen & Sagen~Masal~Fairy tale
@@ -1334,4 +1334,48 @@ c|👷🔨🧰|Bob der Baumeister|Bob the Builder|Bob the Builder|Zeichentrick~�
 c|🐷🩷☔💦|Peppa Wutz|Peppa Pig|Peppa Pig|Zeichentrick~Çizgi film~Cartoon
 c|🐶🚒🚓|Paw Patrol|Paw Patrol|Paw Patrol|Zeichentrick~Çizgi film~Cartoon
 c|🧞💙🪔|Dschinni|Cin|Genie|Film~Film~Film
-c|🧜‍♀️🔴🐠|Arielle|Ariel|Ariel|Film~Film~Film`;
+c|🧜‍♀️🔴🐠|Arielle|Ariel|Ariel|Film~Film~Film
+a|📓💀🍎|Death Note|Death Note|Death Note|Anime~Anime~Anime
+a|👹🗡️🌊|Demon Slayer|Demon Slayer|Demon Slayer|Anime~Anime~Anime
+a|🧿👹🥋|Jujutsu Kaisen|Jujutsu Kaisen|Jujutsu Kaisen|Anime~Anime~Anime
+a|🦸‍♂️🏫💥|My Hero Academia|My Hero Academia|My Hero Academia|Anime~Anime~Anime
+a|1️⃣👊👨‍🦲|One Punch Man|One Punch Man|One Punch Man|Anime~Anime~Anime
+a|🗼👻👁️|Tokyo Ghoul|Tokyo Ghoul|Tokyo Ghoul|Anime~Anime~Anime
+a|🕵️❌👨‍👩‍👧|Spy x Family|Spy x Family|Spy x Family|Anime~Anime~Anime
+a|🪚👨😈|Chainsaw Man|Chainsaw Man|Chainsaw Man|Anime~Anime~Anime
+a|⛵👧🌙|Sailor Moon|Sailor Moon|Sailor Moon|Anime~Anime~Anime
+a|🏹❌🏹|Hunter x Hunter|Hunter x Hunter|Hunter x Hunter|Anime~Anime~Anime
+a|🦾⚗️👦|Fullmetal Alchemist|Fullmetal Alchemist|Fullmetal Alchemist|Anime~Anime~Anime
+a|🧴⚔️💀|Bleach|Bleach|Bleach|Anime~Anime~Anime
+a|🏐🐦‍⬛🏫|Haikyu!!|Haikyu!!|Haikyu!!|Anime~Anime~Anime
+a|🔵🔒⚽|Blue Lock|Blue Lock|Blue Lock|Anime~Anime~Anime
+a|👦🧠💯|Mob Psycho 100|Mob Psycho 100|Mob Psycho 100|Anime~Anime~Anime
+a|1️⃣⬆️⚔️|Solo Leveling|Solo Leveling|Solo Leveling|Anime~Anime~Anime
+a|⬛🍀📖|Black Clover|Black Clover|Black Clover|Anime~Anime~Anime
+a|🧚‍♀️🐉✨|Fairy Tail|Fairy Tail|Fairy Tail|Anime~Anime~Anime
+a|🌳🐾☂️🚌|Mein Nachbar Totoro|Komşum Totoro|My Neighbor Totoro|Ghibli
+a|👧🛁🐉🏮|Chihiros Reise ins Zauberland|Ruhların Kaçışı|Spirited Away|Ghibli
+a|🏰🚶🔥|Das wandelnde Schloss|Yürüyen Şato|Howl’s Moving Castle|Ghibli
+a|🌠🔄👫|Your Name.|Your Name.|Your Name.|Anime~Anime~Anime
+a|🕵️👓👦|Detektiv Conan|Dedektif Conan|Detective Conan|Anime~Anime~Anime
+a|⚽👟🧑|Captain Tsubasa|Kaptan Tsubasa|Captain Tsubasa|Anime~Anime~Anime
+a|💻🦖📟|Digimon|Digimon|Digimon|Anime~Anime~Anime
+a|🃏🐉🔺|Yu-Gi-Oh!|Yu-Gi-Oh!|Yu-Gi-Oh!|Anime~Anime~Anime
+a|🌀⚙️💥|Beyblade|Beyblade|Beyblade|Anime~Anime~Anime
+a|🤖👼🟣|Neon Genesis Evangelion|Neon Genesis Evangelion|Neon Genesis Evangelion|Anime~Anime~Anime
+a|🤠🚀🎷|Cowboy Bebop|Cowboy Bebop|Cowboy Bebop|Anime~Anime~Anime
+a|⚔️🎮🥽|Sword Art Online|Sword Art Online|Sword Art Online|Anime~Anime~Anime
+a|🧪🗿👨‍🔬|Dr. Stone|Dr. Stone|Dr. Stone|Anime~Anime~Anime
+a|🧝‍♀️🪄⏳|Frieren|Frieren|Frieren|Anime~Anime~Anime
+a|⭐👁️🎤|Oshi no Ko|Oshi no Ko|Oshi no Ko|Anime~Anime~Anime
+a|👽👻👧|Dandadan|Dandadan|Dandadan|Anime~Anime~Anime
+a|🦖8️⃣🧑|Kaiju No. 8|Kaiju No. 8|Kaiju No. 8|Anime~Anime~Anime
+a|🏠👧🔢|The Promised Neverland|The Promised Neverland|The Promised Neverland|Anime~Anime~Anime
+a|🐱🔵🚪|Doraemon|Doraemon|Doraemon|Anime-Figur~Anime karakteri~Anime character
+a|🙈🕶️♾️|Gojo Satoru|Gojo Satoru|Gojo Satoru|Anime-Figur~Anime karakteri~Anime character
+a|👧🎋📦|Nezuko|Nezuko|Nezuko|Anime-Figur~Anime karakteri~Anime character
+a|🗡️🗡️🗡️💚|Zoro|Zoro|Zoro|Anime-Figur~Anime karakteri~Anime character
+a|📕😷👁️|Kakashi|Kakashi|Kakashi|Anime-Figur~Anime karakteri~Anime character
+a|📓🍎😈|Ryuk|Ryuk|Ryuk|Anime-Figur~Anime karakteri~Anime character
+a|👨‍🦲🧤🦸|Saitama|Saitama|Saitama|Anime-Figur~Anime karakteri~Anime character
+`;
