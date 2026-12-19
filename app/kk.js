@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'6.9.0',
+  VERSION:'6.9.1',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -215,11 +215,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         ok=(!r.installing&&!r.waiting&&navigator.serviceWorker.controller!==was)||(!!(r.installing||r.waiting)&&await Promise.race([done,new Promise(x=>setTimeout(()=>x(false),20000))]))}}catch(e){}
     if(!ok)try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
     const u=new URL(location.href);u.searchParams.set('u',Date.now());location.replace(u.href)};
+  /* 6.9.1: calm update screen, like an app launch: icon, thin progress line, one quiet word */
+  KK.updScreen=()=>{if(document.getElementById('kkUpd'))return;const L=KK.lang();
+    const ic=(document.querySelector('link[rel="apple-touch-icon"]')||{}).href||'apple-touch-icon.png';
+    const st=document.createElement('style');st.textContent=`#kkUpd{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;animation:kuIn .35s ease forwards;font:500 13px/1.2 -apple-system,system-ui,"Inter",sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.5)}
+#kkUpd img{width:84px;height:84px;border-radius:19px;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 .5px rgba(255,255,255,.12)}
+#kkUpd i{display:block;width:112px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+#kkUpd i::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:3px;background:#fff;animation:kuBar 1.1s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes kuIn{to{opacity:1}}@keyframes kuBar{to{left:100%}}`;
+    const d=document.createElement('div');d.id='kkUpd';d.setAttribute('role','status');
+    d.innerHTML=`<img src="${ic}" alt=""><i></i><span>${{de:'Wird aktualisiert',tr:'Güncelleniyor',en:'Updating'}[L]||'Updating'}</span>`;
+    document.head.appendChild(st);document.body.appendChild(d)};
   const check=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!newer(j.v,KK.VERSION))return;
     /* never interrupt a running game: only the home screen reloads, everywhere else the new version is just prepared */
     if(!/(^|\/)(index\.html)?$/.test(location.pathname)||document.querySelector('.onb')){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});return}
     let tries=0;try{const d=(sessionStorage.getItem('kk_upd')||'').split('|');if(d[0]===j.v)tries=+d[1]||0}catch(e){}if(tries>=3)return;try{sessionStorage.setItem('kk_upd',j.v+'|'+(tries+1))}catch(e){}
-    const L=KK.lang();KK.toast({de:'⚡ Update auf '+j.v+' wird geladen …',tr:'⚡ '+j.v+' güncellemesi yükleniyor …',en:'⚡ Loading update '+j.v+' …'}[L]);setTimeout(KK.hardReload,900)}).catch(()=>{});
+    KK.updScreen();setTimeout(KK.hardReload,900)}).catch(()=>{});
   check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
 })();
 /* Känks 5: Apple look for every game page (loaded after the page's own styles) */
