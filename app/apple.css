@@ -5,8 +5,12 @@ body.ap main.wrap{padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom
 
 /* ---------- hero (Arcade) ---------- */
 .ahero{position:relative;overflow:hidden;color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 26px;--hc:#3a3f9e;isolation:isolate}
-.ahbg{position:absolute;inset:0;z-index:-1;background:var(--hc)}
-/* 6.7.5: Safari-safe fade — a plain black overlay, so the bottom is always pure black with no edge */
+.ahbg{position:absolute;inset:0;z-index:-1;background:#000}
+/* 6.8: premium spotlight — the game colour glows behind the logo, edges fall off into deep shadow */
+.ahbg::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(62% 34% at 50% 40%,color-mix(in srgb,var(--hc) 88%,#fff) 0%,var(--hc) 30%,color-mix(in srgb,var(--hc) 70%,#000) 58%,rgba(0,0,0,0) 100%),
+  linear-gradient(180deg,color-mix(in srgb,var(--hc) 62%,#000) 0%,color-mix(in srgb,var(--hc) 52%,#000) 30%,color-mix(in srgb,var(--hc) 30%,#000) 62%,#000 92%)}
+.ahbg::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 70% at 50% 40%,rgba(0,0,0,0) 52%,rgba(0,0,0,.42) 100%)}
 .ahero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.28) 28%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.88) 78%,#000 94%,#000 100%)}
 /* 6.7.2: the play button's glow is no longer cut off by the carousel edge */
@@ -20,11 +24,7 @@ body.ap .cs .cart svg{animation:none!important;filter:none!important;will-change
 body.ap .cs.on .cart svg{animation:cBob 3.2s ease-in-out infinite alternate!important}
 body.ap .cs .cart{filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
 body.ap .cs .cring{animation-play-state:paused}body.ap .cs.on .cring{animation-play-state:running}
-.ahbg::before{content:"";position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.08) 52%,rgba(0,0,0,.55) 78%,#000 100%),
-  radial-gradient(80% 50% at 50% 30%,rgba(255,255,255,.22),transparent 70%)}
-.ahbg::after{content:"";position:absolute;left:-10%;right:-10%;top:52%;height:22%;transform:rotate(-2deg);
-  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.14) 45%,rgba(255,255,255,.04) 55%,rgba(255,255,255,0));filter:blur(2px)}
+
 .ahtop{display:flex;align-items:center;gap:12px;max-width:600px;margin:0 auto;padding:0 20px}
 .ahtop h1{text-shadow:0 2px 14px rgba(0,0,0,.2)}
 body.ap .hcar{margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
@@ -221,3 +221,8 @@ body.ap .grid.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:
 .roll .rgp,.roll .rgn{opacity:.35;pointer-events:none}
 .rgx{position:absolute;right:14px;top:14px;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(120,120,128,.3)}.rgx svg{width:18px;height:18px}
 @media (max-width:360px){.cnt{grid-template-columns:1.7fr repeat(7,1fr);padding:3px}.cnt button{font-size:14px}.hqb{gap:9px;padding:9px 10px}.hqb .qi{width:32px;height:32px}.hqb b{font-size:14px}}
+
+/* 6.8: room above the logo so the ring is never cut */
+body.ap .cs{padding-top:22px!important}
+body.ap .cring{inset:-14%!important}
+body.ap .ah1,body.ap .atop h1{text-shadow:none!important}

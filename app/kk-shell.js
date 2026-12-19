@@ -315,7 +315,7 @@ const hx=c=>{c=(c||'#3a3f9e').trim();if(c[0]!=='#')return [58,63,158];if(c.lengt
 let hcCols=[],hcRaf=0,hcLast=-1;
 function hcRead(){hcCols=[...$('car').children].map(a=>hx(a.style.getPropertyValue('--c')))}
 function hcPaint(){hcRaf=0;const c=$('car'),w=c.clientWidth||1,n=hcCols.length;if(!n)return;const p=Math.max(0,Math.min(n-1,c.scrollLeft/w)),i=Math.floor(p),f=p-i,A=hcCols[i],B=hcCols[Math.min(n-1,i+1)];
-  const m=A.map((v,k)=>Math.round(v+(B[k]-v)*f)),key=m.join(',');if(key!==hcLast){hcLast=key;hero.style.setProperty('--hc','rgb('+key+')')}
+  const m=A.map((v,k)=>Math.round(v+(B[k]-v)*f)),key=m.join(',');if(key!==hcLast){hcLast=key;hero.style.setProperty('--hc','rgb('+key+')');window.KK_CAP&&KK_CAP('rgb('+m.map(v=>Math.round(v*.62)).join(',')+')')}
   const on=Math.round(p);[...c.children].forEach((a,k)=>{if(a.classList.contains('on')!==(k===on))a.classList.toggle('on',k===on)});const d=$('cdots');if(d)[...d.children].forEach((b,k)=>{if(b.classList.contains('on')!==(k===on))b.classList.toggle('on',k===on)})}
 function colorHero(){hcRead();hcPaint()}
 $('car').addEventListener('scroll',()=>{if(!hcRaf)hcRaf=requestAnimationFrame(hcPaint)},{passive:true});

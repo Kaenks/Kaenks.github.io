@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'6.7.5',
+  VERSION:'6.8.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -335,3 +335,17 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
   addEventListener('popstate',()=>{if(leaving)return;guard();ask()});
   if(document.readyState==='complete')guard();else addEventListener('load',guard);
 })();
+
+
+/* 6.8 — iOS 26 blurs whatever sits under the status bar. A calm cap in the page's own colour sits there instead,
+   so the blur has nothing to smear. The home screen tints it to match the carousel while the hero is visible. */
+(()=>{const P=location.pathname;if(/tv\.html$/.test(P))return;
+  const mk=()=>{if(document.getElementById('kkCap'))return;const c=document.createElement('div');c.id='kkCap';c.setAttribute('aria-hidden','true');
+    c.style.cssText='position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 30px);z-index:5;pointer-events:none;transition:background-color .3s;'+
+      'background:linear-gradient(180deg,var(--capC,var(--base,#07050d)) 0,var(--capC,var(--base,#07050d)) calc(env(safe-area-inset-top) + 2px),rgba(0,0,0,0) 100%)';
+    document.body.appendChild(c)};
+  let heroC=null;window.KK_CAP=col=>{heroC=col;upd()};
+  const upd=()=>{const h=document.getElementById('ahero'),r=document.documentElement;
+    if(heroC&&h&&h.offsetParent!==null&&window.scrollY<Math.max(40,h.offsetHeight*.35))r.style.setProperty('--capC',heroC);else if(heroC)r.style.setProperty('--capC','#000');else r.style.removeProperty('--capC')};
+  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));setInterval(upd,700);
+  if(document.body)mk();else addEventListener('DOMContentLoaded',mk)})();
