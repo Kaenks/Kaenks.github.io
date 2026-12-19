@@ -1,5 +1,6 @@
 /* Känks: simple Apple-style game setup (rows that open sheets) + "leave game?" dialog */
 (()=>{
+let END=null;
 const L=KK.lang();
 const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'Kategorien',on:'An',off:'Aus',sel:'{n} ausgewählt',done:'Fertig',back:'Zurück',leaveT:'Spiel verlassen?',leaveB:'Euer Spielstand geht verloren, wenn ihr jetzt rausgeht.',stay:'Weiterspielen',leave:'Verlassen',opt:'Einstellungen',howS:'So geht’s',online:'Online',more:'Mehr Einstellungen',less:'Weniger anzeigen',edit:'Bearbeiten',add:'Neu',need:'Noch {n} nötig',own:'Eigene Fragen',endL:'Beenden',endT:'Spiel beenden?',endB:'Ihr seht dann gleich, wer gewonnen hat.'},
   tr:{goal:'Hedef',how:'Nasıl oynanır',players:'Oyuncular',teams:'Takımlar',cats:'Kategoriler',on:'Açık',off:'Kapalı',sel:'{n} seçili',done:'Tamam',back:'Geri',leaveT:'Oyundan çık?',leaveB:'Şimdi çıkarsanız oyun durumu kaybolur.',stay:'Oynamaya devam',leave:'Çık',opt:'Ayarlar',howS:'Nasıl oynanır',online:'Online',more:'Diğer ayarlar',less:'Daha az göster',edit:'Düzenle',add:'Ekle',need:'{n} kişi daha gerekli',own:'Kendi soruların',endL:'Bitir',endT:'Oyun bitsin mi?',endB:'Hemen kimin kazandığını görürsünüz.'},
@@ -52,7 +53,17 @@ body:has(#setup:not(.hide)) .bg{opacity:.45}
 .ks-sh input.sw:checked::after{transform:translateX(20px)}
 .ks-card{background:rgba(44,44,46,.92)!important}
 #setup.ks5:not(.hide){display:flex;flex-direction:column;min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 54px)}
-#setup.ks5::before{content:"";position:fixed;left:0;right:0;top:0;height:46svh;z-index:-1;pointer-events:none;background:radial-gradient(90% 100% at 50% 0%,color-mix(in srgb,var(--acc) 46%,transparent),transparent 72%)}
+#setup.ks5::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--acc) 92%,#fff) 0%,transparent 60%),linear-gradient(180deg,var(--setTop) 0%,color-mix(in srgb,var(--acc) 62%,#000) 45%,color-mix(in srgb,var(--acc) 34%,#000) 100%)}
+:root{--setTop:color-mix(in srgb,var(--acc) 86%,#000)}
+/* 6.9.2: on the full-colour background the panels become dark tinted glass instead of grey boxes */
+#setup.ks5 .ks-pl,#setup.ks5 .ks-list{background:rgba(0,0,0,.26)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16)}
+#setup.ks5 .ks-list *{border-color:rgba(255,255,255,.12)!important}
+#setup.ks5 .ks-pills button{background:rgba(0,0,0,.22)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
+#setup.ks5 .ed{color:#fff!important}
+#setup.ks5 .dock{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 34%,#000) 42%)!important}
+#setup.ks5 #go{background:#fff!important;color:#000!important;filter:none!important;box-shadow:0 10px 30px rgba(0,0,0,.28)!important}
+#setup.ks5 #go::before{background:#000!important}
+body:has(#setup.ks5:not(.hide)) .hdr .ib.glass{background:rgba(0,0,0,.2)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22)!important;color:#fff}
 #setup.ks5 .big{padding:0;display:grid;justify-items:center;text-align:center}
 #setup.ks5 #hm{width:132px!important;height:132px!important;margin:-14px auto 8px!important;display:grid;place-items:center}
 #setup.ks5 #hm>*{width:100%!important;height:100%!important;max-width:none!important;margin:0!important}
@@ -216,11 +227,9 @@ function playUi(){const ko=document.documentElement.classList.contains('ko'),hd=
   if(ko||!hd){one5();return}
   const ends=[...document.querySelectorAll('.stage.s5 [data-i="end"],#play:not(.stage) [data-i="end"]')];if(!ends.length){one5();return}
   const st=b=>b.closest('section');ends.forEach(b=>b.classList.add('end5'));one5();
-  const p=document.createElement('button');p.type='button';p.className='ib glass endP hide';p.textContent=t('endL');hd.appendChild(p);
+  /* 6.9.2: no extra "End" button in the header any more: the back button ends the game and shows who won */
   const cur=()=>ends.find(b=>!st(b).classList.contains('hide')&&!b.classList.contains('hide')&&!b.disabled);
-  const upd=()=>p.classList.toggle('hide',!cur());
-  p.onclick=()=>{const b=cur();if(b)KK.confirmLeave(()=>{const c=cur();if(c){c.click();if(c.classList.contains('sure'))c.click()}},null,{t:t('endT'),b:t('endB'),go:t('endL')})};
-  const mo=new MutationObserver(upd);new Set(ends.map(st)).forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['class']}));ends.forEach(b=>mo.observe(b,{attributes:true,attributeFilter:['class','disabled']}));upd()}
+  END=()=>{const b=cur();if(!b)return false;KK.confirmLeave(()=>{const c=cur();if(c){c.click();if(c.classList.contains('sure'))c.click()}},null,{t:t('endT'),b:t('endB'),go:t('endL')});return true}}
 /* ---------- leave-game dialog ---------- */
 let allow=false;
 function inGame(){const S=document.getElementById('setup');if(!S)return false;const vis=e=>e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';
@@ -231,6 +240,7 @@ KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const stay=()=>{d.remove();if(onSta
   d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave()}};
 KK.leaveNow=()=>{const b=document.getElementById('back')||document.getElementById('cBack');if(!b){location.href='index.html';return}allow=true;try{b.click()}finally{allow=false}};
 document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');if(!b||allow||window.KS_OFF||GID==='pan')return;if(!inGame())return;e.preventDefault();e.stopImmediatePropagation();
+  if(END&&END())return;
   KK.confirmLeave(()=>{allow=true;b.click();allow=false})},true);
 KK.setupSheet=sheet;
 /* whoever gets the phone is shown with a face */

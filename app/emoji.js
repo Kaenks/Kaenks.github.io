@@ -36,7 +36,7 @@ function tipList(q){const a=q.a[N.L],L=a.replace(/[^\p{L}\p{N}]/gu,'').length,w=
 function paintTips(){const h=$('eHint'),b=$('eHintB');if(G.rev){h.textContent=N.t('who');return}
   if(!G.tips)h.textContent=N.t('shout');else h.innerHTML=tipList(E[G.q]).slice(0,G.tips).map((x,i)=>`<span class="tip"><i>${i+1}</i>${esc(x)}</span>`).join('');
   b.textContent=G.tips>=3?N.t('tipMax'):N.t('tipN',{n:G.tips+1});b.disabled=G.tips>=3;b.classList.toggle('hide',S.diff==='h'||G.rev)}
-function paint(){const q=E[G.q];$('eNo').textContent=N.t('no',{n:G.n,r:S.rounds});$('eEm').textContent=q.e;$('eCat').textContent=N.t('k_'+q.c)+(q.n?' · '+N.t('nw'):'');$('eAns').textContent=q.a[N.L];paintTips();
+function paint(){const q=E[G.q];$('eNo').textContent=N.t('no',{n:G.n,r:S.rounds});$('eEm').textContent=q.e;$('eCat').textContent=N.t('k_'+q.c);if(q.n){const m=document.createElement('em');m.textContent=N.t('nw').replace(/^✨\s*/,'');$('eCat').appendChild(m)}$('eAns').textContent=q.a[N.L];paintTips();
   $('eGrid').innerHTML=Object.keys(G.sc).map(n=>`<button class="pt" data-p="${esc(n)}"><span class="n">${esc(n)}</span><small style="opacity:.7;font-weight:800">${G.sc[n]} ★</small></button>`).join('')}
 function next(){if(G.n>=S.rounds){over();return}G.n++;G.q=pick();G.rev=false;G.tips=S.diff==='e'?1:0;
   ['eSol','eGrid','eNone'].forEach(id=>$(id).classList.add('hide'));['eShow','eHintB'].forEach(id=>$(id).classList.remove('hide'));paintBg();paint();N.show('play');startT();

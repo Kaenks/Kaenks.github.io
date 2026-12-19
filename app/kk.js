@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'6.9.1',
+  VERSION:'6.9.2',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -266,11 +266,7 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
     const paint=()=>{const on=has();b.setAttribute('aria-pressed',on);b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="${on?'#ff375f':'none'}" stroke="${on?'#ff375f':'currentColor'}" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S3.5 15.2 3.5 9.300C3.5 6.6 5.5 4.6 8 4.600c1.7 0 3.1.9 4 2.2.9-1.3 2.3-2.2 4-2.2 2.5 0 4.5 2 4.5 4.7 0 5.9-8.5 11-8.5 11z"/></svg>`};
     b.onclick=()=>{const l=KK.json('kk_fav',[]);KK.set('kk_fav',JSON.stringify(has()?l.filter(x=>x!==id):[...l,id]));paint();try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
     paint();hd.appendChild(b);
-    /* 6.7: "?" next to the heart opens the rules */
-    const q=document.createElement('button');q.type='button';q.id='kkHelp';q.className='ib glass';q.setAttribute('aria-label',{de:'So geht’s',tr:'Nasıl oynanır',en:'How to play'}[KK.lang()]||'How to play');
-    q.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4.2 2.8c-.9.4-1.4 1.1-1.4 2.1v.4"/><circle cx="12" cy="18.2" r=".7" fill="currentColor"/></svg>';
-    q.onclick=()=>{const h=document.querySelector('.ks-how');if(h)h.click()};hd.appendChild(q);
-    const vis=()=>{b.classList.toggle('hide',sc.classList.contains('hide'));q.classList.toggle('hide',sc.classList.contains('hide')||!document.querySelector('.ks-how'))};vis();setTimeout(vis,400);setTimeout(vis,1500);new MutationObserver(vis).observe(sc,{attributes:true,attributeFilter:['class']})};
+    const vis=()=>{b.classList.toggle('hide',sc.classList.contains('hide'))};vis();setTimeout(vis,400);setTimeout(vis,1500);new MutationObserver(vis).observe(sc,{attributes:true,attributeFilter:['class']})};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 
 /* 5.7: score chips in one tidy line – the player whose turn it is scrolls into view */
@@ -357,6 +353,6 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
     document.body.appendChild(c)};
   let heroC=null;window.KK_CAP=col=>{heroC=col;upd()};
   const upd=()=>{const h=document.getElementById('ahero'),r=document.documentElement;
-    if(heroC&&h&&h.offsetParent!==null&&window.scrollY<Math.max(40,h.offsetHeight*.35))r.style.setProperty('--capC',heroC);else if(heroC)r.style.setProperty('--capC','#000');else r.style.removeProperty('--capC')};
+    if(heroC&&h&&h.offsetParent!==null&&window.scrollY<Math.max(40,h.offsetHeight*.35))r.style.setProperty('--capC',heroC);else if(heroC)r.style.setProperty('--capC','#000');else{const s=document.getElementById('setup');if(s&&s.classList.contains('ks5')&&!s.classList.contains('hide'))r.style.setProperty('--capC','var(--setTop)');else r.style.removeProperty('--capC')}};
   addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));setInterval(upd,700);
   if(document.body)mk();else addEventListener('DOMContentLoaded',mk)})();
