@@ -75,8 +75,9 @@ const CSS=`
 .ktab-in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:.8px;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.04) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .klens{position:absolute;left:0;top:4px;height:56px;border-radius:999px;pointer-events:none;z-index:0;will-change:transform;transform-origin:center;
   background:rgba(255,255,255,.14);box-shadow:inset 0 .8px 0 rgba(255,255,255,.4),inset 0 0 0 .6px rgba(255,255,255,.12);transition:background .25s,box-shadow .25s}
-.ktab-in.press .klens{background:rgba(255,255,255,.17);-webkit-backdrop-filter:saturate(180%) brightness(1.25);backdrop-filter:saturate(180%) brightness(1.25);
-  box-shadow:inset 0 0 0 .7px rgba(255,255,255,.4),inset 2px 2px 2px -1px rgba(255,255,255,.75),inset -2px -2px 2px -1px rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.35),0 0 22px rgba(255,255,255,.12)}
+.ktab-in.press .klens{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(2px) saturate(210%) brightness(1.22) contrast(1.06);backdrop-filter:blur(2px) saturate(210%) brightness(1.22) contrast(1.06);
+  box-shadow:inset 0 0 0 .7px rgba(255,255,255,.45),inset 1.6px 1.6px 1.5px -1px rgba(255,255,255,.9),inset -1.6px -1.6px 1.5px -1px rgba(255,255,255,.4),inset 0 0 14px rgba(255,255,255,.14),0 10px 26px rgba(0,0,0,.4)}
+.ktab-in{overflow:visible}.ktab a{-webkit-user-select:none;user-select:none}
 .ktab a{-webkit-user-drag:none;-webkit-touch-callout:none;position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:1px;border-radius:999px;color:#fff;text-decoration:none;font:600 10.5px/1.1 var(--sf);letter-spacing:.01em;-webkit-tap-highlight-color:transparent;transition:color .25s}
 .ktab a svg{width:26px;height:26px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .ktab a.on{color:var(--tint)}
@@ -254,7 +255,7 @@ function tabbar(active){tabNav=document.createElement('nav');tabNav.className='k
   let geo=null;const meas=()=>{geo={w:items[0].offsetWidth,p:items.map(a=>a.offsetLeft)}};addEventListener('resize',()=>{geo=null});
   const W=()=>(geo||(meas(),geo)).w,P=i=>(geo||(meas(),geo)).p[i],clamp=v=>Math.max(P(0),Math.min(P(items.length-1),v));
   const near=()=>{let b=0,d=1e9;items.forEach((a,i)=>{const e=Math.abs(P(i)-x);if(e<d){d=e;b=i}});return b};
-  function draw(){lens.style.width=W()+'px';const st=Math.min(.42,Math.abs(vx)/1900),sc=press?1.13:1;
+  function draw(){lens.style.width=W()+'px';const st=Math.min(.3,Math.abs(vx)/2400),sc=press?1.2:1;
     lens.style.transform=`translateX(${x.toFixed(2)}px) scale(${(sc*(1+st)).toFixed(3)},${(sc*(1-st*.5)).toFixed(3)})`;
     const h=drag?near():-1;items.forEach((a,i)=>a.classList.toggle('hov',i===h))}
   function run(){if(raf)return;let last=performance.now();const step=now=>{const dt=Math.min(.034,(now-last)/1000);last=now;
@@ -264,13 +265,24 @@ function tabbar(active){tabNav=document.createElement('nav');tabNav.className='k
   function select(i){const k=TABS[i][0];cur=i;items.forEach((a,j)=>a.classList.toggle('on',j===i));place(i);vib(8);
     if(INDEX)show(k);else if(!(k==='online'&&/lobby\.html/.test(location.pathname)))setTimeout(()=>{location.href=TABS[i][1]},60)}
   tabGo=k=>{const i=TABS.findIndex(x=>x[0]===k);if(i<0)return;cur=i;items.forEach((a,j)=>a.classList.toggle('on',j===i));place(i)};
-  inn.addEventListener('pointerdown',e=>{pid=e.pointerId;press=true;drag=false;sx=e.clientX;lastX=e.clientX;lastT=performance.now();inn.classList.add('press');try{inn.setPointerCapture(pid)}catch(x){}
-    const r=inn.getBoundingClientRect(),i=Math.min(items.length-1,Math.max(0,Math.floor((e.clientX-r.left-4)/W())));target=P(i);vib(5);run()});
-  inn.addEventListener('pointermove',e=>{if(!press||e.pointerId!==pid)return;if(!drag&&Math.abs(e.clientX-sx)>6)drag=true;if(!drag)return;
-    const r=inn.getBoundingClientRect(),nx=clamp(e.clientX-r.left-W()/2),now=performance.now(),dt=Math.max(1,now-lastT)/1000;vx=vx*.5+((nx-x)/dt)*.5;x=nx;lastX=e.clientX;lastT=now;target=x;run()});
-  const up=e=>{if(!press||(e&&e.pointerId!==pid))return;press=false;inn.classList.remove('press');fromPtr=true;setTimeout(()=>fromPtr=false,350);
-    let i;if(drag){i=near()}else{const r=inn.getBoundingClientRect();i=Math.min(items.length-1,Math.max(0,Math.floor((sx-r.left-4)/W())))}drag=false;select(i)};
-  inn.addEventListener('pointerup',up);inn.addEventListener('pointercancel',e=>{press=false;drag=false;inn.classList.remove('press');place(cur)});
+  /* 6.7.4 — iOS 26 style: one touch is enough. The glass drop grows at once, follows the finger only
+     sideways and never leaves the bar; Safari's own link dragging is switched off. Mouse uses pointer events. */
+  const idxAt=cx=>{const r=inn.getBoundingClientRect();return Math.min(items.length-1,Math.max(0,Math.floor((cx-r.left-4)/W())))};
+  const begin=cx=>{press=true;drag=false;sx=cx;lastX=cx;lastT=performance.now();inn.classList.add('press');target=P(idxAt(cx));vib(5);run()};
+  const move=cx=>{if(!press)return;if(!drag&&Math.abs(cx-sx)>3)drag=true;if(!drag)return;
+    const r=inn.getBoundingClientRect(),nx=clamp(cx-r.left-W()/2),now=performance.now(),dt=Math.max(8,now-lastT)/1000;vx=vx*.55+((nx-x)/dt)*.45;x=nx;lastX=cx;lastT=now;target=x;run()};
+  const end=ok=>{if(!press)return;press=false;inn.classList.remove('press');fromPtr=true;setTimeout(()=>fromPtr=false,400);
+    if(!ok){drag=false;place(cur);return}const i=drag?near():idxAt(sx);drag=false;select(i)};
+  let tid=null;
+  inn.addEventListener('touchstart',e=>{if(tid!==null)return;const t=e.changedTouches[0];tid=t.identifier;e.preventDefault();begin(t.clientX)},{passive:false});
+  inn.addEventListener('touchmove',e=>{const t=[...e.changedTouches].find(t=>t.identifier===tid);if(!t)return;e.preventDefault();move(t.clientX)},{passive:false});
+  inn.addEventListener('touchend',e=>{const t=[...e.changedTouches].find(t=>t.identifier===tid);if(!t)return;e.preventDefault();tid=null;end(true)},{passive:false});
+  inn.addEventListener('touchcancel',()=>{tid=null;end(false)});
+  inn.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;pid=e.pointerId;try{inn.setPointerCapture(pid)}catch(x){}begin(e.clientX)});
+  inn.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||e.pointerId!==pid)return;move(e.clientX)});
+  inn.addEventListener('pointerup',e=>{if(e.pointerType==='touch'||e.pointerId!==pid)return;pid=null;end(true)});
+  inn.addEventListener('pointercancel',e=>{if(e.pointerType==='touch')return;pid=null;end(false)});
+  items.forEach(a=>{a.addEventListener('contextmenu',e=>e.preventDefault())});
   inn.addEventListener('dragstart',e=>e.preventDefault());
   tabNav.addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(!a)return;e.preventDefault();if(fromPtr)return;select(items.indexOf(a))});
   requestAnimationFrame(()=>place(cur,true));addEventListener('resize',()=>place(cur,true));
