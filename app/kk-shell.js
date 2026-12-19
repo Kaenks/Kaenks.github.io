@@ -70,10 +70,11 @@ const CSS=`
 .ktab{position:fixed;left:0;right:0;bottom:0;z-index:38;display:flex;justify-content:center;padding:0 14px calc(env(safe-area-inset-bottom) + 8px);pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .ktab.kb{transform:translateY(140%);opacity:0}
 .ktab-in{position:relative;pointer-events:auto;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:440px;height:64px;padding:4px;border-radius:999px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-  background:rgba(38,38,42,.55);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
-  box-shadow:inset 0 0 0 .6px rgba(255,255,255,.22),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.55),inset -1px -1px .8px -.6px rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.45)}
+  background:rgba(44,44,50,.22);-webkit-backdrop-filter:blur(12px) saturate(200%) brightness(1.05);backdrop-filter:blur(12px) saturate(200%) brightness(1.05);
+  box-shadow:inset 0 .8px 0 rgba(255,255,255,.5),inset 0 -.7px 0 rgba(255,255,255,.16),inset 0 0 0 .6px rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.35)}
+.ktab-in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:.8px;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.04) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .klens{position:absolute;left:0;top:4px;height:56px;border-radius:999px;pointer-events:none;z-index:0;will-change:transform;transform-origin:center;
-  background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.16),inset 1.2px 1.2px 1px -.6px rgba(255,255,255,.45),inset -1px -1px 1px -.6px rgba(255,255,255,.18);transition:background .25s,box-shadow .25s}
+  background:rgba(255,255,255,.14);box-shadow:inset 0 .8px 0 rgba(255,255,255,.4),inset 0 0 0 .6px rgba(255,255,255,.12);transition:background .25s,box-shadow .25s}
 .ktab-in.press .klens{background:rgba(255,255,255,.17);-webkit-backdrop-filter:saturate(180%) brightness(1.25);backdrop-filter:saturate(180%) brightness(1.25);
   box-shadow:inset 0 0 0 .7px rgba(255,255,255,.4),inset 2px 2px 2px -1px rgba(255,255,255,.75),inset -2px -2px 2px -1px rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.35),0 0 22px rgba(255,255,255,.12)}
 .ktab a{-webkit-user-drag:none;-webkit-touch-callout:none;position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:1px;border-radius:999px;color:#fff;text-decoration:none;font:600 10.5px/1.1 var(--sf);letter-spacing:.01em;-webkit-tap-highlight-color:transparent;transition:color .25s}
