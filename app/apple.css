@@ -5,7 +5,15 @@ body.ap main.wrap{padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom
 
 /* ---------- hero (Arcade) ---------- */
 .ahero{position:relative;overflow:hidden;color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 26px;--hc:#3a3f9e;isolation:isolate}
-.ahbg{position:absolute;inset:0;z-index:-1;background-color:var(--hc);transition:background-color .8s ease}
+.ahbg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--hc) 0%,var(--hc) 62%,color-mix(in srgb,var(--hc) 55%,#000) 86%,#000 100%);will-change:background}
+.ahero{margin-bottom:-1px}
+/* 6.7.1: smooth carousel — only the visible card animates, everything moves on the GPU */
+body.ap .car{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+body.ap .cs{contain:layout paint;transform:translateZ(0)}
+body.ap .cs .cart svg{animation:none!important;filter:none!important;will-change:transform}
+body.ap .cs.on .cart svg{animation:cBob 3.2s ease-in-out infinite alternate!important}
+body.ap .cs .cart{filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+body.ap .cs .cring{animation-play-state:paused}body.ap .cs.on .cring{animation-play-state:running}
 .ahbg::before{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.08) 52%,rgba(0,0,0,.55) 78%,#000 100%),
   radial-gradient(80% 50% at 50% 30%,rgba(255,255,255,.22),transparent 70%)}

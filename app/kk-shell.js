@@ -298,9 +298,17 @@ const NEWIDS=new Set(K.GAMES.filter(g=>g.isNew).map(g=>g.href));
 function decorateCar(){[...$('car').children].forEach(a=>{if(a.dataset.dec)return;a.dataset.dec='1';const href=a.getAttribute('href');
     const eb=document.createElement('small');eb.className='ceb';eb.textContent=href==='party.html'?t('ebParty'):NEWIDS.has(href)?t('ebNew'):t('ebPick');a.querySelector('b').before(eb);
     const ring=document.createElement('i');ring.className='cring';a.querySelector('.cart').prepend(ring);const em=a.querySelector('em');if(em)em.textContent=t('play')});colorHero()}
-function colorHero(){const on=$('car').querySelector('.cs.on')||$('car').firstElementChild;if(on)hero.style.setProperty('--hc',on.style.getPropertyValue('--c')||'#3a3f9e')}
+/* 6.7.1: the hero colour follows the finger — the two neighbouring colours are mixed live while swiping */
+const hx=c=>{c=(c||'#3a3f9e').trim();if(c[0]!=='#')return [58,63,158];if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];const n=parseInt(c.slice(1),16);return [n>>16,n>>8&255,n&255]};
+let hcCols=[],hcRaf=0,hcLast=-1;
+function hcRead(){hcCols=[...$('car').children].map(a=>hx(a.style.getPropertyValue('--c')))}
+function hcPaint(){hcRaf=0;const c=$('car'),w=c.clientWidth||1,n=hcCols.length;if(!n)return;const p=Math.max(0,Math.min(n-1,c.scrollLeft/w)),i=Math.floor(p),f=p-i,A=hcCols[i],B=hcCols[Math.min(n-1,i+1)];
+  const m=A.map((v,k)=>Math.round(v+(B[k]-v)*f)),key=m.join(',');if(key!==hcLast){hcLast=key;hero.style.setProperty('--hc','rgb('+key+')')}
+  const on=Math.round(p);[...c.children].forEach((a,k)=>{if(a.classList.contains('on')!==(k===on))a.classList.toggle('on',k===on)});const d=$('cdots');if(d)[...d.children].forEach((b,k)=>{if(b.classList.contains('on')!==(k===on))b.classList.toggle('on',k===on)})}
+function colorHero(){hcRead();hcPaint()}
+$('car').addEventListener('scroll',()=>{if(!hcRaf)hcRaf=requestAnimationFrame(hcPaint)},{passive:true});
 new MutationObserver(()=>decorateCar()).observe($('car'),{childList:true});
-new MutationObserver(()=>colorHero()).observe($('car'),{subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>colorHero()).observe($('car'),{childList:true});
 decorateCar();
 
 /* search + friends pages */
