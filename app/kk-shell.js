@@ -319,6 +319,7 @@ function hcPaint(){hcRaf=0;const c=$('car'),w=c.clientWidth||1,n=hcCols.length;i
   const on=Math.round(p);[...c.children].forEach((a,k)=>{if(a.classList.contains('on')!==(k===on))a.classList.toggle('on',k===on)});const d=$('cdots');if(d)[...d.children].forEach((b,k)=>{if(b.classList.contains('on')!==(k===on))b.classList.toggle('on',k===on)})}
 function colorHero(){hcRead();hcPaint()}
 $('car').addEventListener('scroll',()=>{if(!hcRaf)hcRaf=requestAnimationFrame(hcPaint)},{passive:true});
+try{new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('heroOff',!e.isIntersecting))).observe(hero)}catch(e){}
 new MutationObserver(()=>decorateCar()).observe($('car'),{childList:true});
 new MutationObserver(()=>colorHero()).observe($('car'),{childList:true});
 decorateCar();
