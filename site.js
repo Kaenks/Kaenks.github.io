@@ -9,7 +9,7 @@ window.SITE={
   tiktok:'https://www.tiktok.com/@kaenks.app',
   instagram:'https://www.instagram.com/kaenks.app',
   instagramH:'@kaenks.app',
-  version:'6.7.1',
+  version:'6.7.2',
   stand:'Dezember 2026'
 };
 /* ======================================== */

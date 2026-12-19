@@ -5,7 +5,10 @@ body.ap main.wrap{padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom
 
 /* ---------- hero (Arcade) ---------- */
 .ahero{position:relative;overflow:hidden;color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 26px;--hc:#3a3f9e;isolation:isolate}
-.ahbg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--hc) 0%,var(--hc) 62%,color-mix(in srgb,var(--hc) 55%,#000) 86%,#000 100%);will-change:background}
+.ahbg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--hc) 0%,var(--hc) 38%,color-mix(in srgb,var(--hc) 78%,#000) 58%,color-mix(in srgb,var(--hc) 45%,#000) 76%,color-mix(in srgb,var(--hc) 16%,#000) 90%,#000 100%);will-change:background}
+/* 6.7.2: the play button's glow is no longer cut off by the carousel edge */
+body.ap .car{padding-bottom:34px;margin-bottom:-34px}
+body.ap .ahero{padding-bottom:30px!important}
 .ahero{margin-bottom:-1px}
 /* 6.7.1: smooth carousel — only the visible card animates, everything moves on the GPU */
 body.ap .car{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
