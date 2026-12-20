@@ -390,12 +390,13 @@ cup(u){return `<defs>${common(u)}
 };
 /* in Turkish the werewolf game is known as Vampir Köylü */
 const tr=()=>(window.KK&&KK.lang?KK.lang():document.documentElement.lang)==='tr';
+window.KK_ART_IDS=Object.keys(A);
 window.KK_ART_G=(id,mood)=>(id==='wolf'&&tr()&&(id='vamp'),A[id])?A[id]('k'+(++N),mood):'';
 window.KK_ART=(id,mood,cls)=>`<svg class="${cls||'art'}" viewBox="0 0 200 200" aria-hidden="true">${window.KK_ART_G(id,mood)}</svg>`;
 /* 6.9: the same art as a ready-made picture. Drawn once, then the phone only shows an image
    instead of re-rendering dozens of filtered SVGs while you scroll. */
 const IMG=new Map();
-window.KK_ARTI=(id,cls)=>{const k=id+(tr()?'@tr':'');let u=IMG.get(k);if(!u){const g=window.KK_ART_G(id);if(!g)return '';
-  u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">'+g+'</svg>');IMG.set(k,u)}
-  return `<img class="${cls||'art kai'}" src="${u}" alt="" decoding="async" draggable="false">`};
+window.KK_ARTI=(id,cls)=>{if(id==='wolf'&&tr())id='vamp';if(!A[id])return '';
+  /* 6.9.3: sharp pre-rendered 480px pictures (SVG filters inside <img> get blurry on iPhone) */
+  return `<img class="${cls||'art kai'}" src="art/${id}.webp" alt="" decoding="async" draggable="false">`};
 })();
