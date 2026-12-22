@@ -16,7 +16,8 @@ pre:'Who would rather…',q:'Question {n} / {r}',roundsT:'Number of questions',c
 overE:'Game over',won:'{n} would do anything!',tie:'Tie at the top!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_rather',T,def:{players:[],mode:'a',rounds:10},views:['setup','play','vote','over']});
 const {$,esc,S}=N;if(S.mode==='p')S.mode='a';S.mode=KK.moodFix(S.mode,'a');let G=null;
-function pickQ(){const m=KK.moodDeck(S.mode);const n=N.lines(RATHER_CARDS,'de',m).length;return {m,i:N.draw('kk_rather_used_'+m,n)}}
+let DQ=new URLSearchParams(location.search).get('dq');
+function pickQ(){if(DQ!=null){const i=+DQ;DQ=null;if(i>=0&&i<N.lines(RATHER_CARDS,'de','f').length)return {m:'f',i}}const m=KK.moodDeck(S.mode);const n=N.lines(RATHER_CARDS,'de',m).length;return {m,i:N.draw('kk_rather_used_'+m,n)}}
 function start(){if(S.players.length<(S.mode==='c'?2:3)){$('err').textContent=N.t('errP');N.show('setup');return}$('err').textContent='';G={sc:Object.fromEntries(S.players.map(n=>[n,0])),n:0};next()}
 function paint(){$('rNo').textContent=N.t('q',{n:G.n,r:S.rounds});$('rTxt').textContent=N.lines(RATHER_CARDS,N.L,G.q.m)[G.q.i].replace(/^…/,'');
   $('rChips').innerHTML=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]).map(([n,s])=>`<span>${esc(n)} · ${s}</span>`).join('');$('vTxt').textContent=N.t('pre')+' '+$('rTxt').textContent}

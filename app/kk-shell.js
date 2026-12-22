@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
-de:{gM:'Guten Morgen',gD:'Hallo',gE:'Guten Abend',pkT:'Packs',pkB:'Wörter für Impostor. Alle Packs sind gerade kostenlos.',pkN:'{n} Wörter',onBk:'Zurück in deine Lobby',onS:'Jeder spielt am eigenen Handy.',onNew:'Neue Lobby',onNewB:'Erstellen, Code teilen, losspielen.',onMk:'Lobby erstellen',onCode:'Hast du einen Code?',onJoin:'Beitreten',onErr:'Der Code hat 4 Zeichen.',onOff:'Du bist offline. Für Online-Spiele brauchst du Internet.',onInv:'Freunde hinzufügen',home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiele & Kategorien',cats:'Kategorien',results:'Ergebnisse',noRes:'Keine Spiele gefunden.',play:'Spielen',back:'Kategorien',
+de:{gM:'Guten Morgen',gD:'Hallo',gE:'Guten Abend',dqT:'Frage des Tages',dqP:'Wer würde eher',pkT:'Packs',pkB:'Wörter für Impostor. Alle Packs sind gerade kostenlos.',pkN:'{n} Wörter',onBk:'Zurück in deine Lobby',onS:'Jeder spielt am eigenen Handy.',onNew:'Neue Lobby',onNewB:'Erstellen, Code teilen, losspielen.',onMk:'Lobby erstellen',onCode:'Hast du einen Code?',onJoin:'Beitreten',onErr:'Der Code hat 4 Zeichen.',onOff:'Du bist offline. Für Online-Spiele brauchst du Internet.',onInv:'Freunde hinzufügen',home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiele & Kategorien',cats:'Kategorien',results:'Ergebnisse',noRes:'Keine Spiele gefunden.',play:'Spielen',back:'Kategorien',
  c_new:'Neu',c_online:'Online spielen',c_two:'Zu zweit',c_group:'Gruppen',c_teams:'Teams',c_party:'Party-Modus',c_fav:'Favoriten',c_all:'Alle Spiele',openLobby:'Lobby öffnen',openLobbyB:'Jeder spielt am eigenen Handy',
  ebNew:'NEU BEI KÄNKS',ebParty:'MEHRERE SPIELE AM STÜCK',ebPick:'KÄNKS EMPFIEHLT',
  myFr:'Meine Freunde',join:'Beitreten',frGet:'Loslegen',frGetB:'Schau, was deine Freunde spielen, und lade sie mit einem Tipp in deine Lobby ein.',frAdd:'Freunde hinzufügen',frPlay:'Zusammen spielen',frLobby:'Lobby erstellen',frLobbyB:'Code teilen, jeder spielt am eigenen Handy',frRank:'Rangliste der Woche',frRankB:'Wer hat diese Woche die meisten Siege?',frCode:'Mein Freundescode',frCodeB:'Teilen oder Code eines Freundes eingeben',meSub:'Profil ansehen',
@@ -12,7 +12,7 @@ de:{gM:'Guten Morgen',gD:'Hallo',gE:'Guten Abend',pkT:'Packs',pkB:'Wörter für 
  asView:'Foto ansehen',asFig:'Figur gestalten',asLib:'Foto auswählen',asCam:'Foto aufnehmen',asDel:'Foto entfernen',cancel:'Abbrechen',done:'Fertig',figT:'Figur auswählen',
  eName:'Name',eNamePh:'Dein Name',eUser:'Benutzername',eUserPh:'benutzername',eBirth:'Geburtsdatum',eLang:'Sprache',eNotif:'Neuigkeiten anzeigen',eNote:'Dein Profil wird nur auf diesem Gerät gespeichert. In der Lobby sehen deine Freunde deinen Namen und deine Figur.',ePhoto:'Bild bearbeiten',
  errName:'Gib bitte deinen Namen ein.',errUser:'Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen, _ und .',errBirth:'Bitte gib ein gültiges Geburtsdatum ein.',saved:'Profil gespeichert ✓',photoErr:'Das Bild konnte nicht geladen werden.',profNew:'Profil erstellen'},
-tr:{gM:'Günaydın',gD:'Merhaba',gE:'İyi akşamlar',pkT:'Paketler',pkB:'Impostor için kelimeler. Şu an tüm paketler ücretsiz.',pkN:'{n} kelime',onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
+tr:{gM:'Günaydın',gD:'Merhaba',gE:'İyi akşamlar',dqT:'Günün sorusu',dqP:'Kim daha çok',pkT:'Paketler',pkB:'Impostor için kelimeler. Şu an tüm paketler ücretsiz.',pkN:'{n} kelime',onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
  c_new:'Yeni',c_online:'Online oyna',c_two:'İki kişilik',c_group:'Gruplar',c_teams:'Takımlar',c_party:'Parti modu',c_fav:'Favoriler',c_all:'Tüm oyunlar',openLobby:'Lobi aç',openLobbyB:'Herkes kendi telefonunda oynar',
  ebNew:'KÄNKS’TE YENİ',ebParty:'ARKA ARKAYA OYUNLAR',ebPick:'KÄNKS ÖNERİYOR',
  myFr:'Arkadaşlarım',join:'Katıl',frGet:'Başla',frGetB:'Arkadaşlarının ne oynadığını gör ve tek dokunuşla lobine davet et.',frAdd:'Arkadaş ekle',frPlay:'Birlikte oyna',frLobby:'Lobi oluştur',frLobbyB:'Kodu paylaş, herkes kendi telefonunda oynar',frRank:'Haftanın sıralaması',frRankB:'Bu hafta en çok kim kazandı?',frCode:'Arkadaş kodum',frCodeB:'Paylaş ya da arkadaşının kodunu gir',meSub:'Profili gör',
@@ -20,7 +20,7 @@ tr:{gM:'Günaydın',gD:'Merhaba',gE:'İyi akşamlar',pkT:'Paketler',pkB:'Imposto
  asView:'Fotoğrafı gör',asFig:'Figür oluştur',asLib:'Fotoğraf seç',asCam:'Fotoğraf çek',asDel:'Fotoğrafı kaldır',cancel:'Vazgeç',done:'Bitti',figT:'Figür seç',
  eName:'İsim',eNamePh:'Adın',eUser:'Kullanıcı adı',eUserPh:'kullaniciadi',eBirth:'Doğum tarihi',eLang:'Dil',eNotif:'Yenilikleri göster',eNote:'Profilin sadece bu cihazda kaydedilir. Arkadaşların lobide ismini ve figürünü görür.',ePhoto:'Resmi düzenle',
  errName:'Lütfen adını yaz.',errUser:'Kullanıcı adı: 3–20 karakter, sadece harf, rakam, _ ve .',errBirth:'Lütfen geçerli bir doğum tarihi gir.',saved:'Profil kaydedildi ✓',photoErr:'Resim yüklenemedi.',profNew:'Profil oluştur'},
-en:{gM:'Good morning',gD:'Hello',gE:'Good evening',pkT:'Packs',pkB:'Words for Impostor. All packs are free right now.',pkN:'{n} words',onBk:'Back to your lobby',onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
+en:{gM:'Good morning',gD:'Hello',gE:'Good evening',dqT:'Question of the day',dqP:'Who would rather',pkT:'Packs',pkB:'Words for Impostor. All packs are free right now.',pkN:'{n} words',onBk:'Back to your lobby',onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
  c_new:'New',c_online:'Play online',c_two:'For two',c_group:'Groups',c_teams:'Teams',c_party:'Party mode',c_fav:'Favourites',c_all:'All games',openLobby:'Open a lobby',openLobbyB:'Everyone plays on their own phone',
  ebNew:'NEW ON KÄNKS',ebParty:'SEVERAL GAMES IN A ROW',ebPick:'KÄNKS PICK',
  myFr:'My friends',join:'Join',frGet:'Get started',frGetB:'See what your friends are playing and invite them to your lobby with one tap.',frAdd:'Add friends',frPlay:'Play together',frLobby:'Create a lobby',frLobbyB:'Share the code, everyone plays on their own phone',frRank:'Weekly leaderboard',frRankB:'Who has the most wins this week?',frCode:'My friend code',frCodeB:'Share it or enter a friend’s code',meSub:'View profile',
@@ -67,8 +67,7 @@ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 
 /* ---------- styles for the shell (tab bar, pages, sheets) ---------- */
 const CSS=`
-:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;--tint:var(--a2,#ff2d95);--y:#ffd84d}
-:root[data-th=gold]{--y:#ffb020}:root[data-th=ice]{--y:#22d3ff}:root[data-th=sunset]{--y:#ff7a92}:root[data-th=forest]{--y:#00e08a}:root[data-th=mono]{--y:#eee}
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;}
 .ktab{position:fixed;left:0;right:0;bottom:0;z-index:38;display:flex;justify-content:flex-start;align-items:flex-end;gap:8px;max-width:468px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 8px);pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .ktab.kb{transform:translateY(140%);opacity:0}
 .ktab-in{position:relative;pointer-events:auto;display:grid;grid-template-columns:repeat(3,1fr);flex:1 1 auto;min-width:0;height:64px;padding:4px;margin-right:auto;border-radius:999px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
@@ -113,7 +112,7 @@ html.rm .ktab-in,html.rm .ksearch,html.rm .kmini,html.rm .ktab-in>a{transition:n
 .anav .aav{position:absolute;right:16px;bottom:7px;width:36px;height:36px;min-height:36px}
 .afr .fa{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 40% 30%,#4a4f66,#24262f)}
 .afr .fa svg{width:130%;height:130%;margin-top:16%}
-.afr .fa i{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#30d158;box-shadow:0 0 0 2px #1c1c1e;display:none}
+.afr .fa i{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#30d158;box-shadow:0 0 0 2px var(--sheet,#1c1c1e);display:none}
 .afr.on .fa i{display:block}
 .afr .jn{flex:none;min-height:32px;padding:0 14px;border-radius:999px;display:grid;place-items:center;font:700 15px var(--sf);color:#30d158;background:rgba(48,209,88,.16);text-decoration:none}
 .afr.on .rt small{color:#30d158}
@@ -128,22 +127,22 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .atop{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 18px) 2px 8px}
 .atop h1,.ahtop h1{flex:1;margin:0;font:800 34px/1.1 var(--sf);letter-spacing:-.02em}
 .ash{margin:28px 4px 12px;font:700 22px/1.2 var(--sf);letter-spacing:-.01em}
-.asf{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;margin:10px 0 4px;border-radius:999px;background:#1c1c1e;color:rgba(235,235,245,.6)}
+.asf{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;margin:10px 0 4px;border-radius:999px;background:var(--s1,#1c1c1e);color:rgba(235,235,245,.6)}
 .asf svg{width:20px;height:20px;flex:none}
 .asf input{flex:1;min-width:0;height:46px;border:0;outline:0;background:none;color:#fff;font:400 17px var(--sf)}
 .asf input::placeholder{color:rgba(235,235,245,.5)}
 .asf input::-webkit-search-cancel-button{display:none}
-.asf button{width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;display:none;place-items:center;background:rgba(235,235,245,.35);color:#1c1c1e}
+.asf button{width:22px;height:22px;min-height:22px;padding:0;border-radius:50%;display:none;place-items:center;background:rgba(235,235,245,.35);color:var(--sheet,#1c1c1e)}
 .asf button svg{width:13px;height:13px}.asf.has button{display:grid}
 .osb{margin:-4px 2px 0;font:400 17px/1.4 var(--sf);color:rgba(235,235,245,.6)}
-.obk .ame{margin-top:16px;text-decoration:none;border-radius:26px;background:#1c1c1e;box-sizing:border-box}.okd{width:12px;height:12px;margin:0 6px;border-radius:50%;background:#30d158;box-shadow:0 0 0 5px rgba(48,209,88,.2)}
+.obk .ame{margin-top:16px;text-decoration:none;border-radius:26px;background:var(--s1,#1c1c1e);box-sizing:border-box}.okd{width:12px;height:12px;margin:0 6px;border-radius:50%;background:#30d158;box-shadow:0 0 0 5px rgba(48,209,88,.2)}
 .olc{position:relative;overflow:hidden;margin-top:18px;padding:22px 20px 20px;border-radius:28px;background:linear-gradient(150deg,#ff375f,#bf5af2 58%,#5e5ce6)}
 .olc>svg{position:absolute;right:-18px;top:-18px;width:130px;height:130px;opacity:.28;stroke-width:1.4}
 .olc b{display:block;font:800 26px/1.15 var(--sf);letter-spacing:-.01em}.olc span{display:block;margin-top:5px;max-width:74%;font:500 15px/1.35 var(--sf);opacity:.92}
 .olc button{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:999px;background:#fff;color:#000;font:600 18px var(--sf)}
-.ojc{margin:14px 0 0;padding:16px;border-radius:28px;background:#1c1c1e}.ojc label{display:block;margin:0 4px 12px;font:600 17px var(--sf)}.ojc>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-.ojc input{min-width:0;height:56px;border:0;outline:0;border-radius:18px;background:#2c2c2e;color:#fff;font:700 28px/1 var(--sf);letter-spacing:.34em;text-indent:.34em;text-align:center;text-transform:uppercase}.ojc input:focus{box-shadow:inset 0 0 0 2px var(--tint)}.ojc input::placeholder{color:rgba(235,235,245,.25)}
-.ojc button{min-height:56px;padding:0 22px;border:0;border-radius:999px;background:var(--tint);color:#fff;font:600 17px var(--sf)}
+.ojc{margin:14px 0 0;padding:16px;border-radius:28px;background:var(--s1,#1c1c1e)}.ojc label{display:block;margin:0 4px 12px;font:600 17px var(--sf)}.ojc>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.ojc input{min-width:0;height:56px;border:0;outline:0;border-radius:18px;background:var(--s2,#2c2c2e);color:#fff;font:700 28px/1 var(--sf);letter-spacing:.34em;text-indent:.34em;text-align:center;text-transform:uppercase}.ojc input:focus{box-shadow:inset 0 0 0 2px var(--tint)}.ojc input::placeholder{color:rgba(235,235,245,.25)}
+.ojc button{min-height:56px;padding:0 22px;border:0;border-radius:999px;background:var(--tint);color:#140a00;font:700 17px var(--sf)}
 .oer{margin:10px 4px 0;color:#ff453a;font:500 15px var(--sf)}.oer:empty{display:none}
 .olc button:active,.ojc button:active{transform:scale(.97)}
 .ld{position:relative;color:transparent!important}.ld::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;border:3px solid #999;border-top-color:transparent;animation:ldS .7s linear infinite}@keyframes ldS{to{transform:rotate(360deg)}}
@@ -160,16 +159,16 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .ares .rhd h2{flex:1;margin:0;font:700 22px var(--sf)}
 .ares .rbk{min-height:36px;padding:0 6px;color:var(--tint);font:500 17px var(--sf);background:none;border:0;display:flex;align-items:center;gap:4px}
 .ares .rbk svg{width:10px;height:17px;transform:scaleX(-1)}
-.alist{border-radius:22px;overflow:hidden;background:#1c1c1e}
+.alist{border-radius:22px;overflow:hidden;background:var(--s1,#1c1c1e)}
 .arow{position:relative;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 12px;color:#fff;text-decoration:none}
 .arow+.arow::before{content:"";position:absolute;left:86px;right:0;top:0;height:.5px;background:rgba(84,84,88,.6)}
-.arow .ai{flex:none;width:62px;height:62px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 45%,transparent),transparent 72%),#2c2c2e;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
+.arow .ai{flex:none;width:62px;height:62px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 45%,transparent),transparent 72%),var(--s2,#2c2c2e);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
 .arow .ai svg{width:118%;height:118%}
 .arow .at{flex:1;min-width:0}.arow .at b{display:block;font:600 17px/1.25 var(--sf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .arow .at small{display:block;margin-top:2px;font:400 14px/1.3 var(--sf);color:rgba(235,235,245,.6);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .arow .ag{flex:none;min-width:74px;height:32px;padding:0 14px;border-radius:999px;display:grid;place-items:center;font:700 15px var(--sf);color:var(--tint);background:rgba(120,120,128,.24)}
 .aempty{padding:34px 10px;text-align:center;color:rgba(235,235,245,.6);font:400 16px var(--sf)}
-.acard{position:relative;border-radius:26px;background:#1c1c1e;overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08)}
+.acard{position:relative;border-radius:26px;background:var(--s1,#1c1c1e);overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08)}
 .acard+.acard{margin-top:14px}
 .ame{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;color:#fff;text-align:start;border:0;background:none;font-family:var(--sf)}
 .ame .aav{width:58px;height:58px}
@@ -190,9 +189,9 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .gcov.hide{display:none}
 @keyframes gcF{from{background:rgba(0,0,0,0)}}@keyframes gcU{from{transform:translateY(100%)}}
 .gcsh{position:relative;width:100%;max-width:600px;height:calc(100svh - env(safe-area-inset-top) - 10px);overflow-y:auto;overscroll-behavior:contain;border-radius:38px 38px 0 0;color:#fff;font-family:var(--sf);
-  background:linear-gradient(180deg,#3d43a6 0%,#2b2d84 16%,#1b1a5a 30%,#151338 44%,#1c1c1e 62%,#1c1c1e 100%);animation:gcU .38s cubic-bezier(.2,.8,.2,1);padding:16px 18px calc(env(safe-area-inset-bottom) + 30px);touch-action:pan-y}
+  background:linear-gradient(180deg,color-mix(in srgb,var(--w1) 78%,#1a1040) 0%,color-mix(in srgb,var(--w1) 52%,#1a1040) 18%,color-mix(in srgb,var(--w1) 26%,var(--sheet)) 34%,var(--sheet) 52%,var(--sheet,#1c1c1e) 62%,var(--sheet,#1c1c1e) 100%);animation:gcU .38s cubic-bezier(.2,.8,.2,1);padding:16px 18px calc(env(safe-area-inset-bottom) + 30px);touch-action:pan-y}
 .gcx{position:sticky;top:0;z-index:3;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;border:0;
-  background:rgba(120,130,255,.35);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.4),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.8),0 6px 18px rgba(0,0,0,.25)}
+  background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.4),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.8),0 6px 18px rgba(0,0,0,.25)}
 .gcx svg{width:20px;height:20px}.gcx:active{transform:scale(.9)}
 .gchd{display:grid;justify-items:center;text-align:center;margin-top:-8px}
 .gcav{width:132px;height:132px;min-height:132px;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;background:radial-gradient(circle at 40% 30%,#a9b2ff,#5b63d6 60%,#3a3f9e);box-shadow:0 14px 34px rgba(0,0,0,.35)}
@@ -226,17 +225,17 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .kview .gcx{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px;background:rgba(255,255,255,.16)}
 /* sheets: figure picker + edit profile */
 .ksh{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);animation:gcF .25s;font-family:var(--sf)}
-.ksh .p{width:100%;max-width:600px;max-height:calc(100svh - env(safe-area-inset-top) - 10px);overflow-y:auto;border-radius:38px 38px 0 0;background:#1c1c1e;color:#fff;padding:0 18px calc(env(safe-area-inset-bottom) + 28px);animation:gcU .35s cubic-bezier(.2,.8,.2,1)}
-.ksh .nb{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:0 -18px;padding:16px 16px 10px;background:linear-gradient(180deg,#1c1c1e 80%,rgba(28,28,30,0))}
+.ksh .p{width:100%;max-width:600px;max-height:calc(100svh - env(safe-area-inset-top) - 10px);overflow-y:auto;border-radius:38px 38px 0 0;background:var(--sheet,#1c1c1e);color:#fff;padding:0 18px calc(env(safe-area-inset-bottom) + 28px);animation:gcU .35s cubic-bezier(.2,.8,.2,1)}
+.ksh .nb{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:0 -18px;padding:16px 16px 10px;background:linear-gradient(180deg,var(--sheet,#1c1c1e) 80%,transparent)}
 .ksh .nb b{font:600 17px var(--sf);text-align:center}
 .ksh .nb button{justify-self:start;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;border:0;color:#fff;background:rgba(120,120,128,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.25),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.6)}
 .ksh .nb button svg{width:20px;height:20px}
-.ksh .nb button.ok{justify-self:end;background:var(--tint)}
+.ksh .nb button.ok{justify-self:end;background:var(--tint);color:#140a00}
 .ksh .nb button:active{transform:scale(.9)}
 .ksh .eav{display:grid;justify-items:center;gap:8px;margin:8px 0 6px}
 .ksh .eav .gcav{width:112px;height:112px;min-height:112px}
 .ksh .eav .lk{min-height:34px;padding:0 10px;border:0;background:none;color:var(--tint);font:500 16px var(--sf)}
-.kgl{margin-top:22px;border-radius:24px;overflow:hidden;background:#2c2c2e}
+.kgl{margin-top:22px;border-radius:24px;overflow:hidden;background:var(--s2,#2c2c2e)}
 .kgl .r{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px;font:400 17px var(--sf)}
 .kgl .r+.r::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:rgba(84,84,88,.6)}
 .kgl .r>label{flex:none;width:128px;color:#fff}
@@ -330,7 +329,7 @@ if(!INDEX){if(/lobby\.html/.test(location.pathname)){tabbar('online');const s2=d
 /* ================= index ================= */
 const K=window.KKI;
 document.body.classList.add('ap');
-const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw','wolf'];
+const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw','wolf','take'];
 /* hero (Arcade) */
 const main=document.querySelector('main.wrap');
 const hero=document.createElement('section');hero.className='ahero homeOnly';hero.id='ahero';
@@ -443,7 +442,12 @@ document.addEventListener('click',e=>{if(e.target.closest('.aav')&&!e.target.clo
 function paintAv(){const h=KK.avatarHTML();document.querySelectorAll('.aav').forEach(a=>a.innerHTML=uniq(h))}
 /* every copy of the figure gets its own colour ids, otherwise a hidden page takes the colours away from the visible one */
 let uqN=0;function uniq(h){const n='_u'+(++uqN);return h.replace(/\bid="([^"]+)"/g,(m,i)=>`id="${i+n}"`).replace(/url\((['"]?)#([^)'"]+)\1\)/g,(m,q,i)=>`url(#${i+n})`).replace(/href="#([^"]+)"/g,(m,i)=>`href="#${i+n}"`)}
-function paintTexts(){greet();document.querySelectorAll('[data-sl]').forEach(e=>e.textContent=t(e.dataset.sl));document.querySelectorAll('[data-tl]').forEach(e=>e.textContent=t(e.dataset.tl));
+/* question of the day: the same for everyone, opens "Who would rather" with exactly this question */
+const dq=document.createElement('a');dq.className='dq7';{const q=document.querySelector('.hq');if(q)q.before(dq)}
+function paintDaily(){const R=window.RATHER_CARDS;if(!R)return;const l=(R[KK.lang()]||R.de).f.trim().split('\n'),d=new Date(),i=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%l.length;
+  dq.href='rather.html?dq='+i;dq.innerHTML=`<span class="qi">${IC.star}</span><span><small>${esc(t('dqT'))}</small><b>${esc(t('dqP')+' '+l[i].replace(/^…\s*/,''))}</b></span>${IC.chev}`}
+addEventListener('pageshow',e=>{if(e.persisted)paintDaily()});
+function paintTexts(){greet();paintDaily();document.querySelectorAll('[data-sl]').forEach(e=>e.textContent=t(e.dataset.sl));document.querySelectorAll('[data-tl]').forEach(e=>e.textContent=t(e.dataset.tl));
   try{navUpd()}catch(e){}$('aQ').placeholder=t('searchPh');[...$('car').children].forEach(a=>{delete a.dataset.dec;a.querySelectorAll('.ceb,.cring').forEach(x=>x.remove())});decorateCar()}
 const _render=K.render;
 new MutationObserver(()=>{paintTexts();paintAv()}).observe($('profB'),{childList:true});

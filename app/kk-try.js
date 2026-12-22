@@ -4,6 +4,8 @@
 const gid=(Object.entries(KK.GAMES||{}).find(([,f])=>f===location.pathname.split('/').pop())||[])[0],L=KK.lang();
 const D={
 de:{
+take:`two~Du stimmst geheim ab~„Ananas gehört auf Pizza.“~👍 Stimme zu|👎 Nope~Keiner sieht, was du gewählt hast.
+tap~So gespalten ist die Gruppe~👍 75 % · 25 % 👎~Wer war dagegen?~Emre ist in der Minderheit und muss sich erklären!`,
 slf:`tap~Ein Buchstabe, alle schreiben~B~Los~Stadt: Berlin · Tier: Bär · Essen: Brot
 tap~Wer fertig ist, drückt als Erstes~Alles ausgefüllt?~STOPP!~Jetzt haben alle anderen nur noch kurz Zeit. Seltene Wörter geben mehr Punkte.`,
 hot:`tap~Azra sitzt auf dem heißen Stuhl~Was war dein peinlichster Moment?~Beantwortet~+1 ehrliche Antwort für Azra
@@ -43,6 +45,8 @@ pick~Am Tag stimmen alle ab~☀️ Wer ist der Werwolf?~Azra|Emre|Lena~Sind alle
 five:`tap~5 Sekunden. Los!~Nenn 3 Tiere mit Streifen~„Zebra, Tiger, Biene!“~Geschafft! +1 ★
 two~Zu langsam?~Nenn 3 Eissorten~Geschafft|Nicht geschafft~Wenn nicht, darf die nächste Person klauen.`},
 tr:{
+take:`two~Gizlice oy verirsin~“Ananas pizzaya yakışır.”~👍 Katılıyorum|👎 Hayır~Ne seçtiğini kimse görmez.
+tap~Grup bu kadar bölündü~👍 %75 · %25 👎~Kim karşıydı?~Emre azınlıkta kaldı, kendini savunmalı!`,
 slf:`tap~Bir harf, herkes yazar~B~Başla~Şehir: Bursa · Hayvan: Balık · Yemek: Börek
 tap~İlk bitiren basar~Hepsi dolu mu?~DUR!~Diğerlerinin çok az zamanı kaldı. Nadir kelimeler daha çok puan.`,
 hot:`tap~Azra sıcak koltukta~En utanç verici anın neydi?~Cevapladı~Azra’ya +1 dürüst cevap
@@ -82,6 +86,8 @@ pick~Gündüz herkes oylar~☀️ Vampir kim?~Azra|Emre|Lena~Tüm vampirler gidi
 five:`tap~5 saniye. Başla!~3 çizgili hayvan söyle~„Zebra, kaplan, arı!“~Başardın! +1 ★
 two~Çok mu yavaş?~3 dondurma çeşidi söyle~Başardı|Başaramadı~Başaramazsa sıradaki kişi puanı çalabilir.`},
 en:{
+take:`two~You vote in secret~“Pineapple belongs on pizza.”~👍 Agree|👎 Nope~Nobody sees what you picked.
+tap~That’s how split the group is~👍 75% · 25% 👎~Who disagreed?~Emre is outnumbered and has to explain!`,
 slf:`tap~One letter, everyone writes~B~Go~City: Berlin · Animal: Bear · Food: Bread
 tap~Whoever finishes first hits it~All filled in?~STOP!~Everyone else only has a moment left. Rare words score more.`,
 hot:`tap~Azra is in the hot seat~What was your most embarrassing moment?~Answered~+1 honest answer for Azra

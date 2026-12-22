@@ -1,7 +1,11 @@
 /* Känks 5 – Apple look for every game screen (loaded last by kk.js on game pages) */
 :root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;--fill:rgba(120,120,128,.24);--sep:rgba(84,84,88,.65);--mut:rgba(235,235,245,.6);
   --rim:inset 0 0 0 .6px rgba(255,255,255,.28),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),inset -1px -1px .8px -.6px rgba(255,255,255,.25)}
-body{background:#000!important}
+html{background:#0a0a12}
+body{background:none!important}
+html[data-game=escape] body,html[data-game=hotel] body,html[data-game=tv] body{background:#000!important}
+/* 7.1: the night wallpaper of the home screen, tinted with the colour of the game */
+html:not([data-game=escape]):not([data-game=hotel]):not([data-game=tv]) body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(80% 40% at 10% 2%,color-mix(in srgb,var(--acc) 34%,transparent),transparent),radial-gradient(70% 40% at 104% 58%,color-mix(in srgb,var(--w1) 34%,transparent),transparent),radial-gradient(60% 34% at -6% 96%,color-mix(in srgb,var(--w2) 22%,transparent),transparent),#0a0a12}
 body,body *:not(textarea):not(code):not(pre){font-family:var(--sf)!important}
 .bg{opacity:.42!important;filter:blur(24px)!important}
 
@@ -33,14 +37,14 @@ button.glass:not(.ib)::before{display:none!important}
 .eyebrow{font-weight:600!important;color:var(--mut)!important}
 .tname{letter-spacing:-.02em}
 .hint,.note{color:var(--mut)!important}
-.box.glass,.glass.box,.sb.glass,.sb{background:#1c1c1e!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.box.glass,.glass.box,.sb.glass,.sb{background:var(--s1,#1c1c1e)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .sb{border-radius:24px!important}
 .sb li+li{border-top:.5px solid var(--sep)!important}
 .sb .r{background:var(--fill)!important}
-.pt{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
-.pt.sel{background:color-mix(in srgb,var(--acc) 22%,#1c1c1e)!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
-.chipsb span,.score>span,.score.solo>span,.lives>span,.votes>span{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
-.chip{background:#2c2c2e!important}
+.pt{background:var(--s1,#1c1c1e)!important;border:0!important;box-shadow:none!important}
+.pt.sel{background:color-mix(in srgb,var(--acc) 22%,var(--s1,#1c1c1e))!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
+.chipsb span,.score>span,.score.solo>span,.lives>span,.votes>span{background:var(--s1,#1c1c1e)!important;border:0!important;box-shadow:none!important}
+.chip{background:var(--s2,#2c2c2e)!important}
 .seg{background:var(--fill)!important;border-radius:10px!important;padding:2px!important;gap:0!important}
 .seg button{border-radius:8px!important;color:#fff!important;font-weight:500!important}
 .seg button.on{background:#636366!important;box-shadow:0 3px 8px rgba(0,0,0,.12)!important}
@@ -48,7 +52,7 @@ input.sw{width:51px!important;height:31px!important;border-radius:999px!importan
 input.sw::after{width:27px!important;height:27px!important;top:2px!important;left:2px!important;border-radius:50%!important}
 input.sw:checked{background:#30d158!important}
 input.sw:checked::after{transform:translateX(20px)!important}
-.add input{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
+.add input{background:var(--s1,#1c1c1e)!important;border:0!important;box-shadow:none!important}
 .err{color:#ff453a!important}
 
 /* ---------- end of game card (kk-plus) ---------- */
@@ -61,7 +65,7 @@ input.sw:checked::after{transform:translateX(20px)!important}
 .kp-box h3{letter-spacing:-.02em}
 .kp-b.pri{background:#fff!important;color:#000!important}
 .kp-b.sec{background:var(--fill)!important;border:0!important}
-.kp-list div,.kp-step{background:#1c1c1e!important;border:0!important}
+.kp-list div,.kp-step{background:var(--s1,#1c1c1e)!important;border:0!important}
 .kp-step.on{box-shadow:inset 0 0 0 1.5px var(--acc)!important}
 .kp-step b{background:var(--acc)!important;color:var(--accInk,#000)!important}
 .kp-prog i{background:var(--acc)!important}
@@ -78,13 +82,13 @@ input.sw:checked::after{transform:translateX(20px)!important}
 .pk-btn.sec{background:var(--fill)!important;color:#fff!important;border:0!important}
 .pk-x,.pk-quit{background:rgba(120,120,128,.28)!important;border:0!important;box-shadow:var(--rim)!important}
 .pk-table::before{opacity:.45}
-.pk-slot{background:#1c1c1e!important;border:0!important;box-shadow:none!important}
+.pk-slot{background:var(--s1,#1c1c1e)!important;border:0!important;box-shadow:none!important}
 .pk-line{box-shadow:none!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.08)}
 .pk-reel div.on{text-shadow:none!important}
 .pk-undo{background:rgba(44,44,46,.92)!important;border:0!important}
 .pk-undo::after{background:var(--acc)!important}
 .pk-tmr{border-radius:999px!important;background:var(--acc)!important;color:var(--accInk,#000)!important;box-shadow:none!important}
-.pk-tmr.run{background:#1c1c1e!important;color:#fff!important;box-shadow:none!important}
+.pk-tmr.run{background:var(--s1,#1c1c1e)!important;color:#fff!important;box-shadow:none!important}
 .pk-tmr.run i{background:color-mix(in srgb,var(--acc) 35%,transparent)!important}
 .pk-tmr.low i{background:rgba(255,69,58,.45)!important}
 .pk-tmr.up{background:#ff453a!important;color:#fff!important;box-shadow:none!important}
@@ -93,7 +97,7 @@ input.sw:checked::after{transform:translateX(20px)!important}
 .pn-ov .pk-t{text-shadow:none!important}
 .pn-tiers button{background:var(--fill)!important;border:0!important;color:#fff!important}
 .pn-tiers button.on{background:#ff453a!important;box-shadow:none!important}
-.pn-card{background:#1c1c1e!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,69,58,.4)!important}
+.pn-card{background:var(--s1,#1c1c1e)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,69,58,.4)!important}
 .pn-ov .pk-btn{background:#ff453a!important;color:#fff!important}
 .pn-ov .pk-btn.sec{background:var(--fill)!important}
 
@@ -110,14 +114,14 @@ input.sw:checked::after{transform:translateX(20px)!important}
 .tapz{background:var(--acc)!important;box-shadow:var(--rim)!important;font-weight:700!important;border-radius:999px!important}
 .endl,.endb2{color:var(--mut)!important;font-weight:500!important;background:none!important;border:0!important}
 .tb i,.ring i{box-shadow:none!important}
-.sol{background:#1c1c1e!important;box-shadow:none!important;border:0!important}
+.sol{background:var(--s1,#1c1c1e)!important;box-shadow:none!important;border:0!important}
 .cnext,.cbk{background:rgba(120,120,128,.28)!important;border:0!important;box-shadow:var(--rim)!important}
 .px{background:rgba(120,120,128,.28)!important;border:0!important}
 .passb,.holdl{border-radius:999px!important}
 /* Quiet Cinema */
-details.more,details.more.glass{background:#1c1c1e!important;border:0!important;box-shadow:none!important;border-radius:24px!important}
+details.more,details.more.glass{background:var(--s1,#1c1c1e)!important;border:0!important;box-shadow:none!important;border-radius:24px!important}
 .pills button{border:0!important}
-.sheet .sh{background:#1c1c1e!important;border:0!important;box-shadow:0 -10px 40px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:38px 38px 0 0!important}
+.sheet .sh{background:var(--sheet,#1c1c1e)!important;border:0!important;box-shadow:0 -10px 40px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:38px 38px 0 0!important}
 .dan{background:#ff453a!important;color:#fff!important;border:0!important;border-radius:999px!important}
 .ok{border-radius:999px!important}
 .word{letter-spacing:-.02em}
@@ -133,6 +137,7 @@ details.more,details.more.glass{background:#1c1c1e!important;border:0!important;
   --lgRim:inset 0 0 0 .5px rgba(255,255,255,.32),inset 1.5px 1.5px 1px -1px rgba(255,255,255,.8),inset -1px -1px 1px -1px rgba(255,255,255,.32),0 0 0 .5px rgba(0,0,0,.55);
   --lgLift:0 10px 28px -12px rgba(0,0,0,.6)}
 /* Apple system colours per game */
+:root[data-game=take]{--acc:#ffb800!important;--acc2:#ffd84d!important;--accInk:#140a00!important}
 :root[data-game=blitz],:root[data-game=guess]{--acc:#ffd60a!important;--acc2:#ffe55c!important;--accInk:#1d1700!important}
 :root[data-game=bomb],:root[data-game=emoji],:root[data-game=who]{--acc:#ff9f0a!important;--acc2:#ffc15c!important;--accInk:#fff!important}
 :root[data-game=hot]{--acc:#ff6a2c!important;--acc2:#ff9f0a!important;--accInk:#fff!important}
@@ -175,11 +180,11 @@ button.glass.on,.glass.on{background:color-mix(in srgb,var(--acc) 30%,rgba(255,2
 .pt.sel,.pt.hit{background:color-mix(in srgb,var(--acc) 26%,rgba(255,255,255,.05))!important;box-shadow:inset 0 0 0 2px var(--acc),var(--lgRim)!important}
 .chipsb>span,.score>span,.score.solo>span,.lives>span,.votes>span,.chips2>span{background:var(--lgClear)!important;-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur);box-shadow:var(--lgRim)!important;border:0!important;font-family:var(--sf)!important;font-weight:600!important}
 .lives>span.now,.chipsb span.now,.chipsb span.on{box-shadow:inset 0 0 0 1.5px var(--acc),var(--lgRim)!important}
-.sb{background:#1c1c1e!important}
-.gp{background:#1c1c1e!important;border:0!important;box-shadow:none!important;border-radius:20px!important}
-.gp.on{background:color-mix(in srgb,var(--acc) 22%,#1c1c1e)!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
+.sb{background:var(--s1,#1c1c1e)!important}
+.gp{background:var(--s1,#1c1c1e)!important;border:0!important;box-shadow:none!important;border-radius:20px!important}
+.gp.on{background:color-mix(in srgb,var(--acc) 22%,var(--s1,#1c1c1e))!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
 .gp.on::after{content:""!important;width:22px;height:22px;top:8px!important;right:8px!important;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
-.steps li{border:0!important;background:#1c1c1e!important}.steps li.now{box-shadow:inset 0 0 0 1.5px var(--acc)!important;background:#1c1c1e!important}
+.steps li{border:0!important;background:var(--s1,#1c1c1e)!important}.steps li.now{box-shadow:inset 0 0 0 1.5px var(--acc)!important;background:var(--s1,#1c1c1e)!important}
 
 /* ---- typography: SF, no neon glows ---- */
 h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.ctx,.hold,.prompt b{font-family:var(--sf)!important}
@@ -222,12 +227,12 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 /* Wer bin ich / Psst / Heißer Stuhl – big numbers without neon */
 .big2,.huge,.cnt,.count{text-shadow:none!important}
 /* Quiet Cinema – Apple list rows for the scoreboard */
-.board{background:#1c1c1e;border-radius:26px;gap:0!important;overflow:hidden;padding:0}
+.board{background:var(--s1,#1c1c1e);border-radius:26px;gap:0!important;overflow:hidden;padding:0}
 .board .bar{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:60px;padding:8px 18px 8px 12px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .board .bar::after{display:none!important}
 .board .bar+.bar{box-shadow:inset 0 .5px 0 rgba(84,84,88,.65)!important}
 .board .bar.now{background:color-mix(in srgb,var(--c) 16%,transparent)!important}
-.board .bar .rk{background:color-mix(in srgb,var(--c) 30%,#2c2c2e)!important;border:0!important;width:40px;height:40px}
+.board .bar .rk{background:color-mix(in srgb,var(--c) 30%,var(--s2,#2c2c2e))!important;border:0!important;width:40px;height:40px}
 .board .bar .nm{font:600 17px var(--sf)!important}
 .board .bar b{font:700 20px var(--sf)!important}
 .card.glass{background:var(--lgClear)!important;border:0!important;box-shadow:var(--lgRim)!important;-webkit-backdrop-filter:var(--lgBlur)!important;backdrop-filter:var(--lgBlur)!important}
@@ -276,7 +281,7 @@ h1,h2,.tname,.qt,.bigL,button.pick b,button.pick span,.big2,.huge,.boom,.word,.c
 .pn-ov{--acc:#ff453a!important;--acc2:#ff6961!important;--accInk:#fff!important}
 .pn-ov button.pk-btn:not(.sec){--bc:#ff453a!important;color:#fff!important}
 .pn-ov .pk-tmr{background:#ff453a!important;color:#fff!important}
-.pn-ov .pk-tmr.run{background:#1c1c1e!important}
+.pn-ov .pk-tmr.run{background:var(--s1,#1c1c1e)!important}
 .pn-ov .pk-tmr.run i{background:rgba(255,69,58,.4)!important}
 
 /* ================= 5.6 – while playing: one big card, buttons at the thumb ================= */
@@ -411,8 +416,8 @@ html.rm .stage,html.rm #setup{animation:none!important}
 /* ---------- Quiet Cinema start screen ---------- */
 .q7t{display:grid;gap:8px;margin-top:22px}
 .q7t .tcr{margin:0 0 4px}
-.q7t .tr{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 14px 8px 10px;border:0;border-radius:22px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 34%,#1c1c1e),#1c1c1e 70%);color:#fff;text-align:start}
-.q7t .tr .a{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 40%,#2c2c2e)}
+.q7t .tr{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 14px 8px 10px;border:0;border-radius:22px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 34%,var(--s1,#1c1c1e)),var(--s1,#1c1c1e) 70%);color:#fff;text-align:start}
+.q7t .tr .a{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 40%,var(--s2,#2c2c2e))}
 .q7t .tr .x{flex:1;min-width:0}.q7t .tr b{display:block;font:600 17px var(--sf)}.q7t .tr small{display:block;margin-top:1px;font:400 14px var(--sf);color:rgba(235,235,245,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q7t .tr small.low{color:#ff9f0a}
 .q7t .tr>svg{flex:none;width:13px;height:13px;color:rgba(235,235,245,.35)}
 .face{display:grid;place-items:center;border-radius:50%;overflow:hidden;width:100%;aspect-ratio:1;color:#fff;font:700 44px var(--sf);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff),color-mix(in srgb,var(--c) 82%,#000))}
@@ -463,7 +468,7 @@ html.rm .stage,html.rm #setup{animation:none!important}
 .nx8{display:none;width:100%;max-width:440px;margin:22px auto 0}.kohost .nx8{display:block}
 .nx8 b{display:block;margin:0 4px 10px;font:600 15px var(--sf);text-align:start;color:rgba(235,235,245,.7)}
 .nx8>div{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px;scrollbar-width:none}.nx8>div::-webkit-scrollbar{display:none}
-.nx8 button{flex:none;width:68px;height:68px;min-height:68px;padding:0;border:0;border-radius:19px;background:#1c1c1e;display:grid;place-items:center}.nx8 button svg{width:88%;height:88%}.nx8 button.on{box-shadow:0 0 0 3px var(--acc)}.nx8 button:active{transform:scale(.95)}
+.nx8 button{flex:none;width:68px;height:68px;min-height:68px;padding:0;border:0;border-radius:19px;background:var(--s1,#1c1c1e);display:grid;place-items:center}.nx8 button svg{width:88%;height:88%}.nx8 button.on{box-shadow:0 0 0 3px var(--acc)}.nx8 button:active{transform:scale(.95)}
 .kohost .e57 .kp-rate{display:none}
 @media (max-height:880px){.e57>[id$=Art]{width:96px!important;margin-top:2px!important}.e57 .kp-rate{margin:14px auto}.e57 .sb{margin-top:16px!important}.e57 .sb li{min-height:48px;padding:6px 16px!important}.e57 .kp-acts{margin-top:18px}}
 @media (max-height:620px){.e57>[id$=Art]{display:none}}
@@ -503,8 +508,18 @@ html.rm .stage,html.rm #setup{animation:none!important}
 /* 6.0: mood = four big tiles */
 .ks-sh .seg.mood{display:grid!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;width:100%!important}
 .ks-sh .seg.mood button{width:auto!important;min-width:0!important;min-height:58px!important;border-radius:18px!important;font:600 17px/1.2 var(--sf)!important;background:rgba(118,118,128,.24)!important;box-shadow:none!important}
-.ks-sh .seg.mood button.on{background:color-mix(in srgb,var(--acc) 42%,#2c2c2e)!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
+.ks-sh .seg.mood button.on{background:color-mix(in srgb,var(--acc) 42%,var(--s2,#2c2c2e))!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
 .ks-sh .seg.mood::before,.ks-sh .seg.mood::after{display:none!important}
 #on3>.eyebrow.top5~.o3n:last-child{margin-bottom:auto!important}
 @media (min-width:361px){.ks-pills{gap:7px!important}.ks-pills>*{padding:0 11px!important;font-size:14.5px!important;gap:6px!important}.ks-pills svg{width:16px;height:16px}}
 @media (max-height:620px){.stage .dpad{--dh:342px}}
+
+/* ---------- 7.1: windows and buttons in the new look ---------- */
+.box.glass,.glass.box,.sb,.sb.glass,.pt:not(.sel),.gp:not(.on),.steps li:not(.now),.chipsb span,.kp-step,.pk-slot,.board{box-shadow:var(--rim)!important}
+.ks-sh{background:radial-gradient(90% 220px at 15% 0,color-mix(in srgb,var(--acc) 26%,transparent),transparent),var(--sheet)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 -14px 50px rgba(0,0,0,.5)!important}
+.ks-hd{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 15%,var(--sheet)) 70%,transparent)!important}
+.sheet .sh{background:radial-gradient(90% 220px at 15% 0,color-mix(in srgb,var(--w1) 30%,transparent),transparent),var(--sheet)!important}
+#setup.ks5 #go{background:var(--y)!important;color:#140a00!important;font-weight:800!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 30px color-mix(in srgb,var(--y) 50%,transparent)!important}
+#setup.ks5 #go::before{background:#140a00!important}
+.kp-end .kp-main>#again,.e57 .kp-main #again{background:var(--y)!important;color:#140a00!important;font-weight:800!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 28px color-mix(in srgb,var(--y) 45%,transparent)!important}
+.oTitle,#oWin{text-wrap:balance}

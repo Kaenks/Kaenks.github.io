@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hot Takes</title>
+<link rel="stylesheet" href="inter.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="ng.css">
+<style>
+:root{--acc:#ffb800;--acc2:#ffd84d;--accInk:#140a00;--glow:rgba(255,184,0,.45);--c1:#ff9a1f;--c2:#a8280a;--yes:#30d158;--no:#ff453a}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(255,184,0,.36),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,69,58,.3),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,122,0,.2),transparent 70%)}
+.vbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:440px;margin:14px auto 0}
+.vbtn button{min-height:84px;border:0;border-radius:26px;color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;align-content:center;gap:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 26px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.vbtn button:active{transform:scale(.95)}.vbtn button span{font-size:28px;line-height:1}
+.vbtn .y{background:linear-gradient(180deg,#34c759,#1c8a3c)}.vbtn .n{background:linear-gradient(180deg,#ff5a4f,#c4221a)}
+.vbtn button.on{outline:3px solid #fff;outline-offset:2px}.vbtn button:disabled:not(.on){opacity:.4}
+.tw{margin:16px 0 0;text-align:center;font-size:26px;font-weight:800}.tw small{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.tb{width:100%;max-width:440px;margin:18px auto 0}.tb .l{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin:0 4px 8px}.tb .l b:first-child{color:#4be07a}.tb .l b:last-child{color:#ff7a70}
+.tb .b{height:22px;border-radius:999px;overflow:hidden;background:var(--no);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}.tb .b i{display:block;height:100%;width:50%;background:var(--yes);transition:width .9s cubic-bezier(.3,1.2,.5,1)}
+.sd{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px;margin:12px auto 0}.sd div{border-radius:18px;padding:10px 12px;font-weight:600;font-size:15px;line-height:1.35;background:rgba(255,255,255,.07);overflow-wrap:anywhere}.sd div:last-child{text-align:end}
+#res .qcard{min-height:130px;padding:20px}#res .qt{font-size:clamp(18px,5.4vw,23px)}
+.say{margin:14px auto 0;max-width:420px;text-align:center;font-weight:700;font-size:17px;line-height:1.35;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.tb .b i{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header class="hdr"><div class="wrap">
+  <button class="ib glass" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span style="flex:1"></span>
+</div></header>
+<main class="wrap" id="setup">
+  <div class="big"><div id="hm"></div><h1 data-i="title"></h1><p data-i="tag"></p></div>
+  <div class="grp">
+    <div class="gt" data-i="playersT"></div>
+    <div class="box glass"><div class="li col"><div class="chips" id="pList"></div>
+      <form class="add" id="addF"><input id="pName" maxlength="200" autocomplete="off" data-ip="ph"><button class="plus" type="submit" data-ia="add">+</button></form></div></div>
+  </div>
+  <div class="grp">
+    <div class="gt" data-i="optT"></div>
+    <div class="box glass">
+      <div class="li col"><span class="lab" data-i="moodT"></span><div class="seg mood" data-k="mode"><button data-v="f" data-i="mo_f"></button><button data-v="a" data-i="mo_a"></button><button data-v="x" data-i="mo_x" data-adult></button></div></div>
+      <div class="li col"><span class="lab" data-i="roundsT"></span><div class="seg" data-k="rounds"><button data-v="6">6</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>
+      <div class="li"><label class="lab" for="names"><span data-i="namesT"></span></label><input type="checkbox" class="sw" id="names"></div>
+    </div>
+  </div>
+  <div class="grp box glass"><div class="li col"><b data-i="howT"></b><span class="sub" data-i="howB"></span></div></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="dock"><button class="pri" id="go" data-i="start"></button></div>
+</main>
+<section class="stage hide" id="play">
+  <div class="eyebrow" id="rNo"></div>
+  <div class="qcard" id="rq"><small>Hot Take 🔥</small><div class="qt" id="rTxt"></div></div>
+  <h2 class="tw"><small id="wS" data-i="secret"></small><span id="wN"></span></h2>
+  <div class="vbtn"><button class="y" id="vY" type="button"><span>👍</span><b data-i="yes"></b></button><button class="n" id="vN" type="button"><span>👎</span><b data-i="no"></b></button></div>
+  <div class="acts"><button class="glass" id="rSkip" data-i="skip"></button><button class="glass" id="rEnd" data-i="end"></button></div>
+</section>
+<section class="stage hide" id="res">
+  <div class="eyebrow" id="sNo"></div>
+  <div class="qcard"><div class="qt" id="sTxt"></div></div>
+  <div class="tb"><div class="l"><b id="pY"></b><b id="pN"></b></div><div class="b"><i id="bar"></i></div></div>
+  <div class="sd" id="sides"><div id="sY"></div><div id="sN"></div></div>
+  <p class="say" id="say" aria-live="polite"></p>
+  <div class="acts" id="sAct"><button class="main limeb" id="nx"></button></div>
+</section>
+<section class="stage hide" id="over">
+  <div class="eyebrow" data-i="overE"></div>
+  <div style="width:min(52vw,200px);margin:10px auto 0" id="oArt"></div>
+  <h2 class="tname oTitle" id="oWin"></h2>
+  <ul class="sb glass" id="sb"></ul>
+  <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
+</section>
+<script src="kk.js"></script>
+<script src="kk-plus.js"></script>
+<script src="pen-data.js"></script>
+<script src="kk-pick.js"></script>
+<script src="art.js"></script>
+<script src="kk-face.js"></script>
+<script src="ng.js"></script>
+<script src="kk-fb.js"></script>
+<script src="kk-online.js"></script>
+<script src="take-data.js"></script>
+<script src="take.js"></script>
+<script src="kk-try.js"></script>
+<script src="kk-setup.js"></script>
+</body>
+</html>

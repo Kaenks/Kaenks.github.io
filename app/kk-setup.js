@@ -8,10 +8,10 @@ const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'K
 
 /* 5.5: one calm start screen for every game: figure, players, the one or two settings that matter, start button always at the thumb */
 const GID=(Object.entries(KK.GAMES||{}).find(([,f])=>f===location.pathname.split('/').pop())||[])[0]||'';
-const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw','wolf'];
-const MIN={imp:3,lie:3,rather:3,tabu:4,wave:4,wolf:4};
+const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw','wolf','take'];
+const MIN={take:3,imp:3,lie:3,rather:3,tabu:4,wave:4,wolf:4};
 /* settings that stay visible; everything else waits behind "more settings" */
-const PIN={pan:['modeT','diffT'],who:['catsT'],imp:['impN','diffT','catsT'],tod:['moodT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT','diffT'],never:['moodT'],rather:['moodT'],bolt:['goalT'],chain:['livesT'],hot:['moodT','timeT'],lie:['modeT'],emoji:['diffT','catsT'],slf:['catsT'],draw:['diffT','timeT'],wolf:['timeT','wolvesT'],five:['diffT','roundsT']};
+const PIN={take:['moodT','roundsT'],pan:['modeT','diffT'],who:['catsT'],imp:['impN','diffT','catsT'],tod:['moodT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT','diffT'],never:['moodT'],rather:['moodT'],bolt:['goalT'],chain:['livesT'],hot:['moodT','timeT'],lie:['modeT'],emoji:['diffT','catsT'],slf:['catsT'],draw:['diffT','timeT'],wolf:['timeT','wolvesT'],five:['diffT','roundsT']};
 const PAL=['#ff2d8f','#22d3ff','#c6ff3d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#f5d90a','#b45cff','#ff8fab','#00e0c6','#ffa94d','#7cf29a','#e879f9'];
 const colOf=n=>{let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return PAL[h%PAL.length]};
 /* Apple Settings look for every game setup (Känks 5) */
@@ -22,7 +22,7 @@ body:has(#setup:not(.hide)) .bg{opacity:.45}
 #setup .big{padding:4px 2px 0}
 #setup .big h1{font:800 34px/1.1 var(--sf)!important;letter-spacing:-.022em}
 #setup .big p{margin:6px 0 0;color:rgba(235,235,245,.6)!important;font:400 17px/1.4 var(--sf)!important}
-.ks-list{margin:24px 0 10px;border-radius:26px;background:#1c1c1e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.ks-list{margin:24px 0 10px;border-radius:26px;background:var(--s1,#1c1c1e)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 .ks-row{min-height:52px;padding:0 14px 0 16px;gap:14px;font:400 17px var(--sf)!important}
 .ks-row+.ks-row::before{left:62px;height:.5px;background:rgba(84,84,88,.65)}
 .ks-row .e{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 80%,#fff),var(--tc));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
@@ -31,12 +31,12 @@ body:has(#setup:not(.hide)) .bg{opacity:.45}
 .ks-row.prs{background:rgba(255,255,255,.06)}
 #setup .dock .pri{min-height:56px;font:600 18px var(--sf)!important;border:0}
 .ks-ov{background:rgba(0,0,0,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
-.ks-sh{background:#1c1c1e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:38px 38px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45)!important}
-.ks-hd{background:linear-gradient(180deg,#1c1c1e 80%,rgba(28,28,30,0))!important}
+.ks-sh{background:var(--sheet,#1c1c1e)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:38px 38px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45)!important}
+.ks-hd{background:linear-gradient(180deg,var(--sheet,#1c1c1e) 80%,transparent)!important}
 .ks-hd h2{font:700 28px/1.15 var(--sf)!important;letter-spacing:-.01em}
 .ks-bk{background:rgba(120,120,128,.24)!important}
 .ks-done{font:600 17px var(--sf)!important}
-.ks-sh .box,.ks-sh .glass.box{background:#2c2c2e!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:24px}
+.ks-sh .box,.ks-sh .glass.box{background:var(--s2,#2c2c2e)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:24px}
 .ks-sh .box::before{display:none!important}
 .ks-sh .gt{margin:22px 16px 8px;font:400 13px var(--sf)!important;letter-spacing:.01em;text-transform:uppercase;color:rgba(235,235,245,.6)}
 .ks-sh .li{font:400 17px var(--sf)}.ks-sh .li .lab{font-weight:400}
@@ -61,8 +61,8 @@ body:has(#setup:not(.hide)) .bg{opacity:.45}
 #setup.ks5 .ks-pills button{background:rgba(0,0,0,.22)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
 #setup.ks5 .ed{color:#fff!important}
 #setup.ks5 .dock{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 34%,#000) 42%)!important}
-#setup.ks5 #go{background:#fff!important;color:#000!important;filter:none!important;box-shadow:0 10px 30px rgba(0,0,0,.28)!important}
-#setup.ks5 #go::before{background:#000!important}
+#setup.ks5 #go{background:var(--y,#ffd84d)!important;color:#140a00!important;font-weight:800!important;filter:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 30px color-mix(in srgb,var(--y,#ffd84d) 50%,transparent)!important}
+#setup.ks5 #go::before{background:#140a00!important}
 body:has(#setup.ks5:not(.hide)) .hdr .ib.glass{background:rgba(0,0,0,.2)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22)!important;color:#fff}
 #setup.ks5 .big{padding:0;display:grid;justify-items:center;text-align:center}
 #setup.ks5 #hm{width:132px!important;height:132px!important;margin:-14px auto 8px!important;display:grid;place-items:center}
@@ -73,7 +73,7 @@ body:has(#setup.ks5:not(.hide)) .hdr .ib.glass{background:rgba(0,0,0,.2)!importa
 .ks-pills>*{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:0;border-radius:999px;color:#fff;text-decoration:none;background:rgba(120,120,128,.28);font:600 15px var(--sf)}
 .ks-pills>*:active{transform:scale(.96)}
 .ks-pills svg{width:17px;height:17px;flex:none}
-.ks-pl{display:block;width:100%;margin:22px 0 0;padding:14px 12px 14px;border:0;border-radius:26px;background:#1c1c1e;color:#fff;cursor:pointer;min-height:0}
+.ks-pl{display:block;width:100%;margin:22px 0 0;padding:14px 12px 14px;border:0;border-radius:26px;background:var(--s1,#1c1c1e);color:#fff;cursor:pointer;min-height:0}
 .ks-pl .h{display:flex;align-items:baseline;gap:8px;padding:0 6px;font:600 17px var(--sf)}
 .ks-pl .h .n{color:rgba(235,235,245,.6);font-weight:400}
 .ks-pl .h .n.low{color:#ff9f0a;font-weight:600;font-size:15px}
@@ -104,7 +104,7 @@ html.ko .ks-pl .ed,html.ko .ks-avs .add,html.ko #kkFav{display:none}
 #setup.f3 .b5 .l5{width:56px;height:56px}#setup.f3 .b5 h1{font-size:24px!important}
 .ks-own,.ks-howg,.ks-body #kpCount{display:none!important}
 .ks-body>.grp:first-child>.gt:first-child{display:none}
-.ks-steps{list-style:none;margin:4px 0 0;padding:0;counter-reset:s;border-radius:24px;overflow:hidden;background:#2c2c2e}
+.ks-steps{list-style:none;margin:4px 0 0;padding:0;counter-reset:s;border-radius:24px;overflow:hidden;background:var(--s2,#2c2c2e)}
 .ks-steps li{counter-increment:s;position:relative;display:flex;gap:14px;align-items:flex-start;padding:13px 16px;font:400 17px/1.35 var(--sf)}
 .ks-steps li+li::before{content:"";position:absolute;left:56px;right:0;top:0;height:.5px;background:rgba(84,84,88,.65)}
 .ks-steps li::after{content:counter(s);order:-1;flex:none;width:26px;height:26px;margin-top:-1px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--sf);color:var(--accInk,#fff);background:var(--acc)}
@@ -112,7 +112,7 @@ html.ko .ks-pl .ed,html.ko .ks-avs .add,html.ko #kkFav{display:none}
 `;
 
 const t=(k,o)=>{let v=T[k]||k;for(const x in o||{})v=v.split('{'+x+'}').join(o[x]);return v};
-const EMO={pickT:'🍾',spiceT:'🌶️',livesT:'❤️',timeT:'⏱️',sndT:'🔊',impN:'🕵️',wolvesT:L==='tr'?'🧛':'🐺',r_seer:'🔮',r_guard:'🛡️',moodT:'🎭',hint:'💡',catsT:'🗂️',modeT:'🎭',roundsT:'🔁',goalT:'🏁',fuseT:'💣',tiltT:'📱',invT:'🔄',diffT:'🎚️',ty_cat:'🗂️',ty_start:'🔤',ty_sit:'🎬',teamsT:'👥',taskT:'🧩',ty_syl:'🔡',gamesT:'🎲',playersT:'👥',howT:'📖',setT:'⚙️',optT:'⚙️'};
+const EMO={namesT:'👀',pickT:'🍾',spiceT:'🌶️',livesT:'❤️',timeT:'⏱️',sndT:'🔊',impN:'🕵️',wolvesT:L==='tr'?'🧛':'🐺',r_seer:'🔮',r_guard:'🛡️',moodT:'🎭',hint:'💡',catsT:'🗂️',modeT:'🎭',roundsT:'🔁',goalT:'🏁',fuseT:'💣',tiltT:'📱',invT:'🔄',diffT:'🎚️',ty_cat:'🗂️',ty_start:'🔤',ty_sit:'🎬',teamsT:'👥',taskT:'🧩',ty_syl:'🔡',gamesT:'🎲',playersT:'👥',howT:'📖',setT:'⚙️',optT:'⚙️'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css=`.ks-list{margin:22px 0 10px;border-radius:26px;overflow:hidden;background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.1);backdrop-filter:blur(16px) saturate(200%) brightness(1.1);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),inset -1px -1px .8px -.6px rgba(255,255,255,.3),0 10px 30px rgba(0,0,0,.25)}
 .ks-row{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0 16px 0 18px;background:none;border:0;color:#fff;text-align:start;font:600 17px Inter,system-ui,sans-serif;position:relative;cursor:pointer}

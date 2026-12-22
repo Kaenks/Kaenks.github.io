@@ -374,6 +374,7 @@ cup(u){return `<defs>${common(u)}
 };
 /* in Turkish the werewolf game is known as Vampir Köylü */
 const tr=()=>(window.KK&&KK.lang?KK.lang():document.documentElement.lang)==='tr';
+A.take=(u,m)=>A.boom(u,m);/* Hot Takes uses the explosion logo */
 window.KK_ART_G=(id,mood)=>(id==='wolf'&&tr()&&(id='vamp'),A[id])?A[id]('k'+(++N),mood):'';
 window.KK_ART=(id,mood,cls)=>`<svg class="${cls||'art'}" viewBox="0 0 200 200" aria-hidden="true">${window.KK_ART_G(id,mood)}</svg>`;
 })();

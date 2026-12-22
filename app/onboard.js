@@ -34,7 +34,7 @@ const AVS=['imp','pan','who','bomb','tabu','tod','chain','emoji','wave','lie','h
 const THEMES=[['neon','#8f6bff','#ff2d55'],['gold','#ffb020','#ff6a00'],['ice','#22d3ff','#5a7dff'],['sunset','#ff2d55','#ffb020'],['forest','#00e08a','#22d3ff'],['mono','#888','#eee']];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SF='-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif';
-const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;color:#fff;font-family:${SF};background:#000;--o:#ff2d95}
+const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;color:#fff;font-family:${SF};background:radial-gradient(75% 42% at 8% 4%,color-mix(in srgb,var(--w1) 46%,transparent),transparent),radial-gradient(70% 40% at 104% 62%,color-mix(in srgb,var(--w2) 32%,transparent),transparent),radial-gradient(60% 36% at -6% 94%,rgba(0,194,255,.2),transparent),#0a0a12;--o:var(--y)}
 .onb *{box-sizing:border-box}
 .onb .otop{display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;min-height:56px}
 .onb .obk{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;border:0;color:#fff;background:rgba(120,120,128,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.25),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.6);transition:opacity .2s}
@@ -46,7 +46,7 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 .onb .ohero{display:grid;place-items:center;margin:10px auto 18px;font-size:64px;line-height:1}
 .onb h1{margin:0;text-align:center;font:800 32px/1.12 ${SF};letter-spacing:-.02em}
 .onb .osub{margin:10px auto 0;max-width:400px;text-align:center;font:400 17px/1.4 ${SF};color:rgba(235,235,245,.6)}
-.onb .ogl{margin-top:26px;border-radius:24px;overflow:hidden;background:#1c1c1e}
+.onb .ogl{margin-top:26px;border-radius:24px;overflow:hidden;background:var(--s1,#1c1c1e)}
 .onb .orw{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 16px;border:0;background:none;color:#fff;text-align:start;font:400 17px ${SF}}
 .onb .orw+.orw::before{content:"";position:absolute;left:16px;right:0;top:0;height:.5px;background:rgba(84,84,88,.6)}
 .onb button.orw:active{background:rgba(255,255,255,.06)}
@@ -67,12 +67,12 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 .onb .oav{width:150px;height:150px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;padding:0;background:radial-gradient(circle at 40% 30%,#a9b2ff,#5b63d6 60%,#3a3f9e);box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .onb .oav svg{width:128%;height:128%;margin-top:16%}.onb .oav img{width:100%;height:100%;object-fit:cover}
 .onb .ofig{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:4px}
-.onb .ofig button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;background:#2c2c2e}
+.onb .ofig button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;background:var(--s2,#2c2c2e)}
 .onb .ofig button svg{width:100%;height:100%}.onb .ofig .omk{font:300 30px/1 var(--sf);color:#fff;background:rgba(120,120,128,.3)}
 .onb .ofig button.on{box-shadow:0 0 0 3px var(--o)}
 .onb .orw svg.i{width:22px;height:22px;color:var(--o)}
 .onb .oth{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.onb .oth button{position:relative;padding:0;border-radius:22px;overflow:hidden;border:0;background:#1c1c1e;text-align:start;color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+.onb .oth button{position:relative;padding:0;border-radius:22px;overflow:hidden;border:0;background:var(--s1,#1c1c1e);text-align:start;color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
 .onb .oth .osw{display:block;height:86px}
 .onb .oth span.n{display:block;padding:10px 14px 12px;font:600 16px ${SF}}
 .onb .oth button.on{box-shadow:0 0 0 3px #fff}
@@ -83,7 +83,7 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 .onb .oerr{min-height:20px;margin:14px 16px 0;color:#ff453a;font:500 15px ${SF};text-align:center}
 .onb .ofoot{padding:10px 22px calc(env(safe-area-inset-bottom) + 16px)}
 .onb .olg{display:flex;justify-content:center;gap:8px;margin-top:28px}.onb .olg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(120,120,128,.28);color:#fff;font:600 15px ${SF}}.onb .olg button.on{background:#fff;color:#000}
-.onb .ogo{display:block;width:100%;max-width:520px;margin:0 auto;min-height:56px;border-radius:999px;border:0;font:600 18px ${SF};color:#fff;background:var(--o);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 30px color-mix(in srgb,var(--o) 35%,transparent)}
+.onb .ogo{display:block;width:100%;max-width:520px;margin:0 auto;min-height:56px;border-radius:999px;border:0;font:800 18px ${SF};color:#fff;background:var(--o);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 30px color-mix(in srgb,var(--o) 35%,transparent)}
 .onb .ogo:active{transform:scale(.97)}
 .onb.out{animation:oout .45s ease forwards}@keyframes oout{to{opacity:0;transform:scale(1.04)}}`;
 const STEPS=['hello','name','pic','src']; /* 5.7: four short steps instead of eight; colours live in Settings */
