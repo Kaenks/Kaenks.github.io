@@ -94,6 +94,14 @@ body:has(#setup.ks5:not(.hide)) .hdr .ib.glass{background:rgba(0,0,0,.2)!importa
 #setup.ks5 .err:empty{display:none}
 html.ko .ks-pl .ed,html.ko .ks-avs .add,html.ko #kkFav{display:none}
 @media (max-width:360px){.ks-pills>*{padding:0 11px;font-size:14px}}
+/* 7.0: the start page of a game always fits on one screen – it tightens step by step on smaller phones */
+#setup.f1 #hm{width:104px!important;height:104px!important;margin:-14px auto 4px!important}#setup.f1 .big h1{font-size:28px!important}#setup.f1 .big p{font-size:15px!important;margin-top:3px}
+#setup.f1 .ks-pills{flex-wrap:nowrap;gap:6px;margin-top:10px}#setup.f1 .ks-pills>*{padding:0 11px;font-size:14px;white-space:nowrap}#setup.f1 .ks-pl{margin-top:12px;padding:10px 12px}#setup.f1 .ks-avs{margin-top:8px}#setup.f1 .ks-list{margin:10px 0 4px}#setup.f1 .dock{padding-top:10px!important}
+#setup.f2 .big p{display:none}#setup.f2 #hm{width:84px!important;height:84px!important}#setup.f2 .ks-avs i{width:42px;height:42px;font-size:17px}#setup.f2 .ks-avs button{gap:3px;font-size:12px}#setup.f2 .ks-row{min-height:46px}
+#setup.f3{padding-bottom:0!important}#setup.f3 #hm{width:60px!important;height:60px!important;margin:-22px auto 2px!important}#setup.f3 .big h1{font-size:24px!important}#setup.f3 .ks-pills{margin-top:6px}#setup.f3 .ks-pl{margin-top:8px;padding:8px 12px}#setup.f3 .ks-list{margin:8px 0 0}#setup.f3 .ks-row{min-height:44px}#setup.f3 .ks-row .e{width:28px;height:28px;font-size:16px}#setup.f3 .dock{padding-block:8px!important}#setup.f3 #go{min-height:50px!important}
+#setup.f1 .b5 .l5{width:92px;height:92px}#setup.f1 .b5 .p5{margin-top:8px}#setup.f1 .q7t{margin-top:12px}
+#setup.f2 .q7t{grid-template-columns:1fr 1fr}#setup.f2 .q7t .tcr{grid-column:1/-1;margin:0}#setup.f2 .q7t .tr{min-height:54px;gap:8px;padding:6px 10px 6px 8px}#setup.f2 .q7t .tr .a{width:36px;height:36px;font-size:19px}#setup.f2 .q7t .tr>svg{display:none}
+#setup.f3 .b5 .l5{width:56px;height:56px}#setup.f3 .b5 h1{font-size:24px!important}
 .ks-own,.ks-howg,.ks-body #kpCount{display:none!important}
 .ks-body>.grp:first-child>.gt:first-child{display:none}
 .ks-steps{list-style:none;margin:4px 0 0;padding:0;counter-reset:s;border-radius:24px;overflow:hidden;background:#2c2c2e}
@@ -243,6 +251,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');i
   if(END&&END())return;
   KK.confirmLeave(()=>{allow=true;b.click();allow=false})},true);
 KK.setupSheet=sheet;
+/* 7.0: use the loosest step in which the whole start page fits on the screen */
+function fit(){const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5')||S.classList.contains('hide'))return;const F=['f1','f2','f3'],H=innerHeight+3;S.classList.remove(...F);
+  for(const f of F){if(document.documentElement.scrollHeight<=H)break;S.classList.add(f)}}
+let fitR=0;const fitQ=()=>{if(!fitR)fitR=requestAnimationFrame(()=>{fitR=0;fit()})};
+addEventListener('resize',fitQ);addEventListener('load',fitQ);
+{const wait=setInterval(()=>{const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5'))return;clearInterval(wait);let was=S.classList.contains('hide');fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitQ);setTimeout(fitQ,900);
+  new MutationObserver(m=>{const h=S.classList.contains('hide');if(m.some(x=>x.type==='childList')||(was&&!h))fitQ();was=h}).observe(S,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  S.addEventListener('click',e=>{if(e.target.closest('.ks-more'))setTimeout(fitQ,0)})},40);setTimeout(()=>clearInterval(wait),8000)}
 /* whoever gets the phone is shown with a face */
 function faces(){const M={who:['rWho','rArt'],wave:['tWho','tArt'],imp:['passName',null]}[GID];if(!M)return;const n=document.getElementById(M[0]);let a=M[1]&&document.getElementById(M[1]);if(!n)return;if(!a){a=document.createElement('div');n.before(a)}a.style.cssText='width:96px;margin:14px auto 12px';
   const f=()=>{const v=n.textContent.trim();if(v&&a.dataset.n!==v){a.dataset.n=v;a.innerHTML=KK.face(v)}else if(v&&!a.querySelector('.face'))a.innerHTML=KK.face(v)};new MutationObserver(f).observe(n,{childList:true,characterData:true,subtree:true});if(M[1])new MutationObserver(f).observe(a,{childList:true});f()}

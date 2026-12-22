@@ -172,7 +172,7 @@ KO.penStart=async losers=>{const room=penRoom;if(!room)return;const ps=KO.player
   if(!pool.length)pool=ps.filter(p=>p.on).map(p=>p.id);const tier=KK.penTier?KK.penTier():'f';
   const d=await KO.db();await d.set(penPath(),{id:KO.now(),by:KO.uid,pool,target:Math.floor(Math.random()*pool.length),tier,idxs:KK.penPick?KK.penPick(tier):[]})};
 async function openPen(p){const myId=p.id,room=penRoom,names=p.pool.map(id=>KO.name(room,id));
-  if(p.pool.length>1&&KK.pick){await KK.pick(names,{mode:'roulette',target:p.target,auto:true});document.querySelectorAll('.pk-ov').forEach(x=>{if(!x.classList.contains('pn-ov'))x.classList.add('pk-shared')})}
+  if(p.pool.length>1&&KK.pick){await KK.pick(names,{mode:'roulette',target:p.target,auto:true,pen:true});document.querySelectorAll('.pk-ov').forEach(x=>{if(!x.classList.contains('pn-ov'))x.classList.add('pk-shared')})}
   if(penId!==myId||!KK.penalty)return;const cur=(penRoom&&penRoom.meta&&penRoom.meta.pen)||p;if(!cur||cur.id!==myId)return;
   const who=cur.pool[cur.target],mine=who===KO.uid;
   const upd=async fn=>{const d=await KO.db();d.tx(penPath(),x=>{if(!x||x.id!==myId)return;return fn(x)})};

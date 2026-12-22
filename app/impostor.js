@@ -7,15 +7,15 @@ if(window.KK_ADD_PACKS)KK_ADD_PACKS(W,CN,CATS);
 {const cw=KK.custom();if(cw.length>=3){W.custom={e:cw.map(x=>{x=x.replace(/[|;]/g,' ');return x+'|'+x+'|'+x}).join(';'),m:'',h:''};CN.custom=['Kendi kelimelerin','Eigene Wörter','Your words'];CATS.unshift('custom')}}
 const T={
 tr:{diffS:'Gizli kelimenin ne kadar zor olduğunu belirler.',tag:'Herkes kelimeyi biliyor – biri hariç. Kim o?',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',setT:'AYARLAR',impN:'Impostor sayısı',timeT:'Tartışma süresi',hint:'Impostor’a ipucu',hintS:'Impostor kategoriyi görür',catsT:'KATEGORİLER',howT:'Nasıl oynanır?',howB:'Telefon sırayla dolaşır. Herkes gizli kelimeyi görür, Impostor ise görmez. Sırayla kelimeyle ilgili tek bir şey söyleyin – çok açık olmadan. Sonra tartışın ve Impostor’u oylayın.',start:'Oyunu başlat',errP:'En az 3 oyuncu ekle.',errI:'Impostor sayısı için daha fazla oyuncu gerekli.',errC:'En az bir kategori seç.',dup:'zaten var.',
-passTo:'Telefonu ver:',hold:'Görmek için basılı tut',holdS:'Kimse bakmasın!',holdA:'Gizli rolü görmek için basılı tut',nextP:'Gördüm, devam',nextLast:'Herkes gördü – başla',youImp:'Sen Impostor’sun!',impHint:'İpucu: {c}',impNo:'Belli etme ve kelimeyi tahmin et.',
+passTo:'Telefonu ver:',yourRole:'Rolün',nextTo:'Sıradaki: {n}',hold:'Görmek için basılı tut',holdS:'Kimse bakmasın!',holdA:'Gizli rolü görmek için basılı tut',nextP:'Gördüm, devam',nextLast:'Herkes gördü – başla',youImp:'Sen Impostor’sun!',impHint:'İpucu: {c}',impNo:'Belli etme ve kelimeyi tahmin et.',
 talkT:'Tartışma başladı',starts:'{n} başlıyor',disc:'tartışma',pause:'Durdur',cont:'Devam',toVote:'Oylamaya geç',tipT:'Kural',tipB:'Sırayla kelimeyle ilgili tek bir kelime ya da cümle söyleyin. Impostor dikkatlice dinleyip uyum sağlamaya çalışır.',
 voteE:'Oylama',voteT:'Impostor kim?',reveal:'Açıkla',caught:'Yakalandı!',escaped:'Kaçtı!',caughtT:'{n} gerçekten Impostor’du.',escT:'{n} masum. Impostor: {i}',wordWas:'Gizli kelime',scoreT:'PUANLAR',settings:'Ayarlar',again:'Yeni tur'},
 de:{diffS:'Bestimmt, wie schwer das geheime Wort ist.',tag:'Alle kennen das Wort – bis auf einen. Wer ist es?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',setT:'EINSTELLUNGEN',impN:'Anzahl Impostor',timeT:'Diskussionszeit',hint:'Tipp für den Impostor',hintS:'Der Impostor sieht die Kategorie',catsT:'KATEGORIEN',howT:'So geht’s',howB:'Das Handy geht reihum. Alle sehen das geheime Wort – nur der Impostor nicht. Reihum sagt jeder ein Wort dazu, ohne zu viel zu verraten. Dann diskutiert ihr und stimmt ab, wer der Impostor ist.',start:'Spiel starten',errP:'Füge mindestens 3 Spieler hinzu.',errI:'Für so viele Impostor braucht ihr mehr Spieler.',errC:'Wähle mindestens eine Kategorie.',dup:'gibt es schon.',
-passTo:'Gib das Handy an',hold:'Gedrückt halten zum Ansehen',holdS:'Niemand anderes schaut hin!',holdA:'Gedrückt halten, um die geheime Rolle zu sehen',nextP:'Gesehen, weiter',nextLast:'Alle haben’s gesehen – los',youImp:'Du bist der Impostor!',impHint:'Tipp: {c}',impNo:'Lass dir nichts anmerken und errate das Wort.',
+passTo:'Gib das Handy an',yourRole:'Deine Rolle',nextTo:'Weiter an {n}',hold:'Gedrückt halten zum Ansehen',holdS:'Niemand anderes schaut hin!',holdA:'Gedrückt halten, um die geheime Rolle zu sehen',nextP:'Gesehen, weiter',nextLast:'Alle haben’s gesehen – los',youImp:'Du bist der Impostor!',impHint:'Tipp: {c}',impNo:'Lass dir nichts anmerken und errate das Wort.',
 talkT:'Die Diskussion läuft',starts:'{n} fängt an',disc:'Diskussion',pause:'Pause',cont:'Weiter',toVote:'Zur Abstimmung',tipT:'Regel',tipB:'Reihum sagt jeder ein Wort oder einen kurzen Satz zum Begriff. Der Impostor hört genau zu und versucht, nicht aufzufallen.',
 voteE:'Abstimmung',voteT:'Wer ist der Impostor?',reveal:'Aufdecken',caught:'Erwischt!',escaped:'Entkommen!',caughtT:'{n} war wirklich der Impostor.',escT:'{n} ist unschuldig. Impostor: {i}',wordWas:'Das geheime Wort',scoreT:'PUNKTE',settings:'Einstellungen',again:'Neue Runde'},
 en:{diffS:'Sets how hard the secret word is.',tag:'Everyone knows the word – except one. Who is it?',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',setT:'SETTINGS',impN:'Number of impostors',timeT:'Discussion time',hint:'Hint for the impostor',hintS:'The impostor sees the category',catsT:'CATEGORIES',howT:'How to play',howB:'Pass the phone around. Everyone sees the secret word – except the impostor. Take turns saying one thing about it without giving too much away. Then discuss and vote for the impostor.',start:'Start game',errP:'Add at least 3 players.',errI:'You need more players for that many impostors.',errC:'Choose at least one category.',dup:'already exists.',
-passTo:'Pass the phone to',hold:'Press and hold to look',holdS:'Nobody else looks!',holdA:'Press and hold to see your secret role',nextP:'Seen it, next',nextLast:'Everyone’s seen it – go',youImp:'You are the impostor!',impHint:'Hint: {c}',impNo:'Don’t give yourself away and guess the word.',
+passTo:'Pass the phone to',yourRole:'Your role',nextTo:'Pass to {n}',hold:'Press and hold to look',holdS:'Nobody else looks!',holdA:'Press and hold to see your secret role',nextP:'Seen it, next',nextLast:'Everyone’s seen it – go',youImp:'You are the impostor!',impHint:'Hint: {c}',impNo:'Don’t give yourself away and guess the word.',
 talkT:'Discussion time',starts:'{n} starts',disc:'discussion',pause:'Pause',cont:'Resume',toVote:'Go to vote',tipT:'Rule',tipB:'Take turns saying one word or a short phrase about the word. The impostor listens closely and tries to blend in.',
 voteE:'Vote',voteT:'Who is the impostor?',reveal:'Reveal',caught:'Caught!',escaped:'Got away!',caughtT:'{n} really was the impostor.',escT:'{n} is innocent. Impostor: {i}',wordWas:'The secret word',scoreT:'SCORES',settings:'Settings',again:'New round'}};
 const DEF={diff:'m',players:[],imp:1,time:180,hint:true,cats:['animal','food','object','place','job'],scores:{}};
@@ -73,16 +73,19 @@ function showPass(){
   const n=R.order[R.i];R.seen=false;$('passName').textContent=n;$('vault').classList.remove('open');
   $('dots').innerHTML=R.order.map((_,i)=>`<i class="${i<=R.i?'on':''}"></i>`).join('');
   const imp=R.imps.includes(n),word=R.w[L]||R.w.de||R.w.tr;
-  $('secret').className='secret'+(imp?' imp':'');
-  $('secret').innerHTML=imp?`<div class="wd">IMPOSTOR</div>${S.hint?`<div class="hn">${esc(t('impHint',{c:cname(R.w.c)}))}</div>`:''}`:`<div class="cat">${esc(cname(R.w.c))}</div><div class="wd">${esc(word)}</div>`;
-  $('nextP').disabled=true;$('nextP').textContent=t(R.i===R.order.length-1?'nextLast':'nextP');show('pass');fitWord();
+  paintSecret(imp,word,cname(R.w.c),S.hint);
+  $('nextP').disabled=true;$('nextP').textContent=R.i===R.order.length-1?t('nextLast'):t('nextTo',{n:R.order[R.i+1]});show('pass');fitWord();
 }
+/* both roles use the same dark card and the same sound, so neither light nor noise gives anyone away */
+const RI={crew:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.5 12.5l2.500 2.500 4.500-5"/></svg>'};
+function paintSecret(imp,word,cat,hint){const e=$('secret');e.className='secret '+(imp?'imp':'crew');
+  e.innerHTML=`<div class="ric">${imp?KK_ART('imp'):RI.crew}</div><small>${esc(t('yourRole'))}</small><div class="rn">${imp?'Impostor':'Crew'}</div>`+(imp?`<div class="wd">${esc(hint?t('impHint',{c:cat}):'???')}</div><div class="hn">${esc(t('impNo'))}</div>`:`<div class="wd">${esc(word)}</div><div class="hn">${esc(cat)}</div>`)}
 function fitWord(){const el=$('secret').querySelector('.wd');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>12){f-=1;el.style.fontSize=f+'px'}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(VIEW==='pass')fitWord()});
 addEventListener('resize',()=>{if(VIEW==='pass')fitWord()});
 const open=e=>{if(e)e.preventDefault();if(!R)return;$('vault').classList.add('open');if(!R.seen){R.seen=true;buzz(25)}if(!R.done)$('nextP').disabled=false};
 const close=()=>$('vault').classList.remove('open');
-$('vault').addEventListener('pointerdown',open);['pointerup','pointerleave','pointercancel'].forEach(ev=>$('vault').addEventListener(ev,close));
+$('vault').addEventListener('pointerdown',e=>{try{$('vault').setPointerCapture(e.pointerId)}catch(x){}open(e)});document.addEventListener('visibilitychange',close);addEventListener('blur',close);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('vault').addEventListener(ev,close));
 $('vault').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')open(e)});$('vault').addEventListener('keyup',close);
 $('vault').addEventListener('contextmenu',e=>e.preventDefault());
 $('nextP').onclick=()=>{close();if(R.i<R.order.length-1){R.i++;showPass()}else startTalk()};
@@ -159,7 +162,7 @@ function online(){
     $('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});show('setup')}
   function paintRole(){const imp=st.imps.includes(KO.uid),word=st.w[L]||st.w.de||st.w.tr,seen=!!(st.seen||{})[KO.uid];
     document.querySelector('#pass .eyebrow')&&(document.querySelector('#pass .eyebrow').textContent='');$('passName').textContent=o('role');
-    {$('secret').className='secret'+(imp?' imp':'');$('secret').innerHTML=imp?`<div class="wd">IMPOSTOR</div>${st.hint?`<div class="hn">${esc(t('impHint',{c:cname(st.w.c)}))}</div>`:''}`:`<div class="cat">${esc(cname(st.w.c))}</div><div class="wd">${esc(word)}</div>`}
+    paintSecret(imp,word,cname(st.w.c),st.hint);
     const need=st.order.filter(id=>on(id)),n=need.filter(id=>(st.seen||{})[id]).length;
     $('dots').innerHTML=st.order.map(id=>`<i class="${(st.seen||{})[id]?'on':''}"></i>`).join('');
     if(R)R.done=seen;$('nextP').textContent=seen?o('seenOk'):o('seen');$('nextP').disabled=seen||!(R&&R.seen);

@@ -136,7 +136,7 @@ function bottle(names,title,O){O=O||{};return new Promise(res=>{
       if(i!==last){last=i;const sp=1-p;tone(700+sp*900,.035,.05+sp*.04,'triangle');const nd=nodes[i];nd.classList.add('hit');setTimeout(()=>nd.classList.remove('hit'),120);if(p>.55)vib(8)}
       if(p<1)requestAnimationFrame(step);else{busy=false;picked=names[target];stage.classList.add('done');nodes[target].classList.add('win');
         resEl.textContent=t('turn',{n:picked});resEl.classList.add('show');resEl.style.color=colOf(picked);
-        [523,659,784,1047].forEach((f,k)=>tone(f,.22,.08,'sine',k*.09));vib([40,40,90]);KK.confetti&&KK.confetti(60);
+        [523,659,784,1047].forEach((f,k)=>tone(f,.22,.08,'sine',k*.09));vib([40,40,90]);!O.pen&&KK.confetti&&KK.confetti(60);
         btn.disabled=false;btn.textContent=t('go');btn.onclick=()=>close(picked);if(O.auto)setTimeout(()=>{if(o.isConnected)close(picked)},1700)}};
     requestAnimationFrame(step)}
   if(O.auto){btn.style.visibility='hidden';hint.textContent='';setTimeout(spin,350)}else{btn.onclick=spin;stage.onclick=()=>{if(!picked)spin()}}
@@ -156,7 +156,7 @@ function roulette(names,title,O){O=O||{};return new Promise(res=>{
     const i=Math.round(f);if(i!==last){last=i;tone(500+(1-p)*900,.03,.05,'square');if(p>.6)vib(6)}
     if(p<1)requestAnimationFrame(step);else{reel.style.filter='none';const r=rows[total];r.classList.add('on');const nm=names[target];
       resEl.textContent=t('turn',{n:nm});resEl.style.color=colOf(nm);resEl.classList.add('show');
-      [587,740,880,1175].forEach((f,k)=>tone(f,.2,.08,'sine',k*.08));vib([40,40,90]);KK.confetti&&KK.confetti(50);btn.disabled=false;btn.onclick=()=>close(nm);if(O.auto){btn.style.visibility='hidden';setTimeout(()=>{if(o.isConnected)close(nm)},1700)}}};
+      [587,740,880,1175].forEach((f,k)=>tone(f,.2,.08,'sine',k*.08));vib([40,40,90]);!O.pen&&KK.confetti&&KK.confetti(50);btn.disabled=false;btn.onclick=()=>close(nm);if(O.auto){btn.style.visibility='hidden';setTimeout(()=>{if(o.isConnected)close(nm)},1700)}}};
   setTimeout(()=>requestAnimationFrame(step),250)})}
 
 KK.pick=(names,opt)=>{opt=opt||{};names=(names||[]).filter(Boolean);if(!names.length)return Promise.resolve(null);if(names.length===1&&opt.target==null)return Promise.resolve(names[0]);
@@ -253,5 +253,5 @@ KK.penalty=(opt)=>{opt=opt||{};const SY=opt.sync||null;let tier=SY?SY.tier:KK.pe
   return o};
 /* choose a loser first (roulette), then spin the penalty */
 KK.penaltyFor=async losers=>{losers=(losers||[]).filter(Boolean);let who=losers.length===1?losers[0]:null;
-  if(losers.length>1)who=await KK.pick(losers,{mode:'roulette',title:t('loser')});KK.penalty({who})};
+  if(losers.length>1)who=await KK.pick(losers,{mode:'roulette',title:t('loser'),pen:true});KK.penalty({who})};
 })();

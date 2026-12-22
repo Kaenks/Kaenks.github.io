@@ -80,11 +80,14 @@ h1,h2,.who,.tname,.big2,.tm,.secret .wd{font-family:Unbounded,"Arial Black",-app
 .vault.open .cover{opacity:0;filter:blur(14px);transform:scale(1.05)}
 .lock{width:160px;height:auto}.lock svg{width:100%;height:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
 .cover b{font-size:20px}.cover span{color:var(--mut);font-size:15px}
-.secret .cat{font-size:14px;color:var(--mut);font-weight:700}
-.secret .wd{font-size:clamp(30px,9vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;max-width:100%;overflow:visible;justify-self:stretch;text-align:center}
-.secret .wd{color:#4da3ff;text-shadow:0 0 24px rgba(77,163,255,.45)}
-.secret.imp .wd{color:#ff2d55;text-shadow:0 0 28px rgba(255,45,85,.6);font-size:clamp(38px,12vw,56px);letter-spacing:0}
-.secret .hn{font-size:16px;color:var(--mut)}
+.vault.open{background:#101018!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.secret{--rc:#30d158;gap:6px!important}.secret.imp{--rc:#ff4d6d}
+.secret .ric{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;margin-bottom:6px;color:var(--rc);background:#15151f;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 35%,transparent),inset 0 0 30px color-mix(in srgb,var(--rc) 14%,transparent)}
+.secret .ric svg{width:50px;height:50px}.secret.imp .ric svg,.secret.imp .ric img{width:84px;height:84px;filter:brightness(.8)}
+.secret small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.secret .rn{font-size:32px;font-weight:800;line-height:1.1;color:var(--rc)}
+.secret .wd{font-size:clamp(26px,8vw,36px);font-weight:800;line-height:1.15;white-space:nowrap;max-width:100%;justify-self:stretch;text-align:center;color:#fff;margin-top:8px}
+.secret .hn{font-size:15px;color:rgba(255,255,255,.65)}
 .hold{margin-top:18px}
 .who{font-size:clamp(30px,9vw,42px);font-weight:800;margin:6px 0 0}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}

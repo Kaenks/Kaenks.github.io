@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
-de:{onBk:'Zurück in deine Lobby',onS:'Jeder spielt am eigenen Handy.',onNew:'Neue Lobby',onNewB:'Erstellen, Code teilen, losspielen.',onMk:'Lobby erstellen',onCode:'Hast du einen Code?',onJoin:'Beitreten',onErr:'Der Code hat 4 Zeichen.',onOff:'Du bist offline. Für Online-Spiele brauchst du Internet.',onInv:'Freunde hinzufügen',home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiele & Kategorien',cats:'Kategorien',results:'Ergebnisse',noRes:'Keine Spiele gefunden.',play:'Spielen',back:'Kategorien',
+de:{gM:'Guten Morgen',gD:'Hallo',gE:'Guten Abend',pkT:'Packs',pkB:'Wörter für Impostor. Alle Packs sind gerade kostenlos.',pkN:'{n} Wörter',onBk:'Zurück in deine Lobby',onS:'Jeder spielt am eigenen Handy.',onNew:'Neue Lobby',onNewB:'Erstellen, Code teilen, losspielen.',onMk:'Lobby erstellen',onCode:'Hast du einen Code?',onJoin:'Beitreten',onErr:'Der Code hat 4 Zeichen.',onOff:'Du bist offline. Für Online-Spiele brauchst du Internet.',onInv:'Freunde hinzufügen',home:'Home',online:'Online',friends:'Freunde',search:'Suche',searchPh:'Spiele & Kategorien',cats:'Kategorien',results:'Ergebnisse',noRes:'Keine Spiele gefunden.',play:'Spielen',back:'Kategorien',
  c_new:'Neu',c_online:'Online spielen',c_two:'Zu zweit',c_group:'Gruppen',c_teams:'Teams',c_party:'Party-Modus',c_fav:'Favoriten',c_all:'Alle Spiele',openLobby:'Lobby öffnen',openLobbyB:'Jeder spielt am eigenen Handy',
  ebNew:'NEU BEI KÄNKS',ebParty:'MEHRERE SPIELE AM STÜCK',ebPick:'KÄNKS EMPFIEHLT',
  myFr:'Meine Freunde',join:'Beitreten',frGet:'Loslegen',frGetB:'Schau, was deine Freunde spielen, und lade sie mit einem Tipp in deine Lobby ein.',frAdd:'Freunde hinzufügen',frPlay:'Zusammen spielen',frLobby:'Lobby erstellen',frLobbyB:'Code teilen, jeder spielt am eigenen Handy',frRank:'Rangliste der Woche',frRankB:'Wer hat diese Woche die meisten Siege?',frCode:'Mein Freundescode',frCodeB:'Teilen oder Code eines Freundes eingeben',meSub:'Profil ansehen',
@@ -12,7 +12,7 @@ de:{onBk:'Zurück in deine Lobby',onS:'Jeder spielt am eigenen Handy.',onNew:'Ne
  asView:'Foto ansehen',asFig:'Figur gestalten',asLib:'Foto auswählen',asCam:'Foto aufnehmen',asDel:'Foto entfernen',cancel:'Abbrechen',done:'Fertig',figT:'Figur auswählen',
  eName:'Name',eNamePh:'Dein Name',eUser:'Benutzername',eUserPh:'benutzername',eBirth:'Geburtsdatum',eLang:'Sprache',eNotif:'Neuigkeiten anzeigen',eNote:'Dein Profil wird nur auf diesem Gerät gespeichert. In der Lobby sehen deine Freunde deinen Namen und deine Figur.',ePhoto:'Bild bearbeiten',
  errName:'Gib bitte deinen Namen ein.',errUser:'Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen, _ und .',errBirth:'Bitte gib ein gültiges Geburtsdatum ein.',saved:'Profil gespeichert ✓',photoErr:'Das Bild konnte nicht geladen werden.',profNew:'Profil erstellen'},
-tr:{onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
+tr:{gM:'Günaydın',gD:'Merhaba',gE:'İyi akşamlar',pkT:'Paketler',pkB:'Impostor için kelimeler. Şu an tüm paketler ücretsiz.',pkN:'{n} kelime',onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
  c_new:'Yeni',c_online:'Online oyna',c_two:'İki kişilik',c_group:'Gruplar',c_teams:'Takımlar',c_party:'Parti modu',c_fav:'Favoriler',c_all:'Tüm oyunlar',openLobby:'Lobi aç',openLobbyB:'Herkes kendi telefonunda oynar',
  ebNew:'KÄNKS’TE YENİ',ebParty:'ARKA ARKAYA OYUNLAR',ebPick:'KÄNKS ÖNERİYOR',
  myFr:'Arkadaşlarım',join:'Katıl',frGet:'Başla',frGetB:'Arkadaşlarının ne oynadığını gör ve tek dokunuşla lobine davet et.',frAdd:'Arkadaş ekle',frPlay:'Birlikte oyna',frLobby:'Lobi oluştur',frLobbyB:'Kodu paylaş, herkes kendi telefonunda oynar',frRank:'Haftanın sıralaması',frRankB:'Bu hafta en çok kim kazandı?',frCode:'Arkadaş kodum',frCodeB:'Paylaş ya da arkadaşının kodunu gir',meSub:'Profili gör',
@@ -20,7 +20,7 @@ tr:{onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',o
  asView:'Fotoğrafı gör',asFig:'Figür oluştur',asLib:'Fotoğraf seç',asCam:'Fotoğraf çek',asDel:'Fotoğrafı kaldır',cancel:'Vazgeç',done:'Bitti',figT:'Figür seç',
  eName:'İsim',eNamePh:'Adın',eUser:'Kullanıcı adı',eUserPh:'kullaniciadi',eBirth:'Doğum tarihi',eLang:'Dil',eNotif:'Yenilikleri göster',eNote:'Profilin sadece bu cihazda kaydedilir. Arkadaşların lobide ismini ve figürünü görür.',ePhoto:'Resmi düzenle',
  errName:'Lütfen adını yaz.',errUser:'Kullanıcı adı: 3–20 karakter, sadece harf, rakam, _ ve .',errBirth:'Lütfen geçerli bir doğum tarihi gir.',saved:'Profil kaydedildi ✓',photoErr:'Resim yüklenemedi.',profNew:'Profil oluştur'},
-en:{onBk:'Back to your lobby',onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
+en:{gM:'Good morning',gD:'Hello',gE:'Good evening',pkT:'Packs',pkB:'Words for Impostor. All packs are free right now.',pkN:'{n} words',onBk:'Back to your lobby',onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
  c_new:'New',c_online:'Play online',c_two:'For two',c_group:'Groups',c_teams:'Teams',c_party:'Party mode',c_fav:'Favourites',c_all:'All games',openLobby:'Open a lobby',openLobbyB:'Everyone plays on their own phone',
  ebNew:'NEW ON KÄNKS',ebParty:'SEVERAL GAMES IN A ROW',ebPick:'KÄNKS PICK',
  myFr:'My friends',join:'Join',frGet:'Get started',frGetB:'See what your friends are playing and invite them to your lobby with one tap.',frAdd:'Add friends',frPlay:'Play together',frLobby:'Create a lobby',frLobbyB:'Share the code, everyone plays on their own phone',frRank:'Weekly leaderboard',frRankB:'Who has the most wins this week?',frCode:'My friend code',frCodeB:'Share it or enter a friend’s code',meSub:'View profile',
@@ -47,6 +47,7 @@ KK.pickPhoto=(capture,cb)=>{const i=document.createElement('input');i.type='file
 
 /* ---------- icons ---------- */
 const IC={
+star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6.100 6.700.9-4.900 4.600 1.200 6.600-5.900-3.200-5.900 3.200 1.200-6.600L2.400 9.500l6.700-.9z"/></svg>',
 home:'<svg viewBox="0 0 28 28"><path fill="currentColor" d="M14 3.6c.5 0 .9.2 1.3.5l9.2 7.6c.5.4.6 1.2.2 1.7-.4.5-1.1.6-1.6.2l-.6-.5v9.4c0 1.6-1.3 2.9-2.9 2.9h-3.3v-6.6c0-.6-.5-1.1-1.1-1.1h-2.4c-.6 0-1.1.5-1.1 1.1v6.6H8.4c-1.6 0-2.9-1.3-2.9-2.9v-9.4l-.6.5c-.5.4-1.2.3-1.6-.2-.4-.5-.3-1.3.2-1.7l9.2-7.6c.4-.3.8-.5 1.3-.5z"/></svg>',
 online:'<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="14" cy="14" r="10.5"/><path d="M3.5 14h21M14 3.5c2.9 3 4.3 6.5 4.3 10.5S16.9 21.5 14 24.5c-2.9-3-4.3-6.5-4.3-10.5S11.1 6.5 14 3.5z"/></svg>',
 friends:'<svg viewBox="0 0 28 28"><circle cx="10.5" cy="9.3" r="4.6" fill="currentColor"/><path fill="currentColor" d="M1.8 22.3c0-4.6 3.9-7.6 8.7-7.6s8.7 3 8.7 7.6c0 .9-.7 1.4-1.6 1.4H3.4c-.9 0-1.6-.5-1.6-1.4z"/><circle cx="19.6" cy="10.4" r="3.8" fill="currentColor" opacity=".85"/><path fill="currentColor" opacity=".85" d="M20.4 15.6c3.5.3 6 2.6 6 5.9 0 .8-.6 1.3-1.4 1.3h-4.1c.3-.5.4-1 .4-1.6 0-2.2-1-4.1-2.6-5.4.5-.1 1.1-.2 1.7-.2z"/></svg>',
@@ -66,10 +67,11 @@ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 
 /* ---------- styles for the shell (tab bar, pages, sheets) ---------- */
 const CSS=`
-:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;--tint:var(--a2,#ff2d95)}
-.ktab{position:fixed;left:0;right:0;bottom:0;z-index:38;display:flex;justify-content:center;padding:0 14px calc(env(safe-area-inset-bottom) + 8px);pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;--tint:var(--a2,#ff2d95);--y:#ffd84d}
+:root[data-th=gold]{--y:#ffb020}:root[data-th=ice]{--y:#22d3ff}:root[data-th=sunset]{--y:#ff7a92}:root[data-th=forest]{--y:#00e08a}:root[data-th=mono]{--y:#eee}
+.ktab{position:fixed;left:0;right:0;bottom:0;z-index:38;display:flex;justify-content:flex-start;align-items:flex-end;gap:8px;max-width:468px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 8px);pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .ktab.kb{transform:translateY(140%);opacity:0}
-.ktab-in{position:relative;pointer-events:auto;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:440px;height:64px;padding:4px;border-radius:999px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+.ktab-in{position:relative;pointer-events:auto;display:grid;grid-template-columns:repeat(3,1fr);flex:1 1 auto;min-width:0;height:64px;padding:4px;margin-right:auto;border-radius:999px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   background:rgba(44,44,50,.22);-webkit-backdrop-filter:blur(12px) saturate(200%) brightness(1.05);backdrop-filter:blur(12px) saturate(200%) brightness(1.05);
   box-shadow:inset 0 .8px 0 rgba(255,255,255,.5),inset 0 -.7px 0 rgba(255,255,255,.16),inset 0 0 0 .6px rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.35)}
 .ktab-in::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:.8px;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.04) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -80,7 +82,26 @@ const CSS=`
 .ktab-in{overflow:visible}.ktab a{-webkit-user-select:none;user-select:none}
 .ktab a{-webkit-user-drag:none;-webkit-touch-callout:none;position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:1px;border-radius:999px;color:#fff;text-decoration:none;font:600 10.5px/1.1 var(--sf);letter-spacing:.01em;-webkit-tap-highlight-color:transparent;transition:color .25s}
 .ktab a svg{width:26px;height:26px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.ktab a.on{color:var(--tint)}
+.ktab a.on{color:var(--y)}
+.ktab a:focus-visible,.ksearch:focus-visible,.kstar:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.ktab .ksearch{pointer-events:auto;flex:none;width:64px;height:64px;border-radius:50%;background:rgba(44,44,50,.22);-webkit-backdrop-filter:blur(12px) saturate(200%) brightness(1.05);backdrop-filter:blur(12px) saturate(200%) brightness(1.05);
+  box-shadow:inset 0 .8px 0 rgba(255,255,255,.5),inset 0 -.7px 0 rgba(255,255,255,.16),inset 0 0 0 .6px rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.35);transition:width .45s cubic-bezier(.32,.72,0,1),height .45s cubic-bezier(.32,.72,0,1),transform .3s,color .25s}
+.ksearch:active{transform:scale(.92)}
+/* iOS 26: the bar shrinks to a round button while scrolling down */
+.ktab-in{transition:width .5s cubic-bezier(.3,1.15,.4,1),height .45s cubic-bezier(.32,.72,0,1)}
+.ktab-in>a{transition:opacity .2s,transform .3s cubic-bezier(.32,.72,0,1),color .25s}
+.kmini{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .22s ease .1s,transform .45s cubic-bezier(.3,1.500,.5,1) .05s;color:var(--y);z-index:2}
+.kmini svg{width:25px;height:25px}
+.ktab.kmin .ktab-in{height:54px}.ktab.kmin .ktab-in>a{opacity:0;transform:scale(.85);pointer-events:none}.ktab.kmin .klens{opacity:0!important}
+.ktab.kmin .kmini{opacity:1;transform:none}.ktab.kmin .ksearch{width:54px;height:54px}
+html.rm .ktab-in,html.rm .ksearch,html.rm .kmini,html.rm .ktab-in>a{transition:none}
+@media (prefers-reduced-motion:reduce){.ktab-in,.ksearch,.kmini,.ktab-in>a{transition:none!important}}
+.kstar{flex:none;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:var(--y);background:rgba(255,255,255,.1);box-shadow:inset 0 .8px 0 rgba(255,255,255,.45),inset 0 0 0 .6px rgba(255,255,255,.16),0 6px 16px rgba(0,0,0,.3)}
+.kstar svg{width:22px;height:22px}.kstar:active{transform:scale(.92)}
+.pkr{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 14px;border:0;border-radius:22px;margin-top:10px;background:rgba(255,255,255,.08);color:#fff;text-align:start;font-family:var(--sf)}
+.pkr i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--c)}
+.pkr span{flex:1;min-width:0}.pkr b{display:block;font:600 17px/1.2 var(--sf)}.pkr small{display:block;margin-top:2px;font:400 14px var(--sf);color:rgba(235,235,245,.65)}.pkr .chv{width:9px;height:15px;opacity:.4}
+.pkr:active{background:rgba(255,255,255,.14)}
 .ktab a.hov svg{transform:scale(1.14)}
 .ktab a .bd{position:absolute;top:7px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#30d158;box-shadow:0 0 0 2px rgba(38,38,42,.9);display:none}
 .ktab a.live .bd{display:block}
@@ -154,7 +175,7 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .ame .aav{width:58px;height:58px}
 .ame .mt{flex:1;min-width:0}.ame b{display:block;font:600 19px var(--sf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ame small{display:block;font:400 14px var(--sf);color:rgba(235,235,245,.6);margin-top:2px}
 .chv{width:9px;height:15px;flex:none;color:rgba(235,235,245,.32)}
-.aorb{display:grid;justify-items:center;text-align:center;padding:26px 22px 24px;background:#2a2a2d}
+.aorb{display:grid;justify-items:center;text-align:center;padding:26px 22px 24px;background:none}
 .aorb svg.orb{width:min(78vw,330px);height:auto}
 .aorb p{margin:6px 0 16px;font:500 16px/1.4 var(--sf);color:#fff;max-width:330px}
 .apill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:#0b0b0c;color:#fff;font:600 18px var(--sf);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
@@ -244,10 +265,10 @@ const toast=m=>{document.querySelectorAll('.ktoast').forEach(x=>x.remove());cons
 
 /* ---------- tab bar ---------- */
 const INDEX=!!(window.KKI&&$('car'));
-const TABS=[['home','index.html#home'],['online','index.html#online'],['friends','index.html#friends'],['search','index.html#search']];
+const TABS=[['home','index.html#home'],['online','index.html#online'],['friends','index.html#friends']];
 let tabNav=null,tabGo=null;
 function tabbar(active){tabNav=document.createElement('nav');tabNav.className='ktab';
-  tabNav.innerHTML=`<div class="ktab-in"><i class="klens"></i>${TABS.map(([k,h])=>`<a href="${h}" data-tab="${k}" draggable="false" class="${k===active?'on':''}">${IC[k]}<span data-tl="${k}">${esc(t(k))}</span>${k==='friends'?'<i class="bd"></i>':''}</a>`).join('')}</div>`;
+  tabNav.innerHTML=`<div class="ktab-in"><i class="klens"></i><span class="kmini" aria-hidden="true"></span>${TABS.map(([k,h])=>`<a href="${h}" data-tab="${k}" draggable="false" class="${k===active?'on':''}">${IC[k]}<span data-tl="${k}">${esc(t(k))}</span>${k==='friends'?'<i class="bd"></i>':''}</a>`).join('')}</div><a class="ksearch" href="index.html#search" draggable="false" aria-label="${esc(t('search'))}">${IC.search}</a>`;
   document.body.appendChild(tabNav);
   const inn=tabNav.querySelector('.ktab-in'),lens=tabNav.querySelector('.klens'),items=[...tabNav.querySelectorAll('[data-tab]')];
   let cur=Math.max(0,TABS.findIndex(x=>x[0]===active)),x=0,vx=0,target=0,raf=null,press=false,drag=false,sx=0,lastX=0,lastT=0,pid=null,fromPtr=false;
@@ -261,18 +282,27 @@ function tabbar(active){tabNav=document.createElement('nav');tabNav.className='k
   function run(){if(raf)return;let last=performance.now();const step=now=>{const dt=Math.min(.034,(now-last)/1000);last=now;
       if(!drag){const a=380*(target-x)-26*vx;vx+=a*dt;x+=vx*dt}draw();
       if(drag||press||Math.abs(target-x)>.4||Math.abs(vx)>4)raf=requestAnimationFrame(step);else{x=target;vx=0;draw();raf=null}};raf=requestAnimationFrame(step)}
-  const place=(i,inst)=>{target=P(i);if(inst){x=target;vx=0;draw()}else run()};
-  function select(i){const k=TABS[i][0];cur=i;items.forEach((a,j)=>a.classList.toggle('on',j===i));place(i);vib(8);
+  const place=(i,inst)=>{if(mini)return;target=P(i);if(inst){x=target;vx=0;draw()}else run()};
+  const sr=tabNav.querySelector('.ksearch'),km=tabNav.querySelector('.kmini');let mini=false,mt=null,onSr=active==='search';
+  const calm=()=>document.documentElement.classList.contains('rm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paintOn=()=>{items.forEach((a,j)=>{const y=!onSr&&j===cur;a.classList.toggle('on',y);if(y)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});sr.classList.toggle('on',onSr);lens.style.opacity=onSr?0:1};
+  function setMini(v){if(v===mini)return;clearTimeout(mt);
+    if(v){inn.style.width=inn.offsetWidth+'px';inn.style.flex='0 0 auto';void inn.offsetWidth;km.innerHTML=IC[TABS[cur][0]];km.style.color=onSr?'#fff':'';mini=true;tabNav.classList.add('kmin');inn.style.width='54px'}
+    else{mini=false;tabNav.classList.remove('kmin');const cs=getComputedStyle(tabNav);inn.style.width=(tabNav.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-72)+'px';
+      mt=setTimeout(()=>{inn.style.width='';inn.style.flex='';geo=null;place(cur,true)},calm()?0:520)}}
+  {let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;ly=y;if(y<40||d<-8)setMini(false);else if(d>6&&y>110&&document.documentElement.scrollHeight>innerHeight+200&&y+innerHeight<document.documentElement.scrollHeight+2)setMini(true)},{passive:true})}
+  sr.addEventListener('click',e=>{e.preventDefault();vib(8);if(INDEX)show('search');else location.href='index.html#search'});
+  function select(i){const k=TABS[i][0];if(INDEX&&!onSr&&i===cur){place(i);scrollTo({top:0,behavior:calm()?'auto':'smooth'});return}cur=i;onSr=false;paintOn();place(i);vib(8);
     if(INDEX)show(k);else if(!(k==='online'&&/lobby\.html/.test(location.pathname)))setTimeout(()=>{location.href=TABS[i][1]},60)}
-  tabGo=k=>{const i=TABS.findIndex(x=>x[0]===k);if(i<0)return;cur=i;items.forEach((a,j)=>a.classList.toggle('on',j===i));place(i)};
+  tabGo=k=>{setMini(false);if(k==='search'){onSr=true;paintOn();return}const i=TABS.findIndex(x=>x[0]===k);if(i<0)return;onSr=false;cur=i;paintOn();place(i)};paintOn();
   /* 6.7.4 — iOS 26 style: one touch is enough. The glass drop grows at once, follows the finger only
      sideways and never leaves the bar; Safari's own link dragging is switched off. Mouse uses pointer events. */
   const idxAt=cx=>{const r=inn.getBoundingClientRect();return Math.min(items.length-1,Math.max(0,Math.floor((cx-r.left-4)/W())))};
-  const begin=cx=>{press=true;drag=false;sx=cx;lastX=cx;lastT=performance.now();inn.classList.add('press');target=P(idxAt(cx));vib(5);run()};
+  const begin=cx=>{if(mini){setMini(false);vib(6);return}lens.style.opacity=1;press=true;drag=false;sx=cx;lastX=cx;lastT=performance.now();inn.classList.add('press');target=P(idxAt(cx));vib(5);run()};
   const move=cx=>{if(!press)return;if(!drag&&Math.abs(cx-sx)>3)drag=true;if(!drag)return;
     const r=inn.getBoundingClientRect(),nx=clamp(cx-r.left-W()/2),now=performance.now(),dt=Math.max(8,now-lastT)/1000;vx=vx*.55+((nx-x)/dt)*.45;x=nx;lastX=cx;lastT=now;target=x;run()};
   const end=ok=>{if(!press)return;press=false;inn.classList.remove('press');fromPtr=true;setTimeout(()=>fromPtr=false,400);
-    if(!ok){drag=false;place(cur);return}const i=drag?near():idxAt(sx);drag=false;select(i)};
+    if(!ok){drag=false;paintOn();place(cur);return}const i=drag?near():idxAt(sx);drag=false;select(i)};
   let tid=null;
   inn.addEventListener('touchstart',e=>{if(tid!==null)return;const t=e.changedTouches[0];tid=t.identifier;e.preventDefault();begin(t.clientX)},{passive:false});
   inn.addEventListener('touchmove',e=>{const t=[...e.changedTouches].find(t=>t.identifier===tid);if(!t)return;e.preventDefault();move(t.clientX)},{passive:false});
@@ -284,8 +314,8 @@ function tabbar(active){tabNav=document.createElement('nav');tabNav.className='k
   inn.addEventListener('pointercancel',e=>{if(e.pointerType==='touch')return;pid=null;end(false)});
   items.forEach(a=>{a.addEventListener('contextmenu',e=>e.preventDefault())});
   inn.addEventListener('dragstart',e=>e.preventDefault());
-  tabNav.addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(!a)return;e.preventDefault();if(fromPtr)return;select(items.indexOf(a))});
-  requestAnimationFrame(()=>place(cur,true));addEventListener('resize',()=>place(cur,true));
+  tabNav.addEventListener('click',e=>{const a=e.target.closest('.ktab-in [data-tab]');if(!a)return;e.preventDefault();if(fromPtr||mini)return;select(items.indexOf(a))});
+  requestAnimationFrame(()=>place(cur,true));addEventListener('resize',()=>{geo=null;place(cur,true)});
   /* the bar steps away while typing, like in iOS */
   const isField=el=>el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|range|file)$/i.test(el.type)));
   document.addEventListener('focusin',e=>{if(isField(e.target))tabNav.classList.add('kb')});
@@ -304,7 +334,8 @@ const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bom
 /* hero (Arcade) */
 const main=document.querySelector('main.wrap');
 const hero=document.createElement('section');hero.className='ahero homeOnly';hero.id='ahero';
-hero.innerHTML=`<div class="ahbg"></div><div class="ahtop"><h1 data-sl="home"></h1><button class="aav" type="button" aria-label="Profile"></button></div>`;
+hero.innerHTML=`<div class="ahbg"></div><div class="ahtop"><div class="aht"><small id="ahGr"></small><h1>Känks</h1></div><button class="kstar" id="ahPk" type="button">${IC.star}</button><button class="aav" type="button" aria-label="Profile"></button></div>`;
+const greet=()=>{const h=new Date().getHours(),n=(KK.profile()||{}).name;$('ahGr').textContent=t(h>=5&&h<11?'gM':h>=11&&h<18?'gD':'gE')+(n?', '+n:'');$('ahPk').setAttribute('aria-label',t('pkT'))};
 main.before(hero);const car=document.querySelector('.hcar');hero.appendChild(car);main.classList.add('homeOnly');
 const NEWIDS=new Set(K.GAMES.filter(g=>g.isNew).map(g=>g.href));
 function decorateCar(){[...$('car').children].forEach(a=>{if(a.dataset.dec)return;a.dataset.dec='1';const href=a.getAttribute('href');
@@ -315,14 +346,14 @@ const hx=c=>{c=(c||'#3a3f9e').trim();if(c[0]!=='#')return [58,63,158];if(c.lengt
 let hcCols=[],hcRaf=0,hcLast=-1;
 function hcRead(){hcCols=[...$('car').children].map(a=>hx(a.style.getPropertyValue('--c')))}
 function hcPaint(){hcRaf=0;const c=$('car'),w=c.clientWidth||1,n=hcCols.length;if(!n)return;const p=Math.max(0,Math.min(n-1,c.scrollLeft/w)),i=Math.floor(p),f=p-i,A=hcCols[i],B=hcCols[Math.min(n-1,i+1)];
-  const m=A.map((v,k)=>Math.round(v+(B[k]-v)*f)),key=m.join(',');if(key!==hcLast){hcLast=key;hero.style.setProperty('--hc','rgb('+key+')');window.KK_CAP&&KK_CAP('rgb('+m.map(v=>Math.round(v*.62)).join(',')+')')}
+  const m=A.map((v,k)=>Math.round(v+(B[k]-v)*f)),key=m.join(',');if(key!==hcLast){hcLast=key;hero.style.setProperty('--hc','rgb('+key+')');}
   const on=Math.round(p);[...c.children].forEach((a,k)=>{if(a.classList.contains('on')!==(k===on))a.classList.toggle('on',k===on)});const d=$('cdots');if(d)[...d.children].forEach((b,k)=>{if(b.classList.contains('on')!==(k===on))b.classList.toggle('on',k===on)})}
 function colorHero(){hcRead();hcPaint()}
 $('car').addEventListener('scroll',()=>{if(!hcRaf)hcRaf=requestAnimationFrame(hcPaint)},{passive:true});
 try{new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('heroOff',!e.isIntersecting))).observe(hero)}catch(e){}
 new MutationObserver(()=>decorateCar()).observe($('car'),{childList:true});
 new MutationObserver(()=>colorHero()).observe($('car'),{childList:true});
-decorateCar();
+decorateCar();window.KK_CAP&&KK_CAP('rgba(0,0,0,0)');
 
 /* search + friends pages */
 const pgSr=document.createElement('section');pgSr.className='apg';pgSr.id='pgSr';
@@ -394,6 +425,14 @@ if(window.KF&&KF.sub)KF.sub(()=>{if(document.body.dataset.tab==='friends')paintF
 pgFr.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;if(e.target.closest('#frMe')){openGC();return}if(e.target.closest('[data-kf]'))openFriends()});
 function openFriends(){const pr=KK.profile()||{};if(!pr.name){openEdit();return}if(window.KF)KF.open()}
 
+/* word packs (star) */
+const PKI={trend:['🔥','#ff2d87'],gaming:['🎮','#7b2cff'],football:['⚽','#1f9d55'],austria:['🏔️','#e0103a'],turkey:['🧿','#0a84ff']};
+function openPacks(){vib(10);const P=window.KK_PACKS||{},li=['tr','de','en'].indexOf(KK.lang());const o=document.createElement('div');o.className='ksh';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="p"><div class="nb"><button type="button" aria-label="${esc(t('cancel'))}">${IC.x}</button><b>${esc(t('pkT'))}</b><span></span></div><p class="osb" style="margin:4px 2px 8px">${esc(t('pkB'))}</p>${Object.keys(P).map(k=>`<button class="pkr" type="button" data-p="${k}" style="--c:${(PKI[k]||['','#7b2cff'])[1]}"><i>${(PKI[k]||['✨'])[0]}</i><span><b>${esc(P[k].n[li<0?1:li])}</b><small>${esc(t('pkN',{n:P[k].w.split(';').filter(Boolean).length}))}</small></span>${IC.chev}</button>`).join('')}</div>`;
+  document.body.appendChild(o);const close=()=>o.remove();o.querySelector('.nb button').onclick=close;swipeClose(o.querySelector('.p'),close);
+  o.addEventListener('click',e=>{if(e.target===o){close();return}const b=e.target.closest('[data-p]');if(!b)return;const c=KK.json('kk_imp',{});c.cats=['pk_'+b.dataset.p];KK.set('kk_imp',JSON.stringify(c));location.href='impostor.html'})}
+$('ahPk').onclick=openPacks;
+
 /* show a tab */
 function show(k){if(!['home','online','friends','search'].includes(k))k='home';document.body.dataset.tab=k;setTabOn(k);
   if(k==='online')paintOnline();if(k==='friends')paintFriends();if(k==='search'){curCat=null;paintCats();paintSearch()}
@@ -401,15 +440,17 @@ function show(k){if(!['home','online','friends','search'].includes(k))k='home';d
 document.addEventListener('click',e=>{if(e.target.closest('.aav')&&!e.target.closest('#frMe')){vib(8);K.openSets()}});
 
 /* texts + avatars */
-function paintAv(){const h=KK.avatarHTML();document.querySelectorAll('.aav').forEach(a=>a.innerHTML=h)}
-function paintTexts(){document.querySelectorAll('[data-sl]').forEach(e=>e.textContent=t(e.dataset.sl));document.querySelectorAll('[data-tl]').forEach(e=>e.textContent=t(e.dataset.tl));
+function paintAv(){const h=KK.avatarHTML();document.querySelectorAll('.aav').forEach(a=>a.innerHTML=uniq(h))}
+/* every copy of the figure gets its own colour ids, otherwise a hidden page takes the colours away from the visible one */
+let uqN=0;function uniq(h){const n='_u'+(++uqN);return h.replace(/\bid="([^"]+)"/g,(m,i)=>`id="${i+n}"`).replace(/url\((['"]?)#([^)'"]+)\1\)/g,(m,q,i)=>`url(#${i+n})`).replace(/href="#([^"]+)"/g,(m,i)=>`href="#${i+n}"`)}
+function paintTexts(){greet();document.querySelectorAll('[data-sl]').forEach(e=>e.textContent=t(e.dataset.sl));document.querySelectorAll('[data-tl]').forEach(e=>e.textContent=t(e.dataset.tl));
   try{navUpd()}catch(e){}$('aQ').placeholder=t('searchPh');[...$('car').children].forEach(a=>{delete a.dataset.dec;a.querySelectorAll('.ceb,.cring').forEach(x=>x.remove())});decorateCar()}
 const _render=K.render;
 new MutationObserver(()=>{paintTexts();paintAv()}).observe($('profB'),{childList:true});
 tabbar('home');
 const anav=document.createElement('div');anav.className='anav';anav.innerHTML='<b></b><button class="aav" type="button" aria-label="Profile"></button>';document.body.appendChild(anav);
 /* runs at most once per frame and only touches the page when something changed */
-let nuK='',nuR=0;function navUpd(){if(nuR)return;nuR=requestAnimationFrame(()=>{nuR=0;const k=document.body.dataset.tab||'home',on=scrollY>(k==='home'?64:48),s=k+(on?1:0)+KK.lang();if(s===nuK)return;nuK=s;anav.querySelector('b').textContent=t(k);anav.classList.toggle('on',on)})}
+let nuK='',nuR=0;function navUpd(){if(nuR)return;nuR=requestAnimationFrame(()=>{nuR=0;const k=document.body.dataset.tab||'home',on=scrollY>(k==='home'?64:48),s=k+(on?1:0)+KK.lang();if(s===nuK)return;nuK=s;anav.querySelector('b').textContent=k==='home'?'Känks':t(k);anav.classList.toggle('on',on)})}
 addEventListener('scroll',navUpd,{passive:true});
 paintTexts();paintAv();
 /* friends online dot */

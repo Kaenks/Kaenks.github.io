@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'6.9.3',
+  VERSION:'7.0.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -353,6 +353,6 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
     document.body.appendChild(c)};
   let heroC=null;window.KK_CAP=col=>{heroC=col;upd()};
   const upd=()=>{const h=document.getElementById('ahero'),r=document.documentElement;
-    if(heroC&&h&&h.offsetParent!==null&&window.scrollY<Math.max(40,h.offsetHeight*.35))r.style.setProperty('--capC',heroC);else if(heroC)r.style.setProperty('--capC','#000');else{const s=document.getElementById('setup');if(s&&s.classList.contains('ks5')&&!s.classList.contains('hide'))r.style.setProperty('--capC','var(--setTop)');else r.style.removeProperty('--capC')}};
+    if(heroC&&h&&h.offsetParent!==null&&window.scrollY<Math.max(40,h.offsetHeight*.35))r.style.setProperty('--capC',heroC);else if(heroC)r.style.setProperty('--capC','#0b0914');else{const s=document.getElementById('setup');if(s&&s.classList.contains('ks5')&&!s.classList.contains('hide'))r.style.setProperty('--capC','var(--setTop)');else r.style.removeProperty('--capC')}};
   addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));setInterval(upd,700);
   if(document.body)mk();else addEventListener('DOMContentLoaded',mk)})();
