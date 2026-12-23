@@ -92,3 +92,5 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 a.g{text-decoration:none;color:inherit;display:block;transition:transform .2s}
 a.g:active{transform:scale(.97)}
 @media(max-width:480px){a.g{display:grid}.hplay{padding:7px 11px;font-size:13px}}
+
+@media (max-width:350px){.lang button{padding-left:7px!important;padding-right:7px!important;min-width:0!important;font-size:12px!important}}

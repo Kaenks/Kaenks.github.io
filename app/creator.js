@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SRC={tiktok:'🎵 TikTok',instagram:'📸 Instagram',youtube:'▶️ YouTube',friends:'👯 Freunde & Familie',appstore:'🍎 App Store',google:'🔎 Google-Suche',other:'✨ Sonstiges','':'– keine Angabe'};
-const GAME={take:'Hot Takes',draw:'Doodle King',wolf:'Werwolf',five:'Schnell, 3!',slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht',party:'Party-Modus'};
+const GAME={esc:'Letzter Zug',hotel:'Zimmer 313',take:'Hot Takes',draw:'Doodle King',wolf:'Werwolf',five:'Schnell, 3!',slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht',party:'Party-Modus'};
 const LANG={de:'🇩🇪 Deutsch',tr:'🇹🇷 Türkçe',en:'🇬🇧 English'};
 const PLAT={ios:' iPhone/iPad',android:'🤖 Android',mac:'💻 Mac',windows:'🖥️ Windows',other:'❓ Andere'};
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
@@ -75,7 +75,7 @@ async function load(){$('ref').disabled=true;try{const d=await KO.db();
     let ok=false;try{ok=!!(await d.get('admins/'+KO.uid))}catch(e){ok=false}
     if(!ok){gate();return}
     A=await d.get('an');$('gate').classList.add('hide');$('dash').classList.remove('hide');render()}
-  catch(e){$('upd').textContent='Keine Verbindung: '+(e&&e.message||e)}$('ref').disabled=false}
+  catch(e){$('upd').innerHTML='Keine Verbindung. <button type="button" id="reTry" style="min-height:40px;padding:0 16px;border:0;border-radius:999px;font-weight:700">Erneut versuchen</button>';$('reTry').onclick=()=>location.reload()}$('ref').disabled=false}
 function gate(){$('dash').classList.add('hide');const g=$('gate');g.classList.remove('hide');$('upd').textContent='Nur für den Creator';
   g.innerHTML=`<h2>🔒 Freischalten</h2><p>Das Dashboard sieht nur, wer in Firebase als Admin eingetragen ist. Das ist die Kennung von diesem Handy:</p><code id="gid">${esc(KO.uid)}</code><button id="gcp">Kennung kopieren</button>
   <ol><li>Öffne in Firebase <b>Realtime Database → Daten</b>.</li><li>Tippe beim obersten Eintrag auf <b>+</b> und lege an: Schlüssel <b>admins</b>.</li><li>Darunter wieder <b>+</b>: Schlüssel = die Kennung oben, Wert = <b>true</b>.</li><li>Komm zurück und lade diese Seite neu.</li></ol>`;

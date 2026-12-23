@@ -62,7 +62,7 @@ p:`…eine Nachricht an die falsche Person schicken?
 …wegen eines TikToks einen Urlaub buchen?
 …sich eine Stunde fertig machen und dann zu Hause bleiben?
 …jemanden ghosten?
-…beim Bowling aufs falsche Bahn werfen?
+…beim Bowling auf die falsche Bahn werfen?
 …Reality-TV ernst nehmen?
 …einen Influencer-Account starten?
 …beim Escape Room die Nerven verlieren?

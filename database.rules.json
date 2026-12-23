@@ -66,8 +66,8 @@
         "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
         "fr": {
           "$fid": {
-            ".write": "auth != null && (auth.uid === $uid || auth.uid === $fid)",
-            ".validate": "newData.val() === true"
+            ".write": "auth != null && (auth.uid === $uid || (auth.uid === $fid && (!newData.exists() || data.exists() || root.child('inv').child($fid).child($uid).child('fr').exists() || (newData.isString() && root.child('codes').child(newData.val()).val() === $uid))))",
+            ".validate": "newData.val() === true || (newData.isString() && newData.val().length === 6)"
           }
         }
       }
@@ -102,7 +102,7 @@
       "$to": {
         ".read": "auth != null && auth.uid === $to",
         "$from": {
-          ".write": "auth != null && (auth.uid === $from || auth.uid === $to)",
+          ".write": "auth != null && (auth.uid === $from || (auth.uid === $to && !newData.exists()))",
           "r": { ".validate": "newData.isString() && newData.val().length === 4" },
           "n": { ".validate": "newData.isString() && newData.val().length <= 24" }
         }

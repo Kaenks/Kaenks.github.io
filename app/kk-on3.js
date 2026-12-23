@@ -11,6 +11,7 @@ const T={de:{in:'Deine Schätzung',send:'Abgeben',sent:'Abgegeben ✓',wait:'{a}
 const t=(k,o)=>{let v=T[k]??k;for(const x in o||{})v=v.split('{'+x+'}').join(o[x]);return v};
 let room=null,st=null,recK=null,raf=0,keep='',sig='';
 const nm=i=>KO.name(room,i),host=()=>KO.isHost(room),here=x=>(x||st).order.filter(i=>room.players[i]),live=x=>here(x).filter(i=>KO.online(room,i));
+const atI=x=>x.order[x.i%x.order.length],fwd=x=>{do x.i++;while(x.i<x.order.length*x.rounds&&!room.players[atI(x)]);return x.i>=x.order.length*x.rounds};
 const act=fn=>KO.act(C,x=>{if(!x||x.g!==id)return;return fn(x)});
 const css=document.createElement('style');css.textContent=`#on3 .o3f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;width:100%;max-width:440px;margin:auto auto 0}
 #on3 .o3f input{min-width:0;min-height:58px;padding:0 18px;border:0;outline:0;border-radius:20px;background:#1c1c1e;color:#fff;font:600 22px var(--sf)!important;text-align:center}#on3 .o3f input:focus{box-shadow:inset 0 0 0 2px var(--acc)}#on3 .o3f input::placeholder{font-size:17px;font-weight:400;color:rgba(235,235,245,.4)}
@@ -27,7 +28,7 @@ const lobby=KO.boot(id,r=>{room=r;st=r.st&&r.st.g===id?r.st:null;if(!st){paintSe
 const cfg=()=>X.cfg();
 document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:cfg()});N.applyLang()});
 document.querySelectorAll('#setup input.sw').forEach(i=>i.addEventListener('change',()=>{if(host())KO.setMeta(C,{cfg:cfg()})}));
-function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c)X.setCfg(c);N.applyLang();$('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
+function paintSetup(){const h=host(),c=room.meta.cfg;KO.cfg1(room,cfg());if(!h&&c)X.setCfg(c);N.applyLang();$('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
   document.querySelectorAll('#setup .seg button,#setup input.sw').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});view('setup')}
 const draw=(x,n)=>{let u=(x.used||[]).slice();let p=[...Array(n).keys()].filter(i=>!u.includes(i));if(!p.length){u=[];p=[...Array(n).keys()]}const i=p[Math.floor(Math.random()*p.length)];u.push(i);x.used=u.slice(-400);return i};
 function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<(X.min||2)){$('err').textContent=N.t(X.errMin||'errP');return}$('err').textContent='';
@@ -50,11 +51,11 @@ const put=(p,v)=>KO.db().then(d=>d.set('rooms/'+C+'/st/'+p,v)).catch(()=>{});
 let pad=null,pics=[];if(id==='draw'&&window.visualViewport)visualViewport.addEventListener('resize',()=>{sec.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-visualViewport.height))+'px');window.scrollTo(0,0)});
 const GAMES={
 draw:{init(x){x.phase='p';x.i=0;pics=[];M.deal(x)},
-  artist:x=>{const h=here(x);return h[x.i%h.length]},
+  artist:x=>atI(x),
   deal(x){const p=X.pool(x.diff);x.ch=[];for(let k=0;k<3;k++){let u=(x.used||[]).slice(),l=p.filter(i=>!u.includes(i));if(!l.length){u=x.ch.slice();l=p.filter(i=>!u.includes(i))}const i=l[Math.floor(Math.random()*l.length)];x.ch.push(i);u.push(i);x.used=u.slice(-600)}x.ok={};x.dr=null;x.w=null;x.n=x.i+1},
-  paint(){const a=M.artist(st),me=a===KO.uid,w=st.w!=null&&X.W[st.w],ok=st.ok||{};KO.turnPing(me&&st.phase==='p');const tot=here().length*st.rounds;
+  paint(){const a=M.artist(st),me=a===KO.uid,w=st.w!=null&&X.W[st.w],ok=st.ok||{};KO.turnPing(me&&st.phase==='p');const tot=st.order.length*st.rounds;
     if(st.phase==='p'){if(me)return `<div class="eyebrow">${esc(t('pickE'))}</div><div class="dwords">${st.ch.map(i=>`<button type="button" data-a="w${i}">${esc(X.W[i][L])}</button>`).join('')}</div><p class="o3n" style="margin-bottom:auto">${esc(t('pickB'))}</p>`;
-      return `<div class="eyebrow top5">${esc(N.t('no',{n:Math.floor(st.i/Math.max(1,here().length))+1,r:st.rounds}))}</div><div class="o3w">${KK.face(nm(a))}</div><h2 class="tname">${esc(nm(a))}</h2><p class="o3n">${esc(t('picks',{n:nm(a)}))}</p>${host()?`<div class="acts low5">${KO.online(room,a)?'':`<button class="main pri" type="button" data-a="skip">${esc(t('skip'))}</button>`}${endB()}</div>`:''}`}
+      return `<div class="eyebrow top5">${esc(N.t('no',{n:Math.floor(st.i/st.order.length)+1,r:st.rounds}))}</div><div class="o3w">${KK.face(nm(a))}</div><h2 class="tname">${esc(nm(a))}</h2><p class="o3n">${esc(t('picks',{n:nm(a)}))}</p>${host()?`<div class="acts low5">${KO.online(room,a)?'':`<button class="main pri" type="button" data-a="skip">${esc(t('skip'))}</button>`}${endB()}</div>`:''}`}
     if(st.phase==='q')return (me?X.top():`<div class="dtop"><span class="dt" id="dT"></span><span class="dw" style="background:none;padding:0;justify-content:flex-start">${esc(t('draws',{n:nm(a)}))}</span></div><form class="o3f dgf" style="margin:0 auto 12px"><input id="o3i" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="${esc(t('gs'))}" aria-label="${esc(t('gs'))}" enterkeyhint="go"><button class="pri" type="submit">${esc(t('try'))}</button></form>`)+`<div id="oP" style="display:contents"></div><p class="o3n" id="o3m"></p>${host()?`<div class="acts"><button class="glass one5" type="button" data-a="rev">${esc(t('show'))}</button></div>`:''}`;
     const ids=Object.keys(ok).sort((x,y)=>ok[x]-ok[y]),src=KK_PAD.image(strokes(),300);if(!pics.some(p=>p.i===st.i))pics.push({i:st.i,src,w:st.w,n:nm(a)});
     return `<div class="eyebrow">${esc(t('was',{n:nm(a)}))}</div><div class="dsol"><img src="${src}" alt=""><b>${esc(w[L])}</b></div><p class="o3n good">${esc(ids.length?t('first',{n:nm(ids[0])}):t('none'))}</p><div class="o3l">${here().sort((x,y)=>(st.sc[y]||0)-(st.sc[x]||0)).slice(0,8).map(i=>`<div><span>${esc(nm(i))}</span>${ids.includes(i)?`<b class="w">+${[3,2][ids.indexOf(i)]||1}</b>`:i===a&&ids.length?`<b class="w">+${Math.min(3,ids.length)}</b>`:''}<b>${st.sc[i]||0} ★</b></div>`).join('')}</div><div class="acts low5">${host()?`<button class="main pri" type="button" data-a="next">${esc(t(st.i+1>=tot?'last':'next'))}</button>`+endB():''}</div>${host()?'':wait()}`},
@@ -68,7 +69,7 @@ draw:{init(x){x.phase='p';x.i=0;pics=[];M.deal(x)},
   submit(v){const g=norm(v),i=$('o3i'),m=$('o3m');if(!g||(st.ok||{})[KO.uid])return;i.value='';keep='';if(!right(X.W[st.w],g)){m.className='o3n bad';m.textContent=t('wrong');clearTimeout(lockT);lockT=setTimeout(()=>{m.classList.remove('bad');M.live()},1600);N.tone(220,.14,.1,'triangle');N.buzz([20,40,20]);i.focus();return}
     N.tone(988,.1,.1);N.tone(1319,.16,.1,'sine',.08);N.buzz(40);i.blur();put('ok/'+KO.uid,KO.now())},
   click(a){if(a[0]==='w'){const w=+a.slice(1);act(x=>{if(x.phase!=='p'||M.artist(x)!==KO.uid||!x.ch.includes(w))return;x.phase='q';x.w=w;x.ok={};x.dr=null;x.end=KO.now()+x.time*1000;x.seq++;return x})}
-    const nx=x=>{x.i++;if(x.i>=here(x).length*x.rounds){x.phase='over';return}x.phase='p';M.deal(x)};
+    const nx=x=>{if(fwd(x)){x.phase='over';return}x.phase='p';M.deal(x)};
     if(a==='skip')go('p',nx);if(a==='next')go('r',nx);
     if(a==='rev')go('q',x=>{x.phase='r';const l=Object.entries(x.ok||{}).sort((p,q)=>p[1]-q[1]),d=M.artist(x);l.forEach(([i],k)=>x.sc[i]=(x.sc[i]||0)+([3,2][k]||1));x.sc[d]=(x.sc[d]||0)+Math.min(3,l.length)})}},
 guess:{init(x){x.phase='q';x.q=draw(x,X.Q.length);x.a={}},
@@ -98,12 +99,12 @@ emoji:{init(x){x.phase='q';M.pick(x);x.ok={}},
   click(a){if(a==='rev')go('q',x=>{x.phase='r';Object.entries(x.ok||{}).sort((p,q)=>p[1]-q[1]).forEach(([i],k)=>x.sc[i]=(x.sc[i]||0)+([3,2][k]||1))});
     if(a==='next')go('r',x=>{if(x.n>=x.rounds){x.phase='over';return}x.n++;x.phase='q';x.ok={};M.pick(x)})}},
 hot:{init(x){x.phase='w';x.i=0;x.a={};x.k={};x.order.forEach(i=>{x.a[i]=0;x.k[i]=0})},
-  seat:x=>{const h=here(x);return h[x.i%h.length]},reader:x=>{const h=here(x);let r=h[(x.i+1+(x.r||0))%h.length];const s=M.seat(x);if(r===s)r=h[(x.i+1)%h.length];return KO.online(room,r)?r:(room.meta.host!==s?room.meta.host:h.find(i=>i!==s&&KO.online(room,i))||r)},
+  seat:x=>atI(x),reader:x=>{const s=M.seat(x),h=here(x).filter(i=>i!==s);if(!h.length)return s;const r=h[(x.i+(x.r||0))%h.length];return KO.online(room,r)?r:(room.meta.host!==s?room.meta.host:h.find(i=>i!==s&&KO.online(room,i))||r)},
   paint(){const s=M.seat(st),r=M.reader(st),me=s===KO.uid,rd=r===KO.uid,ln=t('line',{a:st.a[s]||0,k:st.k[s]||0});KO.turnPing(me||rd);
-    if(st.phase==='w')return `<div class="eyebrow top5">${esc(N.t('no',{n:Math.floor(st.i/Math.max(1,here().length))+1,r:st.rounds}))}</div><div class="o3w">${KK.face(nm(s))}</div><h2 class="tname">${esc(nm(s))}</h2><p class="o3n">${esc(me?t('seatB'):t('turn',{n:nm(s)}))}</p>${me||host()?`<div class="acts low5"><button class="main pri" type="button" data-a="heat">${esc(t('ready'))}</button>${endB()}</div>`:`<p class="o3n" style="margin-top:auto">${esc(KO.t('wait',{n:nm(s)}))}</p>`}`;
+    if(st.phase==='w')return `<div class="eyebrow top5">${esc(N.t('no',{n:Math.floor(st.i/st.order.length)+1,r:st.rounds}))}</div><div class="o3w">${KK.face(nm(s))}</div><h2 class="tname">${esc(nm(s))}</h2><p class="o3n">${esc(me?t('seatB'):t('turn',{n:nm(s)}))}</p>${me||host()?`<div class="acts low5"><button class="main pri" type="button" data-a="heat">${esc(t('ready'))}</button>${endB()}</div>`:`<p class="o3n" style="margin-top:auto">${esc(KO.t('wait',{n:nm(s)}))}</p>`}`;
     return `<div class="eyebrow">${esc(me?t('seat'):t('turn',{n:nm(s)}))}</div><div class="o3t" id="o3t"></div><div class="qcard" style="--c1:#ff6a2c;--c2:#8a1c00"><small>${esc(rd?t('read'):t('reader',{n:nm(r)}))}</small><div class="qt">${esc(X.Q()[st.q]||'')}</div></div><p class="o3n">${esc(ln)}</p>${rd?`<div class="acts low5"><button class="main pri" type="button" data-a="yes">${esc(t('yes'))}</button><button class="glass one5" type="button" data-a="pass">${esc(t('pass'))}</button></div>`:''}`},
   after(){cancelAnimationFrame(raf);if(st.phase!=='q')return;const f=()=>{const e=$('o3t');if(!st||st.phase!=='q'||!e)return;const l=Math.max(0,st.end-KO.now());e.textContent=Math.ceil(l/1000);if(l<=0){if(host())go('q',M.nextSeat);return}raf=requestAnimationFrame(f)};f()},
-  nextSeat(x){x.i++;x.r=0;x.phase=x.i>=here(x).length*x.rounds?'over':'w'},
+  nextSeat(x){x.r=0;x.phase=fwd(x)?'over':'w'},
   click(a){if(a==='heat')act(x=>{if(x.phase!=='w'||!(M.seat(x)===KO.uid||host()))return;x.phase='q';x.r=0;x.q=draw(x,X.Q().length);x.end=KO.now()+x.time*1000;x.seq++;return x});
     if(a==='yes'||a==='pass'){N.tone(a==='yes'?880:260,.1,.09,a==='yes'?'sine':'triangle');N.buzz(20);act(x=>{if(x.phase!=='q'||M.reader(x)!==KO.uid)return;const s=M.seat(x),k=a==='yes'?'a':'k';x[k][s]=(x[k][s]||0)+1;x.r=(x.r||0)+1;x.q=draw(x,X.Q().length);x.seq++;return x})}}},
 wolf:{
@@ -158,7 +159,7 @@ function render(){if(st.phase==='over'){cancelAnimationFrame(raf);paintOver();re
   const f=sec.querySelector('.o3f');if(f){const i=$('o3i');i.value=keep;f.onsubmit=e=>{e.preventDefault();if(i.value.trim())M.submit(i.value)};if(foc)i.focus()}
   view('on3');if(M.after)M.after()}
 function paintOver(){if(M.over){M.over();$('toSetup').textContent=KO.t('lobby');document.querySelector('#over .row2').classList.toggle('hide',!host());wO.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});view('over');return}
-const sc={},ids=here();ids.forEach(i=>sc[nm(i)]=id==='hot'?(st.a[i]||0)*2-(st.k[i]||0)*3:st.sc[i]||0);const l=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=l.filter(x=>x[1]===l[0][1]);
+const sc={},ids=here();ids.forEach(i=>sc[nm(i)]=id==='hot'?((st.a[i]||0)+(st.k[i]||0)?(st.a[i]||0)-(st.k[i]||0)*1000:-1e6):st.sc[i]||0);const l=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=l.filter(x=>x[1]===l[0][1]);
   if(recK!==st.seq){recK=st.seq;KK.record(id,{players:Object.keys(sc),winners:top.map(x=>x[0])});N.fanfare()}
   $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=id==='hot'?ids.slice().sort((a,b)=>sc[nm(b)]-sc[nm(a)]).map((i,k)=>`<li><span class="r">${k+1}</span><span class="nm">${esc(nm(i))}</span><b style="font-size:15px">${st.a[i]||0} ✓ · ${st.k[i]||0} ✕</b></li>`).join(''):N.board(sc,' ★');
   $('toSetup').textContent=KO.t('lobby');document.querySelector('#over .row2').classList.toggle('hide',!host());wO.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});if(id==='draw')X.gal(pics);view('over')}

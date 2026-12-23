@@ -27,11 +27,11 @@ function anim(){const el=$('nq');el.style.animation='none';void el.offsetWidth;e
 function next(){if(G.n>0&&alive().length<=1){over();return}G.hit=new Set();G.n++;G.q=pickQ();paint();N.show('play');anim();N.tone(660,.12,.08)}
 $('nGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const n=b.dataset.p;
   if(G.hit.has(n)){G.hit.delete(n);G.lv[n]++;N.tone(700,.08,.08)}else{G.hit.add(n);G.lv[n]--;N.tone(220,.18,.12,'sawtooth');N.buzz(35)}grid()};
-$('nNext').onclick=next;
+let nLk=0;$('nNext').onclick=()=>{const n=performance.now();if(n<nLk)return;nLk=n+450;next()};
 $('nSkip').onclick=()=>{G.hit.forEach(n=>G.lv[n]++);G.hit=new Set();G.q=pickQ();paint();anim();N.tone(500,.1,.08)};
 $('nEnd').onclick=over;
-function over(){const list=Object.entries(G.lv).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);KK.record('never',{players:Object.keys(G.lv),winners:top.map(x=>x[0])});
-  $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(G.lv,' ♥');N.show('over');N.fanfare()}
+function over(){const list=Object.entries(G.lv).sort((a,b)=>b[1]-a[1]),none=list[0][1]<=0,top=none?[]:list.filter(x=>x[1]===list[0][1]);KK.record('never',{players:Object.keys(G.lv),winners:top.map(x=>x[0])});
+  $('oWin').textContent=none?{de:'Hier ist niemand unschuldig!',tr:'Burada masum kimse yok!',en:'Nobody here is innocent!'}[N.L]:top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(G.lv,' ♥');N.show('over');N.fanfare()}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{N.renderSetup();N.show('setup')};
 $('hm').innerHTML=KK_ART('never','','art hm');$('oArt').innerHTML=KK_ART('cup');
 if(window.KO&&KO.code)online();else{N.renderSetup();N.show('setup')}
@@ -65,7 +65,7 @@ function online(){
     const ids=x.order.filter(id=>room.players[id]);let i=ids.indexOf(x.reader);for(let k=0;k<ids.length;k++){i=(i+1)%ids.length;if((x.lv[ids[i]]||0)>0)break}x.reader=ids[i];x.n++;x.q=pick(x);x.seq++;return x})};
   $('nSkip').onclick=()=>{if(canRead())act(x=>{if(x.phase!=='q')return;Object.keys(x.hit||{}).forEach(id=>x.lv[id]++);x.hit={};x.q=pick(x);x.seq++;return x})};
   $('nEnd').onclick=()=>{if(host())act(x=>{x.phase='over';x.seq++;return x})};
-  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.mode=c.mode||S.mode;S.lives=+c.lives||S.lives}N.applyLang();
+  function paintSetup(){const h=host(),c=room.meta.cfg;KO.cfg1(room,{mode:S.mode,lives:S.lives});if(!h&&c){S.mode=c.mode||S.mode;S.lives=+c.lives||S.lives}N.applyLang();
     $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
     document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
   function paintQ(){const me=canRead(),max=st.lives||5,hit=st.hit||{};
@@ -80,7 +80,7 @@ function online(){
     paintQ.k=st.n+':'+st.q.m+st.q.i;KO.turnPing(st.reader===KO.uid);N.show('play')}
   function paintOver(){const sc={};st.order.filter(id=>room.players[id]).forEach(id=>sc[nm(id)]=st.lv[id]||0);const list=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);
     if(recK!=='o'+st.seq){recK='o'+st.seq;KK.record('never',{players:Object.keys(sc),winners:top.map(x=>x[0])});N.fanfare()}
-    $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(sc,' ♥');$('toSetup').textContent=KO.t('lobby');
+    $('oWin').textContent=list[0][1]<=0?{de:'Hier ist niemand unschuldig!',tr:'Burada masum kimse yok!',en:'Nobody here is innocent!'}[N.L]:top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(sc,' ♥');$('toSetup').textContent=KO.t('lobby');
     document.querySelector('#over .row2').classList.toggle('hide',!host());wO.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});N.show('over')}
   function render(){if(!st)return;if(st.phase==='q')paintQ();else if(st.phase==='over')paintOver();lastSeq=st.seq}
   function sync(){st=room.st&&room.st.g==='never'?room.st:null;if(!st){paintSetup();return}render()}

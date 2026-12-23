@@ -407,7 +407,7 @@ body:has(.pk-undo) #koRx{display:none}
 
 .e57>[id$=Art]{width:112px!important}
 .stage.s5>.sb,.stage.s5>.wl,.stage.s5>.tsb,.stage.s5>.turnsc{width:100%;max-width:440px}
-#kkToast{white-space:nowrap;max-width:calc(100vw - 150px);overflow:hidden;text-overflow:ellipsis}
+#kkToast{white-space:normal;text-wrap:balance}
 /* ---------- 5.7: gentle change between screens ---------- */
 .stage:not(.hide),#setup:not(.hide){animation:s57 .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes s57{from{opacity:0;translate:0 10px}}
@@ -427,7 +427,8 @@ html.rm .stage,html.rm #setup{animation:none!important}
 
 :root[data-game=pantomime] main#setup{padding-bottom:0!important}
 .q7l .led{padding:0 14px 14px}.q7l .led:empty{display:none}
-#kkToast{left:calc(50% - min(50%,280px) + 70px)!important;right:auto!important;max-width:calc(100vw - 88px);border-radius:999px!important;min-height:44px}
+:is(.tname,.qt,#rWho,#wN,#pWho,#hWho){overflow-wrap:anywhere}
+#kkToast{left:calc(50% - min(50%,280px) + 70px)!important;right:auto!important;max-width:calc(100vw - 88px)!important;border-radius:22px!important;min-height:44px}
 #kkToast{--tx:0%}
 /* ---------- small iPhones: everything that matters stays visible ---------- */
 .stage.s5>.chipsb+.acts3,.acts3{gap:12px}.pk-tmr{margin-bottom:12px!important}

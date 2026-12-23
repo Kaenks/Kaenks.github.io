@@ -13,15 +13,15 @@ voteE:'Oylama',voteT:'Impostor kim?',reveal:'Açıkla',caught:'Yakalandı!',esca
 de:{diffS:'Bestimmt, wie schwer das geheime Wort ist.',tag:'Alle kennen das Wort – bis auf einen. Wer ist es?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',setT:'EINSTELLUNGEN',impN:'Anzahl Impostor',timeT:'Diskussionszeit',hint:'Tipp für den Impostor',hintS:'Der Impostor sieht die Kategorie',catsT:'KATEGORIEN',howT:'So geht’s',howB:'Das Handy geht reihum. Alle sehen das geheime Wort – nur der Impostor nicht. Reihum sagt jeder ein Wort dazu, ohne zu viel zu verraten. Dann diskutiert ihr und stimmt ab, wer der Impostor ist.',start:'Spiel starten',errP:'Füge mindestens 3 Spieler hinzu.',errI:'Für so viele Impostor braucht ihr mehr Spieler.',errC:'Wähle mindestens eine Kategorie.',dup:'gibt es schon.',
 passTo:'Gib das Handy an',parS:'Paranoia: Vielleicht gibt es gar keinen Impostor …',noneB:'Es gibt keinen Impostor',trueT:'Richtig!',foolT:'Reingelegt!',noImp:'Es gab gar keinen Impostor.',wrongT:'{n} ist unschuldig. Es gab gar keinen Impostor.',thereT:'Es gab doch einen Impostor: {i}',yourRole:'Deine Rolle',nextTo:'Weiter an {n}',hold:'Gedrückt halten zum Ansehen',holdS:'Niemand anderes schaut hin!',holdA:'Gedrückt halten, um die geheime Rolle zu sehen',nextP:'Gesehen, weiter',nextLast:'Alle haben’s gesehen – los',youImp:'Du bist der Impostor!',impHint:'Tipp: {c}',impNo:'Lass dir nichts anmerken und errate das Wort.',
 talkT:'Die Diskussion läuft',starts:'{n} fängt an',disc:'Diskussion',pause:'Pause',cont:'Weiter',toVote:'Zur Abstimmung',tipT:'Regel',tipB:'Reihum sagt jeder ein Wort oder einen kurzen Satz zum Begriff. Der Impostor hört genau zu und versucht, nicht aufzufallen.',
-voteE:'Abstimmung',voteT:'Wer ist der Impostor?',reveal:'Aufdecken',caught:'Erwischt!',escaped:'Entkommen!',caughtT:'{n} war wirklich der Impostor.',escT:'{n} ist unschuldig. Impostor: {i}',wordWas:'Das geheime Wort',scoreT:'PUNKTE',settings:'Einstellungen',again:'Neue Runde'},
+voteE:'Abstimmung',voteT:'Wer ist der Impostor?',reveal:'Aufdecken',caught:'Erwischt!',escaped:'Entkommen!',caughtT:'{n} war wirklich Impostor.',alsoT:'Mit dabei: {i}',escT:'{n} ist unschuldig. Impostor: {i}',wordWas:'Das geheime Wort',scoreT:'PUNKTE',settings:'Einstellungen',again:'Neue Runde'},
 en:{diffS:'Sets how hard the secret word is.',tag:'Everyone knows the word – except one. Who is it?',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',setT:'SETTINGS',impN:'Number of impostors',timeT:'Discussion time',hint:'Hint for the impostor',hintS:'The impostor sees the category',catsT:'CATEGORIES',howT:'How to play',howB:'Pass the phone around. Everyone sees the secret word – except the impostor. Take turns saying one thing about it without giving too much away. Then discuss and vote for the impostor.',start:'Start game',errP:'Add at least 3 players.',errI:'You need more players for that many impostors.',errC:'Choose at least one category.',dup:'already exists.',
 passTo:'Pass the phone to',parS:'Paranoia: maybe there is no impostor at all …',noneB:'There is no impostor',trueT:'Correct!',foolT:'Fooled!',noImp:'There was no impostor.',wrongT:'{n} is innocent. There was no impostor.',thereT:'There was an impostor: {i}',yourRole:'Your role',nextTo:'Pass to {n}',hold:'Press and hold to look',holdS:'Nobody else looks!',holdA:'Press and hold to see your secret role',nextP:'Seen it, next',nextLast:'Everyone’s seen it – go',youImp:'You are the impostor!',impHint:'Hint: {c}',impNo:'Don’t give yourself away and guess the word.',
 talkT:'Discussion time',starts:'{n} starts',disc:'discussion',pause:'Pause',cont:'Resume',toVote:'Go to vote',tipT:'Rule',tipB:'Take turns saying one word or a short phrase about the word. The impostor listens closely and tries to blend in.',
-voteE:'Vote',voteT:'Who is the impostor?',reveal:'Reveal',caught:'Caught!',escaped:'Got away!',caughtT:'{n} really was the impostor.',escT:'{n} is innocent. Impostor: {i}',wordWas:'The secret word',scoreT:'SCORES',settings:'Settings',again:'New round'}};
+voteE:'Vote',voteT:'Who is the impostor?',reveal:'Reveal',caught:'Caught!',escaped:'Got away!',caughtT:'{n} really was an impostor.',alsoT:'Also in on it: {i}',escT:'{n} is innocent. Impostor: {i}',wordWas:'The secret word',scoreT:'SCORES',settings:'Settings',again:'New round'}};
 const DEF={diff:'m',players:[],imp:1,time:180,hint:true,cats:['animal','food','object','place','job'],scores:{}};
 for(const l in T)Object.assign(T[l],KK.DIFFT[l]);
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('kk_imp')||'{}'))}catch(e){S={...DEF}}
-{const sp=KK.players();if(sp)S.players=sp.slice(0,12);else if(!S.players.length){try{const q=JSON.parse(localStorage.getItem('qc_v6')||'{}');if(Array.isArray(q.players))S.players=q.players.map(p=>p.n).slice(0,12)}catch(e){}}}
+{const sp=KK.players();if(sp)S.players=sp.slice(0,16);else if(!S.players.length){try{const q=JSON.parse(localStorage.getItem('qc_v6')||'{}');if(Array.isArray(q.players))S.players=q.players.map(p=>p.n).slice(0,16)}catch(e){}}}
 let L='de';try{const k=localStorage.getItem('kk_lang');if(T[k])L=k;else{const n=(navigator.language||'de').slice(0,2);L=T[n]?n:'en'}}catch(e){}
 const save=()=>{try{localStorage.setItem('kk_imp',JSON.stringify(S))}catch(e){}KK.setPlayers(S.players)};
 const t=(k,o)=>{let s=T[L][k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
@@ -42,7 +42,7 @@ function renderSetup(){
   save();
 }
 if(document.querySelector('.lang'))document.querySelector('.lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;L=b.dataset.lang;try{localStorage.setItem('kk_lang',L)}catch(e){}renderSetup();rerender()};
-$('addF').onsubmit=e=>{e.preventDefault();let msg='';$('pName').value.split(',').map(x=>x.trim().slice(0,20)).filter(Boolean).forEach(v=>{if(S.players.some(n=>n.toLowerCase()===v.toLowerCase()))msg=`"${v}" ${t('dup')}`;else if(S.players.length<12)S.players.push(v)});$('pName').value='';$('err').textContent=msg;renderSetup();$('pName').focus()};
+$('addF').onsubmit=e=>{e.preventDefault();let msg='';$('pName').value.split(',').map(x=>x.trim().slice(0,20)).filter(Boolean).forEach(v=>{if(S.players.some(n=>n.toLowerCase()===v.toLowerCase()))msg=`"${v}" ${t('dup')}`;else if(S.players.length<16)S.players.push(v)});$('pName').value='';$('err').textContent=msg;renderSetup();$('pName').focus()};
 $('pList').onclick=e=>{const b=e.target.closest('[data-del]');if(b){S.players.splice(+b.dataset.del,1);renderSetup()}};
 document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(b){S[g.dataset.k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;renderSetup()}});
 $('hint').onchange=e=>{S.hint=e.target.checked;save()};
@@ -55,22 +55,25 @@ function buzz(p){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(p)}catch(e
 /* round */
 function pickWord(){
   let used=[];try{used=JSON.parse(localStorage.getItem('kk_imp_used')||'[]')}catch(e){}
-  let all=[];S.cats.forEach(c=>({e:['e'],h:['m','h']}[S.diff]||['e','m']).forEach(l=>((W[c]||{})[l]||'').split(';').filter(Boolean).forEach(x=>{const[tr,de,en]=x.split('|');all.push({tr,de,en,c})})));
+  let all=[];const add=(c,l)=>((W[c]||{})[l]||'').split(';').filter(Boolean).forEach(x=>{const[tr,de,en]=x.split('|');all.push({tr,de,en,c})});
+  /* packs and own words only have one level: they are always in */
+  S.cats.forEach(c=>{const n=all.length;({e:['e'],h:['m','h']}[S.diff]||['e','m']).forEach(l=>add(c,l));if(all.length===n)Object.keys(W[c]||{}).forEach(l=>add(c,l))});
   let p=all.filter(w=>!used.includes(w.tr));if(!p.length){used=used.slice(-40);p=all.filter(w=>!used.includes(w.tr));if(!p.length)p=all}
-  const w=p[Math.floor(Math.random()*p.length)];used.push(w.tr);try{localStorage.setItem('kk_imp_used',JSON.stringify(used.slice(-400)))}catch(e){}
+  const w=p[Math.floor(Math.random()*p.length)];if(!w)return null;used.push(w.tr);try{localStorage.setItem('kk_imp_used',JSON.stringify(used.slice(-400)))}catch(e){}
   return w;
 }
 /* paranoia (0): usually one impostor, sometimes none. NONE is the extra answer in the vote. */
 const NONE='-none-',impN=()=>S.imp||(Math.random()<.35?0:1);
 function resText(caught,imps,who){if(!imps.length)return caught?[t('trueT'),t('noImp')]:[t('foolT'),who&&who!==NONE?t('wrongT',{n:who}):t('noImp')];
-  return caught?[t('caught'),t('caughtT',{n:who})]:[t('escaped'),who===NONE?t('thereT',{i:imps.join(', ')}):t('escT',{n:who,i:imps.join(', ')})]}
+  const rest=imps.filter(n=>n!==who);return caught?[t('caught'),t('caughtT',{n:who})+(rest.length?' '+t('alsoT',{i:rest.join(', ')}):'')]:[t('escaped'),who===NONE?t('thereT',{i:imps.join(', ')}):t('escT',{n:who,i:imps.join(', ')})]}
 function startRound(){
   if(S.players.length<3){$('err').textContent=t('errP');show('setup');return}
   if(S.players.length-S.imp<2){$('err').textContent=t('errI');show('setup');return}
   if(!S.cats.length){$('err').textContent=t('errC');show('setup');return}
   $('err').textContent='';
-  const order=S.players.slice(),imps=shuffle(order.slice()).slice(0,impN());
-  R={order,imps,w:pickWord(),i:0,seen:false,par:!S.imp,vote:null,left:S.time,starter:order[Math.floor(Math.random()*order.length)]};
+  const order=KK.ordered(S.players),imps=shuffle(order.slice()).slice(0,impN()),w=pickWord();
+  if(!w){$('err').textContent=t('errC');show('setup');return}
+  R={order,imps,w,i:0,seen:false,par:!S.imp,vote:null,left:S.time,starter:order[Math.floor(Math.random()*order.length)]};
   showPass();
 }
 function showPass(){
@@ -158,7 +161,7 @@ function online(){
     x.sc=x.sc||{};if(caught)x.order.forEach(id=>{if(!x.imps.includes(id)){x.sc[id]=(x.sc[id]||0)+1;x.gain[id]=1}});else x.imps.forEach(id=>{x.sc[id]=(x.sc[id]||0)+2;x.gain[id]=2});x.phase='result';x.seq++;return x}
   $('reveal').onclick=()=>{if(!myVote||!st||st.phase!=='vote')return;const v=myVote;act(x=>{if(x.phase!=='vote')return;x.votes=x.votes||{};if(x.votes[KO.uid])return;x.votes[KO.uid]=v;const need=x.order.filter(id=>on(id));if(need.every(id=>x.votes[id]))return finish(x);x.seq++;return x})};
   force.onclick=()=>{if(host())act(x=>{if(x.phase!=='vote'||!Object.keys(x.votes||{}).length)return;return finish(x)})};
-  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.imp=c.imp!=null?c.imp:S.imp;S.time=c.time!=null?c.time:S.time;S.hint=!!c.hint;S.diff=c.diff||S.diff;S.cats=c.cats||S.cats}
+  function paintSetup(){const h=host(),c=room.meta.cfg;KO.cfg1(room,{imp:S.imp,time:S.time,hint:S.hint,diff:S.diff,cats:S.cats});if(!h&&c){S.imp=c.imp!=null?c.imp:S.imp;S.time=c.time!=null?c.time:S.time;S.hint=!!c.hint;S.diff=c.diff||S.diff;S.cats=c.cats||S.cats}
     applyLang();document.querySelectorAll('.seg[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',String(S[g.dataset.k])===b.dataset.v);b.disabled=!h}));
     $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');$('hint').checked=S.hint;$('hint').disabled=!h;
     $('cats').innerHTML=CATS.map(c=>`<button class="pill" data-cat="${c}" aria-pressed="${S.cats.includes(c)}" ${h?'':'disabled'}>${esc(cname(c))}</button>`).join('');
@@ -169,7 +172,7 @@ function online(){
     const need=st.order.filter(id=>on(id)),n=need.filter(id=>(st.seen||{})[id]).length;
     $('dots').innerHTML=st.order.map(id=>`<i class="${(st.seen||{})[id]?'on':''}"></i>`).join('');
     if(R)R.done=seen;$('nextP').textContent=seen?o('seenOk'):o('seen');$('nextP').disabled=seen||!(R&&R.seen);
-    wP.textContent=o('seenN',{a:n,b:need.length});show('pass');fitWord()}
+    if(need.length&&n>=need.length)KO.move(room,'r'+st.seq,()=>act(x=>{if(x.phase!=='role')return;x.phase='talk';x.t0=KO.now();x.seq++;return x}));else KO.moveOff();wP.textContent=o('seenN',{a:n,b:need.length});show('pass');fitWord()}
   function paintTalk2(){clearInterval(tmr);const tick=()=>{const left=st.time?Math.max(0,Math.ceil((st.t0+st.time*1000-KO.now())/1000)):0;
       $('starter').textContent=t('starts',{n:nm(st.starter)});$('tm').textContent=st.time?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'∞';$('arc').setAttribute('stroke-dashoffset',st.time?289*(1-left/st.time):0);
       if(st.time&&left<=10&&left>0)tone(900,.06,.06);
@@ -179,7 +182,7 @@ function online(){
     $('vgrid').innerHTML=st.order.map(id=>`<button class="glass${myVote===id?' on':''}" data-v="${id}" ${voted||id===KO.uid?'disabled':''}>${esc(nm(id))}${(st.votes||{})[id]?' ✓':''}</button>`).join('')+(st.par?`<button class="glass vnone${myVote===NONE?' on':''}" data-v="${NONE}" ${voted?'disabled':''}>${esc(t('noneB'))}</button>`:'');
     const need=st.order.filter(id=>on(id)),n=need.filter(id=>(st.votes||{})[id]).length;
     $('reveal').textContent=voted?o('voted'):o('vote');$('reveal').disabled=!!voted||!myVote;wV.textContent=o('votedN',{a:n,b:need.length});
-    force.classList.toggle('hide',!(host()&&n>0&&n<st.order.length));show('vote')}
+    force.classList.toggle('hide',!(host()&&n>0));if(n&&n>=need.length)KO.move(room,'v'+st.seq,()=>force.onclick());else KO.moveOff();show('vote')}
   function paintRes(){const r=st.res||{},c=r.caught;$('rM').innerHTML=KK_ART('imp',c?'caught':'');const imps=st.imps.map(nm),x=resText(c,imps,r.top===NONE?NONE:r.top?nm(r.top):null);$('rTitle').textContent=x[0];$('rTitle').style.color=c?'var(--grn)':'var(--red)';
     $('rText').textContent=r.tie?(imps.length?o('tieT')+' Impostor: '+imps.join(', '):t('noImp')):x[1];$('rWord').textContent=st.w[L]||st.w.de||st.w.tr;
     const list=st.order.map(id=>[id,(st.sc||{})[id]||0]).sort((a,b)=>b[1]-a[1]);

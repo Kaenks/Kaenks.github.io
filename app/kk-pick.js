@@ -120,19 +120,19 @@ const easeOut=p=>1-Math.pow(1-p,4);
 /* ---------- spinning bottle ---------- */
 function bottle(names,title,O){O=O||{};return new Promise(res=>{
   const n=names.length,R=41;
-  const nm=names.map((x,i)=>{const a=(-90+i*360/n)*Math.PI/180;return `<div class="pk-nm" data-i="${i}" style="left:${(50+R*Math.cos(a)).toFixed(2)}%;top:${(50+R*Math.sin(a)).toFixed(2)}%;--c:${colOf(x)}"><i>${esc((x[0]||'?').toUpperCase())}</i><b>${esc(x)}</b></div>`}).join('');
+  const nm=names.map((x,i)=>{const a=(-90+i*360/n)*Math.PI/180;return `<div class="pk-nm" data-i="${i}" style="left:${(50+R*Math.cos(a)).toFixed(2)}%;top:${(50+R*Math.sin(a)).toFixed(2)}%;--c:${colOf(x)}"><i>${esc(([...x][0]||'?').toUpperCase())}</i><b>${esc(x)}</b></div>`}).join('');
   const o=overlay(`<h3 class="pk-t">${esc(title||t('who'))}</h3><div class="pk-stage"><div class="pk-table"></div>${nm}<div class="pk-bot"><img src="img/bottle.webp" alt="" draggable="false"></div></div><div class="pk-hint">${esc(t('tap'))}</div><div class="pk-res" aria-live="polite"></div><button class="pk-btn">${esc(t('spin'))}</button>`);
   const stage=o.querySelector('.pk-stage'),bot=o.querySelector('.pk-bot'),btn=o.querySelector('.pk-btn'),resEl=o.querySelector('.pk-res'),hint=o.querySelector('.pk-hint'),nodes=[...o.querySelectorAll('.pk-nm')];
-  let ang=-90+Math.random()*360,busy=false,picked=null;
+  let ang=-90+Math.random()*360,busy=false,picked=null,aim=null;
   const set=a=>{bot.style.transform=`translate(-50%,-50%) rotate(${a}deg)`};set(ang);
   const idxAt=a=>{const rel=((a+90)%360+360)%360;return Math.round(rel/(360/n))%n};
-  const close=v=>{o.remove();res(v)};o.querySelector('.pk-x').onclick=()=>close(picked);
+  const close=v=>{o.remove();res(v)};o.querySelector('.pk-x').onclick=()=>close(picked||aim);
   function spin(){if(busy)return;busy=true;btn.disabled=true;hint.textContent='';resEl.textContent='';resEl.classList.remove('show');stage.classList.remove('done');nodes.forEach(x=>x.classList.remove('win'));
-    const target=O.target!=null?O.target%n:Math.floor(Math.random()*n),seg=360/n,jit=(Math.random()-.5)*seg*.5;
+    const target=O.target!=null?O.target%n:Math.floor(Math.random()*n),seg=360/n,jit=(Math.random()-.5)*seg*.5;aim=names[target];
     let end=-90+target*seg+jit;while(end<ang+360*(reduce()?1:5))end+=360;
     const a0=ang,d=reduce()?900:4600+Math.random()*700,t0=performance.now();let last=idxAt(a0);
     tone(220,.5,.06,'sine',0,520);noise(.25,.25,2400);vib(20);
-    const step=now=>{const p=Math.min(1,(now-t0)/d);ang=a0+(end-a0)*easeOut(p);set(ang);const i=idxAt(ang);
+    const step=now=>{if(!o.isConnected)return;const p=Math.min(1,(now-t0)/d);ang=a0+(end-a0)*easeOut(p);set(ang);const i=idxAt(ang);
       if(i!==last){last=i;const sp=1-p;tone(700+sp*900,.035,.05+sp*.04,'triangle');const nd=nodes[i];nd.classList.add('hit');setTimeout(()=>nd.classList.remove('hit'),120);if(p>.55)vib(8)}
       if(p<1)requestAnimationFrame(step);else{busy=false;picked=names[target];stage.classList.add('done');nodes[target].classList.add('win');
         resEl.textContent=t('turn',{n:picked});resEl.classList.add('show');resEl.style.color=colOf(picked);
@@ -146,12 +146,12 @@ function bottle(names,title,O){O=O||{};return new Promise(res=>{
 function roulette(names,title,O){O=O||{};return new Promise(res=>{
   const n=names.length,H=72,loops=reduce()?2:9,target=O.target!=null?O.target%n:Math.floor(Math.random()*n),total=loops*n+target;
   const seq=[];for(let i=0;i<=total+2;i++)seq.push(names[i%n]);
-  const o=overlay(`<h3 class="pk-t">${esc(title||t('who'))}</h3><div class="pk-slot"><div class="pk-win"><div class="pk-line"></div><div class="pk-reel">${seq.map(x=>`<div style="--c:${colOf(x)}"><em>${esc((x[0]||'?').toUpperCase())}</em><span>${esc(x)}</span></div>`).join('')}</div></div></div><div class="pk-res" aria-live="polite"></div><button class="pk-btn" disabled>${esc(t('go'))}</button>`);
+  const o=overlay(`<h3 class="pk-t">${esc(title||t('who'))}</h3><div class="pk-slot"><div class="pk-win"><div class="pk-line"></div><div class="pk-reel">${seq.map(x=>`<div style="--c:${colOf(x)}"><em>${esc(([...x][0]||'?').toUpperCase())}</em><span>${esc(x)}</span></div>`).join('')}</div></div></div><div class="pk-res" aria-live="polite"></div><button class="pk-btn" disabled>${esc(t('go'))}</button>`);
   const reel=o.querySelector('.pk-reel'),btn=o.querySelector('.pk-btn'),resEl=o.querySelector('.pk-res'),rows=reel.children;
   const close=v=>{o.remove();res(v)};o.querySelector('.pk-x').onclick=()=>close(names[target]);
   const y=i=>-(i*H-H);reel.style.transform=`translateY(${y(0)}px)`;
   const d=reduce()?800:4200,t0=performance.now();let last=0,prevY=y(0);tone(300,.4,.05,'sine',0,900);
-  const step=now=>{const p=Math.min(1,(now-t0)/d),f=easeOut(p)*total,cy=y(f);reel.style.transform=`translateY(${cy.toFixed(1)}px)`;
+  const step=now=>{if(!o.isConnected)return;const p=Math.min(1,(now-t0)/d),f=easeOut(p)*total,cy=y(f);reel.style.transform=`translateY(${cy.toFixed(1)}px)`;
     const v=Math.abs(cy-prevY);prevY=cy;reel.style.filter=v>6?`blur(${Math.min(5,v/9).toFixed(1)}px)`:'none';
     const i=Math.round(f);if(i!==last){last=i;tone(500+(1-p)*900,.03,.05,'square');if(p>.6)vib(6)}
     if(p<1)requestAnimationFrame(step);else{reel.style.filter='none';const r=rows[total];r.classList.add('on');const nm=names[target];
@@ -184,7 +184,7 @@ KK.undo=(fn,label)=>{if(undoEl)undoEl.remove();clearTimeout(undoT);undoEl=docume
 KK.undoClear=()=>{if(undoEl){undoEl.remove();undoEl=null}clearTimeout(undoT)};
 
 /* ---------- pass the phone ---------- */
-KK.handoff=(name,sub)=>new Promise(res=>{const c=colOf(name);const o=overlay(`<div class="av" style="--c:${c}">${KK.face?KK.face(name):esc((name[0]||'?').toUpperCase())}</div><small>${esc(t('hand'))}</small><h2 style="--c:${c}">${esc(name)}</h2><p>${esc(sub||t('handB',{n:name}))}</p><button class="pk-btn">${esc(t('handGo',{n:name}))}</button>`,'pk-hand');
+KK.handoff=(name,sub)=>new Promise(res=>{const c=colOf(name);const o=overlay(`<div class="av" style="--c:${c}">${KK.face?KK.face(name):esc(([...name][0]||'?').toUpperCase())}</div><small>${esc(t('hand'))}</small><h2 style="--c:${c}">${esc(name)}</h2><p>${esc(sub||t('handB',{n:name}))}</p><button class="pk-btn">${esc(t('handGo',{n:name}))}</button>`,'pk-hand');
   o.style.setProperty('--c',c);{const q=document.createElement('button');q.type='button';q.className='pk-quit';q.setAttribute('aria-label',t('quit'));q.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';o.appendChild(q);q.onclick=()=>{const go=()=>{o.remove();KK.leaveNow?KK.leaveNow():location.href='index.html'};KK.confirmLeave?KK.confirmLeave(go):go()}}tone(392,.12,.06);tone(523,.16,.06,'sine',.1);o.querySelector('.pk-btn').onclick=()=>{vib(20);o.remove();res()}});
 
 /* ---------- penalty wheel ---------- */
@@ -226,14 +226,14 @@ KK.penalty=(opt)=>{opt=opt||{};const SY=opt.sync||null;let tier=SY?SY.tier:KK.pe
     cx.beginPath();cx.arc(C,C,76,0,Math.PI*2);cx.strokeStyle='#ff2d45';cx.lineWidth=4;cx.shadowColor='#ff2d45';cx.shadowBlur=20;cx.stroke();cx.shadowBlur=0;
     cx.font='70px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('💀',C,C+4)}
   pick8();draw();
-  o.querySelector('.pn-tiers').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||busy)return;if(SY){if(SY.ctrl&&SY.onTier&&!o._spun){try{localStorage.setItem('kk_pentier',b.dataset.t)}catch(x){}SY.onTier(b.dataset.t,KK.penPick(b.dataset.t))}return}tier=b.dataset.t;try{localStorage.setItem('kk_pentier',tier)}catch(x){}o.querySelectorAll('.pn-tiers button').forEach(x=>x.classList.toggle('on',x===b));pick8();resEl.innerHTML='';draw();tone(tier==='b'?110:tier==='f'?160:300,.25,.1,'sawtooth')};
+  o.querySelector('.pn-tiers').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||busy)return;if(SY){if(SY.ctrl&&SY.onTier&&!o._spun){try{localStorage.setItem('kk_pentier',b.dataset.t)}catch(x){}SY.onTier(b.dataset.t,KK.penPick(b.dataset.t))}return}tier=b.dataset.t;try{localStorage.setItem('kk_pentier',tier)}catch(x){}o.querySelectorAll('.pn-tiers button').forEach(x=>x.classList.toggle('on',x===b));pick8();resEl.innerHTML='';btn.textContent=t('spinPen');btn.onclick=()=>spin();draw();tone(tier==='b'?110:tier==='f'?160:300,.25,.1,'sawtooth')};
   const close=()=>o.remove();o.querySelector('.pk-x').onclick=close;
   function spin(forced){if(busy)return;busy=true;o._spun=1;btn.disabled=true;resEl.innerHTML='';const n=items.length,seg=Math.PI*2/n,target=forced!=null?forced%n:Math.floor(Math.random()*n);
     /* segment i centre sits under the pointer (top) when ang = -(i+.5)*seg (mod 2π) */
     const jit=(Math.random()-.5)*seg*.6;let end=-(target+.5)*seg+jit;while(end<ang+Math.PI*2*(reduce()?1:7))end+=Math.PI*2;
     const a0=ang,d=reduce()?1000:5600,t0=performance.now();let last=-1,beat=0;noise(.4,.35,600);tone(80,.6,.15,'sine',0,40);vib(30);
     const idx=a=>{const r=((-a)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);return Math.floor(r/seg)%n};
-    const step=now=>{const p=Math.min(1,(now-t0)/d);ang=a0+(end-a0)*easeOut(p);draw();const i=idx(ang);
+    const step=now=>{if(!o.isConnected)return;const p=Math.min(1,(now-t0)/d);ang=a0+(end-a0)*easeOut(p);draw();const i=idx(ang);
       if(i!==last){last=i;tone(140+(1-p)*120,.05,.09,'square');noise(.03,.15,3000);ptr.classList.remove('kick');void ptr.offsetWidth;ptr.classList.add('kick');if(p>.5)vib(10)}
       if(p>.72&&now-beat>620){beat=now;tone(58,.18,.35,'sine',0,40);tone(52,.16,.3,'sine',.16,36)}
       if(p<1)requestAnimationFrame(step);else{busy=false;ang=((ang%(Math.PI*2))+Math.PI*2)%(Math.PI*2);const it=items[target];window.__kpWheel={t:target,a:ang,n,i:idx(ang)};

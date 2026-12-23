@@ -71,6 +71,7 @@
   <ul class="steps" id="steps"></ul>
   <div class="gT" data-i="standT" style="margin:22px auto 0;max-width:440px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mut)"></div>
   <ul class="sb glass" id="nSb"></ul>
+  <button class="endp" id="nSkip" data-i="skip"></button>
   <button class="endp" id="nStop" data-i="stop"></button>
 </section>
 <section class="stage hide" id="over">
@@ -98,33 +99,35 @@ en:{take:'Hot Takes',draw:'Doodle King',wolf:'Werewolf',five:'Quick, 3!',slf:'St
 const T={
 de:{title:'Party-Modus',tag:'Mehrere Spiele hintereinander – am Ende gibt’s eine Gesamtwertung.',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',gT:'SPIELE WÄHLEN · {n} AUSGEWÄHLT',r3:'Zufällig 3',r4:'Zufällig 4',r5:'Zufällig 5',
 howT:'So geht’s',howB:'Wählt 2 bis 6 Spiele. Ihr spielt sie nacheinander. Wer ein Spiel gewinnt, bekommt 3 Party-Punkte. Nach jedem Spiel erscheint unten „Weiter“ – damit geht’s zum nächsten Spiel.',start:'Party starten',errP:'Füge mindestens 3 Spieler hinzu.',errG:'Wähle mindestens 2 Spiele.',
-no:'SPIEL {a} VON {b}',upNext:'Als Nächstes',letsgo:'Los geht’s!',standT:'ZWISCHENSTAND',stop:'Party abbrechen',pts:' Pkt.',
+no:'SPIEL {a} VON {b}',upNext:'Als Nächstes',letsgo:'Los geht’s!',standT:'ZWISCHENSTAND',errN:'{g} braucht mindestens {n} Spieler.',skip:'Spiel überspringen',stopT:'Party abbrechen?',stopB:'Alle Party-Punkte gehen verloren.',stopN:'Weiterspielen',stop:'Party abbrechen',pts:' Pkt.',
 overE:'Party vorbei',won:'{n} ist Party-König!',tie:'Gleichstand an der Spitze!',home:'Startseite',again:'Neue Party',winOf:'Gewinner: {n}',noWin:'kein Gewinner'},
 tr:{title:'Parti Modu',tag:'Arka arkaya birden fazla oyun – sonunda genel sıralama.',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',dup:'zaten var.',gT:'OYUN SEÇ · {n} SEÇİLDİ',r3:'Rastgele 3',r4:'Rastgele 4',r5:'Rastgele 5',
 howT:'Nasıl oynanır?',howB:'2 ile 6 arası oyun seçin. Sırayla oynayın. Bir oyunu kazanan 3 parti puanı alır. Her oyundan sonra altta „Devam“ çıkar – sıradaki oyuna geçersiniz.',start:'Partiyi başlat',errP:'En az 3 oyuncu ekle.',errG:'En az 2 oyun seç.',
-no:'OYUN {a} / {b}',upNext:'Sıradaki',letsgo:'Başlayalım!',standT:'ARA SONUÇ',stop:'Partiyi iptal et',pts:' puan',
+no:'OYUN {a} / {b}',upNext:'Sıradaki',letsgo:'Başlayalım!',standT:'ARA SONUÇ',errN:'{g} için en az {n} oyuncu gerekli.',skip:'Oyunu atla',stopT:'Parti iptal edilsin mi?',stopB:'Tüm parti puanları silinir.',stopN:'Devam et',stop:'Partiyi iptal et',pts:' puan',
 overE:'Parti bitti',won:'Parti kralı: {n}!',tie:'Zirvede beraberlik!',home:'Ana sayfa',again:'Yeni parti',winOf:'Kazanan: {n}',noWin:'kazanan yok'},
 en:{title:'Party mode',tag:'Several games in a row – with an overall ranking at the end.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',gT:'PICK GAMES · {n} SELECTED',r3:'Random 3',r4:'Random 4',r5:'Random 5',
 howT:'How to play',howB:'Pick 2 to 6 games. Play them one after another. Win a game and you get 3 party points. After each game, “Next” appears at the bottom – it takes you to the next game.',start:'Start party',errP:'Add at least 3 players.',errG:'Pick at least 2 games.',
-no:'GAME {a} OF {b}',upNext:'Up next',letsgo:'Let’s go!',standT:'STANDINGS',stop:'Cancel party',pts:' pts',
+no:'GAME {a} OF {b}',upNext:'Up next',letsgo:'Let’s go!',standT:'STANDINGS',errN:'{g} needs at least {n} players.',skip:'Skip game',stopT:'Cancel the party?',stopB:'All party points will be lost.',stopN:'Keep playing',stop:'Cancel party',pts:' pts',
 overE:'Party over',won:'{n} is the party king!',tie:'Tie at the top!',home:'Home',again:'New party',winOf:'Winner: {n}',noWin:'no winner'}};
 const N=NG({key:'kk_partyset',T,def:{players:[],sel:['imp','bomb','guess']},views:['setup','next','over']});
-const {$,esc,S}=N;const IDS=Object.keys(KK.GAMES).filter(g=>g!=='slf');
+const {$,esc,S}=N;const IDS=Object.keys(KK.GAMES).filter(g=>!['slf','esc','hotel'].includes(g));
+const MINP={wolf:4,wave:3,tabu:4,pan:4},okP=id=>(MINP[id]||3)<=Math.max(3,S.players.length);
 S.sel=(S.sel||[]).filter(x=>IDS.includes(x));
 const gname=id=>NAMES[N.L][id]||id;
 function paintPick(){$('gT').textContent=N.t('gT',{n:S.sel.length});$('pick').innerHTML=IDS.map(id=>`<button class="gp${S.sel.includes(id)?' on':''}" data-g="${id}">${KK_ART(id)}<span>${esc(gname(id))}</span></button>`).join('');N.save()}
 const rs=N.renderSetup;N.renderSetup=()=>{rs();paintPick()};
 $('pick').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const id=b.dataset.g;if(S.sel.includes(id))S.sel=S.sel.filter(x=>x!==id);else if(S.sel.length<6)S.sel.push(id);paintPick();N.tone(700,.05,.06)};
-document.querySelectorAll('[data-rnd]').forEach(b=>b.onclick=()=>{S.sel=N.shuffle(IDS.slice()).slice(0,+b.dataset.rnd);paintPick();N.tone(900,.08,.06)});
-$('go').onclick=()=>{if(S.players.length<3){$('err').textContent=N.t('errP');return}if(S.sel.length<2){$('err').textContent=N.t('errG');return}$('err').textContent='';
+document.querySelectorAll('[data-rnd]').forEach(b=>b.onclick=()=>{S.sel=N.shuffle(IDS.filter(okP)).slice(0,+b.dataset.rnd);paintPick();N.tone(900,.08,.06)});
+$('go').onclick=()=>{if(S.players.length<3){$('err').textContent=N.t('errP');return}if(S.sel.length<2){$('err').textContent=N.t('errG');return}{const x=S.sel.find(g=>!okP(g));if(x){$('err').textContent=N.t('errN',{g:gname(x),n:MINP[x]});return}}$('err').textContent='';
   KK.setPlayers(S.players);KK.set('kk_party',JSON.stringify({list:S.sel.slice(),i:0,players:S.players.slice(),pts:Object.fromEntries(S.players.map(n=>[n,0])),done:[]}));showNext()};
 function steps(el,p){el.innerHTML=p.list.map((g,i)=>{const d=(p.done||[])[i];return `<li class="${i<p.i?'done':i===p.i?'now':''}">${KK_ART(g)}<span>${esc(gname(g))}${d?`<small><br>${esc(d.w.length?N.t('winOf',{n:d.w.join(', ')}):N.t('noWin'))}</small>`:''}</span><b>${i+1}</b></li>`}).join('')}
-function board(p){return Object.entries(p.pts).sort((a,b)=>b[1]-a[1]).map(([n,s],i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(n)}</span><b>${s}${esc(N.t('pts'))}</b></li>`).join('')}
+function board(p){return Object.entries(p.pts).sort((a,b)=>b[1]-a[1]).map(([n,s],i,a)=>`<li><span class="r">${a.findIndex(x=>x[1]===s)+1}</span><span class="nm">${esc(n)}</span><b>${s}${esc(N.t('pts'))}</b></li>`).join('')}
 function showNext(){const p=KK.json('kk_party',null);if(!p){N.renderSetup();N.show('setup');return}
   if(p.i>=p.list.length){finish(p);return}
   const g=p.list[p.i];$('nNo').textContent=N.t('no',{a:p.i+1,b:p.list.length});$('nArt').innerHTML=KK_ART(g);$('nName').textContent=gname(g);steps($('steps'),p);$('nSb').innerHTML=board(p);N.show('next')}
 $('nGo').onclick=()=>{const p=KK.party();if(!p)return;KK.setPlayers(p.players);location.href=KK.GAMES[p.list[p.i]]};
-$('nStop').onclick=()=>{KK.set('kk_party','null');N.renderSetup();N.show('setup')};
+$('nStop').onclick=()=>{const go=()=>{KK.set('kk_party','null');N.renderSetup();N.show('setup')};KK.confirmLeave?KK.confirmLeave(go,null,{t:N.t('stopT'),b:N.t('stopB'),go:N.t('stop'),no:N.t('stopN')}):go()};
+$('nSkip').onclick=()=>{const p=KK.party();if(!p)return;p.done=(p.done||[]).concat({g:p.list[p.i],w:[]});p.i++;KK.set('kk_party',JSON.stringify(p));showNext()};
 const AW={
 de:{t:'🏆 AWARDS DES ABENDS',mvp:['👑','Party-MVP'],all:['🏅','Allrounder'],take:['🔥','Kennt die Gruppe'],last:['🍀','Dabei sein ist alles'],lie:['🤥','Lügen-König'],chain:['⚡','Schnellster Kopf'],tod:['🦁','Mutigster Spieler'],pan:['🎭','Beste Schauspielkunst'],tabu:['🗣️','Erklär-Profi'],wave:['🌊','Gedankenleser'],emoji:['🧩','Emoji-Genie'],guess:['🎯','Schätz-Meister'],bolt:['⚡','Blitzmerker'],imp:['🕵️','Meisterdetektiv'],who:['🤔','Ratefuchs'],bomb:['💣','Nerven aus Stahl'],hot:['🔥','Heißester Stuhl'],never:['🎉','Partylöwe'],rather:['😏','Menschenkenner']},
 tr:{t:'🏆 GECENİN ÖDÜLLERİ',mvp:['👑','Parti MVP’si'],all:['🏅','Her işin ustası'],take:['🔥','Grubu tanıyan'],last:['🍀','Önemli olan katılmak'],lie:['🤥','Yalan Kralı'],chain:['⚡','En hızlı kafa'],tod:['🦁','En cesur oyuncu'],pan:['🎭','En iyi oyunculuk'],tabu:['🗣️','Anlatım ustası'],wave:['🌊','Akıl okuyucu'],emoji:['🧩','Emoji dehası'],guess:['🎯','Tahmin ustası'],bolt:['⚡','Şimşek beyin'],imp:['🕵️','Usta dedektif'],who:['🤔','Tahmin tilkisi'],bomb:['💣','Çelik sinirler'],hot:['🔥','En sıcak koltuk'],never:['🎉','Parti aslanı'],rather:['😏','İnsan sarrafı']},

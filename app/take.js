@@ -74,14 +74,14 @@ function online(){
   $('rSkip').onclick=()=>{if(host())act(x=>{if(x.phase!=='q'||Object.keys(x.votes||{}).length)return;x.q=pick(x);x.seq++;return x})};
   $('rEnd').onclick=()=>{if(host())act(x=>{x.phase='over';x.seq++;return x})};
   $('nx').onclick=()=>{if(host())act(x=>{if(x.phase!=='res')return;if(x.n>=x.rounds)x.phase='over';else{x.n++;x.q=pick(x);x.votes={};x.phase='q'}x.seq++;return x})};
-  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.mode=c.mode||S.mode;S.rounds=+c.rounds||S.rounds;S.names=c.names!==false}N.applyLang();$('names').checked=S.names!==false;$('names').disabled=!h;
+  function paintSetup(){const h=host(),c=room.meta.cfg;KO.cfg1(room,{mode:S.mode,rounds:S.rounds,names:S.names!==false});if(!h&&c){S.mode=c.mode||S.mode;S.rounds=+c.rounds||S.rounds;S.names=c.names!==false}N.applyLang();$('names').checked=S.names!==false;$('names').disabled=!h;
     $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
     document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
   function render(){const h=host(),wait=h?'':KO.t('wait',{n:nm(room.meta.host)});
     if(st.phase==='q'){const mine=(st.votes||{})[KO.uid],need=st.order.filter(on),n=need.filter(i=>(st.votes||{})[i]!=null).length,play=st.order.includes(KO.uid),k=st.n+':'+st.q.m+st.q.i;
       $('rNo').textContent=N.t('q',{n:st.n,r:st.rounds});$('rTxt').textContent=txt(st.q);$('wN').textContent=N.t(mine!=null?'voted':'me');
       $('vY').disabled=$('vN').disabled=mine!=null||!play;$('vY').classList.toggle('on',mine===1);$('vN').classList.toggle('on',mine===2);
-      wP.textContent=N.t('votedN',{a:n,b:need.length});$('rSkip').disabled=n>0;document.querySelector('#play .acts').classList.toggle('hide',!h);force.classList.toggle('hide',!(h&&n>0&&n<need.length));
+      wP.textContent=N.t('votedN',{a:n,b:need.length});$('rSkip').disabled=n>0;document.querySelector('#play .acts').classList.toggle('hide',!h);force.classList.toggle('hide',!(h&&n>0));if(n&&n>=need.length)KO.move(room,'v'+st.seq,()=>force.onclick());else KO.moveOff();
       KO.turnPing(mine==null&&play);N.show('play');if(qK!==k){qK=k;flip()}}
     else if(st.phase==='res'){if(resK===st.n+':'+st.q.i&&N.VIEW==='res'){$('sAct').classList.toggle('hide',!h);wR.textContent=wait;return}
       const p=paintRes(st.q,pairs(st).map(([i,v])=>[nm(i),v]),st.n,st.rounds,st.names!==false,st.n>=st.rounds);resK=st.n+':'+st.q.i;grow(p);boo();$('sAct').classList.toggle('hide',!h);wR.textContent=wait}

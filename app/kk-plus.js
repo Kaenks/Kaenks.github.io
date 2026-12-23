@@ -114,6 +114,7 @@ html[data-fs="1"] :is(.qt,.ctx){font-size:clamp(22px,7vw,31px)!important}
 html[data-fs="1"] :is(.sub,.hint,.isub,.big p,.card span,.rl,.nlist p,.lrow,.f p,label.lab,.lab){font-size:16.5px!important}
 html[data-fs="2"] :is(.qt,.ctx){font-size:clamp(24px,7.8vw,34px)!important}
 html[data-fs="2"] :is(.sub,.hint,.isub,.big p,.card span,.rl,.nlist p,.lrow,.f p,label.lab,.lab){font-size:18px!important}
+html[data-fs="1"] :is(.arow b,.ks-row .l,.ks-row .v,#setup.ks5 .big p){font-size:18px!important}html[data-fs="2"] :is(.arow b,.ks-row .l,.ks-row .v,#setup.ks5 .big p){font-size:19.5px!important}html[data-fs="1"] .arow small{font-size:15px!important}html[data-fs="2"] .arow small{font-size:16.5px!important}
 html.hc{--mut:rgba(255,255,255,.9)!important}
 html.hc :is(.glass,.glist,.box,.card,.pt,.chip){border-color:rgba(255,255,255,.45)!important}
 html.hc .bg{opacity:.45!important}
@@ -121,7 +122,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
 `;document.head.appendChild(ap)}
 
 /* ---------- haptics strength (0 off, 1 normal, 2 strong) ---------- */
-if(navigator.vibrate){const orig=navigator.vibrate.bind(navigator);navigator.vibrate=p=>{const h=KK.get('kk_hap','1');if(h==='0')return false;if(h==='2'){p=Array.isArray(p)?p.map((x,i)=>i%2?x:Math.round(x*1.8)):Math.round(p*1.8)}return orig(p)}}
+if(navigator.vibrate){const orig=navigator.vibrate.bind(navigator);navigator.vibrate=p=>{const h='1';if(h==='2'){p=Array.isArray(p)?p.map((x,i)=>i%2?x:Math.round(x*1.8)):Math.round(p*1.8)}return orig(p)}}
 
 if(!gameId&&page!=='party.html')return; // the rest is for game pages
 ['pen-data.js','kk-pick.js'].forEach(f=>{if(document.querySelector(`script[src="${f}"]`))return;const sc=document.createElement('script');sc.src=f;sc.async=false;document.head.appendChild(sc)});
@@ -175,7 +176,7 @@ const st=document.createElement('style');st.textContent=`
 .kp-list div{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .kp-list b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kp-list small{color:rgba(235,235,245,.6);display:block;font-weight:600}
 .kp-list button{min-height:34px;padding:0 12px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;background:rgba(255,255,255,.14)}
-#kpConf{position:fixed;inset:0;z-index:800;pointer-events:none}
+#kpConf{position:fixed;inset:0;width:100%;height:100%;z-index:800;pointer-events:none}
 `;document.head.appendChild(st);
 
 /* ---------- helpers ---------- */

@@ -33,6 +33,8 @@ const me2=()=>(KO.mock&&JSON.parse(sessionStorage.getItem('kk_mprof')||'null'))|
 KF.publish=async()=>{if(!KO.ok())return;const on=KK.get('kk_find','')==='1',p=me2(),was=store.get('kk_dir','');if(!on&&!was)return;let v=null;
   if(on&&p.name&&p.user){const young=KK.under18()||!p.birth;v={n:p.name,u:p.user,ul:norm(p.user),av:p.av||''};if(!young){v.nl=norm(p.name);if(KK.get('kk_findb','')==='1')v.b=p.birth}const pic=await myPic();if(pic)v.p=pic}
   const j=v?JSON.stringify(v):'';if(j===was)return;const d=await KO.db();await d.set('dir/'+KO.uid,v);store.set('kk_dir',j)};
+/* "reset all data": also take the own entries off the server */
+KF.wipe=async()=>{if(!KO.ok()||!(KF.code()||store.get('kk_dir','')))return;const c=KF.code(),d=await KO.db();await Promise.allSettled([d.set('dir/'+KO.uid,null),d.set('users/'+KO.uid,null),c?d.set('codes/'+c,null):0])};
 KF.saveMe=()=>{if(started)touch().catch(()=>{});KF.publish().catch(()=>{})};
 KF.search=async q=>{q=norm(q).replace(/^@/,'');const d=await KO.db(),[a,b]=await Promise.all([d.find('dir','ul',q,12),d.find('dir','nl',q,12)]),seen=new Set();return a.concat(b).filter(x=>x&&typeof x.n==='string'&&typeof x.u==='string'&&!seen.has(x.id)&&seen.add(x.id)&&!(KO.isBlocked&&KO.isBlocked(x.id)))};
 KF.avHTML=u=>u&&KO.picOk(u.p)?`<img src="${u.p}" alt="">`:window.KK_AV?KK_AV(u&&u.av,u&&u.n):'';
@@ -64,7 +66,7 @@ async function accept(id){await ensureCode();await start();const d=await KO.db()
 async function addFriend(code){code=cleanCode(code);const d=await KO.db();const fid=await d.get('codes/'+code);
   if(!fid)throw new Error(t('errNF'));if(fid===KO.uid)throw new Error(t('errSelf'));if(fr[fid])throw new Error(t('errDup'));
   /* their side first: only then may this phone read their name */
-  await d.set('users/'+fid+'/fr/'+KO.uid,true);await d.set('users/'+KO.uid+'/fr/'+fid,true);const u=await d.get('users/'+fid);return u&&u.n||code}
+  try{await d.set('users/'+fid+'/fr/'+KO.uid,code)}catch(e){await d.set('users/'+fid+'/fr/'+KO.uid,true)}await d.set('users/'+KO.uid+'/fr/'+fid,true);const u=await d.get('users/'+fid);return u&&u.n||code}
 KF.addByCode=async c=>{await ensureCode();await start();const n=await addFriend(c);return n};
 KF.drop=fid=>{removeFriend(fid).catch(()=>{})};
 async function removeFriend(fid){const d=await KO.db();await d.set('users/'+KO.uid+'/fr/'+fid,null);await d.set('users/'+fid+'/fr/'+KO.uid,null)}
@@ -131,7 +133,7 @@ KF.profile=(id,x)=>{const old=document.querySelector('.kf-pf');if(old)old.remove
   let last='';const draw=()=>{if(gone||b.querySelector('.sure,[data-b]:disabled'))return;const me=id===KO.uid,f=!!fr[id],mm=me2(),ph=KK.get('kk_photo',''),u=me?{n:mm.name,u:mm.user,av:mm.av,st:myStats(),on:true,s:KO.now()}:Object.assign({},x,f?users[id]:null),on=isOn(u),s0=u.st||{},wk=s0.w===KK._week()?s0:{g:0,win:0},ms=myStats(),show=me||f,n=u.n||'…';
     const status=me?t('pfY'):f?(on?(u.r?t('inLobby',{c:u.r}):t('online')):ago(u.s)):u.b&&/^\d{4}-\d\d-\d\d$/.test(u.b)?t('born',{d:day(u.b)}):'',logo=wk.g||s0.all?s0.fav:'',nmG=logo&&((KK.NAMES[L]||KK.NAMES.de)[logo]||'');
     const h=`<button class="kf-bk" type="button" data-b="x" aria-label="${esc(t('close'))}">${XI}</button><div class="kf-ph${on&&!me?' on':''}"><div class="kf-av">${me&&ph?`<img src="${ph}" alt="">`:KF.avHTML(u)}</div><h2>${esc(n)}</h2>${u.u?`<b>@${esc(u.u)}</b>`:''}${status?`<small>${esc(status)}</small>`:''}</div>
-    ${show?`<div class="kf-lb">${esc(t('pfWk'))}</div><div class="kf-st"><div><b>${wk.g||0}</b><small>${esc(t('pfG'))}</small></div><div><b>${wk.win||0}</b><small>${esc(t('pfW'))}</small></div><div><b>${wk.g?Math.round((wk.win||0)/wk.g*100)+'%':'–'}</b><small>${esc(t('pfR'))}</small></div></div>${!me&&(wk.g||ms.g)?`<p class="kf-vs">${esc(t('pfVs',{a:ms.win,b:wk.win||0,n}))}</p>`:!wk.g?`<p class="kf-vs">${esc(t('pfNo'))}</p>`:''}
+    ${(wk&&(wk.g=+wk.g||0,wk.win=+wk.win||0),show)?`<div class="kf-lb">${esc(t('pfWk'))}</div><div class="kf-st"><div><b>${wk.g||0}</b><small>${esc(t('pfG'))}</small></div><div><b>${wk.win||0}</b><small>${esc(t('pfW'))}</small></div><div><b>${wk.g?Math.round((wk.win||0)/wk.g*100)+'%':'–'}</b><small>${esc(t('pfR'))}</small></div></div>${!me&&(wk.g||ms.g)?`<p class="kf-vs">${esc(t('pfVs',{a:ms.win,b:wk.win||0,n}))}</p>`:!wk.g?`<p class="kf-vs">${esc(t('pfNo'))}</p>`:''}
     ${nmG||s0.all?`<div class="kf-g">${nmG?`<div class="kf-f"><div class="kf-fav">${KK_ART(logo)}</div><div class="kf-tx"><small>${esc(t('fav'))}</small><b>${esc(nmG)}</b></div></div>`:''}${s0.all?`<div class="kf-sw"><span>${esc(t('pfAll'))}</span><b>${+s0.all||0}</b></div>`:''}</div>`:''}`:''}
     ${me?'':`<div class="kf-pb">${f?`${on&&u.r&&u.r!==room?`<button type="button" class="b m" data-b="join">${esc(t('join'))}</button>`:''}${on&&u.r&&u.r===room?'':`<button type="button" class="b${on&&u.r?'':' m'}" data-b="inv">${esc(t(sent[id]&&room?'invited':room?'pfInv':'pfPlay'))}</button>`}<button type="button" class="b r" data-b="rm">${esc(t('pfRm'))}</button>`:invs[id]&&invs[id].fr?`<button type="button" class="b m" data-b="yes">${esc(t('frqY'))}</button>`:asked.has(id)?`<button type="button" class="b" disabled>${esc(t('asked'))}</button>`:`<button type="button" class="b m" data-b="ask">${esc(t('ask'))}</button>`}</div>`}`;
     if(h!==last){last=h;b.innerHTML=h}};

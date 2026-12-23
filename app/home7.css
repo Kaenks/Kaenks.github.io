@@ -64,7 +64,7 @@ body.ap .sthd,.ksh .nb{background:linear-gradient(180deg,color-mix(in srgb,var(-
 .rgp{background:var(--y);color:#140a00;box-shadow:0 0 26px color-mix(in srgb,var(--y) 45%,transparent)}
 .rgc{background:radial-gradient(90% 60% at 50% 22%,color-mix(in srgb,var(--c) 58%,transparent),transparent 78%),var(--sheet);box-shadow:var(--rim),0 30px 70px rgba(0,0,0,.5)}
 .apill{background:var(--y);color:#140a00;box-shadow:0 0 22px color-mix(in srgb,var(--y) 40%,transparent)}
-.olc{background:linear-gradient(150deg,var(--w2),var(--w1) 70%)}.olc button{background:var(--y);color:#140a00;font-weight:700;box-shadow:0 0 26px color-mix(in srgb,var(--y) 45%,transparent)}
+.olc{background:linear-gradient(150deg,var(--w2),var(--w1) 70%)}:root:is([data-th=forest],[data-th=gold],[data-th=mono],[data-th=ice],[data-th=sunset]) .olc{background:linear-gradient(150deg,color-mix(in srgb,var(--w2) 55%,#000),color-mix(in srgb,var(--w1) 50%,#000) 70%)}.olc button{background:var(--y);color:#140a00;font-weight:700;box-shadow:0 0 26px color-mix(in srgb,var(--y) 45%,transparent)}
 .gced{background:var(--y)!important;color:#140a00!important}
 body.ap .inext,body.ap .card .tag,.gt3 em{color:#140a00!important}
 .themes2 button.on .ck,.ckl button.on::after{filter:none}.themes2 button.on .ck{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23140a00' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")!important}

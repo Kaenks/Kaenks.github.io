@@ -61,7 +61,7 @@ function act(r){if(!G||G.cd||lock||VIEW!=='play')return;lock=true;G.log.push({c:
   setTimeout(()=>{pc.classList.remove('ok','no');lock=false;if(VIEW==='play')nextCard()},380)}
 $('bOk').onclick=()=>act('y');$('bNo').onclick=()=>act('n');$('bSkip').onclick=()=>act('z');
 function finish(){clearInterval(timer);lock=false;tone(220,.6,.15);buzz([80,60,80]);renderEnd();show('end')}
-function renderEnd(){const tm=cur();$('eTeam').textContent=tm.n;$('eTeam').style.color=tm.c;$('ePts').textContent=t('pts',{n:score()*(isFinal()?2:1)})+(isFinal()?' (×2)':'');
+function renderEnd(){const tm=cur();$('eTeam').textContent=tm.n;$('eTeam').style.color=tm.c;$('ePts').textContent=t('pts',{n:score()*(isFinal()?2:1)}).replace(/^(-?1) Punkte$/,'$1 Punkt').replace(/^(-?1) points$/,'$1 point')+(isFinal()?' (×2)':'');
   $('wl').innerHTML=G.log.map((l,i)=>`<li data-i="${i}"><span>${esc(l.c[0])}</span><span class="${l.r}">${l.r==='y'?'+1':l.r==='n'||S.diff==='h'?'−1':'0'}</span></li>`).join('')||'<li>—</li>'}
 $('wl').onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;const l=G.log[+li.dataset.i];l.r=l.r==='y'?'n':l.r==='n'?'z':'y';renderEnd()};
 const isFinal=()=>S.rounds>1&&Math.floor(G.turn/G.teams.length)+1===S.rounds;

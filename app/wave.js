@@ -130,7 +130,7 @@ function online(){
   const teamOf=(x,id)=>x.solo?-1:x.tm[0].includes(id)?0:x.tm[1].includes(id)?1:-1;
   const guessers=x=>x.solo?x.order.filter(id=>id!==x.psy):x.tm[x.team].filter(id=>id!==x.psy);
   const callers=x=>x.solo?[]:x.tm[1-x.team];
-  function turnX(x){if(x.solo){x.psy=x.order[x.i%x.order.length]}else{const list=x.tm[x.team];x.psy=list[x.ps[x.team]%list.length]}pickC(x);x.needle=.5;x.side=null;x.res=null;x.phase='secret';x.seq=(x.seq||0)+1;return x}
+  function turnX(x){if(x.solo){for(let k=0;k<x.order.length&&!room.players[x.order[x.i%x.order.length]];k++)x.i++;x.psy=x.order[x.i%x.order.length]}else{let list=x.tm[x.team].filter(id=>room.players[id]);if(!list.length)list=x.tm[x.team];x.psy=list[x.ps[x.team]%list.length]}pickC(x);x.needle=.5;x.side=null;x.res=null;x.phase='secret';x.seq=(x.seq||0)+1;return x}
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!host())return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{mode:S.mode,goal:S.goal}});paintSetup()});
   $('shuf').classList.add('hide');
   function newGame(){const ids=KK.ordered(KO.players(room).filter(p=>p.on).map(p=>p.id));const solo=S.mode==='solo';if(ids.length<(solo?3:4)){$('err').textContent=o('errMin');return}$('err').textContent='';
@@ -139,26 +139,30 @@ function online(){
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
   $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
   $('tEnd').onclick=()=>{if(host())act(x=>{x.phase='over';x.seq++;return x})};
+  /* the host can move on when the people who are needed have lost the connection */
+  const mkS=(ref,ok,fn)=>{const b=document.createElement('button');b.type='button';b.className='koskip hide';ref.after(b);b.onclick=()=>{if(host()&&st&&ok(st))act(x=>{if(!ok(x))return;return fn(x)})};return x=>{b.textContent=KO.t('skip',{n:x.phase==='secret'?nm(x.psy):x.phase==='guess'?gName(x):tName(1-x.team)});b.classList.toggle('hide',!(host()&&ok(x)))}};
+  const none=l=>!l.some(id=>KO.online(room,id)),nextT=x=>{if(x.solo)x.i++;else x.ps[x.team]++;return turnX(x)};
+  const skA=mkS(wT,x=>x.phase==='secret'&&none([x.psy]),nextT),skB=mkS(wG,x=>x.phase==='guess'&&none(guessers(x)),nextT),skC=mkS(wSd,x=>x.phase==='side'&&none(callers(x)),x=>score(x,null));
   $('sNew').onclick=()=>{if(st&&st.psy===KO.uid)act(x=>{if(x.phase!=='secret'||x.psy!==KO.uid)return;pickC(x);x.seq++;return x})};
   $('sHide').onclick=()=>{if(st&&st.psy===KO.uid)act(x=>{if(x.phase!=='secret')return;x.phase='guess';x.needle=.5;x.seq++;return x})};
   $('gDone').onclick=()=>{if(!st||!guessers(st).includes(KO.uid))return;const v=st._local!=null?st._local:st.needle;act(x=>{if(x.phase!=='guess')return;x.needle=v;if(x.solo)return score(x,null);x.phase='side';x.seq++;return x})};
   const side=v=>{if(!st||!callers(st).includes(KO.uid))return;act(x=>{if(x.phase!=='side')return;return score(x,v)})};
   $('sL').onclick=()=>side('L');$('sR').onclick=()=>side('R');
-  function score(x,sd){const t=x.team,d=Math.abs(x.needle-x.target),p=d<=.03?4:d<=.08?3:d<=.13?2:0;const ok=sd==='L'?x.target<x.needle:x.target>x.needle;const sp=!x.solo&&p<4&&ok?1:0;
+  function score(x,sd){const t=x.team,d=Math.abs(x.needle-x.target),p=d<=.03?4:d<=.08?3:d<=.13?2:0;const ok=sd==='L'?x.target<x.needle:sd==='R'?x.target>x.needle:false;const sp=!x.solo&&p<4&&ok?1:0;
     if(x.solo){x.ps2[x.psy]=(x.ps2[x.psy]||0)+p;x.i++}else{x.sc[t]+=p;x.sc[1-t]+=sp;x.ps[t]++}x.res={p,sp};x.side=sd;x.phase='reveal';x.seq++;return x}
   $('rNext').onclick=()=>{if(!st||!(host()||st.psy===KO.uid))return;act(x=>{if(x.phase!=='reveal')return;
     if(x.solo){const v=Object.values(x.ps2),mx=Math.max(...v);if(mx>=x.goal&&v.filter(y=>y===mx).length===1&&x.i%x.order.length===0){x.phase='over';x.seq++;return x}return turnX(x)}
     if(Math.max(...x.sc)>=x.goal&&x.sc[0]!==x.sc[1]){x.phase='over';x.seq++;return x}x.team=1-x.team;return turnX(x)})};
   function bar(id){const x=st;if(x.solo){$(id).innerHTML=Object.entries(x.ps2).sort((a,b)=>b[1]-a[1]).map(([i,v])=>`<span class="p${i===x.psy?' on':''}"><i>${esc(nm(i))}</i><b>${v}</b></span>`).join('');$(id).classList.add('solo');return}
     $(id).classList.remove('solo');$(id).innerHTML=`<span class="a${x.team===0?' on':''}"><i>${esc(tName(0))}</i><b>${x.sc[0]}</b></span><span class="b${x.team===1?' on':''}"><i>${esc(tName(1))}</i><b>${x.sc[1]}</b></span>`}
-  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.mode=c.mode||S.mode;S.goal=+c.goal||S.goal}N.applyLang();
+  function paintSetup(){const h=host(),c=room.meta.cfg;KO.cfg1(room,{mode:S.mode,goal:S.goal});if(!h&&c){S.mode=c.mode||S.mode;S.goal=+c.goal||S.goal}N.applyLang();
     const ps=KO.players(room).filter(p=>p.on);$('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
     $('tAL').innerHTML=ps.filter((_,i)=>i%2===0).map(p=>`<li>${esc(p.name)}</li>`).join('')||'<li>–</li>';$('tBL').innerHTML=ps.filter((_,i)=>i%2===1).map(p=>`<li>${esc(p.name)}</li>`).join('')||'<li>–</li>';
     $('teamsG').classList.toggle('hide',S.mode==='solo');$('soloG').classList.toggle('hide',S.mode!=='solo');
     document.querySelectorAll('#setup .seg button').forEach(b=>{b.disabled=!h;const g=b.parentNode.dataset.k;b.classList.toggle('on',String(S[g])===b.dataset.v)});$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
   const gName=x=>x.solo?nm(x.psy):tName(x.team);
   function render(){const x=st,me=KO.uid,psy=x.psy===me,c=card(x);
-    $('tEnd').classList.toggle('hide',!host());
+    $('tEnd').classList.toggle('hide',!host());skA(x);skB(x);if(!x.solo)skC(x);
     if(x.phase==='secret'){if(psy){bar('sc1');const k=x.seq+':'+x.card;if(dialK!==k){dialK=k;dial($('dw1'),{target:x.target,open:true,needle:null});ends('en1',c)}N.show('secret');if(lastPh!=='secret')N.buzz(30)}
       else{bar('sc1');$('tTeam').textContent=x.solo?N.t('clueBy'):N.t('turnTeam',{t:tName(x.team)});$('tWho').textContent=nm(x.psy);$('tWho').className='who '+(x.solo||x.team?'b':'a');
         document.querySelector('#turn .note').textContent=o('thinksB',{n:nm(x.psy),t:gName(x)})+'  „'+c[0]+'“ ↔ „'+c[1]+'“';$('tGo').classList.add('hide');$('tArt').innerHTML=KK_ART('wave','','art');wT.textContent=o('thinks',{n:nm(x.psy)});N.show('turn')}

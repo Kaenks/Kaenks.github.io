@@ -25,7 +25,7 @@ function paintMe(){$('meAv').innerHTML=KK_AV(me.av,me.name)}
 $('meName').value=me.name;paintMe();$('meBox').classList.toggle('hide',!!me.name);$('codeIn').setAttribute('aria-label',t('codeT'));
 $('codeIn').oninput=()=>{const v=KO.clean($('codeIn').value);if($('codeIn').value!==v)$('codeIn').value=v;if(v.length===4&&me.name&&!$('join').disabled){$('codeIn').blur();doJoin(v)}};
 const TO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms||9000))]);
-const why=e=>{const m=String(e&&(e.code||e.message)||e);return /permission/i.test(m)?t('errPerm'):/timeout/i.test(m)?t('errTO'):t('errNet')+' ('+m.slice(0,80)+')'};
+const why=e=>{const m=String(e&&(e.code||e.message)||e);return /permission/i.test(m)?t('errPerm'):/timeout/i.test(m)?t('errTO'):t('errNet')};
 const busy=(b,on)=>{b.disabled=on;b.style.opacity=on?.6:''};
 function needName(){$('meName').value||$('meBox').classList.remove('hide');me.name=$('meName').value.trim().slice(0,20);if(!me.name){$('err').textContent=t('errName');$('meName').focus();return false}KO.saveMe(me.name,me.av);return true}
 if(!KO.ok()){$('notReady').classList.remove('hide');$('startUi').classList.add('hide')}
@@ -44,7 +44,7 @@ let plH='',plN=0;
 const frSt=id=>id===KO.uid||KO.isBlocked(id)||!window.KF||!KF.request?0:KF.isFriend(id)?3:KF.asked(id)?2:1;
 const frBtn=id=>{const s=frSt(id);return s===1?`<button type="button" class="frb1" data-fr="${esc(id)}">＋ ${esc(t('frA'))}</button>`:s?`<span class="tg ${s===3?'you':'ask'}">${esc(t(s===3?'frY':'frW'))}</span>`:''};
 function paint(){if(leaving)return;if(!room||!room.meta){$('vRoom').classList.add('hide');$('vStart').classList.remove('hide');$('err').textContent=t('gone');code=null;KO.forget();return}
-  if(!(room.players&&room.players[KO.uid])){if(room.ban&&room.ban[KO.uid]){if(unw)unw();unw=null;if(window.KF)KF.setRoom('');$('vRoom').classList.add('hide');$('vStart').classList.remove('hide');$('err').textContent=t('errBan');code=null;try{const u=new URL(location.href);u.searchParams.delete('room');history.replaceState(null,'',u.href)}catch(e){}return}/* rejoining after a short disconnect */KO.join(code).catch(()=>{});return}
+  if(!(room.players&&room.players[KO.uid])){if(room.ban&&room.ban[KO.uid]){if(unw)unw();unw=null;if(window.KF)KF.setRoom('');$('vRoom').classList.add('hide');$('vStart').classList.remove('hide');$('err').textContent=t('errBan');document.querySelectorAll('#koBadge,#koRx').forEach(x=>x.remove());code=null;try{const u=new URL(location.href);u.searchParams.delete('room');history.replaceState(null,'',u.href)}catch(e){}return}/* rejoining after a short disconnect */KO.join(code).catch(()=>{});return}
   if(room.meta.status==='play'&&GN[room.meta.game]){location.href=KO.url(GN[room.meta.game].page,code);return}
   KO.autoHost(code,room);KO.badge(code,room);KO.reactions(code,room);
   const ps=KO.players(room),host=KO.isHost(room),hn=KO.name(room,room.meta.host);
@@ -56,7 +56,7 @@ function paint(){if(leaving)return;if(!room||!room.meta){$('vRoom').classList.ad
   $('hostDock').classList.toggle('hide',!host);$('waitB').classList.toggle('hide',host);$('waitT').textContent=t('waitT',{n:hn})}
 $('games').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||!KO.isHost(room))return;sel=b.dataset.g;KO.setMeta(code,{game:sel});paint()};
 $('startG').onclick=async()=>{if(!KO.isHost(room))return;const ps=KO.players(room).filter(p=>p.on);if(ps.length<(GN[sel].min||2)){$('err2').textContent=t('errMin').replace('2',GN[sel].min||2);return}$('err2').textContent='';
-  busy($('startG'),true);const d=await KO.db();await d.set('rooms/'+code+'/st',null);await KO.setMeta(code,{game:sel,status:'play'});busy($('startG'),false)};
+  busy($('startG'),true);const d=await KO.db();await d.set('rooms/'+code+'/st',null);await KO.setMeta(code,{game:sel,status:'play',cfg:null,pen:null});busy($('startG'),false)};
 $('share').onclick=async()=>{const url=KO.shareUrl(code),txt=t('shareT',{c:code});if(navigator.share){try{await navigator.share({title:'Känks',text:txt,url});return}catch(e){if(e&&e.name==='AbortError')return}}copy(txt+' '+url)};
 function copy(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{$('copy').textContent=t('copied');setTimeout(()=>$('copy').textContent=t('copy'),1600)}).catch(()=>{prompt('',s)})}
 $('copy').onclick=()=>copy(KO.shareUrl(code));

@@ -14,8 +14,8 @@ en:{quit:'Leave game',title:'Who am I?',tag:'Phone on your forehead – everyone
 round:'Round {r} / {n}',readyB:'Phone on your forehead, screen facing the others. Go when you’re ready!',leftL:'Skip',rightL:'Got it',leftS:'SKIP',rightS:'GOT IT',startT:'Go',timeUp:'Time’s up',fix:'Marked wrong? Tap the word.',next:'Next player',pts:'{n} points',overE:'Game over',won:'{n} wins!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
 const DEF={players:[],time:60,rounds:1,diff:'x',tilt:false,inv:false,cats:['animal','job','film','food','object']};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('kk_who')||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
-{const sp=KK.players();if(sp)S.players=sp.slice(0,12);}
-if(!S.players.length){for(const k of['kk_bomb','kk_imp']){try{const q=JSON.parse(localStorage.getItem(k)||'{}');if(Array.isArray(q.players)&&q.players.length){S.players=q.players.slice(0,12);break}}catch(e){}}}
+{const sp=KK.players();if(sp)S.players=sp.slice(0,16);}
+if(!S.players.length){for(const k of['kk_bomb','kk_imp']){try{const q=JSON.parse(localStorage.getItem(k)||'{}');if(Array.isArray(q.players)&&q.players.length){S.players=q.players.slice(0,16);break}}catch(e){}}}
 let L='de';try{const k=localStorage.getItem('kk_lang');if(T[k])L=k;else{const n=(navigator.language||'de').slice(0,2);L=T[n]?n:'en'}}catch(e){}
 const save=()=>{try{localStorage.setItem('kk_who',JSON.stringify(S))}catch(e){}KK.setPlayers(S.players)};
 const t=(k,o)=>{let s=T[L][k]??k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
@@ -34,7 +34,7 @@ function renderSetup(){applyLang();
   $('tilt').checked=!!S.tilt;$('inv').checked=!!S.inv;$('invRow').classList.toggle('hide',!S.tilt);
   $('cats').innerHTML=CATS.map(c=>`<button class="pill" data-cat="${c}" aria-pressed="${S.cats.includes(c)}">${esc(cname(c))}</button>`).join('');save()}
 if(document.querySelector('.lang'))document.querySelector('.lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;L=b.dataset.lang;try{localStorage.setItem('kk_lang',L)}catch(e){}renderSetup();rerender()};
-$('addF').onsubmit=e=>{e.preventDefault();let msg='';$('pName').value.split(',').map(x=>x.trim().slice(0,20)).filter(Boolean).forEach(v=>{if(S.players.some(n=>n.toLowerCase()===v.toLowerCase()))msg=`"${v}" ${t('dup')}`;else if(S.players.length<12)S.players.push(v)});$('pName').value='';$('err').textContent=msg;renderSetup();$('pName').focus()};
+$('addF').onsubmit=e=>{e.preventDefault();let msg='';$('pName').value.split(',').map(x=>x.trim().slice(0,20)).filter(Boolean).forEach(v=>{if(S.players.some(n=>n.toLowerCase()===v.toLowerCase()))msg=`"${v}" ${t('dup')}`;else if(S.players.length<16)S.players.push(v)});$('pName').value='';$('err').textContent=msg;renderSetup();$('pName').focus()};
 $('pList').onclick=e=>{const b=e.target.closest('[data-del]');if(b){S.players.splice(+b.dataset.del,1);renderSetup()}};
 document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;renderSetup()});
 $('tilt').onchange=e=>{S.tilt=e.target.checked;renderSetup()};$('inv').onchange=e=>{S.inv=e.target.checked;save()};
@@ -45,13 +45,15 @@ function buzz(p){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(p)}catch(e
 let wl=null;async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 
 function deck(){let used=[];try{used=JSON.parse(localStorage.getItem('kk_who_used')||'[]')}catch(e){}
-  const lv=S.diff==='x'?['e','m']:[S.diff];let all=[];S.cats.forEach(c=>lv.forEach(l=>((W[c]||{})[l]||'').split(';').filter(Boolean).forEach(x=>{const[tr,de,en]=x.split('|');all.push({tr,de,en,c})})));
+  const lv=S.diff==='x'?['e','m']:[S.diff];let all=[];const add=(c,l)=>((W[c]||{})[l]||'').split(';').filter(Boolean).forEach(x=>{const[tr,de,en]=x.split('|');all.push({tr,de,en,c})});
+  S.cats.forEach(c=>{const n=all.length;lv.forEach(l=>add(c,l));if(all.length===n)Object.keys(W[c]||{}).forEach(l=>add(c,l))});
   let p=all.filter(w=>!used.includes(w.tr));if(p.length<20){used=[];p=all}try{localStorage.setItem('kk_who_used',JSON.stringify(used))}catch(e){}return shuffle(p)}
 function markUsed(w){try{const u=JSON.parse(localStorage.getItem('kk_who_used')||'[]');u.push(w.tr);localStorage.setItem('kk_who_used',JSON.stringify(u.slice(-600)))}catch(e){}}
 function start(){
   if(S.players.length<2){$('err').textContent=t('errP');show('setup');return}
   if(!S.cats.length){$('err').textContent=t('errC');show('setup');return}
-  $('err').textContent='';G={ps:S.players.map(n=>({n,s:0})),turn:0,deck:deck(),log:[]};showReady();
+  const dk=deck();if(!dk.length){$('err').textContent=t('errC');show('setup');return}
+  $('err').textContent='';G={ps:KK.ordered(S.players).map(n=>({n,s:0})),turn:0,deck:dk,log:[]};showReady();
 }
 const cur=()=>G.ps[G.turn%G.ps.length];
 function showReady(){$('rRound').textContent=t('round',{r:Math.floor(G.turn/G.ps.length)+1,n:S.rounds});$('rWho').textContent=cur().n;show('ready')}

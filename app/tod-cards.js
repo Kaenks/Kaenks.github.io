@@ -111,7 +111,7 @@ Gib jedem in der Runde einen neuen Spitznamen.
 Erzähl die Geschichte von Rotkäppchen in 30 Sekunden, aber als Nachrichtensprecher.
 Mach deine beste Model-Pose und halte sie 20 Sekunden.
 Balanciere ein Buch auf dem Kopf und geh einmal durch den Raum.
-Spreche bis zu deinem nächsten Zug mit einem Akzent deiner Wahl.
+Sprich bis zu deinem nächsten Zug mit einem Akzent deiner Wahl.
 Mach ein Gedicht über die Person rechts von dir.
 Iss etwas, ohne deine Hände zu benutzen.
 Zeig deinen besten Tanzmove.

@@ -21,7 +21,7 @@ Welcher Song bringt dich immer zum Tanzen?
 Was ist das Netteste, das jemand je für dich getan hat?
 Welche Lüge erzählst du am häufigsten?
 Wohin würdest du sofort auswandern?
-Was war dein erster Schwarm?
+Wer war dein erster Schwarm?
 Welche drei Dinge nimmst du auf eine einsame Insel mit?
 Was ist dein größter Fehlkauf?
 Was würdest du an deinem Leben sofort ändern?

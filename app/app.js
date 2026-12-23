@@ -106,7 +106,7 @@ if(document.querySelector('.lang'))document.querySelector('.lang').onclick=e=>{c
   S.teams=S.teams.map((n,i)=>LANGS.some(l=>TXT[l].defT[i]===n)?TXT[nw].defT[i]:n);if(S.sub===nw)S.sub=old;S.lang=nw;try{localStorage.setItem('kk_lang',nw)}catch(e){}renderSetup();rerenderView()};
 $('tList').onsubmit=e=>{e.preventDefault();const f=e.target.closest('[data-add]');if(!f)return;const k=+f.dataset.add,inp=f.querySelector('input');
   const names=inp.value.split(',').map(x=>x.trim().slice(0,20)).filter(Boolean);if(!names.length)return;let msg='';
-  for(const v of names){if(S.players.some(p=>p.n.toLowerCase()===v.toLowerCase())){msg=`"${v}" ${t('dup')}`;continue}S.players.push({n:v,t:k})}
+  for(const v of names){if(S.players.some(p=>p.n.toLowerCase()===v.toLowerCase())){msg=`"${v}" ${t('dup')}`;continue}if(S.players.length>=16){msg={de:'Maximal 16 Spieler',tr:'En fazla 16 oyuncu',en:'16 players at most'}[KK.lang()];break}S.players.push({n:v,t:k})}
   $('err').textContent=msg;renderSetup();const ni=document.querySelector(`[data-add="${k}"] input`);ni&&ni.focus()};
 $('tList').onclick=e=>{const d=e.target.closest('[data-del]');if(d){S.players.splice(+d.dataset.del,1);renderSetup();return}
   const m=e.target.closest('[data-mv]');if(m&&S.tc>0){const p=S.players[+m.dataset.mv];p.t=(p.t+1)%S.tc;renderSetup();return}
@@ -147,7 +147,7 @@ $('qYes').onclick=()=>{closeSheet('quit');clearInterval(timer);$('cd').classList
 document.addEventListener('keydown',e=>{if(e.key==='Escape')['help','quit','stats','shareS'].forEach(closeSheet)});
 $('back').onclick=()=>{if(VIEW===start0()||VIEW==='home'){location.href='index.html';return}if(['turn','play','end','load'].includes(VIEW)&&G){if(VIEW==='play')pause();openSheet('quit')}else{if(VIEW==='over')G=null;show(start0())}};
 $('hNew').onclick=()=>{renderSetup();show('setup')};
-$('hCont').onclick=()=>{const g=loadG();if(!g)return renderHome();G=Object.assign(g,{fetching:false,paused:false,cd:false});wake(true);showTurn(false)};
+$('hCont').onclick=()=>{const g=loadG();if(!g)return renderHome();G=Object.assign(g,{fetching:false,paused:false,cd:false});wake(true);if(Array.isArray(G.log)&&G.log.length&&G.atEnd){const tm=cur();$('eTeam').textContent=`${tm.av||''} ${tm.n}`;$('eTeam').style.color=tm.c;renderEnd();show('end');return}showTurn(false)};
 $('sStats5').onclick=$('hStats').onclick=()=>{renderStats(STAB);openSheet('stats')};
 $('statsOk').onclick=()=>closeSheet('stats');
 $('shareOk').onclick=()=>closeSheet('shareS');
@@ -211,7 +211,7 @@ async function startGame(){
   if(S.tc===0){if(S.players.length<2){$('err').textContent=t('errSolo');renderSetup();show('setup');return}}
   else{const counts=Array(S.tc).fill(0);S.players.forEach(p=>counts[p.t]++);
   if(counts.some(c=>c<2)){$('err').textContent=t('errTeam');renderSetup();show('setup');return}}
-  if(!allWords().length){$('err').textContent=t('errCat');renderSetup();show('setup');return}
+  if(!allWords().length){$('err').textContent=S.cats.length?{de:'Für diese Schwierigkeit gibt es hier keine Begriffe – wähle „Mittel“ oder mehr Kategorien.',tr:'Bu zorlukta burada kelime yok – „Orta“ seç ya da kategori ekle.',en:'There are no words here at this difficulty – pick “Medium” or more categories.'}[KK.lang()]:t('errCat');renderSetup();show('setup');return}
   $('err').textContent='';
   const solo=S.tc===0;
   G={solo,teams:solo?KK.ordered(S.players.map(p=>p.n)).map((n,k)=>({i:k,n,c:COL[k%COL.length],av:AVS[k%AVS.length],ps:[n],a:0,s:0,jk:{t:S.joker?1:0,s:S.joker?1:0}})):Array.from({length:S.tc},(_,k)=>({i:k,n:(S.teams[k]||'').trim()||`${k+1}`,c:COL[k],av:S.avs[k],ps:KK.ordered(S.players.filter(p=>p.t===k).map(p=>p.n)),a:0,s:0,jk:{t:S.joker?1:0,s:S.joker?1:0}})),
@@ -246,7 +246,7 @@ function showTurn(pick){if(pick!==false)pickWish();paintTurn(true);show('turn');
 $('wishBtns').onclick=e=>{const b=e.target.closest('[data-wc]');if(b){G.tc=b.dataset.wc;paintTurn(false)}};
 function paintWord(){
   const w=G.w;if(!w)return;
-  $('word').textContent=main(w);$('wSub').textContent=other(w);$('wCat').textContent=(w.ai?'✦ ':'')+cname(w.c,w);
+  {const e=$('word');e.textContent=main(w);e.style.fontSize='';e.style.overflowWrap='normal';e.style.hyphens='manual';let z=parseFloat(getComputedStyle(e).fontSize);while(z>14&&(e.scrollWidth>e.clientWidth+1||e.offsetHeight>z*3.4)){z-=1;e.style.fontSize=z+'px'}}$('wSub').textContent=other(w);$('wCat').textContent=(w.ai?'✦ ':'')+cname(w.c,w);
   $('bonus').classList.toggle('hide',!w.b);$('wc').classList.toggle('gold',!!w.b);
   $('mIc').innerHTML=MIC[w.md];$('mName').textContent=t('m_'+w.md);$('mHint').textContent=t('mh_'+w.md);
 }
@@ -278,14 +278,14 @@ function tick(){
   if(s!==G.left){G.left=s;if(s>0)SFX.sec(s)}
   if(ms<=0)finishTurn();
 }
-function mark(ok){if(!G||!G.w||G.paused||G.cd)return;G.log.push({w:G.w,ok,b:!!G.w.b,md:G.w.md});$('rPts').textContent=pts();if(ok)SFX.ok();else SFX.pass();buzz(ok?35:15);draw()}
+let mkT=0;function mark(ok){if(!G||!G.w||G.paused||G.cd)return;const n_=performance.now();if(n_<mkT)return;mkT=n_+350;G.log.push({w:G.w,ok,b:!!G.w.b,md:G.w.md});$('rPts').textContent=pts();if(ok)SFX.ok();else SFX.pass();buzz(ok?35:15);draw()}
 $('ok').onclick=()=>mark(true);$('pass').onclick=()=>mark(false);$('stop').onclick=()=>{if(G&&!G.cd)finishTurn()};
 $('jT').onclick=()=>{const tm=cur();if(!tm.jk.t||G.cd||G.paused)return;tm.jk.t=0;G.endAt+=15000;G.total+=15000;SFX.joker();buzz(40);unlock('joker');jokerBtns();tick()};
 $('jS').onclick=()=>{const tm=cur();if(!tm.jk.s||G.cd||G.paused)return;tm.jk.s=0;SFX.joker();buzz(40);unlock('joker');jokerBtns();draw()};
 function pause(){if(!G||G.paused||G.cd||VIEW!=='play')return;G.paused=true;clearInterval(timer);G.remain=Math.max(0,G.endAt-Date.now());$('pzLeft').textContent=Math.ceil(G.remain/1000);$('pz').classList.remove('hide')}
 function resume(){if(!G||!G.paused)return;G.paused=false;G.endAt=Date.now()+G.remain;$('pz').classList.add('hide');tick();timer=setInterval(tick,200)}
 $('pause').onclick=pause;$('resume').onclick=resume;
-function finishTurn(){clearInterval(timer);G.paused=false;$('pz').classList.add('hide');SFX.end();buzz([80,60,80]);G.w=null;const tm=cur();$('eTeam').textContent=`${tm.av||''} ${tm.n}`;$('eTeam').style.color=tm.c;renderEnd();show('end');saveG()}
+function finishTurn(){clearInterval(timer);G.paused=false;$('pz').classList.add('hide');SFX.end();buzz([80,60,80]);G.w=null;const tm=cur();$('eTeam').textContent=`${tm.av||''} ${tm.n}`;$('eTeam').style.color=tm.c;renderEnd();show('end');G.atEnd=true;saveG()}
 function renderEnd(){
   $('ePts').textContent=t('sum',{p:pts(),o:G.log.filter(l=>l.ok).length,x:G.log.filter(l=>!l.ok).length});
   $('eList').innerHTML=G.log.map((l,i)=>{const o=other(l.w);return `<li data-i="${i}"><span>${l.b?'<span class="badge" style="margin:0 0 2px">×2</span><br>':''}${esc(main(l.w))}${o?`<small>${esc(o)}</small>`:''}</span><span class="st" style="color:${l.ok?'var(--grn)':'var(--mut)'}">${esc(l.ok?t('gotS'):t('passS'))}</span></li>`}).join('')||`<li>${esc(t('noW'))}</li>`;
@@ -321,7 +321,7 @@ function gameOver(fx){
   $('win').textContent=one?t('won',{n:win[0].n}):t('tie');$('win').style.color=one?win[0].c:'var(--ink)';
   $('over').style.setProperty('--c',one?win[0].c:'#7873f5');renderBoard($('final'),one?win[0]:null,false);
   const m=topActor();
-  if(m){$('mvp').innerHTML=`<span class="star" style="color:#fff">${STAR}</span><span><small>${esc(t('mvp'))}</small><b>${esc(t('mvpS',{n:m[0],p:m[1]}))}</b></span>`;$('mvp').classList.remove('hide')}else $('mvp').classList.add('hide');
+  if(m){$('mvp').innerHTML=`<span class="star" style="color:#fff">${STAR}</span><span><small>${esc(t('mvp'))}</small><b>${esc(t('mvpS',{n:m[0],p:m[1]}).replace(/ 1 Begriffe$/,' 1 Begriff').replace(/ 1 words$/,' 1 word'))}</b></span>`;$('mvp').classList.remove('hide')}else $('mvp').classList.add('hide');
   $('tot').textContent=t('tot',{n:G.got||0});show('over');
   if(fx){SFX.win();buzz([60,40,60,40,120]);const cs=[one?win[0].c:'#7873f5','#ffd60a','#ffffff','#ff6ec4','#4adede'];
     $('conf').innerHTML=Array.from({length:80},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${cs[i%5]};animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(2.6+Math.random()*1.8).toFixed(2)}s;width:${6+Math.round(Math.random()*6)}px"></i>`).join('')}

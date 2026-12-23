@@ -174,12 +174,9 @@ e|🧅🍲|Zwiebelsuppe|Soğan çorbası|Onion soup|
 e|🍓🍰|Erdbeerkuchen|Çilekli pasta|Strawberry cake|
 e|🍉🧀|Wassermelone mit Käse|Karpuz peynir|Watermelon with cheese|
 e|🍝🍅|Spaghetti Bolognese|Bolonez soslu spagetti|Spaghetti bolognese|
-f|🕷️👨|Spider-Man|Örümcek Adam|Spider-Man|Film
-f|🦑💰🎮|Squid Game|Squid Game|Squid Game|Serie
 f|🐉👑⚔️|Game of Thrones|Game of Thrones|Game of Thrones|Serie
 f|🔴🏦🎭|Haus des Geldes|La Casa de Papel|Money Heist|Serie
 f|🙃🔦🚲|Stranger Things|Stranger Things|Stranger Things|Serie
-f|🏠👻👦|Kevin – Allein zu Haus|Evde Tek Başına|Home Alone|Film
 w|🌙🚶|Schlafwandler|Uyurgezer|Sleepwalker|
 w|🎢🎡|Freizeitpark|Lunapark|Theme park|
 w|🍀🎟️|Lotto|Piyango|Lottery|
@@ -817,7 +814,7 @@ e|🍞🍍🧀|Toast Hawaii|Hawaii tost|Toast Hawaii|
 e|🥪🏌️|Club Sandwich|Kulüp sandviç|Club sandwich|
 e|🥑🍞|Avocado-Toast|Avokadolu tost|Avocado toast|
 e|🏛️🥗|Caesar Salad|Sezar salata|Caesar salad|
-e|🫒🥒🧀🍅|Griechischer Salat|Çoban salata|Greek salad|
+e|🫒🥒🧀🍅|Griechischer Salat|Yunan salatası|Greek salad|
 e|🍟🍅⚪|Pommes rot-weiß|Ketçap mayonezli patates|Fries with ketchup and mayo|
 e|🐟🍟|Fish and Chips|Balık ve patates|Fish and chips|
 e|🥟🥢|Dumplings|Çin mantısı|Dumplings|
@@ -868,7 +865,7 @@ w|💍🧎‍♂️|Heiratsantrag|Evlilik teklifi|Marriage proposal|
 w|🙈🌹☕|Blind Date|Kör randevu|Blind date|
 w|❌👦💔|Ex-Freund|Eski sevgili|Ex-boyfriend|
 w|💚👀😤|Eifersucht|Kıskançlık|Jealousy|
-w|🦋🦋❤️|Schmetterlinge im Bauch|Mideye kelebekler|Butterflies in the stomach|
+w|🦋🦋❤️|Schmetterlinge im Bauch|Midede kelebekler|Butterflies in the stomach|
 w|🍻➡️🤕|Kater|Akşamdan kalma|Hangover|
 w|💪🐱😣|Muskelkater|Kas ağrısı|Sore muscles|
 w|👂🐛🎵|Ohrwurm|Kulak kurdu|Earworm|

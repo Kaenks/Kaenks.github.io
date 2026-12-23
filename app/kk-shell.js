@@ -385,7 +385,7 @@ function paintCats(){$('aCats').innerHTML=CATS.map(([k,c1,c2,f,href])=>{const gs
   return `<${href?`a href="${href}"`:'button type="button"'} class="acat" data-cat="${k}" style="background:linear-gradient(180deg,${c1},${c2})">${arts}<span>${esc(t('c_'+k))}</span></${href?'a':'button'}>`}).join('')}
 const gName=g=>K.t('g_'+g.id),gDesc=g=>K.t('g_'+g.id+'_d');
 function rowHTML(g){return `<a class="arow" href="${g.href}" style="--c:${g.c}"><span class="ai">${AR(g.id)}</span><span class="at"><b>${esc(gName(g))}</b><small>${esc(gDesc(g))}</small></span><span class="ag">${esc(t('play'))}</span></a>`}
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/­/g,'');
+const norm=s=>String(s).toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/­/g,'');
 function paintSearch(){const q=norm($('aQ').value.trim());$('aSf').classList.toggle('has',!!q);
   if(!q&&!curCat){$('aCatW').classList.remove('hide');$('aRes').classList.add('hide');return}
   $('aCatW').classList.add('hide');$('aRes').classList.remove('hide');$('aBk').classList.toggle('hide',!curCat||!!q);
@@ -393,6 +393,7 @@ function paintSearch(){const q=norm($('aQ').value.trim());$('aSf').classList.tog
   else{const c=CATS.find(x=>x[0]===curCat);list=K.GAMES.filter(c[3]);title=t('c_'+curCat)}
   $('aResT').textContent=title;
   let h=(!q&&curCat==='online')?`<a class="arow" href="#online" style="--c:#30d158"><span class="ai" style="font-size:30px">🌐</span><span class="at"><b>${esc(t('openLobby'))}</b><small>${esc(t('openLobbyB'))}</small></span><span class="ag">${esc(t('online'))}</span></a>`:'';
+  if(q&&q.length>1){const ex=(k,w)=>norm(k+' '+w).includes(q);if(ex(t('openLobby')+' '+t('online'),'online lobby lobi freunde code qr'))h+=`<a class="arow" href="#online" style="--c:#30d158"><span class="ai" style="font-size:30px">🌐</span><span class="at"><b>${esc(t('openLobby'))}</b><small>${esc(t('openLobbyB'))}</small></span><span class="ag">${esc(t('online'))}</span></a>`;if(ex(t('c_party'),'party modus party mode parti modu turnier'))h+=`<a class="arow" href="party.html" style="--c:#ff4fd8"><span class="ai">${AR('cup')}</span><span class="at"><b>${esc(K.t('c_party'))}</b><small>${esc(K.t('c_partyD'))}</small></span><span class="ag">${esc(t('play'))}</span></a>`}
   h+=list.map(rowHTML).join('');$('aList').innerHTML=h||`<p class="aempty">${esc(t('noRes'))}</p>`}
 $('aQ').addEventListener('input',paintSearch);$('aClr').onclick=()=>{$('aQ').value='';paintSearch();$('aQ').focus()};
 $('aCats').onclick=e=>{const b=e.target.closest('button[data-cat]');if(!b)return;vib(8);curCat=b.dataset.cat;paintSearch();scrollTo(0,0)};
@@ -533,11 +534,11 @@ function saveEdit(){grab();const err=ed.querySelector('#eErr');
   if(!EP.user)EP.user=KK.userFrom(EP.name);
   if(!KK.userOk(EP.user)){err.textContent=t('errUser');ed.querySelector('#eUser').focus();return}
   const age=KK.ageOf(EP.birth);if(EP.birth&&(age==null||age<4||age>110)){err.textContent=t('errBirth');return}
-  const p=Object.assign({},KK.profile()||{},{name:EP.name,user:EP.user,birth:EP.birth||null,age:age,notif:EP.notif});KK.setProfile(p);setTimeout(()=>{try{window.KF&&KF.saveMe()}catch(e){}},50);
-  const pl=KK.players()||[];if(!pl.some(n=>n.toLowerCase()===EP.name.toLowerCase())){pl.unshift(EP.name);KK.setPlayers(pl)}
+  const old=((KK.profile()||{}).name||'').toLowerCase(),p=Object.assign({},KK.profile()||{},{name:EP.name,user:EP.user,birth:EP.birth||null,age:age,notif:EP.notif});KK.setProfile(p);setTimeout(()=>{try{window.KF&&KF.saveMe()}catch(e){}},50);
+  let pl=KK.players()||[];const nw=EP.name.toLowerCase();if(old&&old!==nw)pl=pl.some(n=>n.toLowerCase()===nw)?pl.filter(n=>n.toLowerCase()!==old):pl.map(n=>n.toLowerCase()===old?EP.name:n);if(!pl.some(n=>n.toLowerCase()===nw))pl.unshift(EP.name);KK.setPlayers(pl);
   vib([20,30,20]);closeEdit();toast(t('saved'));refreshAll();if(document.body.dataset.tab==='friends')paintFriends()}
 KK.openEdit=openEdit;KK.openGC=openGC;
 /* people who set Känks up before 5.0 get the new setup once, so they can add a username, birthday and photo */
-{const pr=KK.profile()||{};if(KK.get('kk_onb','')==='1'&&(!pr.user||!pr.birth)&&window.KK_ONB&&!document.querySelector('.onb'))
+{const pr=KK.profile()||{};if(KK.get('kk_onb','')==='1'&&!pr.user&&window.KK_ONB&&!document.querySelector('.onb'))
   setTimeout(()=>KK_ONB.open({setLang:l=>K.setLang(l),applyLook:()=>K.applyLook(),done:()=>{try{_render()}catch(e){}paintAv();paintTexts()}}),400)}
 })();

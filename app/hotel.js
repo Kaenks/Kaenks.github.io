@@ -144,7 +144,7 @@ function peek(){if(G.view!=='door'||!HOT.door.bath)return;const p=$('peek'),r=HO
 /* ---------- the menu (also opens from the inventory) ---------- */
 function menuCard(){play('tick',.5);zoom(t('menu'),`<div class="paper menu"><div class="mast">${esc(t('mT'))}</div><ol>${t('items').map((it,i)=>`<li><b>${i+1}</b><span>${esc(it[0])}</span><i>${it[1]}</i></li>`).join('')}</ol><p class="scrawl">${esc(t('mNote'))}</p></div>`)}
 function ringStop(){G.ringing=false;if(ringSrc){try{ringSrc.stop()}catch(e){}ringSrc=null}render()}
-function ring(){if(!G||G.over||G.call)return;G.ringing=true;ringSrc=play('ring',.9,1,true);hap(HAP.knock);render();say(t('ringP'),3200);setTimeout(()=>{if(G&&G.ringing&&!G.over){ringStop();setTimeout(ring,22000)}},16000)}
+let ringT=0;function ring(){clearTimeout(ringT);if(!G||G.over||G.call||G.ringing)return;G.ringing=true;ringSrc=play('ring',.9,1,true);hap(HAP.knock);render();say(t('ringP'),3200);ringT=setTimeout(()=>{if(G&&G.ringing&&!G.over){ringStop();ringT=setTimeout(ring,22000)}},16000)}
 
 /* ---------- hotspots ---------- */
 const H={
@@ -152,12 +152,11 @@ const H={
       zoom(t('callT'),`<p class="call">${esc(t('callP'))}</p>`);setTimeout(()=>{play('clunk',.5,1.5)},5200)});return}
     play('tick',.5);zoom(t('phoneT'),`<p>${esc(G.call?t('phoneP'):t('phoneP'))}</p>`)},
   drawer(){if(G.menu){play('tick',.5);return say(t('drawE'),3600)}play('clunk',.4,1.6);tap();zoom(t('drawT'),`<p>${esc(t('drawP'))}</p><div style="font-size:72px;text-align:center;margin-top:8px">🧾</div><button class="act">${esc(t('take'))}</button>`,c=>c.querySelector('.act').onclick=()=>{G.menu=true;give('menu');closeZ();render();setTimeout(menuCard,500)})},
-  paint(){if(G.paint)return say(t('paintE'));if(!G.inv.includes('screw')){play('tick',.5);return zoom(t('paintT'),`<img class="crop" src="esc/h/painting.webp" alt=""><p>${esc(t('paintP'))}</p>`)}
+  paint(){const card=()=>zoom(t('paintT'),`<p>${esc(t('paintGot'))}</p><div style="font-size:66px;text-align:center;margin-top:8px">💳</div><button class="act">${esc(t('take'))}</button>`,c2=>c2.querySelector('.act').onclick=()=>{give('card');closeZ();render();setTimeout(()=>{play('knock',1,.8);hap(HAP.knock)},1200)});if(G.paint)return G.inv.includes('card')?say(t('paintE')):card();if(!G.inv.includes('screw')){play('tick',.5);return zoom(t('paintT'),`<img class="crop" src="esc/h/painting.webp" alt=""><p>${esc(t('paintP'))}</p>`)}
     zoom(t('paintT'),`<p>${esc(t('paintP'))}</p><button class="act">🪛 ${esc(t('paintS'))}</button>`,c=>c.querySelector('.act').onclick=()=>{play('tick',1,.7);tap();setTimeout(()=>{play('tick',1,.8);tap()},300);setTimeout(()=>{play('tick',1,.9);tap()},600);
-      setTimeout(()=>{G.paint=true;play('clunk',1);hap(HAP.box);closeZ();render();setTimeout(()=>zoom(t('paintT'),`<p>${esc(t('paintGot'))}</p><div style="font-size:66px;text-align:center;margin-top:8px">💳</div><button class="act">${esc(t('take'))}</button>`,c2=>c2.querySelector('.act').onclick=()=>{give('card');closeZ();render();
-        setTimeout(()=>{play('knock',1,.8);hap(HAP.knock)},1200)}),500)},950)})},
+      setTimeout(()=>{G.paint=true;play('clunk',1);hap(HAP.box);closeZ();render();setTimeout(card,500)},950)})},
   bed(){play('whisper',.45);zoom(t('bedT'),`<p>${esc(t('bedP'))}</p>`)},
-  lamp(){zoom(t('lampT'),`<p>${esc(t('lampP'))}</p>`);setTimeout(()=>{closeZ();flicker();if(!G.scared.lamp&&Math.random()<.5){G.scared.lamp=1;setTimeout(peekRoom,500)}},700)},
+  lamp(){say(t('lampP'),4200);setTimeout(()=>{flicker();if(!G.scared.lamp&&Math.random()<.5){G.scared.lamp=1;setTimeout(peekRoom,500)}},700)},
   door(){play('clunk',.35,1.4);tap();zoom(t('doorT'),`<p>${esc(t('doorP'))}</p>`)},
   reader(){if(!G.inv.includes('card')){play('wrong',.6);tap();return zoom(t('readerT'),`<p>${esc(t('readerP'))}</p>`)}
     zoom(t('readerT'),`<p>${esc(t('readerP'))}</p><button class="act">💳 ${esc(t('useCard'))}</button>`,c=>c.querySelector('.act').onclick=()=>{closeZ();play('beep',1);tap();setTimeout(escapeWin,600)})},
@@ -188,21 +187,21 @@ function tick(){if(!G||G.over)return;const left=TIME-(Date.now()-G.t0);$('tm').t
 function ambient(){clearTimeout(ambT);ambT=setTimeout(()=>{if(!G||G.over)return;G.events++;const r=Math.random();
   if(r<.3){play('knock',.9,.9+Math.random()*.2);hap(HAP.knock)}else if(r<.55){flicker()}else if(r<.75){play('steps',.8);hap([0,550,1100])}else if(r<.9){peek()}else play('whisper',.6);
   if(scares&&!G.scared.rand&&Date.now()-G.t0>200000&&Math.random()<.45){G.scared.rand=1;flicker();setTimeout(()=>scare(),600)}ambient()},18000+Math.random()*17000)}
-function start(){initAudio();newGame();curImg='';$('intro').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');render();say(t('start'),3600);tap();
+function start(){initAudio();clearTimeout(ringT);if(ringSrc){try{ringSrc.stop()}catch(e){}ringSrc=null}newGame();curImg='';$('intro').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');render();say(t('start'),3600);tap();
   clearInterval(timer);timer=setInterval(tick,250);tick();ambient();setTimeout(ring,9000)}
 function finish(){G.over=true;clearInterval(timer);clearTimeout(ambT);closeZ();if(heartSrc){try{heartSrc.stop()}catch(e){}heartSrc=null}if(ringSrc){try{ringSrc.stop()}catch(e){}ringSrc=null}}
-function escapeWin(){const ms=Date.now()-G.t0;finish();play('clunk',1);dim(1600,.9);
+function escapeWin(){if(!G||G.over)return;const ms=Date.now()-G.t0;finish();play('clunk',1);dim(1600,.9);
   const show=()=>{try{amb&&amb.pause()}catch(e){}play('escape',1);hap(HAP.win);const b=best(),nb=!b||ms<b;if(nb)KK.set('kk_h313_best',String(ms));const me=(KK.profile()||{}).name||'Du';try{KK.record('hotel',{players:[me],winners:[me]})}catch(e){}
     endScreen(true,ms,nb?t('newBest'):t('best',{t:fmt(b)}))};
   if(scares){setTimeout(()=>scare(true),600);setTimeout(show,1800)}else setTimeout(show,900)}
-function lose(){finish();try{amb&&amb.pause()}catch(e){}play('lose',1);dim(2400,.97);setTimeout(()=>scare(true),900);setTimeout(()=>endScreen(false,TIME,best()?t('best',{t:fmt(best())}):''),2100)}
+function lose(){finish();try{amb&&amb.pause()}catch(e){}play('lose',1);dim(2400,.97);if(scares)setTimeout(()=>scare(true),900);setTimeout(()=>endScreen(false,TIME,best()?t('best',{t:fmt(best())}):''),2100)}
 function endScreen(won,ms,sub){const e=$('end');e.classList.toggle('lost',!won);$('eArt').innerHTML=KK_ART(won?'cup':'imp');$('eT').textContent=won?t('winH'):t('loseH');$('eP').textContent=won?t('winP'):t('loseP');
   $('eTime').textContent=fmt(ms);$('eBest').textContent=sub||'';$('eHome').textContent='⌂ '+t('home');$('eShare').textContent=t('share');$('eShare').classList.toggle('hide',!won);$('eAgain').textContent=t('again');
   $('eHome').style.gridColumn=won?'':'1/-1';$('game').classList.add('hide');e.classList.remove('hide');e._ms=ms}
 $('eShare').onclick=async()=>{tap();const txt=t('shareT',{t:fmt($('end')._ms||0)}),url=new URL('hotel.html',location.href).href;try{if(navigator.share){await navigator.share({title:t('title'),text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt+' '+url)}catch(e){prompt('',txt+' '+url)}};
 $('eAgain').onclick=()=>{tap();start()};
-const home=()=>{if(G&&!G.over)finish();stopAll();location.href='index.html'};
+const home=()=>{const go=()=>{if(G&&!G.over)finish();stopAll();location.href='index.html'};if(!G||G.over)return go();const T={de:['Spiel verlassen?','Dein Fortschritt geht verloren.','Weiterspielen','Verlassen'],tr:['Oyundan çıkılsın mı?','İlerlemen kaybolur.','Devam et','Çık'],en:['Leave the game?','Your progress will be lost.','Keep playing','Leave']}[KK.lang()];zoom(T[0],`<p>${T[1]}</p><button class="act">${T[3]}</button>`,c=>c.querySelector('.act').onclick=go)};
 $('eHome').onclick=home;$('iBack').onclick=home;$('gBack').onclick=home;
 
 /* ---------- intro ---------- */

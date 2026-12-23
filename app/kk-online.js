@@ -67,7 +67,9 @@ KO.create=async()=>{const d=await KO.db(),me=KO.me();let code='';
 /* remove lobbies older than a day so the database stays small */
 KO.cleanup=async()=>{try{const d=await KO.db();const ks=await d.old('rooms','meta/created',KO.now()-864e5,25);for(const k of ks)await d.set(R(k),null).catch(()=>{})}catch(e){}};
 KO.join=async code=>{const d=await KO.db(),meta=await d.get(R(code)+'/meta');if(!meta)throw new Error('notfound');if(await d.get(R(code)+'/ban/'+KO.uid))throw new Error('banned');
-  const me=KO.me(),old=await d.get(R(code)+'/players/'+KO.uid);
+  const me=KO.me(),all=await d.get(R(code)+'/players')||{},old=all[KO.uid];
+  /* two people with the same name: the second one becomes "Alex 2", otherwise their points would be mixed up */
+  {const tk=new Set(Object.entries(all).filter(([i,p])=>i!==KO.uid&&p&&p.name).map(([,p])=>String(p.name).toLowerCase()));let n=me.name,k=2;while(tk.has(n.toLowerCase()))n=me.name.slice(0,20)+' '+k++;me.name=n}
   await d.update(R(code)+'/players/'+KO.uid,{name:me.name,av:me.av,on:true,j:old&&old.j||KO.now()});await KO.presence(code);KO.sendPic(code);return meta};
 /* ---------- profile photos in the lobby: a small copy, only if you said yes; it disappears together with the lobby ---------- */
 const PICOK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]{40,24000}$/;
@@ -130,7 +132,7 @@ KO.watchNet=()=>{if(wOn)return;wOn=true;const X={de:['Verbindung weg – wir ver
   KO.db().then(d=>d.onConn(c=>{const b=document.getElementById('koBadge');if(b)b.classList.toggle('off',!c);clearTimeout(wT);if(c){if(wEl&&wEl.style.display!=='none'){show(X[1],true);wT=setTimeout(()=>{wEl.style.display='none'},1800)}wWas=true}else if(wWas)wT=setTimeout(()=>show(X[0]),2500)})).catch(()=>{})};
 /* every online game, also for "next game" on the end screen */
 KO.PAGES={take:'take.html',slf:'slf.html',tod:'tod.html',chain:'chain.html',imp:'impostor.html',rather:'rather.html',lie:'lie.html',wave:'wave.html',pan:'mime-on.html',never:'never.html',guess:'guess.html',emoji:'emoji.html',hot:'hot.html',draw:'draw.html',wolf:'wolf.html',bomb:'bomb.html'};
-KO.next=async g=>{if(!KO.code||!KO.PAGES[g])return;await KO.setMeta(KO.code,{game:g,status:'play',cfg:null});await KO.setSt(KO.code,null);location.href=KO.url(KO.PAGES[g],KO.code)};
+KO.next=async g=>{if(!KO.code||!KO.PAGES[g])return;await KO.setMeta(KO.code,{game:g,status:'play',cfg:null,pen:null});await KO.setSt(KO.code,null);location.href=KO.url(KO.PAGES[g],KO.code)};
 /* ---------- block, kick, report ---------- */
 KO.blocked=()=>{try{const b=JSON.parse(KK.get('kk_block','{}'));return b&&typeof b==='object'?b:{}}catch(e){return {}}};
 KO.isBlocked=id=>!!KO.blocked()[id];
@@ -185,7 +187,25 @@ let ahT=null;KO.autoHost=(code,room)=>{clearTimeout(ahT);if(!room||!room.meta)re
 /* standard wiring for an online game page: join, watch, leave to lobby when the host ends the game */
 KO.boot=(gid,sync)=>{const C=KO.code;KO.remember(C);KO.watchNet();const lobby=()=>{location.href=KO.url('lobby.html',C)};
   KO.join(C).then(()=>KO.watch(C,r=>{if(!r||!r.meta){lobby();return}if(r.meta.status!=='play'||r.meta.game!==gid){lobby();return}
-    if(!(r.players&&r.players[KO.uid])){KO.join(C).catch(lobby);return}KO.room=r;KO.heal(C,r);KO.autoHost(C,r);KO.badge(C,r);document.documentElement.classList.toggle('kohost',KO.isHost(r));KO.reactions(C,r);KO.penSync(C,r);sync(r)})).catch(lobby);return lobby};
+    if(!(r.players&&r.players[KO.uid])){KO.join(C).catch(lobby);return}KO.room=r;KO.heal(C,r);KO.autoHost(C,r);KO.badge(C,r);document.documentElement.classList.toggle('kohost',KO.isHost(r));KO.reactions(C,r);KO.penSync(C,r);if(late(C,r))return;sync(r)})).catch(lobby);waitAll();return lobby};
+/* somebody who joins in the middle of a round watches a friendly screen until the next one – no secrets, no votes */
+const LATE=['imp','rather','guess','emoji','draw','hot','take','lie'];let lateE=null;
+function late(C,r){const s=r.st,no=s&&LATE.includes(s.g)&&Array.isArray(s.order)&&!s.order.includes(KO.uid)&&!['over','win'].includes(s.phase);
+  if(!no){if(lateE){lateE.remove();lateE=null}return false}
+  const T={de:['Du bist gleich dabei!','Gerade läuft eine Runde. Beim nächsten Spiel spielst du mit.','Alle zurück zur Lobby'],tr:['Birazdan sen de varsın!','Şu an bir tur oynanıyor. Bir sonraki oyunda sen de oynarsın.','Herkes lobiye dönsün'],en:['You’re in next!','A round is running right now. You’ll play in the next game.','Everyone back to the lobby']}[KK.lang()];
+  if(!lateE){lateE=document.createElement('div');lateE.id='koLate';lateE.style.cssText='position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:12px;padding:32px;text-align:center;color:#fff;background:#0f0b1c;font:500 17px/1.4 -apple-system,Inter,system-ui,sans-serif';
+    lateE.innerHTML='<div style="font-size:64px">🍿</div><h2 style="margin:0;font:800 28px/1.15 -apple-system,Inter,sans-serif"></h2><p style="margin:0;max-width:300px;color:rgba(235,235,245,.7)"></p><button type="button" style="margin-top:14px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--y,#ffd84d);color:#140a00;font:700 16px Inter,sans-serif"></button>';
+    lateE.querySelector('h2').textContent=T[0];lateE.querySelector('p').textContent=T[1];const b=lateE.querySelector('button');b.textContent=T[2];b.onclick=async()=>{b.disabled=true;await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};document.body.appendChild(lateE)}
+  lateE.querySelector('button').style.display=KO.isHost(r)?'':'none';return true}
+/* "start" waits a moment for phones that are still loading the game */
+function waitAll(){let pass=false,busy=false;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#go,#again');if(!b||pass||!KO.isHost(KO.room))return;const off=()=>KO.players(KO.room).filter(p=>!p.on);if(!off().length)return;
+  e.preventDefault();e.stopImmediatePropagation();if(busy)return;busy=true;const t0=Date.now();KK.toast({de:'Warte kurz auf {n} …',tr:'{n} bekleniyor …',en:'Waiting for {n} …'}[KK.lang()].replace('{n}',off().map(p=>p.name).join(', ')));
+  const f=()=>{if(off().length&&Date.now()-t0<5000){setTimeout(f,250);return}busy=false;pass=true;try{b.click()}finally{pass=false}};f()},true)}
+/* the host phone moves on by itself when everybody who is still there has answered (somebody lost the connection) */
+let mvK='',mvT=0;KO.move=(room,key,fn)=>{if(mvK===key)return;mvK=key;clearTimeout(mvT);if(KO.isHost(room))mvT=setTimeout(()=>{if(mvK===key)fn()},4000)};
+KO.moveOff=()=>{mvK='';clearTimeout(mvT)};
+/* guests see the host's settings from the start */
+let c1=false;KO.cfg1=(room,cfg)=>{if(c1||!KO.isHost(room)||(room.meta&&room.meta.cfg))return;c1=true;KO.setMeta(KO.code,{cfg}).catch(()=>{})};
 KO.online=(room,id)=>!!(room&&room.players&&room.players[id]&&room.players[id].on);
 KO.mk=(tag,cls,ref,where)=>{const e=document.createElement(tag);e.className=cls;if(ref)ref[where||'after'](e);return e};
 /* ---------- shared online UI ---------- */
@@ -227,7 +247,7 @@ let penId=null,penO=null,penRoom=null,penCode=null;
 const penPath=()=>'rooms/'+penCode+'/meta/pen';
 KO.penSync=(code,room)=>{penCode=code;penRoom=room;
   if(KK.penaltyFor&&!KK._penOnline){KK._penOnline=1;KK.penaltyFor=losers=>KO.penStart(losers)}
-  const p=room&&room.meta&&room.meta.pen;
+  let p=room&&room.meta&&room.meta.pen;if(p&&KO.now()-(+p.id||0)>3e5)p=null;
   if(!p){if(penO){penO.remove();penO=null}document.querySelectorAll('.pk-ov.pk-shared').forEach(x=>x.remove());penId=null;return}
   if(p.id!==penId){penId=p.id;if(penO){penO.remove();penO=null}openPen(p);return}
   if(penO&&penO.sync)penO.sync({tier:p.tier,idxs:p.idxs,target:p.wt,sid:p.sid})};
@@ -243,7 +263,7 @@ async function openPen(p){const myId=p.id,room=penRoom,names=p.pool.map(id=>KO.n
     onTier:(tr,ix)=>upd(x=>{if(x.wt!=null)return;x.tier=tr;x.idxs=ix;return x}),
     onSpin:i=>upd(x=>{if(x.wt!=null)return;x.wt=i;x.sid=KO.now();return x}),
     onDone:async()=>{const d=await KO.db();d.set(penPath(),null)}}});
-  if(penO){penO.classList.add('pk-shared');const xb=penO.querySelector('.pk-x');if(xb&&mine)xb.style.display='none';if(xb&&!mine)xb.addEventListener('click',()=>{penO=null})}}
+  if(penO){penO.classList.add('pk-shared');const xb=penO.querySelector('.pk-x');if(xb&&mine)xb.style.display='none';if(xb&&!mine)xb.addEventListener('click',async()=>{penO=null;if(KO.isHost(penRoom)&&!KO.online(penRoom,who)){const d=await KO.db();d.set(penPath(),null)}})}}
 let lastTurn=null;
 KO.turnPing=isMe=>{if(isMe&&lastTurn!==true){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(e){}}lastTurn=isMe};
 KO.badge=(code,room)=>{let b=document.getElementById('koBadge');if(!b){b=document.createElement('div');b.id='koBadge';document.body.appendChild(b);

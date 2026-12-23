@@ -52,7 +52,7 @@ $('kDone').onclick=()=>{const w=who(),snap={i:G.i,cur:G.cur,last:G.last,k:G.k,ci
   if(KK.undo)KK.undo(()=>{document.querySelectorAll('.pk-ov').forEach(o=>o.remove());G.sc[w]--;Object.assign(G,snap);$('choose').style.visibility='';paintCard();show('card')});next()};
 $('kSkip').onclick=()=>{tone(300,.2,.1,'triangle');buzz([20,30,20]);const w=who();G.i++;if(KK.penalty){const o=KK.penalty({who:w});const done=()=>next();const mo=new MutationObserver(()=>{if(!document.body.contains(o)){mo.disconnect();done()}});mo.observe(document.body,{childList:true})}else next()};
 $('endG').onclick=over;
-function over(){const list=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);KK.record('tod',{players:Object.keys(G.sc),winners:top.map(x=>x[0])});$('oWin').textContent=top.length>1?t('tie'):t('won',{n:top[0][0]});
+function over(){KK.undoClear&&KK.undoClear();const list=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);KK.record('tod',{players:Object.keys(G.sc),winners:top.map(x=>x[0])});$('oWin').textContent=top.length>1?t('tie'):t('won',{n:top[0][0]});
   $('sb').innerHTML=list.map(([n,s],i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(n)}</span><b>${s}</b></li>`).join('');show('over');[523,659,784,1047].forEach((f,i)=>tone(f,.25,.08,'sine',i*.13));buzz([60,40,60])}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{renderSetup();show('setup')};
 $('back').onclick=()=>{if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};

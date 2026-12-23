@@ -110,12 +110,16 @@ function online(){
   $('vRows').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!st||st.phase!=='vote'||isT()||(st.votes||{})[KO.uid]!=null)return;const v=b.dataset.v;N.tone(820,.05,.06);N.buzz(10);
     act(x=>{if(x.phase!=='vote')return;x.votes=x.votes||{};if(x.votes[KO.uid]!=null)return;x.votes[KO.uid]=v;if(voters(x).filter(on).every(id=>x.votes[id]!=null))return finish(x);x.seq++;return x})};
   force.onclick=()=>{if(host()||isT())act(x=>{if(x.phase!=='vote'||!Object.keys(x.votes||{}).length)return;return finish(x)})};
-  $('vGo').onclick=()=>{if(!st||st.phase!=='res'||!(isT()||host()))return;act(x=>{if(x.phase!=='res')return;x.i++;if(x.i>=x.order.length*x.rounds){x.phase='over';x.seq++;return x}return prep(x)})};
-  function paintSetup(){const h=host(),c=room.meta.cfg;if(!h&&c){S.mode=c.mode||S.mode;S.rounds=+c.rounds||S.rounds}N.applyLang();
+  const skT=document.createElement('button');skT.type='button';skT.className='koskip hide';$('tGo').after(skT);
+  skT.onclick=()=>{if(host())act(x=>{if((x.phase!=='prep'&&x.phase!=='vote')||on(x.teller))return;return fwd(x)})};
+  /* people who have left the lobby are skipped */
+  const fwd=x=>{do x.i++;while(x.i<x.order.length*x.rounds&&!room.players[teller(x)]);if(x.i>=x.order.length*x.rounds){x.phase='over';x.seq++;return x}return prep(x)};
+  $('vGo').onclick=()=>{if(!st||st.phase!=='res'||!(isT()||host()))return;act(x=>{if(x.phase!=='res')return;return fwd(x);if(x.i>=x.order.length*x.rounds){x.phase='over';x.seq++;return x}return prep(x)})};
+  function paintSetup(){const h=host(),c=room.meta.cfg;KO.cfg1(room,{mode:S.mode,rounds:S.rounds});if(!h&&c){S.mode=c.mode||S.mode;S.rounds=+c.rounds||S.rounds}N.applyLang();
     $('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
     document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!h);$('go').classList.toggle('hide',!h);wS.textContent=h?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
   function paintPrep(){const me=isT(),q=st.mode==='quick',w=nm(st.teller);$('tNo').textContent=N.t('no',{n:Math.floor(st.i/st.order.length)+1,r:st.rounds});$('tWho').textContent=me?o('youTell'):w;
-    $('tK').textContent=N.t(q?'qK':'lK');$('tTopic').textContent=topic(st);$('tErr').textContent='';$('tEnd').classList.toggle('hide',!host());
+    $('tK').textContent=N.t(q?'qK':'lK');$('tTopic').textContent=topic(st);$('tErr').textContent='';skT.textContent=KO.t('skip',{n:w});skT.classList.toggle('hide',me||!host()||on(st.teller));$('tEnd').classList.toggle('hide',!host());
     if(me){$('tHint').textContent=N.t(q?'quickHint':'classicHint');$('tGo').textContent=N.t(q?'hideQ':'hideC');$('tGo').classList.remove('hide');$('tNew').classList.remove('hide');
       $('tSecret').innerHTML=q?`<div class="secret ${st.truth?'true':'lie'}">${esc(N.t(st.truth?'sTrue':'sLie'))}<small>${esc(N.t(st.truth?'sTrueB':'sLieB'))}</small></div>`:'';
       const k=st.seq+':'+st.tp;if(!q&&(!prepK||prepK.k!==k)){const keep=prepK&&prepK.tl===st.teller+st.i?[...$('wr').querySelectorAll('input')].map(x=>x.value):null;prepK={k,lie:prepK&&keep?prepK.lie:-1,tl:st.teller+st.i};
@@ -136,7 +140,7 @@ function online(){
         if(lastSeq!==null){for(let k=0;k<6;k++)N.tone(90+k*6,.06,.12,'square',k*.08);N.buzz([60,40,90])}}
       const r=st.res||{right:[],fooled:0};$('vGain').textContent=[r.right.length?N.t('gainR',{n:r.right.map(nm).join(', ')}):N.t('gainNone'),r.fooled?N.t('gainT',{n:w,k:r.fooled}):''].filter(Boolean).join(' · ');
       wV.textContent='';$('vGo').textContent=N.t('next');$('vGo').classList.toggle('hide',!(isT()||host()));$('vGo').disabled=false;force.classList.add('hide')}
-    else{$('vGain').textContent='';wV.textContent=o('votedN',{a:n,b:need.length});$('vGo').classList.add('hide');force.classList.toggle('hide',!((host()||me)&&n>0&&n<need.length))}
+    else{$('vGain').textContent='';wV.textContent=o('votedN',{a:n,b:need.length});$('vGo').classList.add('hide');force.classList.toggle('hide',!((host()||me)&&n>0));if(n&&n>=need.length)KO.move(room,'v'+st.seq,()=>force.onclick());else KO.moveOff()}
     N.show('vote')}
   function paintOver(){const sc={};st.order.filter(id=>room.players[id]).forEach(id=>sc[nm(id)]=(st.sc||{})[id]||0);const list=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);
     if(recK!==st.seq){recK=st.seq;KK.record('lie',{players:Object.keys(sc),winners:top.map(x=>x[0])});N.fanfare()}

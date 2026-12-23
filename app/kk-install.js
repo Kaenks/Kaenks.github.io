@@ -32,6 +32,7 @@ const PLUS='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const css=document.createElement('style');css.textContent=`
+.kis .c{max-height:calc(100dvh - 24px - env(safe-area-inset-top))!important;overflow-y:auto!important}@media (max-height:620px){.kis .c{zoom:.82}}
 .kis{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:kisF .25s;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff}
 .kis .c{width:100%;max-width:440px;border-radius:34px;padding:22px 20px 16px;background:rgba(40,40,46,.86);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 30px 70px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);animation:kisU .4s cubic-bezier(.2,1.1,.3,1)}
 .kis .hd{display:flex;align-items:center;gap:14px}.kis .hd img{flex:none;width:58px;height:58px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.4)}

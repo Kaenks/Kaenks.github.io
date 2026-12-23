@@ -13,7 +13,7 @@ howT:'How to play',howB:'A few emojis appear – together they make a famous son
 no:'Riddle {n} / {r}',eT:'What is it?',shout:'If you know it, shout it!',showSol:'👀 Show answer',hintB:'Hint 💡',hint:'Starts with “{a}” · {n} letters',nobody:'🤷 Nobody got it',end:'End game',who:'Who shouted it first?',
 overE:'Game over',won:'{n} speaks fluent emoji!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_emoji',T,def:{players:[],rounds:10,diff:'m',cats:['s','f','t','p','l','e','w','g','m','b','c','a'],tl:0},views:['setup','play','over']});
-const {$,esc,S}=N;try{if(!localStorage.getItem('kk_emoji_c3')){S.cats=[...new Set([...(S.cats||[]),'a'])];localStorage.setItem('kk_emoji_c3','1');N.save()}if(!localStorage.getItem('kk_emoji_c2')){S.cats=[...new Set([...(S.cats||[]),'t','p','l','e'])];localStorage.setItem('kk_emoji_c2','1');N.save()}if(!localStorage.getItem('kk_emoji_c3')){S.cats=[...new Set([...(S.cats||[]),'g','m','b','c'])];localStorage.setItem('kk_emoji_c3','1');N.save()}}catch(e){}let G=null;
+const {$,esc,S}=N;try{if(!localStorage.getItem('kk_emoji_c3')){S.cats=[...new Set([...(S.cats||[]),'a'])];localStorage.setItem('kk_emoji_c3','1');N.save()}if(!localStorage.getItem('kk_emoji_c2')){S.cats=[...new Set([...(S.cats||[]),'t','p','l','e'])];localStorage.setItem('kk_emoji_c2','1');N.save()}if(!localStorage.getItem('kk_emoji_c4')){S.cats=[...new Set([...(S.cats||[]),'g','m','b','c'])];localStorage.setItem('kk_emoji_c4','1');N.save()}}catch(e){}let G=null;
 const CATS=['s','f','t','g','a','p','c','l','m','e','b','w'];const parse=(txt,n)=>(txt||'').trim().split('\n').filter(Boolean).map(l=>{const a=l.split('|');const h=(a[5]||'').split('~');return {c:a[0],e:a[1],n,a:{de:a[2],tr:a[3],en:a[4]},h:h.length===3?h[{de:0,tr:1,en:2}[KK.lang()]||0]:h[0]}});const ALL=[...parse(window.EMOJI_NEW2,2),...parse(window.EMOJI_NEW,1),...parse(EMOJI,0)];let E=ALL;
 function paintCats(){$('cats').innerHTML=CATS.map(c=>`<button class="pill" data-cat="${c}" aria-pressed="${S.cats.includes(c)}">${esc(N.t('c_'+c))}</button>`).join('')}
 const rs0=N.renderSetup;N.renderSetup=()=>{rs0();paintCats()};
@@ -44,12 +44,12 @@ function next(){if(G.n>=S.rounds){over();return}G.n++;G.q=pick();G.rev=false;G.t
 let tRaf=0;function stopT(){cancelAnimationFrame(tRaf);$('eTb').classList.add('hide')}
 function startT(){stopT();if(!S.tl)return;const bar=$('eTb'),fill=bar.firstElementChild,t0=performance.now(),d=S.tl*1000;let lastS=-1;bar.classList.remove('hide','low');
   const f=now=>{if(N.VIEW!=='play'){stopT();return}const left=Math.max(0,d-(now-t0)),p=left/d;fill.style.transform=`scaleX(${p})`;const sec=Math.ceil(left/1000);bar.classList.toggle('low',sec<=5);if(sec!==lastS&&sec<=5&&sec>0){lastS=sec;N.tone(1100,.04,.06,'square')}
-    if(left<=0){N.noise(.4,.4);N.tone(140,.4,.2,'sawtooth');N.buzz([80,40,120]);$('eHint').textContent=N.t('timeUp');$('eShow').click();return}tRaf=requestAnimationFrame(f)};tRaf=requestAnimationFrame(f)}
+    if(left<=0){N.noise(.4,.4);N.tone(140,.4,.2,'sawtooth');N.buzz([80,40,120]);$('eShow').click();$('eHint').textContent=N.t('timeUp')+' '+N.t('who');return}tRaf=requestAnimationFrame(f)};tRaf=requestAnimationFrame(f)}
 $('eShow').onclick=()=>{stopT();G.rev=true;['eShow','eHintB'].forEach(id=>$(id).classList.add('hide'));['eSol','eGrid','eNone'].forEach(id=>$(id).classList.remove('hide'));paint();N.tone(988,.1,.1);N.buzz(25)};
 $('eGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||G.lockG)return;G.lockG=true;const p=b.dataset.p,snap={n:G.n,q:G.q,rev:G.rev,tips:G.tips};b.classList.add('sel');G.sc[p]++;N.tone(988,.08);N.tone(1319,.14,.1,'sine',.07);N.buzz(30);
-  setTimeout(()=>{G.lockG=false;next();if(KK.undo&&N.VIEW==='play')KK.undo(()=>{stopT();G.sc[p]--;Object.assign(G,snap);['eSol','eGrid','eNone'].forEach(id=>$(id).classList.remove('hide'));['eShow','eHintB'].forEach(id=>$(id).classList.add('hide'));paint();N.show('play')})},420)};
+  setTimeout(()=>{G.lockG=false;if(N.VIEW!=='play')return;next();if(KK.undo&&N.VIEW==='play')KK.undo(()=>{stopT();G.sc[p]--;Object.assign(G,snap);['eSol','eGrid','eNone'].forEach(id=>$(id).classList.remove('hide'));['eShow','eHintB'].forEach(id=>$(id).classList.add('hide'));paint();N.show('play')})},420)};
 $('eHintB').onclick=()=>{if(G.rev||G.tips>=3)return;G.tips++;paintTips();N.tone(600+G.tips*120,.08,.06);N.buzz(15)};
-$('eNone').onclick=()=>{N.tone(400,.12,.08,'triangle');next()};
+$('eNone').onclick=()=>{if(G.lockG)return;N.tone(400,.12,.08,'triangle');next()};
 $('eEnd').onclick=over;
 function over(){stopT();const list=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);KK.record('emoji',{players:Object.keys(G.sc),winners:top.map(x=>x[0])});
   $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(G.sc,' ★');N.show('over');N.fanfare()}

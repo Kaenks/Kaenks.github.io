@@ -36,7 +36,7 @@ function who2(ok){cancelAnimationFrame(raf);G.img=pad.image(300);G.pics.push({sr
   if(ok===false){N.tone(300,.2,.1,'triangle');$('wHint').textContent=''}else $('wHint').textContent=N.t('whoT');$('wGrid').classList.toggle('hide',ok===false);$('wNone').textContent=N.t(ok===false?'next':'nobody');N.show('who')}
 for(const l in T)T[l].next={de:'Weiter',tr:'Devam',en:'Next'}[l];
 $('wGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||G.lock)return;G.lock=1;const p=b.dataset.p,d=who();b.classList.add('sel');G.sc[p]+=2;G.sc[d]++;N.tone(988,.08);N.tone(1319,.16,.1,'sine',.07);N.buzz(30);setTimeout(()=>{G.lock=0;G.i++;ready();if(N.VIEW==='ready'&&KK.undo)KK.undo(()=>{G.sc[p]-=2;G.sc[d]--;G.i--;G.pics.pop();$('wImg').src=G.img;who2(true)})},420)};
-$('wNone').onclick=()=>{N.tone(400,.12,.08,'triangle');G.i++;ready()};
+$('wNone').onclick=()=>{if(G.lock)return;N.tone(400,.12,.08,'triangle');G.i++;ready()};
 $('rEnd').onclick=()=>over();
 function gal(p){p=p.filter(x=>!x.e);$('gal').classList.toggle('hide',!p.length);$('gal').innerHTML=p.map(x=>`<figure><img src="${x.src}" alt=""><figcaption>${esc(W[x.w][N.L])}<br>${esc(x.n)}</figcaption></figure>`).join('')}
 function over(){cancelAnimationFrame(raf);const l=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),t=l.filter(x=>x[1]===l[0][1]);KK.record('draw',{players:G.o.slice(),winners:t.map(x=>x[0])});$('oWin').textContent=t.length>1?N.t('tie'):N.t('won',{n:t[0][0]});$('sb').innerHTML=N.board(G.sc,' ★');gal(G.pics);N.show('over');N.fanfare()}

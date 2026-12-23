@@ -62,6 +62,7 @@ body:has(#setup:not(.hide)) .bg{opacity:.45}
 #setup.ks5 .ed{color:#fff!important}
 #setup.ks5 .dock{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 34%,#000) 42%)!important}
 #setup.ks5 #go{background:var(--y,#ffd84d)!important;color:#140a00!important;font-weight:800!important;filter:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 30px color-mix(in srgb,var(--y,#ffd84d) 50%,transparent)!important}
+#setup.ks5 #go.hide{display:none!important}
 #setup.ks5 #go::before{background:#140a00!important}
 body:has(#setup.ks5:not(.hide)) .hdr .ib.glass{background:rgba(0,0,0,.2)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22)!important;color:#fff}
 #setup.ks5 .big{padding:0;display:grid;justify-items:center;text-align:center}
@@ -93,7 +94,10 @@ body:has(#setup.ks5:not(.hide)) .hdr .ib.glass{background:rgba(0,0,0,.2)!importa
 #setup.ks5 .err{margin:0 0 10px;text-align:center;min-height:0;font:600 15px/1.35 var(--sf)}
 #setup.ks5 .err:empty{display:none}
 html.ko .ks-pl .ed,html.ko .ks-avs .add,html.ko #kkFav{display:none}
-@media (max-width:360px){.ks-pills>*{padding:0 11px;font-size:14px}}
+@media (max-width:360px){.ks-pills>*{padding:0 11px;font-size:14px}#setup.f1 .ks-pills{gap:5px}#setup.f1 .ks-pills>*{padding:0 9px!important;font-size:12.5px!important;gap:5px}#setup.f1 .ks-pills svg{width:14px;height:14px}}
+@media (max-width:360px){#setup.ks5 .ks-row{gap:10px;padding:0 12px;font-size:15px}#setup.ks5 .ks-row .v{font-size:14.5px;max-width:52%}#setup.ks5 .ks-row+.ks-row::before{left:50px}}
+/* 7.3: last steps for small phones and for opened settings */
+#setup.f4{padding-top:0!important}#setup.f4 #hm,#setup.f4 .ks-pills{display:none!important}#setup.f5 .ks-avs{display:none}#setup.f5 .ks-pl{padding-bottom:8px}#setup.f6 .big{display:none}#setup.f6 .ks-row{min-height:34px;font-size:15px}#setup.f6 .dock{padding-block:4px!important}
 /* 7.0: the start page of a game always fits on one screen – it tightens step by step on smaller phones */
 #setup.f1 #hm{width:104px!important;height:104px!important;margin:-14px auto 4px!important}#setup.f1 .big h1{font-size:28px!important}#setup.f1 .big p{font-size:15px!important;margin-top:3px}
 #setup.f1 .ks-pills{flex-wrap:nowrap;gap:6px;margin-top:10px}#setup.f1 .ks-pills>*{padding:0 11px;font-size:14px;white-space:nowrap}#setup.f1 .ks-pl{margin-top:12px;padding:10px 12px}#setup.f1 .ks-avs{margin-top:8px}#setup.f1 .ks-list{margin:10px 0 4px}#setup.f1 .dock{padding-top:10px!important}
@@ -166,6 +170,9 @@ function head(S,at,how,pl){const ps=document.createElement('div');ps.className='
   if(pl){plSheet=sheet(t('players'),[pl]);plBox=document.createElement('div');plBox.className='ks-pl';list.before(plBox);
     plBox.onclick=e=>{const add=e.target.closest('.add');if(document.documentElement.classList.contains('ko'))return;plSheet.open();if(add){const i=document.getElementById('pName');if(i)i.focus()}}}
   const er=document.getElementById('err'),dk=S.querySelector('.dock');if(er&&dk)dk.prepend(er);
+  /* messages must be visible while the players window is open */
+  if(er)new MutationObserver(()=>{const m=er.textContent.trim();if(m&&plSheet&&!plSheet.ov.classList.contains('hide'))KK.toast(m)}).observe(er,{childList:true,characterData:true,subtree:true});
+  const af=document.getElementById('addF');if(af)af.addEventListener('submit',e=>{const i=document.getElementById('pName'),n=document.querySelectorAll('#pList .chip').length,k=i?i.value.split(',').filter(x=>x.trim()).length:0;if(k&&n+k>16){setTimeout(()=>KK.toast({de:'Maximal 16 Spieler',tr:'En fazla 16 oyuncu',en:'16 players at most'}[L]),60)}},true);
   /* not enough players: go straight to the place where you add them */
   const go=document.getElementById('go');if(go)go.addEventListener('click',()=>setTimeout(()=>{if(plSheet&&er&&er.textContent&&!S.classList.contains('hide')&&!document.documentElement.classList.contains('ko')&&document.querySelectorAll('#pList .chip').length<minP())plSheet.open()},60))}
 let plKey='';
@@ -198,7 +205,7 @@ function addRow(r){r.label=name(r);const b=document.createElement(r.inline?'labe
   b.innerHTML=`<span class="e" style="--tc:${TCOL[rows.length%TCOL.length]}">${r.emo}</span><span class="l">${esc(r.label)}</span>${r.inline?'':'<span class="v"></span><svg class="c" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'}`;
   if(r.inline){b.appendChild(r.input);r.el=b}else if(r.act){r.el=b}else{const s=sheet(r.label,[r.src]);b.onclick=()=>s.open();r.el=b;r.sheet=s;
     /* a plain choice closes itself: tap, pick, done */
-    if(r.kind==='li'&&r.src.querySelectorAll('.seg').length===1&&!r.src.querySelector('.pills,input')){s.ov.querySelector('.ks-done').classList.add('hide');r.src.addEventListener('click',e=>{if(e.target.closest('.seg button')&&!e.target.closest('button').disabled)setTimeout(s.close,170)})}}
+    if(r.kind==='li'&&r.src.querySelectorAll('.seg').length===1&&!r.src.querySelector('.seg[hidden],.seg.hide')&&!r.src.querySelector('.pills,input')){s.ov.querySelector('.ks-done').classList.add('hide');r.src.addEventListener('click',e=>{if(e.target.closest('.seg button')&&!e.target.closest('button').disabled)setTimeout(s.close,170)})}}
   b.dataset.k=r.key||'';if(r.act)b.onclick=r.act;list.appendChild(b);rows.push(r)}
 function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||window.KS_OFF)return;const grps=[...S.querySelectorAll(':scope > .grp')];if(!grps.length||!document.getElementById('go'))return;S.dataset.ks='1';
   const st=document.createElement('style');st.textContent=css+APPLE;document.head.appendChild(st);
@@ -242,10 +249,10 @@ function playUi(){const ko=document.documentElement.classList.contains('ko'),hd=
 let allow=false;
 function inGame(){const S=document.getElementById('setup');if(!S)return false;const vis=e=>e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';
   if(vis(S))return false;if(['over','win','result'].some(id=>vis(document.getElementById(id))))return false;return true}
-KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const stay=()=>{d.remove();if(onStay)onStay()};const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(X.t||t('leaveT'))}</h3><p>${esc(X.b||t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(X.no||t('stay'))}</button><button class="go${X.calm?' calm':''}" type="button">${esc(X.go||t('leave'))}</button></div></div>`;
+KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const free=()=>KK.hold&&KK.hold('dlg',false);KK.hold&&KK.hold('dlg',true);const stay=()=>{d.remove();free();if(onStay)onStay()};const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(X.t||t('leaveT'))}</h3><p>${esc(X.b||t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(X.no||t('stay'))}</button><button class="go${X.calm?' calm':''}" type="button">${esc(X.go||t('leave'))}</button></div></div>`;
   if(!document.getElementById('ksCss2')){const st=document.createElement('style');st.id='ksCss2';st.textContent=css;document.head.appendChild(st)}
   document.body.appendChild(d);try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}
-  d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave()}};
+  d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave();free()}};
 KK.leaveNow=()=>{const b=document.getElementById('back')||document.getElementById('cBack');if(!b){location.href='index.html';return}allow=true;try{b.click()}finally{allow=false}};
 document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');if(!b||allow||window.KS_OFF||GID==='pan')return;if(!inGame())return;e.preventDefault();e.stopImmediatePropagation();
   if(END&&END())return;
@@ -253,7 +260,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');i
 KK.setupSheet=sheet;
 /* 7.0: use the loosest step in which the whole start page fits on the screen */
 /* measured by its content, not by the scroll height: during the entrance and in the installed iPhone app that was a few pixels too much and everything shrank */
-function fit(){const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5')||S.classList.contains('hide'))return;const F=['f1','f2','f3'],st=S.style,H=Math.max(innerHeight,parseFloat(document.documentElement.style.getPropertyValue('--H'))||0)+3;
+function fit(){const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5')||S.classList.contains('hide'))return;const F=['f1','f2','f3','f4','f5','f6'],st=S.style,H=Math.max(innerHeight,parseFloat(document.documentElement.style.getPropertyValue('--H'))||0)+3;
   S.classList.remove(...F);st.setProperty('min-height','0','important');const top=S.getBoundingClientRect().top+scrollY;for(const f of F){if(top+S.offsetHeight<=H)break;S.classList.add(f)}st.removeProperty('min-height')}
 let fitR=0;const fitQ=()=>{if(!fitR)fitR=requestAnimationFrame(()=>{fitR=0;fit()})};
 addEventListener('resize',fitQ);
@@ -264,6 +271,6 @@ addEventListener('resize',fitQ);
   S.addEventListener('click',e=>{if(e.target.closest('.ks-more'))setTimeout(fitQ,0)})}).catch(show)}
 /* whoever gets the phone is shown with a face */
 function faces(){const M={who:['rWho','rArt'],wave:['tWho','tArt'],imp:['passName',null]}[GID];if(!M)return;const n=document.getElementById(M[0]);let a=M[1]&&document.getElementById(M[1]);if(!n)return;if(!a){a=document.createElement('div');n.before(a)}a.style.cssText='width:96px;margin:14px auto 12px';
-  const f=()=>{const v=n.textContent.trim();if(v&&a.dataset.n!==v){a.dataset.n=v;a.innerHTML=KK.face(v)}else if(v&&!a.querySelector('.face'))a.innerHTML=KK.face(v)};new MutationObserver(f).observe(n,{childList:true,characterData:true,subtree:true});if(M[1])new MutationObserver(f).observe(a,{childList:true});f()}
+  const f=()=>{const v=n.id==='passName'&&window.KO&&KO.code?(KO.room?KO.name(KO.room,KO.uid):KO.me().name):n.textContent.trim();if(v&&a.dataset.n!==v){a.dataset.n=v;a.innerHTML=KK.face(v)}else if(v&&!a.querySelector('.face'))a.innerHTML=KK.face(v)};new MutationObserver(f).observe(n,{childList:true,characterData:true,subtree:true});if(M[1])new MutationObserver(f).observe(a,{childList:true});f()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{build();if(GID!=='pan'){playUi();faces()}},0));else setTimeout(()=>{build();if(GID!=='pan'){playUi();faces()}},0);
 })();

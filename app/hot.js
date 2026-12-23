@@ -2,7 +2,7 @@
 if(!(window.KO&&KO.code))KK.injectOwn('hot',HOT,['_']);
 const T={
 de:{title:'Heißer Stuhl',tag:'Einer sitzt auf dem heißen Stuhl – alle anderen fragen.',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',timeT:'Sekunden pro Person',roundsT:'Runden',
-howT:'So geht’s',howB:'Wer auf dem heißen Stuhl sitzt, muss Fragen ehrlich beantworten, solange die Zeit läuft. Die anderen lesen die Fragen vor. Wer eine Frage nicht beantworten will, kann einmal kneifen – das wird gezählt. Am Ende gewinnt, wer am wenigsten gekniffen hat.',start:'Spiel starten',errP:'Füge mindestens 2 Spieler hinzu.',
+howT:'So geht’s',howB:'Wer auf dem heißen Stuhl sitzt, muss Fragen ehrlich beantworten, solange die Zeit läuft. Die anderen lesen die Fragen vor. Wer eine Frage nicht beantworten will, kann kneifen – das wird gezählt. Am Ende gewinnt, wer am wenigsten gekniffen hat.',start:'Spiel starten',errP:'Füge mindestens 2 Spieler hinzu.',
 no:'Runde {n} / {r}',readyHint:'Setz dich hin – gleich wird’s heiß!',startT:'Stuhl anheizen 🔥',skipP:'Überspringen',end:'Spiel beenden',
 onSeat:'{n} sitzt auf dem Stuhl',askT:'Frage an dich',answered:'Beantwortet – nächste',refuse:'Kneifen',stopT:'Zeit stoppen',timeUp:'Zeit um!',
 overE:'Spiel vorbei',won:'{n} ist am ehrlichsten!',tie:'Alle gleich ehrlich!',settings:'Einstellungen',again:'Nochmal',ans:'{a} ✓ · {k} gekniffen'},
@@ -31,15 +31,15 @@ $('hStart').onclick=()=>{$('pWho').textContent=N.t('onSeat',{n:who()});newQ();ch
   const loop=now=>{const left=Math.max(0,S.time*1000-(now-G.t0)),s=Math.ceil(left/1000);$('pTime').textContent=s;$('pTime').classList.toggle('low',s<=10);$('pBar').style.width=(left/(S.time*10))+'%';
     if(s!==last&&s<=5&&s>0){N.tone(880,.06,.08,'square');last=s}
     if(left<=0){endTurn(true);return}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)};
-function endTurn(timeUp){cancelAnimationFrame(raf);if(timeUp){N.noise(.6,.4);N.buzz([80,40,80]);KK.toast&&KK.toast('⏰ '+N.t('timeUp'))}G.i++;setTimeout(ready,timeUp?600:0)}
-$('pNext').onclick=()=>{G.a[who()]++;chips();newQ();N.tone(880,.07,.08);N.buzz(15)};
-$('pPass').onclick=()=>{G.k[who()]++;chips();newQ();N.tone(260,.15,.1,'triangle');N.buzz([20,30,20])};
+function endTurn(timeUp){if(G.lk)return;G.lk=1;cancelAnimationFrame(raf);if(timeUp){N.noise(.6,.4);N.buzz([80,40,80]);KK.toast&&KK.toast('⏰ '+N.t('timeUp'))}setTimeout(()=>{G.lk=0;if(N.VIEW!=='play')return;G.i++;ready()},timeUp?600:0)}
+$('pNext').onclick=()=>{if(G.lk)return;G.a[who()]++;chips();newQ();N.tone(880,.07,.08);N.buzz(15)};
+$('pPass').onclick=()=>{if(G.lk)return;G.k[who()]++;chips();newQ();N.tone(260,.15,.1,'triangle');N.buzz([20,30,20])};
 $('pStop').onclick=()=>endTurn(false);
 $('hSkipP').onclick=()=>{G.i++;ready()};
 $('hEnd').onclick=over;
-function over(){cancelAnimationFrame(raf);const sc=Object.fromEntries(G.order.map(n=>[n,G.a[n]*2-G.k[n]*3]));const list=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);
+function over(){cancelAnimationFrame(raf);const sc=Object.fromEntries(G.order.map(n=>[n,G.a[n]+G.k[n]?G.a[n]-G.k[n]*1000:-1e6]));const list=Object.entries(sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);
   KK.record('hot',{players:G.order.slice(),winners:top.map(x=>x[0])});
-  $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});
+  $('oWin').textContent=top.length===list.length?N.t('tie'):top.length>1?N.t('won',{n:top.map(x=>x[0]).join(' & ')}):N.t('won',{n:top[0][0]});
   $('sb').innerHTML=list.map(([n],i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(n)}</span><b style="font-size:14px">${esc(N.t('ans',{a:G.a[n],k:G.k[n]}))}</b></li>`).join('');N.show('over');N.fanfare()}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{cancelAnimationFrame(raf);N.renderSetup();N.show('setup')};
 const ob=$('back').onclick;$('back').onclick=()=>{cancelAnimationFrame(raf);ob()};

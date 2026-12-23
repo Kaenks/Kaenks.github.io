@@ -48,12 +48,12 @@ function scoreView(){$('sNo').textContent=N.t('r',{n:G.n});$('sInfo').textConten
   $('bGridP').innerHTML=Object.keys(G.sc).map(n=>`<button class="pt" data-p="${esc(n)}"><span class="n">${esc(n)}</span><small style="opacity:.75;font-weight:800">${G.sc[n]} / ${S.goal} ⚡</small></button>`).join('');
   $('sNow').innerHTML=N.board(G.sc,' ⚡');N.show('score')}
 $('bOk').onclick=()=>{if(rolling)return;stop();N.tone(880,.08,.08);scoreView()};
-$('bGridP').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const n=b.dataset.p;G.sc[n]++;b.classList.add('sel');N.tone(988,.08);N.tone(1319,.14,.1,'sine',.07);N.buzz(40);
-  setTimeout(()=>{if(G.sc[n]>=S.goal)over();else round()},450)};
-$('sNone').onclick=()=>{N.tone(400,.15,.08,'triangle');round()};
+$('bGridP').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||G.lk)return;G.lk=1;const n=b.dataset.p;G.sc[n]++;b.classList.add('sel');N.tone(988,.08);N.tone(1319,.14,.1,'sine',.07);N.buzz(40);
+  setTimeout(()=>{G.lk=0;if(N.VIEW!=='score')return;if(G.sc[n]>=S.goal)over();else round()},450)};
+$('sNone').onclick=()=>{if(G.lk)return;N.tone(400,.15,.08,'triangle');round()};
 $('bRe').onclick=()=>{if(!rolling)roll()};
 $('bCatSkip').onclick=()=>{if(rolling)return;newCat();roll()};
-$('bEnd').onclick=$('bBack').onclick=()=>{stop();over()};
+$('bEnd').onclick=$('bBack').onclick=()=>{if(G.lk)return;stop();over()};
 function over(){stop();const list=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);KK.record('bolt',{players:Object.keys(G.sc),winners:top.map(x=>x[0])});
   $('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(G.sc,' ⚡');N.show('over');N.fanfare()}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{stop();N.renderSetup();N.show('setup')};

@@ -138,7 +138,7 @@ function next(){save();const S=STEPS[step],e=el.querySelector('.oerr');
   if(S==='name'){if(!D.birth){e.textContent=t('errBirth');return}const a=ageOf(D.birth);if(a!=null&&(a<4||a>110)){e.textContent=t('errBirth2');return}}
   if(S==='src'){finish();return}
   step++;vib();paint();if(STEPS[step]==='done'){try{KK.vib()&&navigator.vibrate&&navigator.vibrate([30,40,60])}catch(x){}}}
-function finish(){const age=ageOf(D.birth);const pr=Object.assign({},KK.profile()||{},{name:D.name,user:D.user,birth:D.birth||null,av:D.av,age:age});if(pr.notif===undefined)pr.notif=true;KK.setProfile(pr);
+function finish(){if(!el||el.classList.contains('out'))return;const age=ageOf(D.birth);const pr=Object.assign({},KK.profile()||{},{name:D.name,user:D.user,birth:D.birth||null,av:D.av,age:age});if(pr.notif===undefined)pr.notif=true;KK.setProfile(pr);
   const pl=KK.players()||[];if(D.name&&!pl.some(n=>n.toLowerCase()===D.name.toLowerCase())){pl.unshift(D.name);KK.setPlayers(pl)}
   KK.set('kk_src',JSON.stringify({s:D.src,txt:D.srcTxt||'',at:Date.now(),lang:D.lang,v:KK.VERSION}));KK.set('kk_lang',D.lang);KK.set('kk_theme',D.theme);KK.set('kk_onb','1');KK.set('kk_intro','1');
   KK.confetti&&KK.confetti(120);el.classList.add('out');setTimeout(()=>{el.remove();el=null;if(H.done)H.done()},450)}

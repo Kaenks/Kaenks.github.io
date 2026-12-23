@@ -128,7 +128,7 @@ function dim(ms,level){const d=$('dim');d.style.opacity=level==null?.82:level;se
 function flicker(){play('flicker',.7);const d=$('dim');let k=0;const iv=setInterval(()=>{d.style.opacity=k%2?'0':String(.5+Math.random()*.4);if(++k>7){clearInterval(iv);d.style.opacity='0'}},70)}
 function scare(force){if(!scares&&!force)return;closeZ();const s=document.createElement('div');s.className='scare';s.innerHTML=`<div class="bgr"></div><div class="f"><img class="m" src="esc/face.jpg" alt=""><img class="r" src="esc/face.jpg" alt=""><img class="b" src="esc/face.jpg" alt=""></div><div class="lines"></div>`;document.body.appendChild(s);
   play('scare',1.2);hap(HAP.scare);$('game').classList.remove('shake');void $('game').offsetWidth;$('game').classList.add('shake');setTimeout(()=>$('game').classList.remove('shake'),600);setTimeout(()=>s.remove(),1100)}
-function peek(){if(G.view!=='car')return;const p=$('peek'),r=HOT.dark;p.style.cssText=`left:${r[0]+3}%;top:${r[1]+1}%;width:${r[2]-6}%;height:${r[3]}%`;p.innerHTML=KK_ART('imp','','');p.classList.add('on');play('whisper',.6);setTimeout(()=>p.classList.remove('on'),380)}
+function peek(){if(!scares||G.view!=='car')return;const p=$('peek'),r=HOT.dark;p.style.cssText=`left:${r[0]+3}%;top:${r[1]+1}%;width:${r[2]-6}%;height:${r[3]}%`;p.innerHTML=KK_ART('imp','','');p.classList.add('on');play('whisper',.6);setTimeout(()=>p.classList.remove('on'),380)}
 
 /* ---------- hotspots ---------- */
 const H={
@@ -178,14 +178,14 @@ function escapeWin(){const ms=Date.now()-G.t0;finish();play('clunk',1);dim(1600,
   const show=()=>{try{amb&&amb.pause()}catch(e){}play('escape',1);hap(HAP.win);const b=best(),nb=!b||ms<b;if(nb)KK.set('kk_esc_best',String(ms));const me=(KK.profile()||{}).name||'Du';try{KK.record('esc',{players:[me],winners:[me]})}catch(e){}
     endScreen(true,ms,nb?t('newBest'):t('best',{t:fmt(b)}))};
   if(scares){setTimeout(()=>scare(true),600);setTimeout(show,1800)}else setTimeout(show,900)}
-function lose(){finish();try{amb&&amb.pause()}catch(e){}play('lose',1);dim(2400,.97);setTimeout(()=>scare(true),900);setTimeout(()=>endScreen(false,TIME,best()?t('best',{t:fmt(best())}):''),2100)}
+function lose(){finish();try{amb&&amb.pause()}catch(e){}play('lose',1);dim(2400,.97);if(scares)setTimeout(()=>scare(true),900);setTimeout(()=>endScreen(false,TIME,best()?t('best',{t:fmt(best())}):''),2100)}
 function endScreen(won,ms,sub){const e=$('end');e.classList.toggle('lost',!won);$('eArt').innerHTML=KK_ART(won?'cup':'imp');$('eT').textContent=won?t('winH'):t('loseH');$('eP').textContent=won?t('winP'):t('loseP');
   $('eTime').textContent=fmt(ms);$('eBest').textContent=sub||'';$('eHome').textContent='⌂ '+t('home');$('eShare').textContent=t('share');$('eShare').classList.toggle('hide',!won);$('eAgain').textContent=t('again');
   $('eHome').style.gridColumn=won?'':'1/-1';$('game').classList.add('hide');e.classList.remove('hide');e._ms=ms}
 $('eShare').onclick=async()=>{tap();const txt=t('shareT',{t:fmt($('end')._ms||0)}),url=new URL('escape.html',location.href).href;try{if(navigator.share){await navigator.share({title:t('title'),text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt+' '+url)}catch(e){prompt('',txt+' '+url)}};
 $('eAgain').onclick=()=>{tap();start()};
-const home=()=>{if(G&&!G.over)finish();stopAll();location.href='index.html'};
+const home=()=>{const go=()=>{if(G&&!G.over)finish();stopAll();location.href='index.html'};if(!G||G.over)return go();const T={de:['Spiel verlassen?','Dein Fortschritt geht verloren.','Weiterspielen','Verlassen'],tr:['Oyundan çıkılsın mı?','İlerlemen kaybolur.','Devam et','Çık'],en:['Leave the game?','Your progress will be lost.','Keep playing','Leave']}[KK.lang()];zoom(T[0],`<p>${T[1]}</p><button class="act">${T[3]}</button>`,c=>c.querySelector('.act').onclick=go)};
 $('eHome').onclick=home;$('iBack').onclick=home;$('gBack').onclick=home;
 
 /* ---------- intro ---------- */
