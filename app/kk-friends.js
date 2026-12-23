@@ -6,15 +6,15 @@ const T={
 de:{title:'Freunde',codeL:'DEIN FREUNDESCODE',codeH:'Gib deinen Code an Freunde weiter – oder füge sie mit ihrem Code hinzu.',share:'📤 Teilen',copy:'📋 Kopieren',copied:'Kopiert ✓',addL:'FREUND HINZUFÜGEN',addPh:'Code, z. B. K7M2QX',add:'Hinzufügen',
   listL:'DEINE FREUNDE · {n}',empty:'Noch keine Freunde. Teil deinen Code oder gib den Code eines Freundes ein.',online:'Online',inLobby:'In Lobby {c}',offline:'Offline',ago:'Zuletzt online {t}',now:'gerade eben',min:'vor {n} Min.',hr:'vor {n} Std.',day:'vor {n} Tagen',
   join:'Beitreten',invite:'Einladen',invited:'Eingeladen ✓',remove:'Entfernen',sure:'Sicher?',errSelf:'Das ist dein eigener Code 😄',errNF:'Kein Spieler mit diesem Code.',errDup:'Ihr seid schon befreundet.',errNet:'Keine Verbindung. Versuch es nochmal.',errName:'Leg zuerst im Profil deinen Namen fest.',addedT:'{n} ist jetzt dein Freund! 🎉',
-  invT:'{n} lädt dich ein!',invB:'Lobby {c} · jetzt mitspielen',later:'Später',shareT:'Füg mich in Känks als Freund hinzu! Mein Code: {c}',invMode:'FREUNDE IN DEINE LOBBY {c} EINLADEN',loading:'Wird geladen …',tabF:'👥 Freunde',tabR:'🏆 Rangliste',rT:'DIESE WOCHE',rW:'{w} Siege · {g} Spiele',rEmpty:'Diese Woche hat noch keiner gespielt. Los geht’s!',rKing:'👑 Wochensieger',rUnlucky:'😅 Pechvogel',rYou:'Du',rHint:'Zählt Spiele, in denen dein Profilname mitspielt.'},
+  frqB:'möchte dein Freund sein',frqY:'Annehmen',invT:'{n} lädt dich ein!',invB:'Lobby {c} · jetzt mitspielen',later:'Später',shareT:'Füg mich in Känks als Freund hinzu! Mein Code: {c}',invMode:'FREUNDE IN DEINE LOBBY {c} EINLADEN',loading:'Wird geladen …',tabF:'👥 Freunde',tabR:'🏆 Rangliste',rT:'DIESE WOCHE',rW:'{w} Siege · {g} Spiele',rEmpty:'Diese Woche hat noch keiner gespielt. Los geht’s!',rKing:'👑 Wochensieger',rUnlucky:'😅 Pechvogel',rYou:'Du',rHint:'Zählt Spiele, in denen dein Profilname mitspielt.'},
 tr:{title:'Arkadaşlar',codeL:'ARKADAŞ KODUN',codeH:'Kodunu arkadaşlarınla paylaş – ya da onları kodlarıyla ekle.',share:'📤 Paylaş',copy:'📋 Kopyala',copied:'Kopyalandı ✓',addL:'ARKADAŞ EKLE',addPh:'Kod, örn. K7M2QX',add:'Ekle',
   listL:'ARKADAŞLARIN · {n}',empty:'Henüz arkadaş yok. Kodunu paylaş ya da bir arkadaşının kodunu gir.',online:'Online',inLobby:'{c} lobisinde',offline:'Çevrimdışı',ago:'Son görülme {t}',now:'az önce',min:'{n} dk önce',hr:'{n} sa önce',day:'{n} gün önce',
   join:'Katıl',invite:'Davet et',invited:'Davet edildi ✓',remove:'Kaldır',sure:'Emin misin?',errSelf:'Bu senin kendi kodun 😄',errNF:'Bu kodla oyuncu yok.',errDup:'Zaten arkadaşsınız.',errNet:'Bağlantı yok. Tekrar dene.',errName:'Önce profilinde adını belirle.',addedT:'{n} artık arkadaşın! 🎉',
-  invT:'{n} seni davet ediyor!',invB:'Lobi {c} · hemen katıl',later:'Sonra',shareT:'Beni Känks’te arkadaş olarak ekle! Kodum: {c}',invMode:'ARKADAŞLARINI {c} LOBİNE DAVET ET',loading:'Yükleniyor …',tabF:'👥 Arkadaşlar',tabR:'🏆 Sıralama',rT:'BU HAFTA',rW:'{w} galibiyet · {g} oyun',rEmpty:'Bu hafta henüz kimse oynamadı. Hadi!',rKing:'👑 Haftanın kralı',rUnlucky:'😅 Şanssız',rYou:'Sen',rHint:'Profil adınla oynadığın oyunlar sayılır.'},
+  frqB:'arkadaşın olmak istiyor',frqY:'Kabul et',invT:'{n} seni davet ediyor!',invB:'Lobi {c} · hemen katıl',later:'Sonra',shareT:'Beni Känks’te arkadaş olarak ekle! Kodum: {c}',invMode:'ARKADAŞLARINI {c} LOBİNE DAVET ET',loading:'Yükleniyor …',tabF:'👥 Arkadaşlar',tabR:'🏆 Sıralama',rT:'BU HAFTA',rW:'{w} galibiyet · {g} oyun',rEmpty:'Bu hafta henüz kimse oynamadı. Hadi!',rKing:'👑 Haftanın kralı',rUnlucky:'😅 Şanssız',rYou:'Sen',rHint:'Profil adınla oynadığın oyunlar sayılır.'},
 en:{title:'Friends',codeL:'YOUR FRIEND CODE',codeH:'Share your code with friends – or add them with their code.',share:'📤 Share',copy:'📋 Copy',copied:'Copied ✓',addL:'ADD A FRIEND',addPh:'Code, e.g. K7M2QX',add:'Add',
   listL:'YOUR FRIENDS · {n}',empty:'No friends yet. Share your code or enter a friend’s code.',online:'Online',inLobby:'In lobby {c}',offline:'Offline',ago:'Last online {t}',now:'just now',min:'{n} min ago',hr:'{n} h ago',day:'{n} days ago',
   join:'Join',invite:'Invite',invited:'Invited ✓',remove:'Remove',sure:'Sure?',errSelf:'That’s your own code 😄',errNF:'No player with this code.',errDup:'You’re already friends.',errNet:'No connection. Try again.',errName:'Set your name in your profile first.',addedT:'{n} is now your friend! 🎉',
-  invT:'{n} invites you!',invB:'Lobby {c} · join now',later:'Later',shareT:'Add me as a friend in Känks! My code: {c}',invMode:'INVITE FRIENDS TO YOUR LOBBY {c}',loading:'Loading …',tabF:'👥 Friends',tabR:'🏆 Leaderboard',rT:'THIS WEEK',rW:'{w} wins · {g} games',rEmpty:'Nobody has played this week yet. Let’s go!',rKing:'👑 Champion of the week',rUnlucky:'😅 Unlucky one',rYou:'You',rHint:'Counts games in which your profile name plays.'}};
+  frqB:'wants to be your friend',frqY:'Accept',invT:'{n} invites you!',invB:'Lobby {c} · join now',later:'Later',shareT:'Add me as a friend in Känks! My code: {c}',invMode:'INVITE FRIENDS TO YOUR LOBBY {c}',loading:'Loading …',tabF:'👥 Friends',tabR:'🏆 Leaderboard',rT:'THIS WEEK',rW:'{w} wins · {g} games',rEmpty:'Nobody has played this week yet. Let’s go!',rKing:'👑 Champion of the week',rUnlucky:'😅 Unlucky one',rYou:'You',rHint:'Counts games in which your profile name plays.'}};
 const t=(k,o)=>{let s=(T[L]||T.de)[k]||k;if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -27,18 +27,27 @@ async function ensureCode(){let c=KF.code();if(c)return c;const d=await KO.db();
   for(let k=0;k<10;k++){c=rnd(6);if(!(await d.get('codes/'+c))){await d.set('codes/'+c,KO.uid);store.set('kk_fcode',c);return c}}throw new Error('code')}
 async function touch(){if(!KF.code())return;const d=await KO.db(),me=KO.me();
   await d.update('users/'+KO.uid,{n:me.name||'?',av:me.av||'imp',c:KF.code(),on:true,s:KO.now(),r:room||'',st:myStats()});d.onDisc('users/'+KO.uid+'/on',false)}
-KF.setRoom=c=>{room=c||'';if(started)touch()};
+KF.setRoom=c=>{room=c||'';if(started)touch().catch(()=>{});if(c)listen()};
 async function start(){if(started||!KO.ok()||!KF.code())return;started=true;try{const d=await KO.db();await touch();
   d.onConn(c=>{if(c)touch()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')touch()});
-  d.watch('users/'+KO.uid+'/fr',v=>{fr=v||{};Object.keys(unw).forEach(id=>{if(!fr[id]){unw[id]();delete unw[id];delete users[id]}});
+  let had=null;d.watch('users/'+KO.uid+'/fr',v=>{fr=v||{};if(had)Object.keys(fr).forEach(id=>{if(!had[id]&&asked.has(id)){asked.delete(id);try{sessionStorage.setItem('kk_frq',JSON.stringify([...asked]))}catch(e){}const n=window.KO.room?KO.name(KO.room,id):'?';KK.toast(t('addedT',{n:n==='?'?(users[id]||{}).n||'…':n}))}});had=Object.assign({},fr);Object.keys(unw).forEach(id=>{if(!fr[id]){unw[id]();delete unw[id];delete users[id]}});
     Object.keys(fr).forEach(id=>{if(!unw[id])unw[id]=d.watch('users/'+id,u=>{users[id]=u;paint();emit()})});paint();emit()});
-  d.watch('inv/'+KO.uid,v=>{invs=v||{};showInv()})}catch(e){started=false;console.error(e)}}
+  listen()}catch(e){started=false;console.error(e)}}
+/* invitations and friend requests also reach players who never opened the friends list */
+let hears=false;async function listen(){if(hears||!KO.ok())return;hears=true;try{const d=await KO.db();d.watch('inv/'+KO.uid,v=>{invs=v||{};showInv()})}catch(e){hears=false}}
 KF.start=start;
 /* small API for the Friends tab */
 const subs=new Set();const emit=()=>subs.forEach(f=>{try{f()}catch(e){}});
 KF.sub=f=>{subs.add(f);return()=>subs.delete(f)};
 KF.list=()=>Object.keys(fr).map(id=>{const u=users[id]||{},on=isOn(u);return {id,n:u.n||'…',av:u.av||'imp',on,r:on?u.r||'':'',status:on?(u.r?t('inLobby',{c:u.r}):t('online')):ago(u.s)}}).sort((a,b)=>(b.on-a.on)||String(a.n).localeCompare(String(b.n)));
 KF.ready=()=>started;
+/* ---------- friend request to somebody in the same lobby: they have to accept ---------- */
+const asked=new Set((()=>{try{return JSON.parse(sessionStorage.getItem('kk_frq')||'[]')}catch(e){return []}})());
+KF.isFriend=id=>!!fr[id];KF.asked=id=>asked.has(id);
+KF.request=async(id,c)=>{await ensureCode();await start();const d=await KO.db();if(fr[id])return;
+  if(invs[id]&&invs[id].fr){await accept(id);return}
+  await d.set('inv/'+id+'/'+KO.uid,{n:KO.me().name||'?',av:KO.me().av||'imp',r:c,at:KO.now(),fr:1});asked.add(id);try{sessionStorage.setItem('kk_frq',JSON.stringify([...asked]))}catch(e){}emit()};
+async function accept(id){await ensureCode();await start();const d=await KO.db();await d.set('users/'+id+'/fr/'+KO.uid,true);await d.set('users/'+KO.uid+'/fr/'+id,true);await d.set('inv/'+KO.uid+'/'+id,null);fr[id]=true;emit()}
 /* ---------- add / remove / invite ---------- */
 async function addFriend(code){code=cleanCode(code);const d=await KO.db();const fid=await d.get('codes/'+code);
   if(!fid)throw new Error(t('errNF'));if(fid===KO.uid)throw new Error(t('errSelf'));if(fr[fid])throw new Error(t('errDup'));
@@ -138,12 +147,12 @@ function paintRank(ll,list){const wk=KK._week(),me=KO.me();ll.textContent=t('rT'
 setInterval(()=>{if(view)paint()},30000);
 /* ---------- incoming invites ---------- */
 let banner=null;
-async function showInv(){const now=KO.now();const list=Object.entries(invs||{}).filter(([id,v])=>v&&v.r&&!(KO.isBlocked&&KO.isBlocked(id))&&now-(v.at||0)<15*60e3&&!dismissed.has(id+v.at)&&v.r!==room).sort((a,b)=>b[1].at-a[1].at);
+async function showInv(){const now=KO.now();const list=Object.entries(invs||{}).filter(([id,v])=>v&&v.r&&!(KO.isBlocked&&KO.isBlocked(id))&&(v.fr?now-(v.at||0)<864e5&&!fr[id]:now-(v.at||0)<15*60e3&&v.r!==room)&&!dismissed.has(id+v.at)).sort((a,b)=>b[1].at-a[1].at);
   if(banner){banner.remove();banner=null}if(!list.length)return;const [fid,v]=list[0];
-  const b=document.createElement('div');b.className='kf-inv';b.innerHTML=`<div class="kf-av">${art(v.av,v.n)}</div><div class="kf-tx"><b>${esc(t('invT',{n:v.n}))}</b><small>${esc(t('invB',{c:v.r}))}</small></div><button class="kf-go">${esc(t('join'))}</button><button class="kf-x" aria-label="${esc(t('later'))}">×</button>`;
+  const b=document.createElement('div');b.className='kf-inv';b.innerHTML=`<div class="kf-av">${art(v.av,v.n)}</div><div class="kf-tx"><b>${esc(v.fr?v.n:t('invT',{n:v.n}))}</b><small>${esc(v.fr?t('frqB'):t('invB',{c:v.r}))}</small></div><button class="kf-go">${esc(t(v.fr?'frqY':'join'))}</button><button class="kf-x" aria-label="${esc(t('later'))}">×</button>`;
   document.body.appendChild(b);banner=b;if(KK.vib()&&navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(e){}
   const drop=async()=>{dismissed.add(fid+v.at);b.remove();if(banner===b)banner=null;try{const d=await KO.db();await d.set('inv/'+KO.uid+'/'+fid,null)}catch(e){}};
-  b.querySelector('.kf-go').onclick=async()=>{await drop();location.href=KO.url('lobby.html',v.r)};b.querySelector('.kf-x').onclick=drop}
+  b.querySelector('.kf-go').onclick=async()=>{if(v.fr){b.querySelector('.kf-go').disabled=true;try{await accept(fid);KK.toast(t('addedT',{n:v.n}))}catch(e){KK.toast(t('errNet'))}await drop();return}await drop();location.href=KO.url('lobby.html',v.r)};b.querySelector('.kf-x').onclick=drop}
 /* auto start when the player already uses friends */
 if(KF.code()&&KO.ok())setTimeout(start,600);
 })();
