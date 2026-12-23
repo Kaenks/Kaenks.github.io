@@ -63,7 +63,7 @@ $('copy').onclick=()=>copy(KO.shareUrl(code));
 /* TV: the phone sends this lobby to a TV that shows tv.html – the same way a friend invitation travels */
 const tvQ=new URLSearchParams(location.search).get('tv');if(tvQ)try{sessionStorage.setItem('kk_tvq',tvQ)}catch(e){}
 async function sendTV(c){c=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(c.length!==6||!code)return false;const d=await KO.db(),to=await d.get('codes/'+c);if(!to)return false;const m=KO.me();
-  await d.set('inv/'+to+'/'+KO.uid,{n:m.name||'?',av:m.av||'imp',r:code,at:KO.now(),tv:1});try{sessionStorage.removeItem('kk_tvq');localStorage.setItem('kk_tvlast',c)}catch(e){}return true}
+  await d.set('inv/'+to+'/'+KO.uid,{n:m.name||'?',av:m.av||'',r:code,at:KO.now(),tv:1});try{sessionStorage.removeItem('kk_tvq');localStorage.setItem('kk_tvlast',c)}catch(e){}return true}
 const tvAuto=()=>{let q=null;try{q=sessionStorage.getItem('kk_tvq')}catch(e){}if(q&&code)sendTV(q).then(ok=>KK.toast(ok?t('tvOk'):t('tvNF')))};
 $('tvBtn').onclick=()=>{if(!code)return;let last='';try{last=localStorage.getItem('kk_tvlast')||''}catch(e){}const o=document.createElement('div');o.className='qrsh';
   o.innerHTML=`<div class="card tvc"><div style="font-size:44px;line-height:1">📺</div><b>${esc(t('tvT'))}</b><p>${esc(t('tvH'))}</p><input id="tvIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${esc(t('tvPh'))}" value="${esc(last)}"><p class="tve" id="tvE" role="alert"></p><button type="button" id="tvGo">${esc(t('tvGo'))}</button></div>`;

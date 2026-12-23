@@ -362,7 +362,7 @@ $('shareB').onclick=()=>{if(!G)return;const cv=shareImage();
   try{cv.toBlob(async b=>{try{const f=new File([b],'quiet-cinema.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Quiet Cinema'});return}}catch(e){if(e&&e.name==='AbortError')return}fallback()},'image/png')}catch(e){fallback()}};
 
 /* ---------- start ---------- */
-applySkin();renderSetup();show(start0());addEventListener('load',()=>setTimeout(()=>{paintTeams();document.querySelector('#q7g .seg').classList.add('hide');const l=document.querySelector('.ks-list');if(l)l.before($('q7t'))},30));
+applySkin();renderSetup();show(start0());{const t0=Date.now(),w=setInterval(()=>{const l=document.querySelector('.ks-list');if(!l&&Date.now()-t0<3000)return;clearInterval(w);paintTeams();document.querySelector('#q7g .seg').classList.add('hide');if(l)l.before($('q7t'))},8)}
 setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>$('splash').classList.add('hide'),600)},matchMedia('(prefers-reduced-motion: reduce)').matches?50:1000);
 if(window.claude&&claude.use)claude.use('sample').then(s=>{SAMPLE=s||null;renderSetup()}).catch(()=>{});
 })();

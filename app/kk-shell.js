@@ -9,24 +9,24 @@ de:{gM:'Guten Morgen',gD:'Hallo',gE:'Guten Abend',dqT:'Frage des Tages',dqP:'Wer
  ebNew:'NEU BEI KÄNKS',ebParty:'MEHRERE SPIELE AM STÜCK',ebPick:'KÄNKS EMPFIEHLT',
  myFr:'Meine Freunde',join:'Beitreten',frGet:'Loslegen',frGetB:'Schau, was deine Freunde spielen, und lade sie mit einem Tipp in deine Lobby ein.',frAdd:'Freunde hinzufügen',frPlay:'Zusammen spielen',frLobby:'Lobby erstellen',frLobbyB:'Code teilen, jeder spielt am eigenen Handy',frRank:'Rangliste der Woche',frRankB:'Wer hat diese Woche die meisten Siege?',frCode:'Mein Freundescode',frCodeB:'Teilen oder Code eines Freundes eingeben',meSub:'Profil ansehen',
  gcFriends:'Freunde',gcAll:'Alle Freunde',gcAllB:'Liste, Status & Einladungen',gcAdd:'Freunde hinzufügen',gcRank:'Rangliste',gcOver:'Übersicht',gcGames:'Spiele',gcGamesB:'{n} gespielt',gcAch:'Abzeichen',gcAchB:'{n} von {m} erreicht',gcStreak:'Serie',gcStreakB:'{n} Tage in Folge',edit:'Profil bearbeiten',
- asView:'Foto ansehen',asFig:'Figur gestalten',asLib:'Foto auswählen',asCam:'Foto aufnehmen',asDel:'Foto entfernen',cancel:'Abbrechen',done:'Fertig',figT:'Figur auswählen',
- eName:'Name',eNamePh:'Dein Name',eUser:'Benutzername',eUserPh:'benutzername',eBirth:'Geburtsdatum',eLang:'Sprache',eNotif:'Neuigkeiten anzeigen',ePub:'Foto in Lobbys zeigen',eNote:'Dein Profil wird auf diesem Gerät gespeichert. In der Lobby sehen die anderen deinen Namen und deine Figur, oder dein Foto, wenn du es erlaubst.',ePhoto:'Bild bearbeiten',
+ asView:'Foto ansehen',asFig:'Figur auswählen',asLib:'Foto auswählen',asCam:'Foto aufnehmen',asDel:'Foto entfernen',cancel:'Abbrechen',done:'Fertig',figT:'Figur auswählen',
+ eName:'Name',eNamePh:'Dein Name',eUser:'Benutzername',eUserPh:'benutzername',eBirth:'Geburtsdatum',eLang:'Sprache',eNotif:'Neuigkeiten anzeigen',ePub:'Foto in Lobbys und Freunden zeigen',eNote:'Dein Profil wird auf diesem Gerät gespeichert. In der Lobby sehen die anderen deinen Namen und deine Figur, oder dein Foto, wenn du es erlaubst.',ePhoto:'Bild bearbeiten',
  errName:'Gib bitte deinen Namen ein.',errUser:'Benutzername: 3–20 Zeichen, nur Buchstaben, Zahlen, _ und .',errBirth:'Bitte gib ein gültiges Geburtsdatum ein.',saved:'Profil gespeichert ✓',photoErr:'Das Bild konnte nicht geladen werden.',profNew:'Profil erstellen'},
 tr:{gM:'Günaydın',gD:'Merhaba',gE:'İyi akşamlar',dqT:'Günün sorusu',dqP:'Kim daha çok',pkT:'Paketler',pkB:'Impostor için kelimeler. Şu an tüm paketler ücretsiz.',pkN:'{n} kelime',onBk:'Lobine dön',onS:'Herkes kendi telefonunda oynar.',onNew:'Yeni lobi',onNewB:'Oluştur, kodu paylaş, oyna.',onMk:'Lobi oluştur',onCode:'Kodun var mı?',onJoin:'Katıl',onErr:'Kod 4 karakter.',onOff:'Çevrimdışısın. Online oyunlar için internet gerekir.',onInv:'Arkadaş ekle',home:'Ana Sayfa',online:'Online',friends:'Arkadaşlar',search:'Ara',searchPh:'Oyunlar ve kategoriler',cats:'Kategoriler',results:'Sonuçlar',noRes:'Oyun bulunamadı.',play:'Oyna',back:'Kategoriler',
  c_new:'Yeni',c_online:'Online oyna',c_two:'İki kişilik',c_group:'Gruplar',c_teams:'Takımlar',c_party:'Parti modu',c_fav:'Favoriler',c_all:'Tüm oyunlar',openLobby:'Lobi aç',openLobbyB:'Herkes kendi telefonunda oynar',
  ebNew:'KÄNKS’TE YENİ',ebParty:'ARKA ARKAYA OYUNLAR',ebPick:'KÄNKS ÖNERİYOR',
  myFr:'Arkadaşlarım',join:'Katıl',frGet:'Başla',frGetB:'Arkadaşlarının ne oynadığını gör ve tek dokunuşla lobine davet et.',frAdd:'Arkadaş ekle',frPlay:'Birlikte oyna',frLobby:'Lobi oluştur',frLobbyB:'Kodu paylaş, herkes kendi telefonunda oynar',frRank:'Haftanın sıralaması',frRankB:'Bu hafta en çok kim kazandı?',frCode:'Arkadaş kodum',frCodeB:'Paylaş ya da arkadaşının kodunu gir',meSub:'Profili gör',
  gcFriends:'Arkadaşlar',gcAll:'Tüm arkadaşlar',gcAllB:'Liste, durum ve davetler',gcAdd:'Arkadaş ekle',gcRank:'Sıralama',gcOver:'Genel bakış',gcGames:'Oyunlar',gcGamesB:'{n} oynandı',gcAch:'Rozetler',gcAchB:'{m} rozetten {n} tanesi',gcStreak:'Seri',gcStreakB:'Üst üste {n} gün',edit:'Profili düzenle',
- asView:'Fotoğrafı gör',asFig:'Figür oluştur',asLib:'Fotoğraf seç',asCam:'Fotoğraf çek',asDel:'Fotoğrafı kaldır',cancel:'Vazgeç',done:'Bitti',figT:'Figür seç',
- eName:'İsim',eNamePh:'Adın',eUser:'Kullanıcı adı',eUserPh:'kullaniciadi',eBirth:'Doğum tarihi',eLang:'Dil',eNotif:'Yenilikleri göster',ePub:'Fotoğrafı lobide göster',eNote:'Profilin bu cihazda kaydedilir. Lobide diğerleri adını ve figürünü, izin verirsen fotoğrafını görür.',ePhoto:'Resmi düzenle',
+ asView:'Fotoğrafı gör',asFig:'Figür seç',asLib:'Fotoğraf seç',asCam:'Fotoğraf çek',asDel:'Fotoğrafı kaldır',cancel:'Vazgeç',done:'Bitti',figT:'Figür seç',
+ eName:'İsim',eNamePh:'Adın',eUser:'Kullanıcı adı',eUserPh:'kullaniciadi',eBirth:'Doğum tarihi',eLang:'Dil',eNotif:'Yenilikleri göster',ePub:'Fotoğrafı lobide ve arkadaşlara göster',eNote:'Profilin bu cihazda kaydedilir. Lobide diğerleri adını ve figürünü, izin verirsen fotoğrafını görür.',ePhoto:'Resmi düzenle',
  errName:'Lütfen adını yaz.',errUser:'Kullanıcı adı: 3–20 karakter, sadece harf, rakam, _ ve .',errBirth:'Lütfen geçerli bir doğum tarihi gir.',saved:'Profil kaydedildi ✓',photoErr:'Resim yüklenemedi.',profNew:'Profil oluştur'},
 en:{gM:'Good morning',gD:'Hello',gE:'Good evening',dqT:'Question of the day',dqP:'Who would rather',pkT:'Packs',pkB:'Words for Impostor. All packs are free right now.',pkN:'{n} words',onBk:'Back to your lobby',onS:'Everyone plays on their own phone.',onNew:'New lobby',onNewB:'Create it, share the code, play.',onMk:'Create lobby',onCode:'Got a code?',onJoin:'Join',onErr:'The code has 4 characters.',onOff:'You’re offline. Online games need an internet connection.',onInv:'Add friends',home:'Home',online:'Online',friends:'Friends',search:'Search',searchPh:'Games & categories',cats:'Categories',results:'Results',noRes:'No games found.',play:'Play',back:'Categories',
  c_new:'New',c_online:'Play online',c_two:'For two',c_group:'Groups',c_teams:'Teams',c_party:'Party mode',c_fav:'Favourites',c_all:'All games',openLobby:'Open a lobby',openLobbyB:'Everyone plays on their own phone',
  ebNew:'NEW ON KÄNKS',ebParty:'SEVERAL GAMES IN A ROW',ebPick:'KÄNKS PICK',
  myFr:'My friends',join:'Join',frGet:'Get started',frGetB:'See what your friends are playing and invite them to your lobby with one tap.',frAdd:'Add friends',frPlay:'Play together',frLobby:'Create a lobby',frLobbyB:'Share the code, everyone plays on their own phone',frRank:'Weekly leaderboard',frRankB:'Who has the most wins this week?',frCode:'My friend code',frCodeB:'Share it or enter a friend’s code',meSub:'View profile',
  gcFriends:'Friends',gcAll:'All friends',gcAllB:'List, status & invites',gcAdd:'Add friends',gcRank:'Leaderboard',gcOver:'Overview',gcGames:'Games',gcGamesB:'{n} played',gcAch:'Badges',gcAchB:'{n} of {m} earned',gcStreak:'Streak',gcStreakB:'{n} days in a row',edit:'Edit profile',
- asView:'View photo',asFig:'Create a character',asLib:'Choose photo',asCam:'Take photo',asDel:'Remove photo',cancel:'Cancel',done:'Done',figT:'Choose a figure',
- eName:'Name',eNamePh:'Your name',eUser:'Username',eUserPh:'username',eBirth:'Birthday',eLang:'Language',eNotif:'Show what’s new',ePub:'Show photo in lobbies',eNote:'Your profile is stored on this device. In the lobby, others see your name and figure, or your photo if you allow it.',ePhoto:'Edit picture',
+ asView:'View photo',asFig:'Choose a figure',asLib:'Choose photo',asCam:'Take photo',asDel:'Remove photo',cancel:'Cancel',done:'Done',figT:'Choose a figure',
+ eName:'Name',eNamePh:'Your name',eUser:'Username',eUserPh:'username',eBirth:'Birthday',eLang:'Language',eNotif:'Show what’s new',ePub:'Show photo in lobbies and to friends',eNote:'Your profile is stored on this device. In the lobby, others see your name and figure, or your photo if you allow it.',ePhoto:'Edit picture',
  errName:'Please enter your name.',errUser:'Username: 3–20 characters, only letters, numbers, _ and .',errBirth:'Please enter a valid birthday.',saved:'Profile saved ✓',photoErr:'The picture could not be loaded.',profNew:'Create profile'}};
 const t=(k,o)=>{let v=(T[KK.lang()]||T.de)[k]??T.de[k]??k;if(o)for(const x in o)v=String(v).split('{'+x+'}').join(o[x]);return v};
 const vib=p=>{try{KK.vib()&&navigator.vibrate&&navigator.vibrate(p||10)}catch(e){}};
@@ -111,14 +111,14 @@ html.rm .ktab-in,html.rm .ksearch,html.rm .kmini,html.rm .ktab-in>a{transition:n
 .anav b{font:600 17px var(--sf)}
 .anav .aav{position:absolute;right:16px;bottom:7px;width:36px;height:36px;min-height:36px}
 .afr .fa{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 40% 30%,#4a4f66,#24262f)}
-.afr .fa svg{width:130%;height:130%;margin-top:16%}
+.afr .fa{overflow:visible}.afr .fa svg,.afr .fa img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .afr .fa i{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#30d158;box-shadow:0 0 0 2px var(--sheet,#1c1c1e);display:none}
 .afr.on .fa i{display:block}
 .afr .jn{flex:none;min-height:32px;padding:0 14px;border-radius:999px;display:grid;place-items:center;font:700 15px var(--sf);color:#30d158;background:rgba(48,209,88,.16);text-decoration:none}
 .afr.on .rt small{color:#30d158}
 .aav{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;
   background:radial-gradient(circle at 35% 30%,#7d86e8,#3a3f9e);box-shadow:0 0 0 2px rgba(255,255,255,.22),0 6px 16px rgba(0,0,0,.35)}
-.aav svg{width:128%;height:128%;margin-top:14%}.aav img,.kav-img{width:100%;height:100%;object-fit:cover;display:block}
+.aav svg{width:100%;height:100%}.aav img,.kav-img{width:100%;height:100%;object-fit:cover;display:block}
 .aav:active{transform:scale(.92)}
 /* pages */
 .apg{display:none;min-height:var(--H,100svh);padding:0 18px calc(env(safe-area-inset-bottom) + 110px);max-width:600px;margin:0 auto;color:#fff;font-family:var(--sf)}
@@ -195,7 +195,7 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .gcx svg{width:20px;height:20px}.gcx:active{transform:scale(.9)}
 .gchd{display:grid;justify-items:center;text-align:center;margin-top:-8px}
 .gcav{width:132px;height:132px;min-height:132px;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;background:radial-gradient(circle at 40% 30%,#a9b2ff,#5b63d6 60%,#3a3f9e);box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.gcav svg{width:125%;height:125%;margin-top:14%}.gcav:active{transform:scale(.95)}
+.gcav svg{width:100%;height:100%}.gcav:active{transform:scale(.95)}
 .gchd h1{margin:14px 0 0;font:800 34px/1.1 var(--sf);letter-spacing:-.02em;max-width:100%;overflow-wrap:anywhere}
 .gchd p{margin:4px 0 0;font:500 15px var(--sf);color:rgba(235,235,245,.6)}
 .gced{margin-top:14px;min-height:42px;padding:0 20px;border-radius:999px;border:0;color:#fff;font:600 16px var(--sf);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
@@ -419,7 +419,7 @@ function paintFriends(){const pr=KK.profile()||{};const nm=pr.name||t('profNew')
    <button class="arw" type="button" data-kf="1"><span class="ri">${IC.qr}</span><span class="rt"><b>${esc(t('frCode'))}</b><small>${esc(t('frCodeB'))}</small></span>${IC.chev}</button></div>`;
   paintAv()}
 function friendsList(){const fl=window.KF&&KF.list?KF.list():[];if(!fl.length)return '';
-  return `<h2 class="ash">${esc(t('myFr'))} · ${fl.length}</h2><div class="acard arows">${fl.map(f=>`<div class="arw afr${f.on?' on':''}" role="button" tabindex="0" data-kf="1"><span class="fa">${window.KK_AV?KK_AV(f.av,f.n):''}<i></i></span><span class="rt"><b>${esc(f.n)}</b><small>${esc(f.status)}</small></span>${f.r?`<a class="jn" href="lobby.html?room=${encodeURIComponent(f.r)}">${esc(t('join'))}</a>`:IC.chev}</div>`).join('')}</div>`}
+  return `<h2 class="ash">${esc(t('myFr'))} · ${fl.length}</h2><div class="acard arows">${fl.map(f=>`<div class="arw afr${f.on?' on':''}" role="button" tabindex="0" data-kf="1"><span class="fa">${KF.avHTML(f)}<i></i></span><span class="rt"><b>${esc(f.n)}</b><small>${esc(f.status)}</small></span>${f.r?`<a class="jn" href="lobby.html?room=${encodeURIComponent(f.r)}">${esc(t('join'))}</a>`:IC.chev}</div>`).join('')}</div>`}
 if(window.KF&&KF.sub)KF.sub(()=>{if(document.body.dataset.tab==='friends')paintFriends();if(document.body.dataset.tab==='online')onFriends()});
 pgFr.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;if(e.target.closest('#frMe')){openGC();return}if(e.target.closest('[data-kf]'))openFriends()});
 function openFriends(){const pr=KK.profile()||{};if(!pr.name){openEdit();return}if(window.KF)KF.open()}
@@ -497,7 +497,7 @@ function swipeClose(sh,close){let y0=null,dy=0,drag=false,t0=0;
   sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)}
 
 /* ================= avatar menu (action sheet) ================= */
-function refreshAll(){paintAv();patchSets();paintGC();const e=document.querySelector('.ksh .eav .gcav');if(e)e.innerHTML=KK.avatarHTML(EP||undefined);try{_render()}catch(e){}paintAv()}
+function refreshAll(){paintAv();patchSets();paintGC();const e=document.querySelector('.ksh .eav .gcav');if(e)e.innerHTML=KK.avatarHTML(EP||undefined);try{_render()}catch(e){}paintAv();try{window.KF&&KF.saveMe()}catch(e){}}
 function avatarMenu(){vib(10);const has=!!KK.photo();const o=document.createElement('div');o.className='kas';
   o.innerHTML=`<div class="g">${has?`<button type="button" data-a="view">${IC.eye}${esc(t('asView'))}</button>`:''}<button type="button" data-a="lib">${IC.lib}${esc(t('asLib'))}</button><button type="button" data-a="cam">${IC.cam}${esc(t('asCam'))}</button><button type="button" data-a="fig">${IC.fig}${esc(t('asFig'))}</button>${has?`<button type="button" class="red" data-a="del">${IC.trash}${esc(t('asDel'))}</button>`:''}</div><div class="g c"><button type="button" data-a="x">${esc(t('cancel'))}</button></div>`;
   document.body.appendChild(o);const close=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o){close();return}const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;close();
@@ -505,11 +505,11 @@ function avatarMenu(){vib(10);const has=!!KK.photo();const o=document.createElem
     if(a==='fig')figPicker();if(a==='del'){KK.setPhoto('');refreshAll()}})}
 KK.avatarMenu=avatarMenu;
 function viewPhoto(){const p=KK.photo();if(!p)return;const v=document.createElement('div');v.className='kview';v.innerHTML=`<img src="${p}" alt=""><button class="gcx" type="button" aria-label="Close">${IC.x}</button>`;document.body.appendChild(v);v.onclick=()=>v.remove()}
-function figPicker(){const pr=KK.profile()||{};const cur=EP?EP.av:pr.av;KK_FACES.edit(KK.photo()?KK_FACES.of(cur,pr.name):KK_FACES.of(cur,pr.name),c=>{const p=Object.assign({},KK.profile()||{},{av:c});KK.setProfile(p);if(EP)EP.av=c;KK.setPhoto('');vib([15,25,15]);refreshAll();try{window.KF&&KF.saveMe&&KF.saveMe()}catch(e){}})}
+function figPicker(){const pr=KK.profile()||{};const cur=EP?EP.av:pr.av;KK_FACES.edit(KK.photo()?null:cur||'',c=>{const p=Object.assign({},KK.profile()||{},{av:c});KK.setProfile(p);if(EP)EP.av=c;KK.setPhoto('');vib([15,25,15]);refreshAll()},(EP&&EP.name)||pr.name)}
 
 /* ================= edit profile ================= */
 let EP=null,ed=null;
-function openEdit(){if(ed)ed.remove();const pr=KK.profile()||{};EP={name:pr.name||'',user:pr.user||'',birth:pr.birth||'',av:pr.av||'imp',notif:pr.notif!==false,lang:KK.lang()};
+function openEdit(){if(ed)ed.remove();const pr=KK.profile()||{};EP={name:pr.name||'',user:pr.user||'',birth:pr.birth||'',av:pr.av||'',notif:pr.notif!==false,lang:KK.lang()};
   ed=document.createElement('div');ed.className='ksh';ed.style.zIndex=72;ed.setAttribute('role','dialog');ed.setAttribute('aria-modal','true');paintEdit();document.body.appendChild(ed);
   ed.addEventListener('click',e=>{if(e.target===ed)closeEdit()})}
 function closeEdit(){if(!ed)return;const p=ed.querySelector('.p');p.style.transition='transform .25s';p.style.transform='translateY(105%)';const x=ed;ed=null;EP=null;setTimeout(()=>x.remove(),240)}
@@ -521,7 +521,7 @@ function paintEdit(){const today=new Date().toISOString().slice(0,10);
    <div class="kgl"><div class="r"><label for="eBirth">${esc(t('eBirth'))}</label><input type="date" id="eBirth" min="1920-01-01" max="${today}" value="${esc(EP.birth)}"></div></div>
    <div class="kgh">${esc(t('eLang'))}</div>
    <div class="kgl" id="eLang">${[['de','🇩🇪 Deutsch'],['tr','🇹🇷 Türkçe'],['en','🇬🇧 English']].map(([k,n])=>`<button type="button" class="r" data-l="${k}"><span class="ln">${n}</span><span class="ck">${EP.lang===k?'✓':''}</span></button>`).join('')}</div>
-   <div class="kgl"><label class="r" for="eNotif"><span>${esc(t('eNotif'))}</span><input type="checkbox" class="sw3" id="eNotif"${EP.notif?' checked':''}></label>${KK.photo()?`<label class="r" for="ePub"><span>${esc(t('ePub'))}</span><input type="checkbox" class="sw3" id="ePub"${KK.get('kk_pubpic','')==='1'?' checked':''} onchange="KK.set('kk_pubpic',this.checked?'1':'0')"></label>`:''}</div>
+   <div class="kgl"><label class="r" for="eNotif"><span>${esc(t('eNotif'))}</span><input type="checkbox" class="sw3" id="eNotif"${EP.notif?' checked':''}></label>${KK.photo()?`<label class="r" for="ePub"><span>${esc(t('ePub'))}</span><input type="checkbox" class="sw3" id="ePub"${KK.get('kk_pubpic','')==='1'?' checked':''} onchange="KK.set('kk_pubpic',this.checked?'1':'0');window.KF&&KF.saveMe()"></label>`:''}</div>
    <p class="kerr" id="eErr" role="alert"></p><p class="kgf">${esc(t('eNote'))}</p></div>`;
   const q=s=>ed.querySelector(s);q('#eCan').onclick=closeEdit;q('#eOk').onclick=saveEdit;q('#eAv').onclick=avatarMenu;q('#eAv2').onclick=avatarMenu;
   q('#eLang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;grab();EP.lang=b.dataset.l;vib(8);if(K.setLang)K.setLang(EP.lang);paintTexts();paintEdit()};
@@ -533,7 +533,7 @@ function saveEdit(){grab();const err=ed.querySelector('#eErr');
   if(!EP.user)EP.user=KK.userFrom(EP.name);
   if(!KK.userOk(EP.user)){err.textContent=t('errUser');ed.querySelector('#eUser').focus();return}
   const age=KK.ageOf(EP.birth);if(EP.birth&&(age==null||age<4||age>110)){err.textContent=t('errBirth');return}
-  const p=Object.assign({},KK.profile()||{},{name:EP.name,user:EP.user,birth:EP.birth||null,age:age,notif:EP.notif});KK.setProfile(p);
+  const p=Object.assign({},KK.profile()||{},{name:EP.name,user:EP.user,birth:EP.birth||null,age:age,notif:EP.notif});KK.setProfile(p);setTimeout(()=>{try{window.KF&&KF.saveMe()}catch(e){}},50);
   const pl=KK.players()||[];if(!pl.some(n=>n.toLowerCase()===EP.name.toLowerCase())){pl.unshift(EP.name);KK.setPlayers(pl)}
   vib([20,30,20]);closeEdit();toast(t('saved'));refreshAll();if(document.body.dataset.tab==='friends')paintFriends()}
 KK.openEdit=openEdit;KK.openGC=openGC;

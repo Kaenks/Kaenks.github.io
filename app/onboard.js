@@ -6,7 +6,7 @@ de:{hello:'Hallo',helloB:'Partyspiele für dich und deine Freunde – ohne Werbu
  langT:'Sprache',langB:'Du kannst sie später jederzeit in den Einstellungen ändern.',
  nameT:'Wie heißt du?',nameB:'So sehen dich deine Freunde in der Lobby.',name:'Name',namePh:'Dein Name',user:'Benutzername',userPh:'benutzername',userF:'Mit deinem Benutzernamen finden dich deine Freunde. 3–20 Zeichen: Buchstaben, Zahlen, _ und .',
  birthT:'Wann hast du Geburtstag?',birthB:'Damit passen wir Fragen und Aufgaben an dein Alter an. Dein Geburtsdatum sieht niemand.',birth:'Geburtsdatum',
- picT:'Dein Profilbild',picB:'Nimm ein Foto auf, wähl eins aus oder nimm eine Känks-Figur.',cam:'Foto aufnehmen',lib:'Foto auswählen',orFig:'ODER EINE FIGUR',
+ picT:'Dein Profilbild',picB:'Nimm ein Foto oder eine Figur. Ohne Bild steht dort dein Anfangsbuchstabe.',cam:'Foto aufnehmen',lib:'Foto auswählen',orFig:'ODER EINE FIGUR',
  srcT:'Wie hast du von Känks erfahren?',srcB:'Ein Tipp, dann geht’s los. 🙏',skip:'Überspringen',youT:'Wer bist du?',youB:'Deinen Geburtstag sieht niemand.',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Freunde & Familie',appstore:'App Store',google:'Google-Suche',other:'Sonstiges'},otherPh:'Wo denn? (optional)',
  thT:'Wähle dein Design',thB:'Tippe auf eine Farbe – du siehst sie sofort. Später findest du sie unter „Darstellung“.',th:{neon:'Neon',gold:'Gold Night',ice:'Ice Blue',sunset:'Sunset',forest:'Forest',mono:'Mono'},
  doneT:'Alles bereit, {n}!',doneB:'Viel Spaß mit Känks. Lad deine Freunde ein und leg los.',go:'Los geht’s',next:'Weiter',back:'Zurück',
@@ -15,7 +15,7 @@ tr:{hello:'Merhaba',helloB:'Sen ve arkadaşların için parti oyunları – rekl
  langT:'Dil',langB:'Daha sonra Ayarlar’dan istediğin zaman değiştirebilirsin.',
  nameT:'Adın ne?',nameB:'Arkadaşların seni lobide böyle görür.',name:'İsim',namePh:'Adın',user:'Kullanıcı adı',userPh:'kullaniciadi',userF:'Arkadaşların seni kullanıcı adınla bulur. 3–20 karakter: harf, rakam, _ ve .',
  birthT:'Doğum günün ne zaman?',birthB:'Soruları ve görevleri yaşına göre ayarlarız. Doğum tarihini kimse görmez.',birth:'Doğum tarihi',
- picT:'Profil resmin',picB:'Fotoğraf çek, bir tane seç ya da bir Känks figürü al.',cam:'Fotoğraf çek',lib:'Fotoğraf seç',orFig:'YA DA BİR FİGÜR',
+ picT:'Profil resmin',picB:'Fotoğraf ya da figür seç. Resim yoksa adının baş harfi görünür.',cam:'Fotoğraf çek',lib:'Fotoğraf seç',orFig:'YA DA BİR FİGÜR',
  srcT:'Känks’i nereden duydun?',srcB:'Tek dokunuş, sonra başlıyoruz. 🙏',skip:'Atla',youT:'Sen kimsin?',youB:'Doğum gününü kimse görmez.',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Arkadaşlar & aile',appstore:'App Store',google:'Google araması',other:'Diğer'},otherPh:'Nereden? (isteğe bağlı)',
  thT:'Tasarımını seç',thB:'Bir renge dokun – hemen görürsün. Sonra „Görünüm“ altında bulursun.',th:{neon:'Neon',gold:'Altın Gece',ice:'Buz Mavisi',sunset:'Gün Batımı',forest:'Orman',mono:'Mono'},
  doneT:'Her şey hazır, {n}!',doneB:'Känks’in tadını çıkar. Arkadaşlarını davet et ve başla.',go:'Başlayalım',next:'Devam',back:'Geri',
@@ -24,7 +24,7 @@ en:{hello:'Hello',helloB:'Party games for you and your friends – no ads, no su
  langT:'Language',langB:'You can change it any time in Settings.',
  nameT:'What’s your name?',nameB:'This is how your friends see you in the lobby.',name:'Name',namePh:'Your name',user:'Username',userPh:'username',userF:'Friends find you by your username. 3–20 characters: letters, numbers, _ and .',
  birthT:'When’s your birthday?',birthB:'We use it to fit questions and dares to your age. Nobody sees your birthday.',birth:'Birthday',
- picT:'Your profile picture',picB:'Take a photo, choose one or pick a Känks figure.',cam:'Take photo',lib:'Choose photo',orFig:'OR A FIGURE',
+ picT:'Your profile picture',picB:'Pick a photo or a figure. Without one, your first letter is shown.',cam:'Take photo',lib:'Choose photo',orFig:'OR A FIGURE',
  srcT:'How did you hear about Känks?',srcB:'One tap and you’re in. 🙏',skip:'Skip',youT:'Who are you?',youB:'Nobody sees your birthday.',src:{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',friends:'Friends & family',appstore:'App Store',google:'Google search',other:'Other'},otherPh:'Where? (optional)',
  thT:'Choose your look',thB:'Tap a colour – you’ll see it right away. Later you’ll find it under “Appearance”.',th:{neon:'Neon',gold:'Gold Night',ice:'Ice Blue',sunset:'Sunset',forest:'Forest',mono:'Mono'},
  doneT:'All set, {n}!',doneB:'Have fun with Känks. Invite your friends and start playing.',go:'Let’s go',next:'Continue',back:'Back',
@@ -65,7 +65,7 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 .onb .ohello{font:800 clamp(52px,17vw,80px)/1 ${SF};letter-spacing:-.03em;background:linear-gradient(90deg,#ff2d95,#ff9f0a,#30d158,#0a84ff,#bf5af2,#ff2d95);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ohl 6s linear infinite;margin-top:28px;text-align:center}
 @keyframes ohl{to{background-position:300% 0}}
 .onb .oav{width:150px;height:150px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;padding:0;background:radial-gradient(circle at 40% 30%,#a9b2ff,#5b63d6 60%,#3a3f9e);box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.onb .oav svg{width:128%;height:128%;margin-top:16%}.onb .oav img{width:100%;height:100%;object-fit:cover}
+.onb .oav svg{width:100%;height:100%}.onb .oav img{width:100%;height:100%;object-fit:cover}
 .onb .ofig{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:4px}
 .onb .ofig button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:0;background:var(--s2,#2c2c2e)}
 .onb .ofig button svg{width:100%;height:100%}.onb .ofig .omk{font:300 30px/1 var(--sf);color:#fff;background:rgba(120,120,128,.3)}
@@ -98,7 +98,7 @@ const ageOf=b=>KK.ageOf?KK.ageOf(b):null;
 function setTint(){document.documentElement.dataset.th=D.theme||'neon'}/* the accent comes from the colour theme */
 function open(hooks){H=hooks||{};if(el)return;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const pr=KK.profile()||{};let src=null;try{src=JSON.parse(KK.get('kk_src','null'))}catch(e){}
-  D={lang:KK.lang(),name:pr.name||'',user:pr.user||'',birth:pr.birth||'',av:pr.av||'imp',src:src&&src.s||'',srcTxt:src&&src.txt||'',theme:KK.get('kk_theme','neon')};userTouched=!!pr.user;
+  D={lang:KK.lang(),name:pr.name||'',user:pr.user||'',birth:pr.birth||'',av:pr.av||'',src:src&&src.s||'',srcTxt:src&&src.txt||'',theme:KK.get('kk_theme','neon')};userTouched=!!pr.user;
   el=document.createElement('div');el.className='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
   el.innerHTML=`<div class="otop"><button class="obk off" type="button">${back}</button></div><div class="obody"></div><div class="ofoot"><button class="ogo" type="button"></button></div>`;
   document.body.appendChild(el);el.querySelector('.obk').onclick=()=>{if(step>0){save();step--;dir=-1;paint()}};el.querySelector('.ogo').onclick=next;step=0;setTint();paint()}
@@ -116,7 +116,7 @@ function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   if(S==='pic')h=`<div class="ohero"><button class="oav" type="button" id="oAv">${avHTML()}</button></div><h1>${esc(t('picT'))}</h1><p class="osub">${esc(t('picB'))}</p>
     <div class="ogl"><button class="orw" type="button" data-p="cam"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span class="n">${esc(t('cam'))}</span></button>
      <button class="orw" type="button" data-p="lib"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 16l5-4.5 4 3.5 3-2.5 5 4"/><circle cx="15.5" cy="9.5" r="1.6" fill="currentColor"/></svg><span class="n">${esc(t('lib'))}</span></button></div>
-    <div class="ogh">${esc(t('orFig'))}</div><div class="ofig">${KK_FACES.PRE.slice(0,11).map(a=>`<button type="button" data-av="${a}" class="${a===D.av&&!(KK.photo&&KK.photo())?'on':''}" aria-label="${a}">${art(a)}</button>`).join('')}<button type="button" class="omk" data-mk="1" aria-label="+">+</button></div>`;
+    <div class="ogh">${esc(t('orFig'))}</div><div class="ofig">${['',...KK_FACES.ART.slice(0,11)].map(a=>`<button type="button" data-av="${a}" class="${a===D.av&&!(KK.photo&&KK.photo())?'on':''}" aria-label="${a}">${art(a)}</button>`).join('')}</div>`;
   if(S==='src')h=`<div class="ohero">💬</div><h1>${esc(t('srcT'))}</h1><p class="osub">${esc(t('srcB'))}</p><div class="ogl">${SRC.map(([k,e])=>`<button class="orw" data-s="${k}" type="button"><span class="e">${e}</span><span class="n">${esc(t('src')[k])}</span><span class="ck">${D.src===k?'✓':''}</span></button>`).join('')}</div>
     <div class="ogl" id="oSrcW" style="${D.src==='other'?'':'display:none'}"><div class="orw"><input id="oSrcTxt" maxlength="60" style="text-align:start" placeholder="${esc(t('otherPh'))}" value="${esc(D.srcTxt)}"></div></div>`;
   if(S==='theme')h=`<div class="ohero">🎨</div><h1>${esc(t('thT'))}</h1><p class="osub">${esc(t('thB'))}</p><div class="oth">${THEMES.map(([k,c1,c2])=>`<button type="button" data-th="${k}" class="${D.theme===k?'on':''}"><span class="osw" style="background:radial-gradient(120% 90% at 0% 0%,${c1},transparent 70%),radial-gradient(120% 90% at 100% 100%,${c2},transparent 70%),#1c1c1e"></span><span class="n">${esc(t('th')[k])}</span></button>`).join('')}</div>`;
@@ -125,7 +125,6 @@ function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   const q=s=>b.querySelector(s),err=m=>{q('.oerr').textContent=m||''};
   b.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{D.lang=x.dataset.l;KK.set('kk_lang',D.lang);if(H.setLang)H.setLang(D.lang);vib();paint()});
   b.querySelectorAll('[data-av]').forEach(x=>x.onclick=()=>{D.av=x.dataset.av;if(KK.setPhoto)KK.setPhoto('');vib();paint()});
-  b.querySelectorAll('[data-mk]').forEach(x=>x.onclick=()=>KK_FACES.edit(KK_FACES.of(D.av,D.name),c=>{D.av=c;if(KK.setPhoto)KK.setPhoto('');vib();paint()}));
   b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{if(!KK.pickPhoto)return;KK.pickPhoto(x.dataset.p==='cam',d=>{if(!d){err(t('photoErr'));return}try{KK.setPhoto(d);vib([20,30,20]);paint()}catch(e){err(t('photoErr'))}})});
   if(q('#oAv'))q('#oAv').onclick=()=>{const l=b.querySelector('[data-p=lib]');if(l)l.click()};
   b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{D.src=x.dataset.s;vib();el.querySelector('.ogo').textContent=t('go');if(D.src!=='other')setTimeout(()=>{if(el&&STEPS[step]==='src')next()},260);b.querySelectorAll('[data-s]').forEach(y=>y.querySelector('.ck').textContent=y===x?'✓':'');q('#oSrcW').style.display=D.src==='other'?'':'none';if(D.src==='other')q('#oSrcTxt').focus();err()});

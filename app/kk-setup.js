@@ -52,7 +52,7 @@ body:has(#setup:not(.hide)) .bg{opacity:.45}
 .ks-sh input.sw:checked{background:#30d158}
 .ks-sh input.sw:checked::after{transform:translateX(20px)}
 .ks-card{background:rgba(44,44,46,.92)!important}
-#setup.ks5:not(.hide){display:flex;flex-direction:column;min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 54px)}
+#setup.ks5:not(.hide){animation:none!important;display:flex;flex-direction:column;min-height:calc(var(--H,100svh) - env(safe-area-inset-top) - 56px)}
 #setup.ks5::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--acc) 92%,#fff) 0%,transparent 60%),linear-gradient(180deg,var(--setTop) 0%,color-mix(in srgb,var(--acc) 62%,#000) 45%,color-mix(in srgb,var(--acc) 34%,#000) 100%)}
 :root{--setTop:color-mix(in srgb,var(--acc) 86%,#000)}
 /* 6.9.2: on the full-colour background the panels become dark tinted glass instead of grey boxes */
@@ -252,13 +252,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');i
   KK.confirmLeave(()=>{allow=true;b.click();allow=false})},true);
 KK.setupSheet=sheet;
 /* 7.0: use the loosest step in which the whole start page fits on the screen */
-function fit(){const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5')||S.classList.contains('hide'))return;const F=['f1','f2','f3'],H=innerHeight+3;S.classList.remove(...F);
-  for(const f of F){if(document.documentElement.scrollHeight<=H)break;S.classList.add(f)}}
+/* measured by its content, not by the scroll height: during the entrance and in the installed iPhone app that was a few pixels too much and everything shrank */
+function fit(){const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5')||S.classList.contains('hide'))return;const F=['f1','f2','f3'],st=S.style,H=Math.max(innerHeight,parseFloat(document.documentElement.style.getPropertyValue('--H'))||0)+3;
+  S.classList.remove(...F);st.setProperty('min-height','0','important');const top=S.getBoundingClientRect().top+scrollY;for(const f of F){if(top+S.offsetHeight<=H)break;S.classList.add(f)}st.removeProperty('min-height')}
 let fitR=0;const fitQ=()=>{if(!fitR)fitR=requestAnimationFrame(()=>{fitR=0;fit()})};
-addEventListener('resize',fitQ);addEventListener('load',fitQ);
-{const wait=setInterval(()=>{const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5'))return;clearInterval(wait);let was=S.classList.contains('hide');fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitQ);setTimeout(fitQ,900);
+addEventListener('resize',fitQ);
+/* 7.2: the page stays hidden (see <head>) until design and size are final, so nothing jumps when a game opens */
+{const show=()=>document.documentElement.classList.add('rdy'),built=new Promise(r=>{const t0=Date.now(),w=setInterval(()=>{const S=document.getElementById('setup');if((S&&S.classList.contains('ks5')&&!S.querySelector('#q7g'))||Date.now()-t0>900){clearInterval(w);r(S)}},8)});
+  Promise.all([built,KK.cssReady]).then(([S])=>{if(!S){show();return}fit();show();let was=S.classList.contains('hide');
   new MutationObserver(m=>{const h=S.classList.contains('hide');if(m.some(x=>x.type==='childList')||(was&&!h))fitQ();was=h}).observe(S,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-  S.addEventListener('click',e=>{if(e.target.closest('.ks-more'))setTimeout(fitQ,0)})},40);setTimeout(()=>clearInterval(wait),8000)}
+  S.addEventListener('click',e=>{if(e.target.closest('.ks-more'))setTimeout(fitQ,0)})}).catch(show)}
 /* whoever gets the phone is shown with a face */
 function faces(){const M={who:['rWho','rArt'],wave:['tWho','tArt'],imp:['passName',null]}[GID];if(!M)return;const n=document.getElementById(M[0]);let a=M[1]&&document.getElementById(M[1]);if(!n)return;if(!a){a=document.createElement('div');n.before(a)}a.style.cssText='width:96px;margin:14px auto 12px';
   const f=()=>{const v=n.textContent.trim();if(v&&a.dataset.n!==v){a.dataset.n=v;a.innerHTML=KK.face(v)}else if(v&&!a.querySelector('.face'))a.innerHTML=KK.face(v)};new MutationObserver(f).observe(n,{childList:true,characterData:true,subtree:true});if(M[1])new MutationObserver(f).observe(a,{childList:true});f()}

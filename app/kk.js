@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.1.2',
+  VERSION:'7.2.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -241,14 +241,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Känks 5: Apple look for every game page (loaded after the page's own styles) */
 (()=>{const p=location.pathname;if(/(^|\/)(index\.html)?$/.test(p)||/(lobby|creator|admin|impressum|datenschutz)\.html/.test(p))return;
   const g=(p.match(/([a-z]+)\.html$/)||[])[1];if(g)document.documentElement.dataset.game=g;
-  const l=document.createElement('link');l.rel='stylesheet';l.href='apple-games.css?v='+KK.VERSION;const add=()=>document.head.appendChild(l);
+  const l=document.createElement('link');l.rel='stylesheet';l.href='apple-games.css?v='+KK.VERSION;KK.cssReady=new Promise(r=>{l.onload=l.onerror=()=>r()});const add=()=>document.head.appendChild(l);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();
 
 /* a face for every player: your own photo or figure, a coloured initial for everyone else */
 KK.faceCol=n=>{const P=['#ff2d8f','#22d3ff','#7bd32d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#e0b400','#b45cff','#ff8fab','#00cdb4','#ffa94d','#4fcf72','#e879f9'];let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return P[h%P.length]};
 KK.face=n=>{const p=KK.profile()||{},me=p.name&&String(n).toLowerCase()===String(p.name).toLowerCase();let ph='';try{ph=localStorage.getItem('kk_photo')||''}catch(e){}
   const e=String([...String(n||'?')][0]||'?').toUpperCase().replace(/[<>&"]/g,'');
-  return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_AV?KK_AV(p.av,p.name):window.KO&&KO.code&&KO.faceOf&&KO.faceOf(n)||e}</span>`};
+  return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_FACES&&KK_FACES.isArt(p.av)?KK_AV(p.av,p.name):!me&&window.KO&&KO.code&&KO.faceOf&&KO.faceOf(n)||e}</span>`};
 
 /* 5.7 sound: one instrument per game – start, buttons, next card, win. Everything is made on the phone, no files. */
 KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262],draw:['triangle',[0,4,7,9],392],wolf:['sine',[0,3,7,8],196],five:['triangle',[0,7,12,14],349],take:['sawtooth',[0,4,7,12],233]};

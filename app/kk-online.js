@@ -13,7 +13,7 @@ const rnd=(n,a)=>{a=a||'abcdefghijkmnpqrstuvwxyz23456789';const r=crypto.getRand
 KO.uid=(()=>{const k='kk_uid';if(KO.mock){let u=ss(k);if(!u){u=rnd(12);ss(k,u)}return u}let u=KK.get(k,'');if(!u){u=rnd(16);KK.set(k,u)}return u})();
 KO.clean=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/[O0]/g,'').slice(0,4);
 KO.code=(()=>{const c=KO.clean(qs.get('room'));return c.length===4?c:null})();
-KO.me=()=>{const p=(KO.mock&&JSON.parse(ss('kk_mprof')||'null'))||KK.profile()||{};return {name:String(p.name||'').trim().slice(0,20),av:p.av||'imp'}};
+KO.me=()=>{const p=(KO.mock&&JSON.parse(ss('kk_mprof')||'null'))||KK.profile()||{};return {name:String(p.name||'').trim().slice(0,20),av:p.av||''}};
 KO.saveMe=(name,av)=>{const p=Object.assign({},KK.profile()||{},{name,av});if(KO.mock)ss('kk_mprof',JSON.stringify(p));else KK.setProfile(p)};
 KO.url=(page,code)=>{const u=new URL(page,location.href);u.search='';u.searchParams.set('room',code);if(KO.mock)u.searchParams.set('mock','1');return u.href};
 KO.shareUrl=code=>{const u=new URL('lobby.html',location.href);u.search='?room='+code;return u.href};
@@ -36,6 +36,7 @@ function mockDB(){const K='kk_mockdb',bc='BroadcastChannel' in window?new Broadc
     tx:async(p,fn)=>{const d=load(),cur=getAt(d,p);if(cur==null)return {committed:false,v:null};const nv=fn(clone(cur));if(nv===undefined)return {committed:false,v:clone(cur)};setAt(d,p,clone(nv));commit(d);return {committed:true,v:clone(nv)}},
     onDisc(p,v){disc.push([p,v])},offDisc(p){for(let i=disc.length;i--;)if(disc[i][0]===p)disc.splice(i,1)},offset:()=>0,onConn(cb){cb(true)},
     inc:async(p,n)=>{const d=load();setAt(d,p,(+getAt(d,p)||0)+(n||1));commit(d)},
+    find:async(path,child,q,n)=>Object.entries(getAt(load(),path)||{}).filter(([,v])=>v&&typeof v[child]==='string'&&v[child].startsWith(q)).slice(0,n).map(([id,v])=>Object.assign({id},clone(v))),
     old:async(path,child,before,n)=>{const o=getAt(load(),path)||{};return Object.keys(o).filter(k=>(getAt(o[k],child)||0)<=before).slice(0,n)}}}
 const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
 async function fbDB(){const V='10.12.2';
@@ -51,6 +52,7 @@ async function fbDB(){const V='10.12.2';
     tx:async(p,fn)=>{let aborted=false;const r=await db.ref(p).transaction(c=>{if(c===null)return null;const nv=fn(c);if(nv===undefined){aborted=true;return}aborted=false;return nv});return {committed:r.committed&&!aborted,v:r.snapshot.val()}},
     onDisc(p,v){db.ref(p).onDisconnect().set(v)},offDisc(p){db.ref(p).onDisconnect().cancel().catch(()=>{})},offset:()=>off,onConn(cb){db.ref('.info/connected').on('value',s=>cb(!!s.val()))},
     inc:async(p,n)=>{try{await db.ref(p).transaction(c=>(+c||0)+(n||1))}catch(e){}},
+    find:async(path,child,q,n)=>{const s=await db.ref(path).orderByChild(child).startAt(q).endAt(q+'\uf8ff').limitToFirst(n).get(),r=[];s.forEach(c=>{r.push(Object.assign({},c.val(),{id:c.key}))});return r},
     old:async(path,child,before,n)=>{try{const s=await db.ref(path).orderByChild(child).endAt(before).limitToFirst(n).get();return Object.keys(s.val()||{})}catch(e){return []}}}}
 let dbP=null,D=null;
 KO.db=()=>dbP||(dbP=(KO.mock?Promise.resolve(mockDB()):fbDB()).then(d=>(D=d)).catch(e=>{dbP=null;throw e}));
@@ -73,6 +75,7 @@ KO.pic=(room,id)=>{const x=room&&room.rx&&room.rx[id],p=x&&x.p;return typeof p==
 KO.avHTML=(room,p)=>{const s=KO.pic(room,p.id);return s?`<img class="kopic" src="${s}" alt="">`:window.KK_AV?KK_AV(p.av,p.name):''};
 /* used by KK.face: the picture or figure of a player in this lobby, found by name */
 KO.faceOf=n=>{const p=KO.room&&KO.players(KO.room).find(p=>String(p.name).toLowerCase()===String(n).toLowerCase());return p?KO.avHTML(KO.room,p):''};
+KO.smallPic=s=>small(s);KO.picOk=p=>typeof p==='string'&&PICOK.test(p);
 const small=src=>new Promise(res=>{const i=new Image();i.onerror=()=>res('');i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),s=Math.min(i.naturalWidth,i.naturalHeight);g.imageSmoothingQuality='high';g.drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,0,0,128,128);let d='';for(const q of [.8,.6,.4]){d=c.toDataURL('image/jpeg',q);if(d.length<16000)break}res(PICOK.test(d)?d:'')}catch(e){res('')}};i.src=src});
 KO.sendPic=async code=>{try{const ph=KK.get('kk_photo',''),on=!!ph&&KK.get('kk_pubpic','')==='1',key=on?ph.length+ph.slice(-24):'-',k='kk_picsent_'+code+KO.uid;if(ss(k)===key||(!on&&ss(k)==null)){if(!on)ss(k,'-');return}
   const p=on?await small(ph):null;const d=await KO.db();await d.set(R(code)+'/rx/'+KO.uid+'/p',p||null);ss(k,key)}catch(e){}};

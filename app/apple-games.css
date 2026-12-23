@@ -421,7 +421,7 @@ html.rm .stage,html.rm #setup{animation:none!important}
 .q7t .tr .x{flex:1;min-width:0}.q7t .tr b{display:block;font:600 17px var(--sf)}.q7t .tr small{display:block;margin-top:1px;font:400 14px var(--sf);color:rgba(235,235,245,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q7t .tr small.low{color:#ff9f0a}
 .q7t .tr>svg{flex:none;width:13px;height:13px;color:rgba(235,235,245,.35)}
 .face{display:grid;place-items:center;border-radius:50%;overflow:hidden;width:100%;aspect-ratio:1;color:#fff;font:700 44px var(--sf);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff),color-mix(in srgb,var(--c) 82%,#000))}
-.face svg{width:128%;height:128%;margin-top:14%}.face img{width:100%;height:100%;object-fit:cover}
+.face svg{width:100%;height:100%}.face img{width:100%;height:100%;object-fit:cover}
 .ks-avs i .face{font-size:20px}
 .pk-hand .av{overflow:hidden}.pk-hand .av .face{font-size:52px}
 
