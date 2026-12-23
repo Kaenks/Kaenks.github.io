@@ -70,4 +70,4 @@ const make=(box,o)=>{box.innerHTML=`<div class="dcv"><canvas></canvas></div>${o.
       if(b.dataset.c)col=b.dataset.c;else if(b.dataset.p)return picker();else if(b.dataset.f)tool=tool==='f'?'b':'f';else if(b.dataset.s){sz=+b.dataset.s;tool='b'}
       else if(b.dataset.u){st.pop();o.on&&o.on(st.length,null,st);all()}else{if(!b.classList.contains('arm')){b.classList.add('arm');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('arm'),2200);return}b.classList.remove('arm');st=[];o.on&&o.on(-1,null,st);all()}ui()};ui()}
   return {set(a){st=a||[];all()},get:()=>st,image:w=>image(st,w),all}};
-return {make,image}})();
+return {make,image,paint}})();
