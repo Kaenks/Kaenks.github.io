@@ -21,7 +21,7 @@ async function boot(){D=await KO.db();myCode=KK.get('kk_tvcode','');
   D.watch('inv/'+KO.uid,v=>{const l=Object.values(v||{}).filter(x=>x&&x.r).sort((a,b)=>(b.at||0)-(a.at||0));if(l[0]&&l[0].r!==roomC)link(l[0].r)});
   paint()}
 function link(c){roomC=c;if(unR)unR();R=undefined;unR=D.watch('rooms/'+c,v=>{R=v;paint()})}
-const pl=()=>KO.players(R),av=p=>`<i>${KK_AV(p.av,p.name)}</i>`,nm=id=>KO.name(R,id);
+const pl=()=>KO.players(R),av=p=>`<i>${KO.avHTML(R,p)}</i>`,nm=id=>KO.name(R,id);
 function pairView(msg){return top(`<span class="pill">${esc(msg||t('wait'))}</span>`)+`<div class="main pair fade"><div><h1>Känks<br>TV</h1><p class="lead">${esc(t('tag'))}</p><div class="steps"><div><b>1</b>${esc(t('s1'))}</div><div><b>2</b>${esc(t('s2'))}</div><div><b>3</b>${esc(t('s3'))}</div></div></div>
   <div class="card"><p class="small">${esc(t('tvc'))}</p><div class="code">${esc(myCode)}</div>${qr(new URL('lobby.html?tv='+myCode,location.href).href)}</div></div>`}
 function lobbyView(){const ps=pl(),g=R.meta&&R.meta.game;return `<div class="main lob fade"><div><p class="eb">${esc(t('lobby'))}</p><h1 style="letter-spacing:.12em">${esc(roomC)}</h1>

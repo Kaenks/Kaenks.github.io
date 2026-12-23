@@ -83,7 +83,7 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 .onb .oerr{min-height:20px;margin:14px 16px 0;color:#ff453a;font:500 15px ${SF};text-align:center}
 .onb .ofoot{padding:10px 22px calc(env(safe-area-inset-bottom) + 16px)}
 .onb .olg{display:flex;justify-content:center;gap:8px;margin-top:28px}.onb .olg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(120,120,128,.28);color:#fff;font:600 15px ${SF}}.onb .olg button.on{background:#fff;color:#000}
-.onb .ogo{display:block;width:100%;max-width:520px;margin:0 auto;min-height:56px;border-radius:999px;border:0;font:800 18px ${SF};color:#fff;background:var(--o);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 30px color-mix(in srgb,var(--o) 35%,transparent)}
+.onb .ogo{display:block;width:100%;max-width:520px;margin:0 auto;min-height:56px;border-radius:999px;border:0;font:800 18px ${SF};color:#140a00;background:var(--o);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 30px color-mix(in srgb,var(--o) 35%,transparent)}
 .onb .ogo:active{transform:scale(.97)}
 .onb.out{animation:oout .45s ease forwards}@keyframes oout{to{opacity:0;transform:scale(1.04)}}`;
 const STEPS=['hello','name','pic','src']; /* 5.7: four short steps instead of eight; colours live in Settings */
@@ -95,7 +95,7 @@ const back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const userFrom=n=>KK.userFrom?KK.userFrom(n):String(n||'').replace(/[^A-Za-z0-9_.]+/g,'_').slice(0,16)+'_'+(10+Math.floor(Math.random()*90));
 const userOk=u=>/^[A-Za-z0-9_.]{3,20}$/.test(u||'');
 const ageOf=b=>KK.ageOf?KK.ageOf(b):null;
-function setTint(){const th=THEMES.find(x=>x[0]===D.theme)||THEMES[0];el.style.setProperty('--o',th[2])}
+function setTint(){document.documentElement.dataset.th=D.theme||'neon'}/* the accent comes from the colour theme */
 function open(hooks){H=hooks||{};if(el)return;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const pr=KK.profile()||{};let src=null;try{src=JSON.parse(KK.get('kk_src','null'))}catch(e){}
   D={lang:KK.lang(),name:pr.name||'',user:pr.user||'',birth:pr.birth||'',av:pr.av||'imp',src:src&&src.s||'',srcTxt:src&&src.txt||'',theme:KK.get('kk_theme','neon')};userTouched=!!pr.user;

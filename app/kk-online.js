@@ -61,12 +61,24 @@ const R=c=>'rooms/'+c;
 KO.create=async()=>{const d=await KO.db(),me=KO.me();let code='';
   for(let k=0;k<8;k++){code=rnd(4,ALPH);if(!(await d.get(R(code)+'/meta')))break}
   await d.set(R(code),{meta:{host:KO.uid,created:KO.now(),status:'lobby',game:''},players:{[KO.uid]:{name:me.name,av:me.av,on:true,j:KO.now()}}});
-  await KO.presence(code);KO.cleanup();try{d.inc('an/l/'+KK.day(),1)}catch(e){}return code};
+  await KO.presence(code);KO.sendPic(code);KO.cleanup();try{d.inc('an/l/'+KK.day(),1)}catch(e){}return code};
 /* remove lobbies older than a day so the database stays small */
 KO.cleanup=async()=>{try{const d=await KO.db();const ks=await d.old('rooms','meta/created',KO.now()-864e5,25);for(const k of ks)await d.set(R(k),null).catch(()=>{})}catch(e){}};
 KO.join=async code=>{const d=await KO.db(),meta=await d.get(R(code)+'/meta');if(!meta)throw new Error('notfound');if(await d.get(R(code)+'/ban/'+KO.uid))throw new Error('banned');
   const me=KO.me(),old=await d.get(R(code)+'/players/'+KO.uid);
-  await d.update(R(code)+'/players/'+KO.uid,{name:me.name,av:me.av,on:true,j:old&&old.j||KO.now()});await KO.presence(code);return meta};
+  await d.update(R(code)+'/players/'+KO.uid,{name:me.name,av:me.av,on:true,j:old&&old.j||KO.now()});await KO.presence(code);KO.sendPic(code);return meta};
+/* ---------- profile photos in the lobby: a small copy, only if you said yes; it disappears together with the lobby ---------- */
+const PICOK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]{40,24000}$/;
+KO.pic=(room,id)=>{const x=room&&room.rx&&room.rx[id],p=x&&x.p;return typeof p==='string'&&PICOK.test(p)&&!KO.isBlocked(id)?p:''};
+KO.avHTML=(room,p)=>{const s=KO.pic(room,p.id);return s?`<img class="kopic" src="${s}" alt="">`:window.KK_AV?KK_AV(p.av,p.name):''};
+/* used by KK.face: the picture or figure of a player in this lobby, found by name */
+KO.faceOf=n=>{const p=KO.room&&KO.players(KO.room).find(p=>String(p.name).toLowerCase()===String(n).toLowerCase());return p?KO.avHTML(KO.room,p):''};
+const small=src=>new Promise(res=>{const i=new Image();i.onerror=()=>res('');i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),s=Math.min(i.naturalWidth,i.naturalHeight);g.imageSmoothingQuality='high';g.drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,0,0,128,128);let d='';for(const q of [.8,.6,.4]){d=c.toDataURL('image/jpeg',q);if(d.length<16000)break}res(PICOK.test(d)?d:'')}catch(e){res('')}};i.src=src});
+KO.sendPic=async code=>{try{const ph=KK.get('kk_photo',''),on=!!ph&&KK.get('kk_pubpic','')==='1',key=on?ph.length+ph.slice(-24):'-',k='kk_picsent_'+code+KO.uid;if(ss(k)===key||(!on&&ss(k)==null)){if(!on)ss(k,'-');return}
+  const p=on?await small(ph):null;const d=await KO.db();await d.set(R(code)+'/rx/'+KO.uid+'/p',p||null);ss(k,key)}catch(e){}};
+/* asked once per phone, the answer can be changed under "Edit profile" */
+KO.askPic=code=>{if(!KK.get('kk_photo','')||KK.get('kk_pubpic',''))return;const T={de:['Dein Foto in der Lobby zeigen?','Alle in der Lobby sehen dann dein Profilfoto. Sonst sehen sie deine Figur. Das Foto wird mit der Lobby wieder gelöscht.','Foto zeigen','Lieber die Figur'],tr:['Fotoğrafın lobide görünsün mü?','Lobideki herkes profil fotoğrafını görür. Yoksa figürünü görürler. Lobi silinince fotoğraf da silinir.','Fotoğrafı göster','Figür kalsın'],en:['Show your photo in the lobby?','Everyone in the lobby will see your profile photo. Otherwise they see your figure. It is deleted together with the lobby.','Show photo','Keep the figure']}[KK.lang()];
+  const set=v=>{KK.set('kk_pubpic',v);gOff();if(v==='1')KO.sendPic(code)};gShow('pic',T[1],[[T[2],()=>set('1'),1],[T[3],()=>set('0')]],T[0],KK.get('kk_photo',''))};
 let presDone={};
 KO.presence=async code=>{if(presDone[code])return;presDone[code]=1;const d=await KO.db(),p=R(code)+'/players/'+KO.uid+'/on';d.onDisc(p,false);d.onConn(c=>{if(c){d.set(p,true);d.onDisc(p,false)}})};
 KO.leave=async code=>{const d=await KO.db();const room=await d.get(R(code));if(!room)return;
@@ -74,10 +86,11 @@ KO.leave=async code=>{const d=await KO.db();const room=await d.get(R(code));if(!
   if(!others.length){try{await d.set(R(code),null);return}catch(e){}}
   /* hand over the host first – after leaving, the database rules no longer let this phone change the lobby */
   if(room.meta&&room.meta.host===KO.uid){const nh=others.find(p=>p.on)||others[0];await d.set(R(code)+'/meta/host',nh.id)}
+  try{await d.set(R(code)+'/rx/'+KO.uid,null);sessionStorage.removeItem('kk_picsent_'+code+KO.uid)}catch(e){}
   await d.set(R(code)+'/players/'+KO.uid,null)};
 /* texts from other phones never reach the page as code, whatever someone puts into the database */
 const safe=v=>{if(typeof v==='string')return v.replace(/</g,'‹');if(Array.isArray(v))return v.map(safe);if(v&&typeof v==='object'){const o={};for(const k in v)if(!/[<>"'&]/.test(k))o[k]=safe(v[k]);return o}return v};
-KO.watch=async(code,cb)=>{const d=await KO.db();return d.watch(R(code),v=>{v=safe(v);keepUsed(v);cb(v)})};
+KO.watch=async(code,cb)=>{gCb=cb;const d=await KO.db();return d.watch(R(code),v=>{v=safe(v);keepUsed(v);KO.room=v;cb(gate18(code,v))})};
 /* cards already seen online: the host phone remembers them, so the next round and the next evening start with fresh ones */
 let uK='';const keepUsed=r=>{const s=r&&r.st;if(!s||!s.used||!s.g||!KO.isHost(r))return;const j=JSON.stringify(s.used);if(j===uK)return;uK=j;KK.set('kk_onu_'+s.g,j)};
 KO.used=(g,d)=>{const u=KK.json('kk_onu_'+g,d);return u&&typeof u==='object'&&Array.isArray(u)===Array.isArray(d)?u:d};
@@ -110,7 +123,39 @@ KO.kick=async(code,id)=>{const d=await KO.db();await d.set(R(code)+'/ban/'+id,tr
 KO.report=async(code,id,name,why)=>{const d=await KO.db();await d.set('reports/'+KO.uid+'/'+id,{n:String(name||'?').slice(0,24),w:why,r:code||'',at:KO.now(),by:KO.me().name||'?'})};
 KO.isHost=room=>!!(room&&room.meta&&room.meta.host===KO.uid);
 KO.setMeta=async(code,o)=>{const d=await KO.db();await d.update(R(code)+'/meta',o)};
-KO.setSt=async(code,st)=>{const d=await KO.db();await d.set(R(code)+'/st',st)};
+KO.setSt=async(code,st)=>{const d=await KO.db();if(is18(st)&&GAMEPG)st={g:'a18',seq:KO.now(),ids:st.order||[],ok:KK.adultOk()&&!KK.under18()?{[KO.uid]:true}:{},next:st};await d.set(R(code)+'/st',st)};
+/* ---------- 18+ online: a round only starts after every phone has said yes itself; one "no" and the group plays with "friends" ---------- */
+const GAMEPG=/(take|tod|rather|never|hot)\.html$/.test(location.pathname),is18=s=>!!s&&(s.mode==='x'||s.mood==='x'||s.spice==='x');
+const CSS18=`.ko18{position:fixed;inset:0;z-index:9400;display:grid;place-items:center;padding:20px;background:radial-gradient(80% 45% at 50% 20%,color-mix(in srgb,var(--w2,#ff2d87) 34%,transparent),transparent),#0a0a12;color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif}
+.ko18>div{width:min(100%,380px);display:grid;gap:12px;text-align:center;padding:28px 22px 22px;border-radius:34px;background:var(--sheet,#17142a);box-shadow:var(--rim),0 30px 70px rgba(0,0,0,.5)}
+.ko18 span{font-size:58px;line-height:1}.ko18 h2{margin:0;font:800 26px/1.15 -apple-system,Inter,sans-serif!important}.ko18 p{margin:0 0 8px;font-size:17px;line-height:1.4;color:rgba(255,255,255,.8);text-wrap:balance}
+.ko18 button{min-height:54px;border:0;border-radius:999px;font:700 17px -apple-system,Inter,sans-serif;color:#fff;background:rgba(255,255,255,.13)}.ko18 button.m{background:var(--y,#ffd84d);color:#140a00}.ko18 button:disabled{opacity:.5}
+.ko18 span img{width:104px;height:104px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--y,#ffd84d)}
+`;
+let gEl=null,gKey='',gNo=0;const gOff=()=>{if(gEl){gEl.remove();gEl=null}gKey=''};
+function gShow(key,text,btns,title,img){if(gKey===key)return;gOff();gKey=key;const T=KK.MOODT[KK.lang()]||KK.MOODT.de,o=document.createElement('div');gEl=o;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.className='ko18';
+  if(!document.getElementById('ko18s')){const s=document.createElement('style');s.id='ko18s';s.textContent=CSS18;document.head.appendChild(s)}
+  o.innerHTML='<div><span aria-hidden="true">🔞</span><h2></h2><p aria-live="polite"></p></div>';o.querySelector('h2').textContent=title||T.xT;if(img){const i=new Image();i.src=img;i.alt='';o.querySelector('span').replaceChildren(i)}o.querySelector('p').textContent=text;
+  btns.forEach(([t,fn,main])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(main)b.className='m';b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.disabled=true);fn()};o.firstChild.appendChild(b)});document.body.appendChild(o)}
+function gate18(code,r){const s=r&&r.st;if(!GAMEPG)return r;if(!s||!(r.players&&r.players[KO.uid])){gOff();return r}
+  const T=KK.MOODT[KK.lang()]||KK.MOODT.de,hide=()=>Object.assign({},r,{st:null}),yes=()=>KK.adultOk()&&!KK.under18(),mark=()=>{try{sessionStorage.setItem('kk_adult','1')}catch(e){}};
+  const out=async()=>{try{await KO.leave(code)}catch(e){}KO.forget();location.href='index.html'};
+  if(s.g==='a18no'){gOff();if(gNo!==s.seq){gNo=s.seq;KK.toast(T.xNA)}
+    /* the host phone switches the mood back; this also updates everyone else's settings */
+    if(KO.isHost(r))setTimeout(()=>{const b=document.querySelector('.seg.mood [data-v=a],.seg.mood [data-v=frech]');if(b)b.click();KO.act(code,x=>x&&x.g==='a18no'?null:undefined)},0);return hide()}
+  if(s.g==='a18'){const ids=s.ids||[],on=i=>KO.online(r,i),need=ids.filter(i=>on(i)&&!(s.ok||{})[i]),mine=ids.includes(KO.uid),said=!!(s.ok||{})[KO.uid];
+    const no=()=>KO.act(code,x=>x&&x.g==='a18'&&x.seq===s.seq?{g:'a18no',seq:x.seq}:undefined);
+    const ok=()=>{mark();KO.act(code,x=>{if(!x||x.g!=='a18'||x.seq!==s.seq)return;x.ok=x.ok||{};x.ok[KO.uid]=true;return ids.filter(on).every(i=>x.ok[i])?x.next:x})};
+    if(mine&&!said){if(KK.under18()){if(gKey!=='u'+s.seq){gOff();gKey='u'+s.seq;no()}}
+      else if(yes()){if(gKey!=='y'+s.seq){gOff();gKey='y'+s.seq;ok()}}
+      else gShow('q'+s.seq,T.xW,[[T.xOY,ok,1],[T.xN,no]])}
+    else{if(!need.length&&KO.isHost(r))KO.act(code,x=>x&&x.g==='a18'&&x.seq===s.seq?x.next:undefined);
+      gShow('w'+s.seq+need.join(),need.length?T.xWt.split('{n}').join(need.map(i=>KO.name(r,i)).join(', ')):'…',KO.isHost(r)?[[T.xC,no]]:[])}
+    return hide()}
+  /* somebody who joins while an 18+ round is running is asked first and sees nothing before that */
+  if(is18(s)&&!yes()){if(KK.under18())gShow('late0',T.xIn+' '+T.xNo,[[T.xOut,out,1]]);else gShow('late',T.xIn+' '+T.xO.split('?')[0]+'?',[[T.xOY,()=>{mark();gOff();gRe&&gRe()},1],[T.xOut,out]]);gRe=()=>{KO.db().then(d=>d.get(R(code))).then(v=>gCb&&gCb(gate18(code,safe(v))))};return hide()}
+  gOff();return r}
+let gRe=null,gCb=null;
 /* run a guarded change on the shared game state; fn returns the new state or undefined to cancel */
 KO.act=async(code,fn)=>{const d=await KO.db();return d.tx(R(code)+'/st',fn)};
 /* if the host has been offline for a while, the earliest online player takes over */
@@ -133,7 +178,6 @@ KO.t=(k,o)=>{let s=(TT[L]||TT.de)[k]||k;if(o)for(const x in o)s=s.split('{'+x+'}
 if(KO.code){document.documentElement.classList.add('ko');const st=document.createElement('style');st.textContent=`html.ko .kp-row,html.ko .kp-ohint,html.ko #addF,html.ko .chip .x,html.ko .kp-drag-hint{display:none!important}
 .kowait{min-height:22px;margin:12px auto 0;text-align:center;font-weight:800;font-size:15px;color:var(--mut,#aaa)}.kowait:empty{display:none}
 .kowait.me{color:#c6ff3d;text-shadow:0 0 16px rgba(198,255,61,.5)}
-html.ko [data-adult]{display:none!important}
 html.ko button:disabled{opacity:.42;filter:saturate(.5)}
 
 .koskip{display:block;margin:12px auto 0;min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:rgba(255,45,85,.22);border:1px solid rgba(255,45,85,.55)}
@@ -153,7 +197,7 @@ body:has(.pk-ov) #koRx{display:none}body:has(#play:not(.hide)) #koRx{top:46%}`;d
     const w=document.createElement('div');w.id='koRx';w.innerHTML=`<button type="button" aria-label="Reaction">😀</button><div class="rxs hide">${RX.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}</div>`;document.body.appendChild(w);
     const bar=w.querySelector('.rxs');w.firstChild.onclick=()=>bar.classList.toggle('hide');
     bar.onclick=async e=>{const b=e.target.closest('[data-e]');if(!b)return;const now=Date.now();if(now-rxLast<700)return;rxLast=now;bar.classList.add('hide');
-      fly(b.dataset.e,KO.t('youS'));const d=await KO.db();d.set(R(rxCode)+'/rx/'+KO.uid,{e:b.dataset.e,at:KO.now(),n:KO.me().name||'?'}).catch(()=>{})}}
+      fly(b.dataset.e,KO.t('youS'));const d=await KO.db();d.update(R(rxCode)+'/rx/'+KO.uid,{e:b.dataset.e,at:KO.now(),n:KO.me().name||'?'}).catch(()=>{})}}
   const rx=(room&&room.rx)||{};
   if(rxSeen===null){rxSeen={};for(const k in rx)rxSeen[k]=rx[k].at;return}
   for(const k in rx){const r=rx[k];if(!r||k===KO.uid||rxSeen[k]===r.at||KO.isBlocked(k))continue;rxSeen[k]=r.at;if(KO.now()-r.at<8000)fly(r.e,r.n)}};

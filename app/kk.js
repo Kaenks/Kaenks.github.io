@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.1.0',
+  VERSION:'7.1.1',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -112,19 +112,20 @@ KK.statsOk=()=>{if(KK.get('kk_anon','1')==='0')return false;const a=+((KK.profil
   addEventListener('error',e=>{if(e&&e.message)log(e.message,(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0))});
   addEventListener('unhandledrejection',e=>{const r=e&&e.reason;log(r&&(r.message||r.name)||r,r&&r.stack?String(r.stack).split('\n')[1]:'')});KK.logErr=log})();
 /* 6.0 mood: f = family, a = friends, c = couple, x = 18+. The small decks are mixed with the normal ones, so nothing repeats quickly */
-KK.MOODT={de:{moodT:'Stimmung',mo_f:'👨‍👩‍👧 Familie',mo_a:'🎉 Freunde',mo_c:'❤️ Pärchen',mo_x:'🔞 Ab 18',xT:'Nur ab 18',xB:'Diese Karten sind frech. Sind alle in der Runde mindestens 18?',xY:'Ja, alle 18+',xN:'Nein',xNo:'Diese Karten gibt es erst ab 18.'},
- tr:{moodT:'Ortam',mo_f:'👨‍👩‍👧 Aile',mo_a:'🎉 Arkadaşlar',mo_c:'❤️ Çiftler',mo_x:'🔞 18+',xT:'Sadece 18+',xB:'Bu kartlar cüretkâr. Herkes en az 18 yaşında mı?',xY:'Evet, herkes 18+',xN:'Hayır',xNo:'Bu kartlar 18 yaşından itibaren.'},
- en:{moodT:'Mood',mo_f:'👨‍👩‍👧 Family',mo_a:'🎉 Friends',mo_c:'❤️ Couple',mo_x:'🔞 18+',xT:'18+ only',xB:'These cards are cheeky. Is everyone in the group at least 18?',xY:'Yes, everyone’s 18+',xN:'No',xNo:'These cards are for 18 and over.'}};
+KK.MOODT={de:{moodT:'Stimmung',mo_f:'👨‍👩‍👧 Familie',mo_a:'🎉 Freunde',mo_c:'❤️ Pärchen',mo_x:'🔞 Ab 18',xT:'Nur ab 18',xB:'Diese Karten sind frech. Sind alle in der Runde mindestens 18?',xY:'Ja, alle 18+',xN:'Nein',xO:'Bist du mindestens 18? Beim Start wird jeder am eigenen Handy gefragt.',xOY:'Ja, ich bin 18+',xW:'Der Host möchte mit den Karten ab 18 spielen. Bist du mindestens 18?',xWt:'Warte auf {n} …',xNA:'Ohne „Ab 18“: Ihr spielt mit „Freunde“',xIn:'Hier läuft gerade eine Runde ab 18.',xOut:'Lobby verlassen',xC:'Abbrechen',xNo:'Diese Karten gibt es erst ab 18.'},
+ tr:{moodT:'Ortam',mo_f:'👨‍👩‍👧 Aile',mo_a:'🎉 Arkadaşlar',mo_c:'❤️ Çiftler',mo_x:'🔞 18+',xT:'Sadece 18+',xB:'Bu kartlar cüretkâr. Herkes en az 18 yaşında mı?',xY:'Evet, herkes 18+',xN:'Hayır',xO:'En az 18 yaşında mısın? Başlarken herkese kendi telefonunda sorulur.',xOY:'Evet, 18+',xW:'Host 18+ kartlarla oynamak istiyor. En az 18 yaşında mısın?',xWt:'{n} bekleniyor …',xNA:'18+ yok: „Arkadaşlar“ ile oynuyorsunuz',xIn:'Burada şu an 18+ bir tur oynanıyor.',xOut:'Lobiden çık',xC:'Vazgeç',xNo:'Bu kartlar 18 yaşından itibaren.'},
+ en:{moodT:'Mood',mo_f:'👨‍👩‍👧 Family',mo_a:'🎉 Friends',mo_c:'❤️ Couple',mo_x:'🔞 18+',xT:'18+ only',xB:'These cards are cheeky. Is everyone in the group at least 18?',xY:'Yes, everyone’s 18+',xN:'No',xO:'Are you at least 18? At the start everyone is asked on their own phone.',xOY:'Yes, I’m 18+',xW:'The host wants to play with the 18+ cards. Are you at least 18?',xWt:'Waiting for {n} …',xNA:'No 18+: you’re playing with “Friends”',xIn:'An 18+ round is running here.',xOut:'Leave lobby',xC:'Cancel',xNo:'These cards are for 18 and over.'}};
 KK.moodDeck=m=>{const r=Math.random();return m==='f'?'f':m==='p'?'p':m==='c'?(r<.6?'c':r<.85?'f':'p'):m==='x'?(r<.7?'x':'p'):r<.5?'f':'p'};
 /* pick one that did not come up recently (remembers about three quarters of the list) */
 KK.fresh=(key,a)=>{let u=KK.json(key,[]);if(!Array.isArray(u))u=[];let p=a.filter(x=>!u.includes(x));if(!p.length){u=u.filter(x=>a.includes(x)).slice(-Math.floor(a.length/4));p=a.filter(x=>!u.includes(x));if(!p.length)p=a}const x=p[Math.floor(Math.random()*p.length)];u.push(x);KK.set(key,JSON.stringify(u.slice(-500)));return x};
 KK.DIFFT={de:{diffT:'Schwierigkeit',dif_e:'Leicht',dif_m:'Mittel',dif_h:'Schwer'},tr:{diffT:'Zorluk',dif_e:'Kolay',dif_m:'Orta',dif_h:'Zor'},en:{diffT:'Difficulty',dif_e:'Easy',dif_m:'Medium',dif_h:'Hard'}};
 KK.adultOk=()=>{try{return sessionStorage.getItem('kk_adult')==='1'}catch(e){return false}};
-/* saved 18+ choice only counts after the question was answered in this visit; never in online lobbies, where phones of strangers are in the room */
-KK.moodFix=(m,d)=>m==='x'&&(!KK.adultOk()||/[?&]room=/.test(location.search))?d:m;
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-adult]');if(!b||KK.adultOk())return;e.preventDefault();e.stopImmediatePropagation();
-  const T=KK.MOODT[KK.lang()],age=+((KK.profile()||{}).age||0);if(age&&age<18){KK.toast('🔞 '+T.xNo);return}
-  KK.confirmLeave(()=>{try{sessionStorage.setItem('kk_adult','1')}catch(x){}b.click()},null,{t:T.xT,b:T.xB,go:T.xY,no:T.xN,calm:1})},true);
+KK.under18=()=>{const p=KK.profile()||{};if(p.birth){const b=new Date(p.birth+'T12:00:00'),n=new Date();if(!isNaN(b)){const a=new Date(b.getFullYear()+18,b.getMonth(),b.getDate());return n<a}}const a=+(p.age||0);return a>0&&a<18};
+/* saved 18+ choice only counts after the question was answered in this visit; in online lobbies every phone is asked itself (see kk-online.js) */
+KK.moodFix=(m,d)=>m==='x'&&(!KK.adultOk()||KK.under18())?d:m;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-adult]');if(!b||(KK.adultOk()&&!KK.under18()))return;e.preventDefault();e.stopImmediatePropagation();
+  const T=KK.MOODT[KK.lang()],on=/[?&]room=/.test(location.search);if(KK.under18()){KK.toast('🔞 '+T.xNo);return}
+  KK.confirmLeave(()=>{try{sessionStorage.setItem('kk_adult','1')}catch(x){}b.click()},null,{t:T.xT,b:on?T.xO:T.xB,go:on?T.xOY:T.xY,no:T.xN,calm:1})},true);
 /* other words people search for */
 KK.ALIAS={take:'hot take meinung these diskussion fikir iddia tartışma opinion debate',wolf:'werwolf werwölfe mafia vampir köylü kurt adam werewolf dorf gece village',draw:'doodle king malen zeichnen kritzeln montagsmaler çizim çizmek resim drawing draw paint',five:'5 sekunden 5 saniye 5 seconds drei 3'};
 /* game names in every language */
@@ -247,7 +248,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 KK.faceCol=n=>{const P=['#ff2d8f','#22d3ff','#7bd32d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#e0b400','#b45cff','#ff8fab','#00cdb4','#ffa94d','#4fcf72','#e879f9'];let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return P[h%P.length]};
 KK.face=n=>{const p=KK.profile()||{},me=p.name&&String(n).toLowerCase()===String(p.name).toLowerCase();let ph='';try{ph=localStorage.getItem('kk_photo')||''}catch(e){}
   const e=String([...String(n||'?')][0]||'?').toUpperCase().replace(/[<>&"]/g,'');
-  return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_AV?KK_AV(p.av,p.name):e}</span>`};
+  return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_AV?KK_AV(p.av,p.name):window.KO&&KO.code&&KO.faceOf&&KO.faceOf(n)||e}</span>`};
 
 /* 5.7 sound: one instrument per game – start, buttons, next card, win. Everything is made on the phone, no files. */
 KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262],draw:['triangle',[0,4,7,9],392],wolf:['sine',[0,3,7,8],196],five:['triangle',[0,7,12,14],349],take:['sawtooth',[0,4,7,12],233]};

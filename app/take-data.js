@@ -79,5 +79,49 @@ Eine Nacht ohne Gefühle funktioniert.|Duygusuz bir gece mümkündür.|One night
 Beim ersten Date über den Ex reden ist ein No-Go.|İlk buluşmada eski sevgiliden bahsedilmez.|Talking about your ex on a first date is a no-go.
 Aussehen ist am Anfang wichtiger als Charakter.|Başta dış görünüş karakterden önemlidir.|At first, looks matter more than character.
 Mit Arbeitskollegen fängt man nichts an.|İş arkadaşıyla ilişkiye girilmez.|You don’t start anything with a colleague.
-Zusammenziehen sollte man erst nach zwei Jahren.|İki yıl dolmadan aynı eve çıkılmaz.|You shouldn’t move in before two years.`};
+Zusammenziehen sollte man erst nach zwei Jahren.|İki yıl dolmadan aynı eve çıkılmaz.|You shouldn’t move in before two years.
+Guter Sex ist wichtiger als guter Humor.|İyi seks iyi espriden önemlidir.|Good sex matters more than good humour.
+Das dritte Date ist früh genug.|Üçüncü buluşma yeterince geç.|The third date is late enough.
+Sexting ist besser als telefonieren.|Sexting telefonlaşmaktan iyidir.|Sexting beats phone calls.
+Ein One-Night-Stand gehört ins Leben.|Tek gecelik ilişki hayatın bir parçasıdır.|Everyone should have one one-night stand.
+Über die Anzahl der Ex-Partner spricht man nicht.|Eski sevgili sayısı konuşulmaz.|You don’t talk about your number of exes.
+Pornos gucken in der Beziehung ist okay.|İlişkideyken porno izlemek normaldir.|Watching porn in a relationship is fine.
+Morgens ist besser als abends.|Sabah akşamdan daha iyi.|Mornings are better than evenings.
+Licht an ist besser als Licht aus.|Işık açıkken daha iyi.|Lights on beats lights off.
+Wer schnarcht, schläft auf dem Sofa.|Horlayan kanepede yatar.|Snorers sleep on the sofa.
+Fremdküssen ist schon Fremdgehen.|Başkasını öpmek de aldatmaktır.|Kissing someone else is already cheating.
+Likes bei fremden Bikini-Fotos sind respektlos.|Başkasının bikinili fotoğrafını beğenmek saygısızlıktır.|Liking strangers’ bikini photos is disrespectful.
+Eine offene Beziehung funktioniert nur auf dem Papier.|Açık ilişki sadece kâğıt üstünde yürür.|Open relationships only work on paper.
+Einmal fremdgegangen heißt immer fremdgegangen.|Bir kez aldatan hep aldatır.|Once a cheater, always a cheater.
+Man sollte Fremdgehen immer beichten.|Aldatma her zaman itiraf edilmeli.|You should always confess to cheating.
+Betrunken flirtet es sich besser.|Sarhoşken daha iyi flört edilir.|Flirting works better drunk.
+Betrunkene Nachrichten sind die ehrlichsten.|Sarhoşken atılan mesajlar en dürüst olanlardır.|Drunk texts are the most honest ones.
+Versöhnungssex löst keine Probleme.|Barışma seksi sorun çözmez.|Make-up sex doesn’t solve problems.
+Mit dem Ex schlafen ist nie eine gute Idee.|Eski sevgiliyle yatmak asla iyi fikir değildir.|Sleeping with your ex is never a good idea.
+Dirty Talk ist meistens peinlich.|Açık saçık konuşmak çoğunlukla utanç vericidir.|Dirty talk is mostly awkward.
+Musik im Schlafzimmer lenkt nur ab.|Yatak odasında müzik dikkat dağıtır.|Music in the bedroom is just distracting.
+Teure Unterwäsche ist rausgeworfenes Geld.|Pahalı iç çamaşırı boşa giden paradır.|Expensive underwear is wasted money.
+Nackt schlafen ist die einzig richtige Art.|Tek doğru uyuma şekli çıplak uyumaktır.|Sleeping naked is the only right way.
+Knutschflecke sind ab 18 nur noch peinlich.|18’den sonra morluk sadece utanç vericidir.|Love bites after 18 are just embarrassing.
+Zungenkuss in der Öffentlichkeit muss nicht sein.|Herkesin içinde ateşli öpüşmeye gerek yok.|Making out in public isn’t necessary.
+Ein Altersunterschied von zehn Jahren ist egal.|On yaş fark önemli değildir.|A ten-year age gap doesn’t matter.
+Sex am ersten Abend ruiniert die Chance auf mehr.|İlk gece seks, ciddi ilişki şansını bitirir.|Sex on the first night ruins the chance of more.
+Wer nie den ersten Schritt macht, ist selbst schuld.|İlk adımı hiç atmayan kendi suçlusudur.|If you never make the first move, it’s your own fault.
+Eine heiße Affäre schlägt eine langweilige Beziehung.|Ateşli bir macera sıkıcı bir ilişkiden iyidir.|A hot fling beats a boring relationship.
+Freunde dürfen wissen, was im Bett läuft.|Yatakta olanları arkadaşlar bilebilir.|Friends may know what happens in bed.
+Spielzeug gehört in jedes Schlafzimmer.|Her yatak odasında oyuncak olmalı.|Toys belong in every bedroom.
+Mundgeruch ist der größte Stimmungskiller.|En büyük keyif kaçıran ağız kokusudur.|Bad breath is the biggest mood killer.
+Socken anlassen geht gar nicht.|Çorapla olmaz.|Keeping your socks on is a no-go.
+Profilbilder mit Filter sind Betrug.|Filtreli profil fotoğrafı aldatmacadır.|Filtered dating photos are fraud.
+Ohne Chemie beim ersten Kuss wird es nie was.|İlk öpücükte kimya yoksa olmaz.|No chemistry at the first kiss means it’s over.
+Nacktfotos verschickt man niemals mit Gesicht.|Çıplak fotoğraf asla yüzle gönderilmez.|Never send nudes with your face in them.
+Man darf mehrere Leute gleichzeitig daten.|Aynı anda birden fazla kişiyle görüşülebilir.|You can date several people at once.
+Der Rebound nach der Trennung hilft wirklich.|Ayrılık sonrası kaçamak gerçekten iyi gelir.|A rebound after a break-up really helps.
+Ein Strip-Poker-Abend macht jede Runde lustiger.|Strip poker her geceyi eğlendirir.|Strip poker makes any night more fun.
+Kondome sind Aufgabe von beiden.|Prezervatif iki tarafın da işidir.|Bringing condoms is both people’s job.
+Wer bei Tinder „nur Freunde“ schreibt, lügt.|Tinder’da „sadece arkadaşlık“ yazan yalan söylüyor.|Anyone writing “just friends” on Tinder is lying.
+Eine Woche ohne Sex ist kein Problem.|Seksiz bir hafta sorun değildir.|A week without sex is no problem.
+Kuscheln danach ist Pflicht.|Sonrasında sarılmak şarttır.|Cuddling afterwards is mandatory.
+Freunde zu küssen kann man als Spaß abtun.|Arkadaşı öpmek şaka sayılabilir.|Kissing a friend can just be fun.
+Gute Küsser sind auch im Bett gut.|İyi öpüşen yatakta da iyidir.|Good kissers are good in bed too.`};
 window.TAKES={};['de','tr','en'].forEach((l,i)=>{window.TAKES[l]={};for(const k in M)window.TAKES[l][k]=M[k].split('\n').map(x=>x.split('|')[i]).join('\n')})})();
