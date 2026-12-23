@@ -38,7 +38,7 @@ function mockDB(){const K='kk_mockdb',bc='BroadcastChannel' in window?new Broadc
     inc:async(p,n)=>{const d=load();setAt(d,p,(+getAt(d,p)||0)+(n||1));commit(d)},
     find:async(path,child,q,n)=>Object.entries(getAt(load(),path)||{}).filter(([,v])=>v&&typeof v[child]==='string'&&v[child].startsWith(q)).slice(0,n).map(([id,v])=>Object.assign({id},clone(v))),
     old:async(path,child,before,n)=>{const o=getAt(load(),path)||{};return Object.keys(o).filter(k=>((child?getAt(o[k],child):o[k])||0)<=before).slice(0,n)}}}
-const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
+const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=/^https?:/.test(src)?src:src+'?v='+KK.VERSION;s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
 async function fbDB(){const V='10.12.2';
   if(!window.firebase||!firebase.database){await loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`);await Promise.all([loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-database-compat.js`),loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`).catch(()=>{})])}
   const app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG);

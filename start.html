@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app/inter.css">
+<link rel="stylesheet" href="app/inter.css?v=7.3.3">
 <script>
 /* If somebody puts THIS page on the home screen, the icon still starts the game. */
 if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)location.replace('app/');
@@ -68,8 +68,6 @@ footer{display:flex;justify-content:center;gap:22px;margin-top:18px;color:var(--
   <div class="warn" id="warn" hidden><h2 data-t="wH"></h2><p data-t="wP"></p>
     <a class="btn wh" id="ext"></a><button class="btn" data-copy></button></div>
 
-  <a class="btn pri" href="app/"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span data-t="play"></span></a>
-
   <section class="how"><h2 data-t="hH"></h2><p data-t="hP"></p>
     <div class="seg" id="seg"><button data-o="ios">iPhone</button><button data-o="android">Android</button></div>
     <ol id="steps"></ol>
@@ -81,20 +79,20 @@ footer{display:flex;justify-content:center;gap:22px;margin-top:18px;color:var(--
   <div class="soc"><a class="btn" data-href="tiktok" target="_blank" rel="noopener">TikTok</a><a class="btn" data-href="instagram" target="_blank" rel="noopener">Instagram</a></div>
   <footer><a href="./" data-t="site"></a><a href="impressum.html" data-t="imp"></a><a href="datenschutz.html" data-t="ds"></a></footer>
 </main>
-<script src="site.js"></script>
+<script src="site.js?v=7.3.3"></script>
 <script>
 const UA=navigator.userAgent,AND=/Android/i.test(UA),IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
  INAPP=/Instagram|FBAN|FBAV|WhatsApp|Snapchat|TikTok|musical_ly|Bytedance|trill_|Line\//i.test(UA);
 const T={
-de:{sub:'Partyspiele. 100 % Spaß, 0 % Werbung.',play:'Jetzt spielen',wH:'Öffne Känks im Browser',wP:'Du bist gerade im Fenster einer anderen App. Zum Installieren brauchst du deinen normalen Browser. Klappt der Knopf nicht: Link kopieren und dort einfügen.',ios:'In Safari öffnen',and:'In Chrome öffnen',
+de:{sub:'Partyspiele. 100 % Spaß, 0 % Werbung.',wH:'Öffne Känks im Browser',wP:'Du bist gerade im Fenster einer anderen App. Zum Installieren brauchst du deinen normalen Browser. Klappt der Knopf nicht: Link kopieren und dort einfügen.',ios:'In Safari öffnen',and:'In Chrome öffnen',
  copy:'Link kopieren',ok:'Kopiert ✓',hH:'Hol dir Känks als App',hP:'Ohne App Store, direkt auf deinen Home-Bildschirm.',tip:'Leg dein Profil erst in der fertigen App an. Was du vorher im Browser speicherst, kommt am iPhone nicht mit.',open:'Los: Känks öffnen',site:'Alle Spiele',imp:'Impressum',ds:'Datenschutz',
  S:{ios:[['Känks in Safari öffnen','Knopf unten antippen'],['Auf „Teilen“ tippen','Bei neuem iOS zuerst auf das Menü-Symbol in der Adressleiste'],['„Zum Home-Bildschirm“ wählen','Dafür in der Liste nach unten scrollen'],['„Hinzufügen“ tippen','„Als Web-App öffnen“ eingeschaltet lassen']],
  android:[['Känks in Chrome öffnen','Knopf unten antippen'],['Oben rechts auf ⋮ tippen','Oder gleich auf „Jetzt installieren“, wenn es erscheint'],['„Zum Startbildschirm hinzufügen“','Heißt manchmal „App installieren“'],['„Installieren“ bestätigen','Fertig, Känks liegt bei deinen Apps']]}},
-tr:{sub:'Parti oyunları. %100 eğlence, %0 reklam.',play:'Hemen oyna',wH:'Känks’i tarayıcıda aç',wP:'Şu an başka bir uygulamanın penceresindesin. Yüklemek için normal tarayıcın gerekli. Düğme çalışmazsa linki kopyalayıp orada aç.',ios:'Safari’de aç',and:'Chrome’da aç',
+tr:{sub:'Parti oyunları. %100 eğlence, %0 reklam.',wH:'Känks’i tarayıcıda aç',wP:'Şu an başka bir uygulamanın penceresindesin. Yüklemek için normal tarayıcın gerekli. Düğme çalışmazsa linki kopyalayıp orada aç.',ios:'Safari’de aç',and:'Chrome’da aç',
  copy:'Linki kopyala',ok:'Kopyalandı ✓',hH:'Känks’i uygulama olarak al',hP:'App Store olmadan, doğrudan ana ekranına.',tip:'Profilini yükledikten sonra uygulamada oluştur. iPhone’da tarayıcıda kaydettiklerin uygulamaya geçmez.',open:'Başla: Känks’i aç',site:'Tüm oyunlar',imp:'Künye',ds:'Gizlilik',
  S:{ios:[['Känks’i Safari’de aç','Alttaki düğmeye dokun'],['„Paylaş“a dokun','Yeni iOS’ta önce adres çubuğundaki menü simgesine dokun'],['„Ana Ekrana Ekle“yi seç','Listede aşağı kaydır'],['„Ekle“ye dokun','Web uygulaması olarak açma seçeneği açık kalsın']],
  android:[['Känks’i Chrome’da aç','Alttaki düğmeye dokun'],['Sağ üstte ⋮ simgesine dokun','Ya da çıkarsa doğrudan „Şimdi yükle“ye'],['„Ana ekrana ekle“yi seç','Bazen „Uygulamayı yükle“ yazar'],['„Yükle“ ile onayla','Bitti, Känks uygulamalarının arasında']]}},
-en:{sub:'Party games. 100 % fun, 0 % ads.',play:'Play now',wH:'Open Känks in your browser',wP:'You’re inside another app’s window. To install, you need your normal browser. If the button doesn’t work, copy the link and paste it there.',ios:'Open in Safari',and:'Open in Chrome',
+en:{sub:'Party games. 100 % fun, 0 % ads.',wH:'Open Känks in your browser',wP:'You’re inside another app’s window. To install, you need your normal browser. If the button doesn’t work, copy the link and paste it there.',ios:'Open in Safari',and:'Open in Chrome',
  copy:'Copy link',ok:'Copied ✓',hH:'Get Känks as an app',hP:'No App Store, straight to your home screen.',tip:'Create your profile in the installed app. On iPhone, anything saved in the browser before doesn’t carry over.',open:'Go: open Känks',site:'All games',imp:'Legal notice',ds:'Privacy',
  S:{ios:[['Open Känks in Safari','Tap the button below'],['Tap “Share”','On newer iOS, tap the menu icon in the address bar first'],['Choose “Add to Home Screen”','Scroll down the list to find it'],['Tap “Add”','Leave “Open as Web App” on']],
  android:[['Open Känks in Chrome','Tap the button below'],['Tap ⋮ in the top right','Or tap “Install now” if it shows up'],['“Add to Home screen”','Sometimes called “Install app”'],['Confirm “Install”','Done, Känks is with your apps']]}}};

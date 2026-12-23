@@ -1,7 +1,7 @@
 # Känks – Hinweise fürs Aktualisieren
 
-- Die App liegt in `app/`. Versionsnummer bei jedem Update an **vier** Stellen hochzählen, sonst bekommt niemand die neuen Dateien:
-  `app/version.json`, `app/kk.js` (`VERSION`), `app/sw.js` (`V`), `site.js` (`version`).
+- Die App liegt in `app/`. Bei **jedem** Update (auch nur Website) zum Schluss `python3 tools/version.py 7.3.4` ausführen: setzt die Nummer in
+  `app/version.json`, `app/kk.js`, `app/sw.js`, `site.js` und hängt sie an jede geladene Datei. Es muss `OK` melden, sonst sehen Leute (vor allem im Instagram-/TikTok-Browser) die alte Version.
 - Dazu oben in `NEWS` (`app/index.html`) einen kurzen Eintrag in Deutsch, Türkisch und Englisch.
 - Neue Datei in `app/`? In `FILES` in `app/sw.js` eintragen (wird sonst offline nicht gefunden).
 - Online testen ohne Server: `lobby.html?mock=1`, jedes Tab ist ein eigenes Handy.

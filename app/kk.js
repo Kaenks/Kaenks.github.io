@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.3.2',
+  VERSION:'7.3.3',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -256,9 +256,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const d=document.createElement('div');d.id='kkUpd';d.setAttribute('role','status');
     d.innerHTML=`<img src="${ic}" alt=""><i></i><span>${{de:'Wird aktualisiert',tr:'Güncelleniyor',en:'Updating'}[L]||'Updating'}</span>`;
     document.head.appendChild(st);document.body.appendChild(d)};
+  let touched=false;['pointerdown','keydown'].forEach(x=>addEventListener(x,()=>touched=true,{once:true,capture:true}));
   const check=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!newer(j.v,KK.VERSION))return;
     /* never interrupt a running game: only the home screen reloads, everywhere else the new version is just prepared */
-    if(!/(^|\/)(index\.html)?$/.test(location.pathname)||document.querySelector('.onb')){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});return}
+    if(!/(^|\/)(index\.html)?$/.test(location.pathname)||(document.querySelector('.onb')&&touched)){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});return}
     let tries=0;try{const d=(sessionStorage.getItem('kk_upd')||'').split('|');if(d[0]===j.v)tries=+d[1]||0}catch(e){}if(tries>=3)return;try{sessionStorage.setItem('kk_upd',j.v+'|'+(tries+1))}catch(e){}
     KK.updScreen();setTimeout(KK.hardReload,900)}).catch(()=>{});
   check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});

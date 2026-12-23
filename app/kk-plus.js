@@ -125,7 +125,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
 if(navigator.vibrate){const orig=navigator.vibrate.bind(navigator);navigator.vibrate=p=>{const h='1';if(h==='2'){p=Array.isArray(p)?p.map((x,i)=>i%2?x:Math.round(x*1.8)):Math.round(p*1.8)}return orig(p)}}
 
 if(!gameId&&page!=='party.html')return; // the rest is for game pages
-['pen-data.js','kk-pick.js'].forEach(f=>{if(document.querySelector(`script[src="${f}"]`))return;const sc=document.createElement('script');sc.src=f;sc.async=false;document.head.appendChild(sc)});
+['pen-data.js','kk-pick.js'].forEach(f=>{if(document.querySelector(`script[src^="${f}"]`))return;const sc=document.createElement('script');sc.src=f+'?v='+KK.VERSION;sc.async=false;document.head.appendChild(sc)});
 
 /* ---------- recently played + play time ---------- */
 if(gameId){const r=KK.json('kk_recent',[]).filter(x=>x!==gameId);r.unshift(gameId);KK.set('kk_recent',JSON.stringify(r.slice(0,6)));

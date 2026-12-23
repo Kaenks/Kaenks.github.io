@@ -177,7 +177,7 @@ function build(){if(!view)return;const b=view.querySelector('.kf-body'),c=KF.cod
   q('[data-a=share]').onclick=async()=>{const txt=t('shareT',{c}),url=new URL('index.html',location.href).href.split('#')[0]+'#add='+c;if(navigator.share){try{await navigator.share({title:'Känks',text:txt,url});return}catch(x){if(x&&x.name==='AbortError')return}}cp(txt+' '+url,q('[data-a=copy]'))};
   /* friends scan this with the camera and are asked to add you */
   q('[data-a=qr]').onclick=async()=>{const h=q('.kf-qr');if(h.innerHTML){h.innerHTML='';return}
-    if(!window.qrcode)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='qrcode.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).catch(()=>{});if(!window.qrcode)return;
+    if(!window.qrcode)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='qrcode.js?v='+KK.VERSION;s.onload=ok;s.onerror=no;document.head.appendChild(s)}).catch(()=>{});if(!window.qrcode)return;
     const z=qrcode(0,'M');z.addData(new URL('index.html',location.href).href.split(/[?#]/)[0]+'#add='+c);z.make();h.innerHTML=z.createSvgTag({cellSize:6,margin:0,scalable:true})};
   q('[data-a=copy]').onclick=e=>cp(c,e.target);
   b.addEventListener('click',async e=>{const btn=e.target.closest('[data-f]');if(!btn){const w=e.target.closest('[data-pf]');if(w){const id=w.dataset.pf;KF.profile(id,(hits||[]).find(h=>h.id===id)||invs[id])}return}const fid=btn.dataset.f,a=btn.dataset.a;
