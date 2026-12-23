@@ -71,7 +71,7 @@ p:`…eine Nachricht an die falsche Person schicken?
 …„bin unterwegs“ schreiben und noch im Bett liegen?
 …mit Fremden in der Bahn Freundschaft schließen?
 …nach einer Stunde schon heimgehen wollen?
-…„nur noch eine Folge“ sagen und bis 4 Uhr schauen?
+…mit der Musik im Auto alle zum Mitsingen bringen?
 …den Ex stalken und aus Versehen liken?
 …für ein Essen quer durchs Land fahren?
 …in einer Realityshow mitmachen?
@@ -151,7 +151,7 @@ p:`…yanlış kişiye mesaj atar?
 …„yoldayım“ yazıp hâlâ yatakta olur?
 …trende yabancılarla arkadaş olur?
 …bir saat sonra eve gitmek ister?
-…„son bir bölüm“ deyip sabaha kadar izler?
+…arabadaki müzikle herkese şarkı söyletir?
 …eski sevgilisine bakarken yanlışlıkla beğeni atar?
 …bir yemek için ülkenin öbür ucuna gider?
 …bir reality şova katılır?
@@ -231,7 +231,7 @@ p:`…send a message to the wrong person?
 …text “on my way” while still in bed?
 …make friends with strangers on the train?
 …want to go home after an hour?
-…say “just one more episode” and watch until 4 a.m.?
+…get everyone in the car singing along?
 …check on their ex and accidentally like a post?
 …travel across the country for a meal?
 …join a reality show?

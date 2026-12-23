@@ -285,7 +285,7 @@ if(pl&&$('#addF')){
     if(k==='start'){if(ns.length<2||!KK.pick)return;KK.pick(ns,{title:t('starterT')}).then(w=>{if(!w)return;const i=ns.indexOf(w);if(i>0)applyOrder(ns.slice(i).concat(ns.slice(0,i)));if(KK.orderMode()!=='fix'){KK.set('kk_ordmode','fix');paintOrd()}})}
     else if(k==='ord'){KK.set('kk_ordmode',KK.orderMode()==='fix'?'rnd':'fix');paintOrd();deco(true)}
     else if(k==='shuffle'){setAndReload(ns.slice().sort(()=>Math.random()-.5))}
-    else if(k==='clear'){setAndReload([])}
+    else if(k==='clear'){const T={de:['Alle Spieler entfernen?','Die Namen werden aus der Liste gelöscht.','Entfernen','Abbrechen'],tr:['Tüm oyuncular silinsin mi?','İsimler listeden silinir.','Sil','Vazgeç'],en:['Remove all players?','The names will be deleted from the list.','Remove','Cancel']}[KK.lang()];KK.confirmLeave(()=>setAndReload([]),null,{t:T[0],b:T[1],go:T[2],no:T[3]})}
     else if(k==='groups')groups()
     else if(k==='own')ownEd()};
   function ownEd(){const keys=OWN[gameId],cur=KK.own(gameId);const o=overlay(`<h3>✏️ ${esc(t('ownT'))}</h3><p style="margin:0 0 10px;opacity:.75;font-size:14px">${esc(t('ownHint'))}</p>${keys.map(([k,lab])=>`<label class="kp-own"><b>${esc(t(lab))}</b><textarea data-ok="${k}" rows="4">${esc((cur[k]||[]).join('\n'))}</textarea></label>`).join('')}<button class="kp-b pri" id="kpOwnS">${esc(t('ownSave'))}</button><button class="kp-b sec" id="kpClose">${esc(t('close'))}</button>`);

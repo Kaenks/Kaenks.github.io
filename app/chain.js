@@ -94,6 +94,7 @@ function online(){
     document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!host);$('go').classList.toggle('hide',!host);wS.textContent=host?'':KO.t('wait',{n:nm(room.meta.host)});N.show('setup')}
   function render(){const s=st,host=KO.isHost(room),mine=s.cur===KO.uid;clearTimeout(overT);
     if(s.phase==='over'||(s.fin&&s.dead&&boomK===s.seq&&false)){showOver(s);return}
+    if(!room.players[s.cur])KO.move(room,'g'+s.seq,()=>sk.onclick());else KO.moveOff();
     N.show('play');$('cCat').textContent=catTxt(s.c);
     if(s.cur!==lastCur){lastCur=s.cur;lastS=-1;if(mine){lock=performance.now()+650;if(!first)N.tone(988,.08,.07)}}
     KO.turnPing(mine&&!s.dead);

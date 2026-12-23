@@ -40,4 +40,32 @@ window.GUESS=`206|Knochen|kemik|bones|Wie viele Knochen hat ein erwachsener Mens
 1453|Jahr|yıl|year|In welchem Jahr eroberten die Osmanen Konstantinopel?|İstanbul hangi yıl fethedildi?|In which year did the Ottomans conquer Constantinople?
 384400|km|km|km|Wie weit ist der Mond im Schnitt von der Erde entfernt?|Ay, Dünya’dan ortalama ne kadar uzaktadır?|How far away is the Moon from Earth on average?
 5137|m|m|m|Wie hoch ist der Berg Ararat?|Ağrı Dağı kaç metredir?|How high is Mount Ararat?
-24|Rippen|kaburga|ribs|Wie viele Rippen hat ein Mensch normalerweise?|Bir insanın normalde kaç kaburgası vardır?|How many ribs does a person normally have?`;
+24|Rippen|kaburga|ribs|Wie viele Rippen hat ein Mensch normalerweise?|Bir insanın normalde kaç kaburgası vardır?|How many ribs does a person normally have?
+12|Sterne|yıldız|stars|Wie viele Sterne hat die EU-Flagge?|AB bayrağında kaç yıldız vardır?|How many stars are on the EU flag?
+11|Spieler|oyuncu|players|Wie viele Spieler hat ein Fußballteam auf dem Feld?|Bir futbol takımı sahada kaç oyuncuyla oynar?|How many players does a football team have on the pitch?
+118|Elemente|element|elements|Wie viele chemische Elemente kennt das Periodensystem?|Periyodik tabloda kaç element vardır?|How many elements are in the periodic table?
+1492|Jahr|yıl|year|In welchem Jahr erreichte Kolumbus Amerika?|Kolomb hangi yılda Amerika’ya ulaştı?|In which year did Columbus reach America?
+1756|Jahr|yıl|year|In welchem Jahr wurde Mozart geboren?|Mozart hangi yılda doğdu?|In which year was Mozart born?
+1945|Jahr|yıl|year|In welchem Jahr endete der Zweite Weltkrieg?|İkinci Dünya Savaşı hangi yılda bitti?|In which year did World War II end?
+1990|Jahr|yıl|year|In welchem Jahr wurde Deutschland wiedervereinigt?|Almanya hangi yılda yeniden birleşti?|In which year was Germany reunified?
+2005|Jahr|yıl|year|In welchem Jahr ging YouTube online?|YouTube hangi yılda yayına girdi?|In which year did YouTube launch?
+2004|Jahr|yıl|year|In welchem Jahr wurde Facebook gegründet?|Facebook hangi yılda kuruldu?|In which year was Facebook founded?
+1896|Jahr|yıl|year|In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?|İlk modern Olimpiyatlar hangi yılda yapıldı?|In which year were the first modern Olympics held?
+8|Beine|bacak|legs|Wie viele Beine hat eine Spinne?|Bir örümceğin kaç bacağı vardır?|How many legs does a spider have?
+7|Halswirbel|boyun omuru|neck bones|Wie viele Halswirbel hat eine Giraffe?|Bir zürafanın kaç boyun omuru vardır?|How many neck bones does a giraffe have?
+26|Buchstaben|harf|letters|Wie viele Buchstaben hat das englische Alphabet?|İngiliz alfabesinde kaç harf vardır?|How many letters are in the English alphabet?
+29|Buchstaben|harf|letters|Wie viele Buchstaben hat das türkische Alphabet?|Türk alfabesinde kaç harf vardır?|How many letters are in the Turkish alphabet?
+81|Felder|kare|cells|Wie viele kleine Felder hat ein Sudoku?|Bir sudokuda kaç küçük kare vardır?|How many small cells does a sudoku have?
+32|Figuren|taş|pieces|Wie viele Figuren stehen am Anfang auf einem Schachbrett?|Satranç tahtasında başta kaç taş vardır?|How many pieces start on a chessboard?
+168|Stunden|saat|hours|Wie viele Stunden hat eine Woche?|Bir haftada kaç saat vardır?|How many hours are in a week?
+180|Grad|derece|degrees|Wie viel Grad ergeben die Winkel in einem Dreieck zusammen?|Bir üçgenin iç açıları toplamı kaç derecedir?|How many degrees do the angles of a triangle add up to?
+330|m/s|m/sn|m/s|Wie schnell ist Schall in der Luft (ca.)?|Ses havada yaklaşık kaç m/sn hızla yayılır?|How fast does sound travel in air (approx.)?
+6650|km|km|km|Wie lang ist der Nil (ca.)?|Nil Nehri yaklaşık kaç km uzunluğundadır?|How long is the Nile (approx.)?
+40075|km|km|km|Wie lang ist der Umfang der Erde am Äquator?|Dünya’nın ekvatordaki çevresi kaç km’dir?|How long is the Earth’s circumference at the equator?
+50|Bundesstaaten|eyalet|states|Wie viele Bundesstaaten haben die USA?|ABD’nin kaç eyaleti vardır?|How many states does the USA have?
+26|Kantone|kanton|cantons|Wie viele Kantone hat die Schweiz?|İsviçre’nin kaç kantonu vardır?|How many cantons does Switzerland have?
+6|Saiten|tel|strings|Wie viele Saiten hat eine normale Gitarre?|Normal bir gitarın kaç teli vardır?|How many strings does a standard guitar have?
+4|Saiten|tel|strings|Wie viele Saiten hat eine Geige?|Bir kemanın kaç teli vardır?|How many strings does a violin have?
+3|Herzen gesamt|kalp|hearts in total|Wie viele Herzen hat ein Tintenfisch (Kalmar)?|Bir kalamarın kaç kalbi vardır?|How many hearts does a squid have?
+23|Paare|çift|pairs|Wie viele Chromosomenpaare hat ein Mensch?|Bir insanın kaç çift kromozomu vardır?|How many pairs of chromosomes does a human have?
+27|Knochen|kemik|bones|Wie viele Knochen hat eine Hand?|Bir elde kaç kemik vardır?|How many bones are in one hand?`;

@@ -87,7 +87,7 @@ function renderEnd(){const p=G.log.filter(l=>l.ok).length;$('eWho').textContent=
 $('wl').onclick=e=>{const li=e.target.closest('li[data-i]');if(li){const l=G.log[+li.dataset.i];l.ok=!l.ok;renderEnd()}};
 $('nextT').onclick=()=>{cur().s+=G.log.filter(l=>l.ok).length;G.turn++;if(G.turn>=G.ps.length*S.rounds)return over();showReady()};
 function over(){const list=[...G.ps].sort((a,b)=>b.s-a.s),top=list.filter(x=>x.s===list[0].s);KK.record('who',{players:G.ps.map(p=>p.n),winners:top.map(p=>p.n)});$('oWin').textContent=top.length>1?t('tie'):t('won',{n:top[0].n});
-  $('sb').innerHTML=list.map((p,i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(p.n)}</span><b>${p.s}</b></li>`).join('');show('over');[523,659,784,1047].forEach((f,i)=>tone(f,.25,.08,'sine',i*.13));buzz([60,40,60])}
+  $('sb').innerHTML=list.map(p=>`<li><span class="r">${list.findIndex(x=>x.s===p.s)+1}</span><span class="nm">${esc(p.n)}</span><b>${p.s}</b></li>`).join('');show('over');[523,659,784,1047].forEach((f,i)=>tone(f,.25,.08,'sine',i*.13));buzz([60,40,60])}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{renderSetup();show('setup')};
 $('back').onclick=()=>{clearInterval(timer);if(G){G.cd=false;G.paused=false}tiltOn=false;wake(false);if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
 document.addEventListener('visibilitychange',()=>{if(!G||VIEW!=='play'||G.cd||G.paused)return;if(document.hidden){clearInterval(timer);G.rem=G.end-Date.now()}else if(G.rem!=null){G.end=Date.now()+G.rem;G.rem=null;timer=setInterval(tick,200)}});

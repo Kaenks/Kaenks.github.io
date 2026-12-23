@@ -98,7 +98,7 @@ Erzähl eine erfundene Geschichte, wie du heute hier gelandet bist.
 Sprich die nächsten 2 Runden in Reimen.
 Mach 20 Sekunden lang ein Tier nach – die anderen raten.
 Erzähl einen Witz, ohne selbst zu lachen.
-Lass dir von der Runde eine Frisur machen.
+Mach 20 Sekunden lang ein Tier nach, bis es jemand errät.
 Tanz 30 Sekunden zu einem Song, den die Runde aussucht.
 Imitiere einen bekannten Promi, bis es jemand errät.
 Halte eine 30-Sekunden-Rede über Socken, als wärst du Präsident.
@@ -126,7 +126,7 @@ Mach jedem in der Runde ein ehrliches Kompliment.
 Stell ein Tier dar, bis jemand es errät.
 Sing den Refrain deines Lieblingslieds, ohne den Text zu benutzen.
 Steh 30 Sekunden auf einem Bein und zähl rückwärts.
-Erzähl einen Witz. Wenn niemand lacht, noch einen.
+Verkauf der Runde in 30 Sekunden einen Gegenstand vom Tisch.
 Mach die Person links von dir 20 Sekunden lang nach.
 Tu 20 Sekunden lang so, als wärst du in Zeitlupe.
 Moderiere 30 Sekunden lang live, was die anderen gerade tun.`,
@@ -278,7 +278,7 @@ Bugün buraya nasıl geldiğine dair uydurma bir hikâye anlat.
 Sonraki 2 tur boyunca kafiyeli konuş.
 20 saniye bir hayvanı taklit et – diğerleri tahmin etsin.
 Kendin gülmeden bir fıkra anlat.
-Grup sana bir saç modeli yapsın.
+Biri bilene kadar 20 saniye bir hayvanı taklit et.
 Grubun seçtiği bir şarkıyla 30 saniye dans et.
 Ünlü birini biri tahmin edene kadar taklit et.
 Cumhurbaşkanıymış gibi çoraplar hakkında 30 saniyelik konuşma yap.
@@ -306,7 +306,7 @@ Gruptaki herkese içten bir iltifat et.
 Biri bilene kadar bir hayvanı canlandır.
 En sevdiğin şarkının nakaratını sözsüz söyle.
 30 saniye tek ayak üstünde dur ve geriye say.
-Bir fıkra anlat. Kimse gülmezse bir tane daha.
+Masadaki bir eşyayı 30 saniyede gruba sat.
 Solundaki kişiyi 20 saniye taklit et.
 20 saniye ağır çekimdeymiş gibi davran.
 Diğerlerinin ne yaptığını 30 saniye canlı yayın gibi anlat.`,
@@ -458,7 +458,7 @@ Tell a made-up story about how you ended up here today.
 Speak in rhymes for the next 2 rounds.
 Act out an animal for 20 seconds – the others guess.
 Tell a joke without laughing yourself.
-Let the group give you a new hairstyle.
+Imitate an animal for 20 seconds until someone guesses it.
 Dance for 30 seconds to a song the group picks.
 Impersonate a famous person until someone guesses who.
 Give a 30-second speech about socks as if you were president.
@@ -486,7 +486,7 @@ Give everyone in the group an honest compliment.
 Act out an animal until someone guesses it.
 Sing the chorus of your favourite song without using the words.
 Stand on one leg for 30 seconds and count backwards.
-Tell a joke. If nobody laughs, tell another one.
+Sell the group something from the table in 30 seconds.
 Imitate the person on your left for 20 seconds.
 Pretend to be in slow motion for 20 seconds.
 Commentate live for 30 seconds on what the others are doing.`,

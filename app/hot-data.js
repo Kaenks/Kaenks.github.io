@@ -40,7 +40,7 @@ Welche Person würdest du gern einmal treffen?
 Was ist das Kindischste, das du noch machst?
 Worüber kannst du stundenlang reden?
 Was ist dein Plan für die nächsten 5 Jahre?
-Was würdest du mit einer Million als Erstes machen?
+Was würdest du tun, wenn du einen Tag unsichtbar wärst?
 Welcher Satz macht dich sofort wütend?
 Wann warst du das letzte Mal richtig stolz auf dich?
 Was denken Leute oft Falsches über dich?
@@ -93,7 +93,7 @@ Bir kez tanışmak istediğin kişi kim?
 Hâlâ yaptığın en çocukça şey ne?
 Saatlerce hangi konuda konuşabilirsin?
 Önümüzdeki 5 yıl için planın ne?
-Bir milyonun olsa ilk ne yapardın?
+Bir gün görünmez olsaydın ne yapardın?
 Hangi cümle seni anında sinirlendirir?
 En son ne zaman kendinle gerçekten gurur duydun?
 İnsanlar hakkında en çok neyi yanlış düşünüyor?
@@ -146,7 +146,7 @@ Who would you love to meet once?
 What’s the most childish thing you still do?
 What could you talk about for hours?
 What’s your plan for the next 5 years?
-What’s the first thing you’d do with a million?
+What would you do if you were invisible for a day?
 Which sentence makes you angry straight away?
 When were you last really proud of yourself?
 What do people often get wrong about you?

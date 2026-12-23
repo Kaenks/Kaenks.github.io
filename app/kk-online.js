@@ -37,7 +37,7 @@ function mockDB(){const K='kk_mockdb',bc='BroadcastChannel' in window?new Broadc
     onDisc(p,v){disc.push([p,v])},offDisc(p){for(let i=disc.length;i--;)if(disc[i][0]===p)disc.splice(i,1)},offset:()=>0,onConn(cb){cb(true)},
     inc:async(p,n)=>{const d=load();setAt(d,p,(+getAt(d,p)||0)+(n||1));commit(d)},
     find:async(path,child,q,n)=>Object.entries(getAt(load(),path)||{}).filter(([,v])=>v&&typeof v[child]==='string'&&v[child].startsWith(q)).slice(0,n).map(([id,v])=>Object.assign({id},clone(v))),
-    old:async(path,child,before,n)=>{const o=getAt(load(),path)||{};return Object.keys(o).filter(k=>(getAt(o[k],child)||0)<=before).slice(0,n)}}}
+    old:async(path,child,before,n)=>{const o=getAt(load(),path)||{};return Object.keys(o).filter(k=>((child?getAt(o[k],child):o[k])||0)<=before).slice(0,n)}}}
 const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
 async function fbDB(){const V='10.12.2';
   if(!window.firebase||!firebase.database){await loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`);await Promise.all([loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-database-compat.js`),loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`).catch(()=>{})])}
@@ -53,7 +53,7 @@ async function fbDB(){const V='10.12.2';
     onDisc(p,v){db.ref(p).onDisconnect().set(v)},offDisc(p){db.ref(p).onDisconnect().cancel().catch(()=>{})},offset:()=>off,onConn(cb){db.ref('.info/connected').on('value',s=>cb(!!s.val()))},
     inc:async(p,n)=>{try{await db.ref(p).transaction(c=>(+c||0)+(n||1))}catch(e){}},
     find:async(path,child,q,n)=>{const s=await db.ref(path).orderByChild(child).startAt(q).endAt(q+'\uf8ff').limitToFirst(n).get(),r=[];s.forEach(c=>{r.push(Object.assign({},c.val(),{id:c.key}))});return r},
-    old:async(path,child,before,n)=>{try{const s=await db.ref(path).orderByChild(child).endAt(before).limitToFirst(n).get();return Object.keys(s.val()||{})}catch(e){return []}}}}
+    old:async(path,child,before,n)=>{try{const s=await (child?db.ref(path).orderByChild(child):db.ref(path).orderByValue()).endAt(before).limitToFirst(n).get();return Object.keys(s.val()||{})}catch(e){return []}}}}
 let dbP=null,D=null;
 KO.db=()=>dbP||(dbP=(KO.mock?Promise.resolve(mockDB()):fbDB()).then(d=>(D=d)).catch(e=>{dbP=null;throw e}));
 KO.now=()=>Date.now()+(D?D.offset():0);
@@ -63,9 +63,9 @@ const R=c=>'rooms/'+c;
 KO.create=async()=>{const d=await KO.db(),me=KO.me();let code='';
   for(let k=0;k<8;k++){code=rnd(4,ALPH);if(!(await d.get(R(code)+'/meta')))break}
   await d.set(R(code),{meta:{host:KO.uid,created:KO.now(),status:'lobby',game:''},players:{[KO.uid]:{name:me.name,av:me.av,on:true,j:KO.now()}}});
-  await KO.presence(code);KO.sendPic(code);KO.cleanup();try{d.inc('an/l/'+KK.day(),1)}catch(e){}return code};
+  d.set('rc/'+code,KO.now()).catch(()=>{});await KO.presence(code);KO.sendPic(code);KO.cleanup();try{d.inc('an/l/'+KK.day(),1)}catch(e){}return code};
 /* remove lobbies older than a day so the database stays small */
-KO.cleanup=async()=>{try{const d=await KO.db();const ks=await d.old('rooms','meta/created',KO.now()-864e5,25);for(const k of ks)await d.set(R(k),null).catch(()=>{})}catch(e){}};
+KO.cleanup=async()=>{try{const d=await KO.db();const ks=await d.old('rc','',KO.now()-864e5,25);for(const k of ks){await d.set(R(k),null).catch(()=>{});await d.set('rc/'+k,null).catch(()=>{})}}catch(e){}};
 KO.join=async code=>{const d=await KO.db(),meta=await d.get(R(code)+'/meta');if(!meta)throw new Error('notfound');if(await d.get(R(code)+'/ban/'+KO.uid))throw new Error('banned');
   const me=KO.me(),all=await d.get(R(code)+'/players')||{},old=all[KO.uid];
   /* two people with the same name: the second one becomes "Alex 2", otherwise their points would be mixed up */

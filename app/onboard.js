@@ -85,7 +85,8 @@ const css=`.onb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:co
 .onb .olg{display:flex;justify-content:center;gap:8px;margin-top:28px}.onb .olg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(120,120,128,.28);color:#fff;font:600 15px ${SF}}.onb .olg button.on{background:#fff;color:#000}
 .onb .ogo{display:block;width:100%;max-width:520px;margin:0 auto;min-height:56px;border-radius:999px;border:0;font:800 18px ${SF};color:#140a00;background:var(--o);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),0 10px 30px color-mix(in srgb,var(--o) 35%,transparent)}
 .onb .ogo:active{transform:scale(.97)}
-.onb.out{animation:oout .45s ease forwards}@keyframes oout{to{opacity:0;transform:scale(1.04)}}`;
+.onb.out{animation:oout .45s ease forwards}@keyframes oout{to{opacity:0;transform:scale(1.04)}}
+@media (max-width:360px){.onb .orw label{width:104px!important;font-size:15px}.onb .orw input{font-size:16px}}`;
 const STEPS=['hello','name','pic','src']; /* 5.7: four short steps instead of eight; colours live in Settings */
 let el=null,step=0,D=null,H=null,dir=1,userTouched=false;
 const t=(k,o)=>{let v=(T[D.lang]||T.de)[k];if(o)for(const x in o)v=String(v).split('{'+x+'}').join(o[x]);return v};
@@ -99,9 +100,10 @@ function setTint(){document.documentElement.dataset.th=D.theme||'neon'}/* the ac
 function open(hooks){H=hooks||{};if(el)return;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const pr=KK.profile()||{};let src=null;try{src=JSON.parse(KK.get('kk_src','null'))}catch(e){}
   D={lang:KK.lang(),name:pr.name||'',user:pr.user||'',birth:pr.birth||'',av:pr.av||'',src:src&&src.s||'',srcTxt:src&&src.txt||'',theme:KK.get('kk_theme','neon')};userTouched=!!pr.user;
+  try{const d=JSON.parse(sessionStorage.getItem('kk_onbd')||'null');if(d&&d.D){for(const k of['name','user','av'])if(d.D[k])D[k]=d.D[k];if(!pr.birth&&d.D.birth)D.birth=d.D.birth;userTouched=userTouched||!!d.D.user}}catch(e){}
   el=document.createElement('div');el.className='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
   el.innerHTML=`<div class="otop"><button class="obk off" type="button">${back}</button></div><div class="obody"></div><div class="ofoot"><button class="ogo" type="button"></button></div>`;
-  document.body.appendChild(el);el.querySelector('.obk').onclick=()=>{if(step>0){save();step--;dir=-1;paint()}};el.querySelector('.ogo').onclick=next;step=0;setTint();paint()}
+  document.body.appendChild(el);el.addEventListener('input',()=>{try{save()}catch(e){}});el.querySelector('.obk').onclick=()=>{if(step>0){save();step--;dir=-1;paint()}};el.querySelector('.ogo').onclick=next;step=0;setTint();paint()}
 function avHTML(){const p=KK.photo?KK.photo():'';return p?`<img src="${p}" alt="">`:art(D.av)}
 function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   el.querySelector('.obk').classList.toggle('off',step===0||S==='done');el.querySelector('.obk').setAttribute('aria-label',t('back'));
@@ -110,7 +112,7 @@ function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   if(S==='name'){const today=new Date().toISOString().slice(0,10);h=`<h1 style="margin-top:8px">${esc(t('youT'))}</h1><p class="osub">${esc(t('youB'))}</p>
     <div class="ogl"><div class="orw"><label for="oName">${esc(t('name'))}</label><input id="oName" maxlength="20" autocomplete="nickname" placeholder="${esc(t('namePh'))}" value="${esc(D.name)}" enterkeyhint="next"></div>
     <div class="orw"><label for="oUser">${esc(t('user'))}</label><span class="at">@</span><input id="oUser" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${esc(t('userPh'))}" value="${esc(D.user)}" enterkeyhint="done"></div>
-    <div class="orw"><label for="oBirth">${esc(t('birth'))}</label><input id="oBirth" type="date" min="1920-01-01" max="${today}" value="${esc(D.birth)}"></div></div>`}
+    <div class="orw"><label for="oBirth">${esc(t('birth'))}</label><input id="oBirth" type="date" min="1920-01-01" max="${today}" value="${esc(D.birth)}"${(KK.profile()||{}).birth?' disabled':''}></div></div><p class="osub" style="font-size:14px;margin-top:12px">${esc({de:'Bitte gib dein richtiges Geburtsdatum ein. Es kann später nicht mehr geändert werden.',tr:'Lütfen gerçek doğum tarihini gir. Sonra değiştirilemez.',en:'Please enter your real birthday. It can’t be changed later.'}[D.lang]||'')}</p>`}
   if(S==='birth'){const today=new Date().toISOString().slice(0,10);h=`<div class="ohero">🎂</div><h1>${esc(t('birthT'))}</h1><p class="osub">${esc(t('birthB'))}</p>
     <div class="ogl"><div class="orw"><label for="oBirth">${esc(t('birth'))}</label><input id="oBirth" type="date" min="1920-01-01" max="${today}" value="${esc(D.birth)}"></div></div>`}
   if(S==='pic')h=`<div class="ohero"><button class="oav" type="button" id="oAv">${avHTML()}</button></div><h1>${esc(t('picT'))}</h1><p class="osub">${esc(t('picB'))}</p>
@@ -132,13 +134,13 @@ function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   const nm=q('#oName'),us=q('#oUser');
   if(nm){nm.oninput=()=>{if(!userTouched)us.value=nm.value.trim()?userFrom(nm.value.trim()):''};nm.onkeydown=e=>{if(e.key==='Enter')us.focus()};if(!D.name)setTimeout(()=>nm.focus(),350)}
   if(us){us.oninput=()=>{userTouched=true;const v=us.value.replace(/[^A-Za-z0-9_.]/g,'');if(v!==us.value)us.value=v};us.onkeydown=e=>{if(e.key==='Enter'){us.blur();const bd=q('#oBirth');if(bd&&!bd.value)bd.focus();else next()}}}}
-function save(){const q=s=>el.querySelector(s);if(q('#oName'))D.name=q('#oName').value.trim().slice(0,20);if(q('#oUser'))D.user=q('#oUser').value.trim();if(q('#oBirth'))D.birth=q('#oBirth').value;if(q('#oSrcTxt'))D.srcTxt=q('#oSrcTxt').value.trim().slice(0,60)}
+function save(){const q=s=>el.querySelector(s);if(q('#oName'))D.name=q('#oName').value.trim().slice(0,20);if(q('#oUser'))D.user=q('#oUser').value.trim();if(q('#oBirth'))D.birth=q('#oBirth').value;if(q('#oSrcTxt'))D.srcTxt=q('#oSrcTxt').value.trim().slice(0,60);try{sessionStorage.setItem('kk_onbd',JSON.stringify({D}))}catch(e){}}
 function next(){save();const S=STEPS[step],e=el.querySelector('.oerr');
   if(S==='name'){if(!D.name){e.textContent=t('errName');el.querySelector('#oName').focus();return}if(!D.user)D.user=userFrom(D.name);if(!userOk(D.user)){e.textContent=t('errUser');el.querySelector('#oUser').focus();return}}
   if(S==='name'){if(!D.birth){e.textContent=t('errBirth');return}const a=ageOf(D.birth);if(a!=null&&(a<4||a>110)){e.textContent=t('errBirth2');return}}
   if(S==='src'){finish();return}
   step++;vib();paint();if(STEPS[step]==='done'){try{KK.vib()&&navigator.vibrate&&navigator.vibrate([30,40,60])}catch(x){}}}
-function finish(){if(!el||el.classList.contains('out'))return;const age=ageOf(D.birth);const pr=Object.assign({},KK.profile()||{},{name:D.name,user:D.user,birth:D.birth||null,av:D.av,age:age});if(pr.notif===undefined)pr.notif=true;KK.setProfile(pr);
+function finish(){if(!el||el.classList.contains('out'))return;const age=ageOf(D.birth);const pr=Object.assign({},KK.profile()||{},{name:D.name,user:D.user,birth:D.birth||null,av:D.av,age:age});if(pr.notif===undefined)pr.notif=true;KK.setProfile(pr);KK.markAge();try{sessionStorage.removeItem('kk_onbd')}catch(e){}
   const pl=KK.players()||[];if(D.name&&!pl.some(n=>n.toLowerCase()===D.name.toLowerCase())){pl.unshift(D.name);KK.setPlayers(pl)}
   KK.set('kk_src',JSON.stringify({s:D.src,txt:D.srcTxt||'',at:Date.now(),lang:D.lang,v:KK.VERSION}));KK.set('kk_lang',D.lang);KK.set('kk_theme',D.theme);KK.set('kk_onb','1');KK.set('kk_intro','1');
   KK.confetti&&KK.confetti(120);el.classList.add('out');setTimeout(()=>{el.remove();el=null;if(H.done)H.done()},450)}

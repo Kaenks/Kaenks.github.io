@@ -720,7 +720,7 @@ let dArm=false,dMode='';
 $('dExp').onclick=async()=>{const o={};Object.keys(localStorage).filter(k=>/^(kk_|qc_)/.test(k)).forEach(k=>o[k]=localStorage.getItem(k));const txt=JSON.stringify({kaenks:KK.VERSION,date:new Date().toISOString(),data:o});
   $('dBox').value=txt;$('dBox').classList.remove('hide');$('dApply').classList.add('hide');dMode='exp';try{await navigator.clipboard.writeText(txt);toast(t('dCopied'))}catch(_){toast(t('dShown'))}};
 $('dImp').onclick=()=>{$('dBox').value='';$('dBox').placeholder=t('dPaste');$('dBox').classList.remove('hide');$('dApply').classList.remove('hide');dMode='imp';$('dBox').focus()};
-$('dApply').onclick=()=>{try{const j=JSON.parse($('dBox').value);if(!j||!j.data||typeof j.data!=='object'||!Object.keys(j.data).some(k=>/^(kk_|qc_)/.test(k)))throw 0;Object.entries(j.data).forEach(([k,v])=>{if(/^(kk_|qc_)/.test(k))localStorage.setItem(k,v)});toast(t('dOk'));setTimeout(()=>location.reload(),900)}catch(_){toast(t('dBad'))}};
+$('dApply').onclick=()=>{try{const j=JSON.parse($('dBox').value);if(!j||!j.data||typeof j.data!=='object'||!Object.keys(j.data).some(k=>/^(kk_|qc_)/.test(k)))throw 0;const pb=(KK.profile()||{}).birth;Object.entries(j.data).forEach(([k,v])=>{if(/^(kk_|qc_)/.test(k)&&k!=='kk_u18')localStorage.setItem(k,v)});if(pb){const p=KK.profile()||{};p.birth=pb;p.age=KK.ageOf?KK.ageOf(pb):p.age;localStorage.setItem('kk_profile',JSON.stringify(p))}toast(t('dOk'));setTimeout(()=>location.reload(),900)}catch(_){toast(t('dBad'))}};
 $('dStats').onclick=()=>{if(!dArm){dArm=true;$('dStatsL').textContent=t('dStats2');return}dArm=false;['kk_stats','kk_ach','kk_wk','kk_recent'].forEach(k=>localStorage.removeItem(k));$('dStatsL').textContent=t('dStatsOk');paintQuick();render()};
 /* help + about */
 function paintHelp(){$('faq').innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('')}
@@ -796,7 +796,8 @@ $('sImp').onclick=()=>{location.href='impressum.html'};
 $('sIntro').onclick=()=>{$('sets').classList.add('hide');openIntro()};
 $('sReset').onclick=async()=>{if(!resetArm){resetArm=true;paintSets();return}
   try{await Promise.race([window.KF&&KF.wipe?KF.wipe():0,new Promise(r=>setTimeout(r,4000))])}catch(e){}
-  try{Object.keys(localStorage).filter(k=>/^(kk_|qc_|ss_)/.test(k)&&k!=='kk_lang').forEach(k=>localStorage.removeItem(k));localStorage.setItem('kk_intro','1')}catch(e){}
+  const a18=KK.under18()?KK.b18((KK.profile()||{}).birth):null;
+  try{Object.keys(localStorage).filter(k=>/^(kk_|qc_|ss_)/.test(k)&&k!=='kk_lang'&&k!=='kk_u18').forEach(k=>localStorage.removeItem(k));if(a18)localStorage.setItem('kk_u18',String(+a18));localStorage.setItem('kk_intro','1')}catch(e){}
   resetArm=false;$('sResetL').textContent=t('resetOk');setTimeout(()=>location.replace('index.html'),900)};
 /* intro */
 const sl=$('slides');let IP=0;

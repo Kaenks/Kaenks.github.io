@@ -10,10 +10,8 @@
     },
 
     "rooms": {
-      ".indexOn": ["meta/created"],
-      ".read": "auth != null && query.orderByChild === 'meta/created' && query.endAt <= now - 86000000 && query.limitToFirst <= 25",
       "$code": {
-        ".read": "auth != null",
+        ".read": "auth != null && (!data.exists() || data.child('meta/created').val() > now - 86000000 || data.child('players').child(auth.uid).exists())",
         ".write": "auth != null && ((!data.exists() && $code.matches(/^[A-Z2-9]{4}$/) && newData.child('meta/host').val() === auth.uid && newData.child('players').child(auth.uid).exists()) || (data.exists() && !newData.exists() && (data.child('meta/host').val() === auth.uid || data.child('meta/created').val() < now - 86000000)))",
 
         "meta": {
@@ -50,11 +48,25 @@
 
         "rx": {
           "$uid": {
-            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('players').child(auth.uid).exists()"
+            ".write": "auth != null && auth.uid === $uid && data.parent().parent().child('players').child(auth.uid).exists()",
+            "p": { ".validate": "newData.isString() && newData.val().length <= 24100" },
+            "e": { ".validate": "newData.isString() && newData.val().length <= 16" },
+            "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
+            "at": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
           }
         },
 
         "$other": { ".validate": false }
+      }
+    },
+
+    "rc": {
+      ".indexOn": ".value",
+      ".read": "auth != null && query.orderByValue && query.endAt <= now - 86000000 && query.limitToFirst <= 25",
+      "$code": {
+        ".write": "auth != null && ((newData.exists() && root.child('rooms').child($code).child('meta/host').val() === auth.uid) || (!newData.exists() && data.val() < now - 86000000))",
+        ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() > now - 60000"
       }
     },
 
@@ -64,6 +76,12 @@
         ".read": "auth != null && (auth.uid === $uid || data.child('fr').child(auth.uid).exists())",
         ".write": "auth != null && auth.uid === $uid",
         "n": { ".validate": "newData.isString() && newData.val().length <= 24" },
+        "st": {
+          "g": { ".validate": "newData.isNumber()" },
+          "win": { ".validate": "newData.isNumber()" },
+          "all": { ".validate": "newData.isNumber()" },
+          "fav": { ".validate": "newData.isString() && newData.val().length <= 16" }
+        },
         "fr": {
           "$fid": {
             ".write": "auth != null && (auth.uid === $uid || (auth.uid === $fid && (!newData.exists() || data.exists() || root.child('inv').child($fid).child($uid).child('fr').exists() || (newData.isString() && root.child('codes').child(newData.val()).val() === $uid))))",

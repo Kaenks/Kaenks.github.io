@@ -27,7 +27,23 @@ Eis schmeckt im Winter genauso gut.|Dondurma kışın da aynı güzel.|Ice cream
 Fliegen ist besser als mit dem Zug fahren.|Uçak trenden iyidir.|Flying beats taking the train.
 Karaoke macht nur den Singenden Spaß.|Karaoke sadece söyleyene eğlenceli.|Karaoke is only fun for the singer.
 Kaugummi unter dem Tisch ist unverzeihlich.|Masanın altına sakız yapıştırmak affedilmez.|Gum under the table is unforgivable.
-Mittagsschlaf sollte Pflicht sein.|Öğle uykusu zorunlu olmalı.|Afternoon naps should be mandatory.`,
+Mittagsschlaf sollte Pflicht sein.|Öğle uykusu zorunlu olmalı.|Afternoon naps should be mandatory.
+Pizza schmeckt kalt am besten.|Pizza en güzel soğukken yenir.|Pizza tastes best cold.
+Kuchen ist besser als Eis.|Pasta dondurmadan iyidir.|Cake is better than ice cream.
+Jeder Tag sollte mit Musik anfangen.|Her gün müzikle başlamalı.|Every day should start with music.
+Gummistiefel sind unterschätzt.|Yağmur botlarının değeri bilinmiyor.|Wellies are underrated.
+Man darf beim Spielen ein bisschen schummeln.|Oyunda biraz hile yapılabilir.|A little cheating at games is fine.
+Suppe ist ein richtiges Hauptgericht.|Çorba tam bir ana yemektir.|Soup is a proper main course.
+Schulferien sind zu kurz.|Okul tatilleri çok kısa.|School holidays are too short.
+Ordnung im Zimmer wird überbewertet.|Odanın düzenli olması abartılıyor.|A tidy room is overrated.
+Das Fenster ist der beste Platz im Flugzeug.|Uçakta en iyi yer cam kenarıdır.|The window seat is the best seat on a plane.
+Rosinen haben im Kuchen nichts verloren.|Kekte kuru üzümün işi yok.|Raisins don’t belong in cake.
+Zeichentrickfilme sind auch für Erwachsene.|Çizgi filmler yetişkinler için de.|Cartoons are for grown-ups too.
+Händeschütteln gehört abgeschafft.|El sıkışmak kaldırılmalı.|Shaking hands should be abolished.
+Fahrrad ist besser als Auto.|Bisiklet arabadan iyidir.|A bike is better than a car.
+Weihnachtsdeko darf schon im November hängen.|Yılbaşı süsleri kasımda asılabilir.|Christmas decorations in November are fine.
+Picknick ist schöner als Restaurant.|Piknik restorandan güzeldir.|A picnic beats a restaurant.
+Popcorn muss süß sein.|Patlamış mısır tatlı olmalı.|Popcorn has to be sweet.`,
 p:`Sprachnachrichten über eine Minute sind respektlos.|Bir dakikadan uzun ses kaydı saygısızlıktır.|Voice messages over a minute are disrespectful.
 Döner mit scharf ist Pflicht.|Döner acısız olmaz.|A kebab without hot sauce doesn’t count.
 Fußball ist überbewertet.|Futbol abartılıyor.|Football is overrated.
@@ -63,7 +79,23 @@ Haustiere brauchen kein eigenes Instagram.|Evcil hayvana ayrı Instagram gerekme
 Wer absagt, soll es am Vortag tun.|İptal edecek olan bir gün önceden söylemeli.|If you cancel, do it the day before.
 Tattoos mit Partnernamen sind eine schlechte Idee.|Sevgilinin adını dövme yaptırmak kötü fikirdir.|Tattooing your partner’s name is a bad idea.
 Horoskope stimmen erstaunlich oft.|Burçlar şaşırtıcı derecede tutuyor.|Horoscopes are right surprisingly often.
-Man merkt in fünf Minuten, ob jemand passt.|Birinin uyup uymadığı beş dakikada anlaşılır.|You know within five minutes if someone fits.`,
+Man merkt in fünf Minuten, ob jemand passt.|Birinin uyup uymadığı beş dakikada anlaşılır.|You know within five minutes if someone fits.
+Wer im Gruppenchat nie antwortet, gehört raus.|Grup sohbetinde hiç cevap vermeyen atılmalı.|Anyone who never replies in the group chat should be kicked.
+Zu viele Emojis sind peinlich.|Çok fazla emoji utanç verici.|Too many emojis are embarrassing.
+Man darf beim Essen das Handy benutzen.|Yemekte telefon kullanılabilir.|Using your phone at dinner is fine.
+Freunde sollten sich kein Geld leihen.|Arkadaşlar birbirine borç vermemeli.|Friends shouldn’t lend each other money.
+Selfies im Spiegel sind out.|Aynada selfie modası geçti.|Mirror selfies are over.
+Wer zu früh kommt, stört genauso wie wer zu spät kommt.|Erken gelen de geç gelen kadar rahatsız eder.|Arriving early is as annoying as arriving late.
+Playlists verraten alles über einen Menschen.|Çalma listesi insan hakkında her şeyi söyler.|A playlist tells you everything about a person.
+Ein Umweg für guten Kaffee lohnt sich immer.|İyi kahve için yolu uzatmaya değer.|A detour for good coffee is always worth it.
+Handyspiele zählen als richtige Videospiele.|Telefon oyunları da gerçek oyundur.|Mobile games count as real video games.
+Man sollte jede Einladung annehmen.|Her davet kabul edilmeli.|You should accept every invitation.
+Second-Hand-Mode ist cooler als neue.|İkinci el kıyafet yenisinden havalı.|Second-hand fashion is cooler than new.
+Ein guter Freund sagt dir, wenn dein Outfit schlecht ist.|İyi arkadaş kıyafetin kötüyse söyler.|A good friend tells you when your outfit is bad.
+Der Beifahrer bestimmt die Musik.|Müziği ön koltukta oturan seçer.|The front passenger picks the music.
+Filme schaut man nur im Originalton.|Filmler sadece orijinal dilinde izlenir.|Films should only be watched in the original language.
+Kleine Partys sind besser als große.|Küçük partiler büyüklerden iyidir.|Small parties are better than big ones.
+Man sollte Kontakte nach einem Jahr Funkstille löschen.|Bir yıl konuşulmayan kişi rehberden silinmeli.|Delete contacts after a year of silence.`,
 x:`Flirten in einer Beziehung ist harmlos.|İlişkideyken flörtleşmek zararsızdır.|Flirting while in a relationship is harmless.
 Küssen beim ersten Date gehört dazu.|İlk buluşmada öpüşmek normaldir.|Kissing on a first date is part of it.
 Dating-Apps haben das Dating ruiniert.|Flört uygulamaları flörtü bitirdi.|Dating apps ruined dating.

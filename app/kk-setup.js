@@ -97,7 +97,7 @@ html.ko .ks-pl .ed,html.ko .ks-avs .add,html.ko #kkFav{display:none}
 @media (max-width:360px){.ks-pills>*{padding:0 11px;font-size:14px}#setup.f1 .ks-pills{gap:5px}#setup.f1 .ks-pills>*{padding:0 9px!important;font-size:12.5px!important;gap:5px}#setup.f1 .ks-pills svg{width:14px;height:14px}}
 @media (max-width:360px){#setup.ks5 .ks-row{gap:10px;padding:0 12px;font-size:15px}#setup.ks5 .ks-row .v{font-size:14.5px;max-width:52%}#setup.ks5 .ks-row+.ks-row::before{left:50px}}
 /* 7.3: last steps for small phones and for opened settings */
-#setup.f4{padding-top:0!important}#setup.f4 #hm,#setup.f4 .ks-pills{display:none!important}#setup.f5 .ks-avs{display:none}#setup.f5 .ks-pl{padding-bottom:8px}#setup.f6 .big{display:none}#setup.f6 .ks-row{min-height:34px;font-size:15px}#setup.f6 .dock{padding-block:4px!important}
+#setup.f4{padding-top:0!important}#setup.f4 #hm,#setup.f4 .ks-pills{display:none!important}#setup.f5 .ks-avs{display:none}#setup.f5 .ks-pl{padding-bottom:8px}#setup.f6 .big{display:none}#setup.f6 .q7t{margin-top:4px;gap:6px}#setup.f6 .q7t .tr{min-height:40px!important;padding-block:2px!important}#setup.f6 .q7t .tr small{display:none}#setup.f6 .ks-row{min-height:32px!important;font-size:15px}#setup.f6 .dock{padding-block:4px!important}
 /* 7.0: the start page of a game always fits on one screen – it tightens step by step on smaller phones */
 #setup.f1 #hm{width:104px!important;height:104px!important;margin:-14px auto 4px!important}#setup.f1 .big h1{font-size:28px!important}#setup.f1 .big p{font-size:15px!important;margin-top:3px}
 #setup.f1 .ks-pills{flex-wrap:nowrap;gap:6px;margin-top:10px}#setup.f1 .ks-pills>*{padding:0 11px;font-size:14px;white-space:nowrap}#setup.f1 .ks-pl{margin-top:12px;padding:10px 12px}#setup.f1 .ks-avs{margin-top:8px}#setup.f1 .ks-list{margin:10px 0 4px}#setup.f1 .dock{padding-top:10px!important}
@@ -189,7 +189,7 @@ function fold(){const pin=(PIN[GID]||[]).concat('own');if(!PIN[GID])return;const
 function keyOf(el){if(!el)return '';if(el.dataset&&el.dataset.i)return el.dataset.i;const d=el.querySelector('[data-i]');return d?d.dataset.i:''}
 function value(r){if(r.kind==='players'){const n=document.querySelectorAll('#pList .chip, #pList > *').length;return String(n)}
   if(r.kind==='how')return '';
-  const sc=r.src;const on=sc.querySelector('.seg button.on, .seg .on');if(on)return on.textContent.trim();
+  const sc=r.src;let on=sc.querySelector('.seg button.on, .seg .on');if(on&&on.matches('[data-adult]')&&KK.under18())on=sc.querySelector('.seg [data-v=a],.seg [data-v=frech]')||on;if(on)return on.textContent.trim();
   const pills=sc.querySelectorAll('.pills [aria-pressed], .pills button');if(pills.length){const n=[...pills].filter(p=>p.getAttribute('aria-pressed')==='true'||p.classList.contains('on')).length;return t('sel',{n})}
   const sws=sc.querySelectorAll('input.sw');if(sws.length>1)return t('sel',{n:[...sws].filter(x=>x.checked).length});const tm=sc.querySelectorAll('.tm li, .team');if(tm.length)return '';return ''}
 function refresh(){paintPl();rows.forEach(r=>{relabel(r);if(r.inline){r.el.classList.toggle('hide',!!r.src.closest('.hide:not(.ks-ov)'));return}if(r.act)return;const hid=r.src.classList.contains('hide')||r.src.closest('.hide:not(.ks-ov)');const h=!!hid&&r.kind!=='players'&&r.kind!=='how';if(r.el.classList.contains('hide')!==h)r.el.classList.toggle('hide',h);const v=r.el.querySelector('.v');if(v){const nv=value(r);if(v.textContent!==nv)v.textContent=nv}})}

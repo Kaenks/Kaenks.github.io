@@ -95,7 +95,7 @@ function online(){
     if(host&&(!cfg||cfg.pick!==S.pick||cfg.spice!==S.spice))KO.setMeta(C,{cfg:{pick:S.pick,spice:S.spice}});
     applyLang();$('pList').innerHTML=KO.players(room).map(p=>`<span class="chip${p.on?'':' koff'}" style="padding-right:14px;min-height:36px">${esc(p.name)}</span>`).join('');
     document.querySelectorAll('#setup .seg button').forEach(b=>b.disabled=!host);$('go').classList.toggle('hide',!host);wS.textContent=host?'':KO.t('wait',{n:nm(room.meta.host)});show('setup')}
-  function chips(s){return (s.order||[]).filter(id=>room.players[id]).map(id=>`<span class="${id===s.cur?'now':''}${on(id)?'':' koff'}">${esc(nm(id))} · ${(s.sc||{})[id]||0}</span>`).join('')}
+  function chips(s){if(s.cur&&!room.players[s.cur])KO.move(room,'g'+s.seq,()=>sk.onclick());else KO.moveOff();return (s.order||[]).filter(id=>room.players[id]).map(id=>`<span class="${id===s.cur?'now':''}${on(id)?'':' koff'}">${esc(nm(id))} · ${(s.sc||{})[id]||0}</span>`).join('')}
   function render(){const s=st,host=KO.isHost(room),mine=s.cur===KO.uid;
     if(s.phase!=='pen'&&penO){penO.remove();penO=null}
     if(s.phase==='over'){if(recK!==s.seq){recK=s.seq;const list=Object.entries(s.sc||{}).filter(([id])=>room.players[id]).map(([id,v])=>[nm(id),v]).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);

@@ -101,7 +101,11 @@ const HAP={light:[0],pick:[0,90],knock:[0,280,560],box:[0,60,120],smash:[0,40,80
 let G=null,timer=null,ambT=null,msgT=null;
 function newGame(){G={t0:Date.now(),view:'car',inv:[],torch:false,wall:false,box:false,hammer:false,glass:false,key:false,door:false,wheel:[0,0,0],code:'',hints:3,over:false,fresh:null,seen:{},hand:false,events:0,scared:{}}}
 function stage(){if(!G.torch)return 0;if(!G.wall)return 1;if(!G.hammer)return 2;if(!G.key)return 3;if(!G.door)return 4;return 5}
-function imgFor(){return G.view==='car'?`esc/car_b${G.torch?0:1}_h${G.hand?1:0}.webp`:G.view==='wall'?`esc/wall_b${G.box?1:0}_g${G.glass?1:0}_d${G.door?1:0}.webp`:'esc/cab.webp'}
+const SG={de:{line:'LINIE 13'},tr:{line:'HAT 13',ham:'ÇEKİÇ',cab:'SÜRÜCÜ KABİNİ',no:'GİRİLMEZ',p:['BİR DAHA','GEÇ','KALMA.'],n:['IŞIKLARI','SAYIYOR']},en:{line:'LINE 13',ham:'HAMMER',cab:'DRIVER’S CAB',no:'NO ENTRY',p:['NEVER BE','LATE','AGAIN.'],n:['HE COUNTS','THE LIGHTS']}}[KK.lang()];
+function signs(){const e=document.getElementById('signs');if(!e||!SG.ham)return;const r=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`,t=(x,y,s,c,v,f)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="middle" font-weight="800" font-family="${f||'Inter,system-ui,sans-serif'}">${v}</text>`;
+  e.innerHTML=G.view==='wall'?r(172,627,80,18,'#cf1328')+t(211,642,16,'#f3e9e6',SG.line)+r(124,786,160,32,'#c51127')+t(204,811,24,'#f6efec',SG.ham)+r(803,876,150,84,'#15195c')+SG.p.map((v,i)=>t(878,898+i*28,22,'#d9f6ff',v)).join('')+(G.door?'':r(406,874,266,82,'#5a656d')+t(539,906,28,'#2c2329',SG.cab)+t(539,944,22,'#a51524',SG.no)):
+    G.view==='car'?r(500,779,84,20,'#0e1a20')+t(541,795,15,'#d0202f',SG.line):`<g transform="rotate(-4 268 1468)">${r(181,1432,176,84,'#d3d3c4')}${t(268,1466,24,'#8d1220',SG.n[0],'Georgia,serif')}${t(268,1502,24,'#8d1220',SG.n[1],'Georgia,serif')}</g>`}
+function imgFor(){signs();return G.view==='car'?`esc/car_b${G.torch?0:1}_h${G.hand?1:0}.webp`:G.view==='wall'?`esc/wall_b${G.box?1:0}_g${G.glass?1:0}_d${G.door?1:0}.webp`:'esc/cab.webp'}
 ['face','car_b1_h0','car_b0_h0','car_b0_h1','car_b1_h1','wall_b0_g0_d0','wall_b1_g0_d0','wall_b1_g1_d0','wall_b1_g1_d1','cab'].forEach(n=>{const i=new Image();i.src='esc/'+n+(n==='face'?'.jpg':'.webp')});
 
 /* ---------- grain texture ---------- */
@@ -142,7 +146,7 @@ const H={
       <g font-size="38" fill="#5a1418" text-anchor="middle"><text x="100" y="180">${SYM[SOL[0]]}</text><text x="150" y="180">${SYM[SOL[1]]}</text><text x="200" y="180">${SYM[SOL[2]]}</text></g></svg><p>${esc(t('darkP2'))}</p>`);
     if(first){setTimeout(()=>{play('steps',.9);hap([0,550,1100,1650])},1400)}},
   clock(){play('tick',.5);zoom(t('clockT'),`<div class="shot" style="background-image:url(${imgFor()});background-size:420%;background-position:50% 30.5%;aspect-ratio:3/1"></div><p>${esc(t('clockP'))}</p>`)},
-  map(){play('tick',.5);const sx=i=>18+i*30;zoom(t('mapT'),`<svg viewBox="0 0 300 190"><rect width="300" height="190" rx="14" fill="#ece9df"/><rect width="300" height="26" rx="12" fill="#e0102e"/><text x="14" y="18" font-size="13" font-weight="900" fill="#fff" font-family="Inter,system-ui">LINIE 13</text>
+  map(){play('tick',.5);const sx=i=>18+i*30;zoom(t('mapT'),`<svg viewBox="0 0 300 190"><rect width="300" height="190" rx="14" fill="#ece9df"/><rect width="300" height="26" rx="12" fill="#e0102e"/><text x="14" y="18" font-size="13" font-weight="900" fill="#fff" font-family="Inter,system-ui">${esc(SG.line)}</text>
       <line x1="${sx(0)}" y1="104" x2="${sx(8)}" y2="104" stroke="#e0102e" stroke-width="6" stroke-linecap="round"/>
       ${STATIONS.map((s,i)=>`<circle cx="${sx(i)}" cy="104" r="9" fill="#fff" stroke="#1c1c1e" stroke-width="2.5"/><text x="${sx(i)}" y="107.5" text-anchor="middle" font-size="10" font-weight="900" fill="#1c1c1e" font-family="Inter,system-ui">${s[1]}</text>
       ${s[2]?`<circle cx="${sx(i)}" cy="80" r="6" fill="#e0102e"/><circle cx="${sx(i)-2}" cy="78" r="1.6" fill="#fff" opacity=".6"/>`:''}

@@ -114,12 +114,13 @@ $('reveal').onclick=()=>{
   save();KK.record('imp',{players:S.players.slice(),winners:R.caught?S.players.filter(n=>!R.imps.includes(n)):R.imps.slice()});paintResult();show('result');
   if(caught){[660,880,1175].forEach((f,i)=>tone(f,.2,.1,i*.12));buzz(60)}else{tone(330,.3,.12);tone(220,.5,.12,.25);buzz([80,50,80])}
 };
-function paintResult(){
+let paintResult=()=>{
   const c=R.caught;$('rM').innerHTML=KK_ART('imp',c?'caught':'');{const x=resText(c,R.imps,R.vote);$('rTitle').textContent=x[0];$('rText').textContent=x[1]}$('rTitle').style.color=c?'var(--grn)':'var(--red)';
   $('rWord').textContent=R.w[L]||R.w.de||R.w.tr;
   const list=S.players.map(n=>[n,S.scores[n]||0]).sort((a,b)=>b[1]-a[1]);
-  $('sb').innerHTML=list.map(([n,s],i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(n)}</span>${R.gain[n]?`<span class="plus">+${R.gain[n]}</span>`:''}<b>${s}</b></li>`).join('');
+  $('sb').innerHTML=list.map(([n,s])=>`<li><span class="r">${list.findIndex(x=>x[1]===s)+1}</span><span class="nm">${esc(n)}</span>${R.gain[n]?`<span class="plus">+${R.gain[n]}</span>`:''}<b>${s}</b></li>`).join('');
 }
+{const b=document.createElement('button');b.type='button';b.className='koskip';b.id='scR';b.style.margin='14px auto 6px';b.textContent={de:'Punkte zurücksetzen',tr:'Puanları sıfırla',en:'Reset scores'}[L]||'';$('sb').after(b);b.onclick=()=>{S.scores={};R.gain={};save();paintResult();b.classList.add('hide')};const p0=paintResult;paintResult=()=>{p0();b.classList.toggle('hide',!Object.values(S.scores).some(x=>x>0))};if(window.KO&&KO.code)b.remove()}
 $('again').onclick=startRound;$('go').onclick=startRound;
 $('toSetup').onclick=()=>{renderSetup();show('setup')};
 $('back').onclick=()=>{clearInterval(timer);if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
@@ -186,7 +187,7 @@ function online(){
   function paintRes(){const r=st.res||{},c=r.caught;$('rM').innerHTML=KK_ART('imp',c?'caught':'');const imps=st.imps.map(nm),x=resText(c,imps,r.top===NONE?NONE:r.top?nm(r.top):null);$('rTitle').textContent=x[0];$('rTitle').style.color=c?'var(--grn)':'var(--red)';
     $('rText').textContent=r.tie?(imps.length?o('tieT')+' Impostor: '+imps.join(', '):t('noImp')):x[1];$('rWord').textContent=st.w[L]||st.w.de||st.w.tr;
     const list=st.order.map(id=>[id,(st.sc||{})[id]||0]).sort((a,b)=>b[1]-a[1]);
-    $('sb').innerHTML=list.map(([id,v],i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(nm(id))} <small style="opacity:.55">${esc(o('votesFor',{n:(r.c||{})[id]||0}))}</small></span>${(st.gain||{})[id]?`<span class="plus">+${st.gain[id]}</span>`:''}<b>${v}</b></li>`).join('');
+    $('sb').innerHTML=list.map(([id,v])=>`<li><span class="r">${list.findIndex(x=>x[1]===v)+1}</span><span class="nm">${esc(nm(id))} <small style="opacity:.55">${esc(o('votesFor',{n:(r.c||{})[id]||0}))}</small></span>${(st.gain||{})[id]?`<span class="plus">+${st.gain[id]}</span>`:''}<b>${v}</b></li>`).join('');
     if(resK!==st.seq){resK=st.seq;KK.record('imp',{players:st.order.map(nm),winners:(c?st.order.filter(id=>!st.imps.includes(id)):st.imps).map(nm)});if(lastPh&&lastPh!=='result'){if(c){[660,880,1175].forEach((f,i)=>tone(f,.2,.1,i*.12));buzz(60)}else{tone(330,.3,.12);tone(220,.5,.12,.25);buzz([80,50,80])}}}
     $('toSetup').textContent=KO.t('lobby');document.querySelector('#result .row2').classList.toggle('hide',!host());wR.textContent=host()?'':KO.t('wait',{n:nm(room.meta.host)});show('result')}
   function sync(){st=room.st&&room.st.g==='imp'?room.st:null;if(st&&!st.imps)st.imps=[];/* the server does not store empty lists */if(!st){clearInterval(tmr);lastPh=null;myVote=null;R=null;paintSetup();return}
