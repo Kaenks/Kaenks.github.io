@@ -411,9 +411,8 @@ function orbSvg(){const figs=['who','imp','emoji'];return `<svg class="orb" view
 function paintFriends(){const pr=KK.profile()||{};const nm=pr.name||t('profNew');const u=pr.user?'@'+pr.user:t('meSub');
   pgFr.innerHTML=`<div class="atop"><h1 data-sl="friends">${esc(t('friends'))}</h1><button class="aav" type="button" aria-label="Profile"></button></div>
   <div class="acard"><button class="ame" type="button" id="frMe"><span class="aav"></span><span class="mt"><b>${esc(nm)}</b><small>${esc(u)}</small></span>${IC.chev}</button></div>
+  <div class="acard arows" style="margin-top:14px"><button class="arw" type="button" data-kf="add"><span class="ri">${IC.plus}</span><span class="rt"><b>${esc(t('frAdd'))}</b></span>${IC.chev}</button></div>
   ${friendsList()}
-  <h2 class="ash">${esc(t('frGet'))}</h2>
-  <div class="acard"><div class="aorb">${orbSvg()}<p>${esc(t('frGetB'))}</p><button class="apill" type="button" data-kf="add">${IC.plus}<span>${esc(t('frAdd'))}</span></button></div></div>
   <h2 class="ash">${esc(t('frPlay'))}</h2>
   <div class="acard arows"><a class="arw" href="#online"><span class="ri">${IC.online}</span><span class="rt"><b>${esc(t('frLobby'))}</b><small>${esc(t('frLobbyB'))}</small></span>${IC.chev}</a>
    <button class="arw" type="button" data-kf="r"><span class="ri">${IC.trophy}</span><span class="rt"><b>${esc(t('frRank'))}</b><small>${esc(t('frRankB'))}</small></span>${IC.chev}</button>
