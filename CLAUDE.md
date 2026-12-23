@@ -9,6 +9,8 @@
 - NEWS entries: keep them short and generic (e.g. "Verbesserungen und Optimierungen", "Fehlerbehebungen", "Sicherheit"); do not describe technical details. A new game or feature may be named in one short line.
 - Always ask the user before pushing/publishing.
 
+- Jede Änderung auch auf der Website (`index.html`: Spieleliste, Texte) und in `datenschutz.html` + `app/datenschutz.html` (beide gleich halten) nachziehen, wenn sie davon betroffen sind.
+
 ## Känks TV (app/tv.html, tv.js, tv-data.js)
 - Läuft in alten TV-Browsern (Samsung 2021 = Chromium 76): kein `?.`/`??`, kein clamp/min/max, color-mix, flex-gap, aspect-ratio, inset. Feste Bühne 1920 × 1080 px, einmal skaliert. Bewegt werden nur transform und opacity.
 - Zeigt nie Geheimnisse (Impostor, Pantomime-Wort, Ziel, Bombenzeit). Neues Online-Spiel = eigene Ansicht in `G` + Farbe in `TINT`.
