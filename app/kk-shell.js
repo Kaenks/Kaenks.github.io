@@ -375,7 +375,7 @@ function paintOnline(){pgOn.innerHTML=`<div class="atop"><h1>${esc(t('online'))}
   i.oninput=()=>{const v=window.KO?KO.clean(i.value):i.value;if(v!==i.value)i.value=v;onErr('');if(v.length===4)go()};pgOn.querySelector('form').onsubmit=e=>{e.preventDefault();go()};
   pgOn.querySelector('#onMk').onclick=()=>onGo({new:'1'});onFriends();paintAv();
   if(window.KO&&KO.last&&KO.last())KO.lastOk().then(c=>{const b=pgOn.querySelector('.obk');if(c&&b)b.innerHTML=`<a class="acard ame" href="lobby.html?room=${encodeURIComponent(c)}${KO.mock?'&mock=1':''}"><span class="okd"></span><span class="mt"><b>${esc(t('onBk'))}</b><small>${esc(c)}</small></span>${IC.chev}</a>`})}
-pgOn.addEventListener('click',e=>{if(!e.target.closest('a.jn')&&e.target.closest('[data-kf]'))openFriends()});
+pgOn.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;const pf=e.target.closest('[data-pf]');if(pf){KF.profile(pf.dataset.pf);return}const k=e.target.closest('[data-kf]');if(k)openFriends(k.dataset.kf)});
 addEventListener('pageshow',e=>{if(e.persisted&&document.body.dataset.tab==='online')paintOnline()});
 const AR=g=>window.KK_ART?KK_ART(g):'';
 const CATS=[['new','#3b3fa8','#2a2580',g=>g.isNew],['online','#f08a5d','#e04a55',g=>ONLINE.includes(g.id)],['two','#3c9be2','#1f5c99',g=>g.p==='p_2'],['group','#3b4452','#151a22',g=>g.p==='p_3'||g.p==='p_4'],
@@ -412,17 +412,17 @@ function paintFriends(){const pr=KK.profile()||{};const nm=pr.name||t('profNew')
   <div class="acard"><button class="ame" type="button" id="frMe"><span class="aav"></span><span class="mt"><b>${esc(nm)}</b><small>${esc(u)}</small></span>${IC.chev}</button></div>
   ${friendsList()}
   <h2 class="ash">${esc(t('frGet'))}</h2>
-  <div class="acard"><div class="aorb">${orbSvg()}<p>${esc(t('frGetB'))}</p><button class="apill" type="button" data-kf="1">${IC.plus}<span>${esc(t('frAdd'))}</span></button></div></div>
+  <div class="acard"><div class="aorb">${orbSvg()}<p>${esc(t('frGetB'))}</p><button class="apill" type="button" data-kf="add">${IC.plus}<span>${esc(t('frAdd'))}</span></button></div></div>
   <h2 class="ash">${esc(t('frPlay'))}</h2>
   <div class="acard arows"><a class="arw" href="#online"><span class="ri">${IC.online}</span><span class="rt"><b>${esc(t('frLobby'))}</b><small>${esc(t('frLobbyB'))}</small></span>${IC.chev}</a>
-   <button class="arw" type="button" data-kf="1"><span class="ri">${IC.trophy}</span><span class="rt"><b>${esc(t('frRank'))}</b><small>${esc(t('frRankB'))}</small></span>${IC.chev}</button>
-   <button class="arw" type="button" data-kf="1"><span class="ri">${IC.qr}</span><span class="rt"><b>${esc(t('frCode'))}</b><small>${esc(t('frCodeB'))}</small></span>${IC.chev}</button></div>`;
+   <button class="arw" type="button" data-kf="r"><span class="ri">${IC.trophy}</span><span class="rt"><b>${esc(t('frRank'))}</b><small>${esc(t('frRankB'))}</small></span>${IC.chev}</button>
+   <button class="arw" type="button" data-kf="c"><span class="ri">${IC.qr}</span><span class="rt"><b>${esc(t('frCode'))}</b><small>${esc(t('frCodeB'))}</small></span>${IC.chev}</button></div>`;
   paintAv()}
 function friendsList(){const fl=window.KF&&KF.list?KF.list():[];if(!fl.length)return '';
-  return `<h2 class="ash">${esc(t('myFr'))} · ${fl.length}</h2><div class="acard arows">${fl.map(f=>`<div class="arw afr${f.on?' on':''}" role="button" tabindex="0" data-kf="1"><span class="fa">${KF.avHTML(f)}<i></i></span><span class="rt"><b>${esc(f.n)}</b><small>${esc(f.status)}</small></span>${f.r?`<a class="jn" href="lobby.html?room=${encodeURIComponent(f.r)}">${esc(t('join'))}</a>`:IC.chev}</div>`).join('')}</div>`}
+  return `<h2 class="ash">${esc(t('myFr'))} · ${fl.length}</h2><div class="acard arows">${fl.map(f=>`<div class="arw afr${f.on?' on':''}" role="button" tabindex="0" data-pf="${esc(f.id)}"><span class="fa">${KF.avHTML(f)}<i></i></span><span class="rt"><b>${esc(f.n)}</b><small>${esc(f.status)}</small></span>${f.r?`<a class="jn" href="lobby.html?room=${encodeURIComponent(f.r)}">${esc(t('join'))}</a>`:IC.chev}</div>`).join('')}</div>`}
 if(window.KF&&KF.sub)KF.sub(()=>{if(document.body.dataset.tab==='friends')paintFriends();if(document.body.dataset.tab==='online')onFriends()});
-pgFr.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;if(e.target.closest('#frMe')){openGC();return}if(e.target.closest('[data-kf]'))openFriends()});
-function openFriends(){const pr=KK.profile()||{};if(!pr.name){openEdit();return}if(window.KF)KF.open()}
+pgFr.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;if(e.target.closest('#frMe')){openGC();return}const pf=e.target.closest('[data-pf]');if(pf){KF.profile(pf.dataset.pf);return}const k=e.target.closest('[data-kf]');if(k)openFriends(k.dataset.kf)});
+function openFriends(go){const pr=KK.profile()||{};if(!pr.name){openEdit();return}if(window.KF)KF.open(null,go)}
 
 /* word packs (star) */
 const PKI={trend:['🔥','#ff2d87'],gaming:['🎮','#7b2cff'],football:['⚽','#1f9d55'],austria:['🏔️','#e0103a'],turkey:['🧿','#0a84ff']};
@@ -483,13 +483,13 @@ function paintGC(){if(!gc)return;const pr=KK.profile()||{},s=KK.stats(),got=(KK.
   gc.querySelector('.gcb').innerHTML=`<div class="gchd"><button class="gcav" type="button" id="gcAv" aria-label="${esc(t('ePhoto'))}">${KK.avatarHTML(pr)}</button><h1>${esc(big)}</h1>${small?`<p>${esc(small)}</p>`:''}<button class="gced" type="button" id="gcEd">${esc(t('edit'))}</button></div>
    <h2>${esc(t('gcFriends'))}</h2>
    <div class="gcg"><button class="gcr" type="button" data-kf="1"><span class="gix">${IC.friends}</span><span class="gtx"><b>${esc(t('gcAll'))}</b><small>${esc(t('gcAllB'))}</small></span>${IC.chev}</button></div>
-   <div class="gcg"><button class="gcr" type="button" data-kf="1"><span class="gix">${IC.addP}</span><span class="gtx"><b>${esc(t('gcAdd'))}</b></span>${IC.chev}</button><button class="gcr" type="button" data-kf="1"><span class="gix">${IC.trophy}</span><span class="gtx"><b>${esc(t('gcRank'))}</b></span>${IC.chev}</button></div>
+   <div class="gcg"><button class="gcr" type="button" data-kf="add"><span class="gix">${IC.addP}</span><span class="gtx"><b>${esc(t('gcAdd'))}</b></span>${IC.chev}</button><button class="gcr" type="button" data-kf="r"><span class="gix">${IC.trophy}</span><span class="gtx"><b>${esc(t('gcRank'))}</b></span>${IC.chev}</button></div>
    <h2>${esc(t('gcOver'))}</h2>
    <div class="gcg"><button class="gcr tall" type="button" data-st="1"><span class="gix big">🎲</span><span class="gtx"><b>${esc(t('gcGames'))}</b><small>${esc(t('gcGamesB',{n:s.total||0}))}</small></span>${IC.chev}</button></div>
    <div class="gcg"><button class="gcr tall" type="button" data-st="1"><span class="gix big">🏅</span><span class="gtx"><b>${esc(t('gcAch'))}</b><small>${esc(t('gcAchB',{n:got,m:(KK.ACH||[]).length}))}</small></span>${IC.chev}</button></div>
    ${stk>=2?`<div class="gcg"><button class="gcr tall" type="button" data-st="1"><span class="gix big">🔥</span><span class="gtx"><b>${esc(t('gcStreak'))}</b><small>${esc(t('gcStreakB',{n:stk}))}</small></span>${IC.chev}</button></div>`:''}`;
   gc.querySelector('#gcAv').onclick=avatarMenu;gc.querySelector('#gcEd').onclick=openEdit;
-  gc.querySelectorAll('[data-kf]').forEach(b=>b.onclick=()=>{closeGC();openFriends()});gc.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{closeGC();document.querySelectorAll('.sheet:not(.hide)').forEach(x=>x.classList.add('hide'));K.openStats()})}
+  gc.querySelectorAll('[data-kf]').forEach(b=>b.onclick=()=>{closeGC();openFriends(b.dataset.kf)});gc.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{closeGC();document.querySelectorAll('.sheet:not(.hide)').forEach(x=>x.classList.add('hide'));K.openStats()})}
 function swipeClose(sh,close){let y0=null,dy=0,drag=false,t0=0;
   sh.addEventListener('touchstart',e=>{if(sh.scrollTop>2||e.target.closest('input')){y0=null;return}y0=e.touches[0].clientY;dy=0;drag=false;t0=Date.now()},{passive:true});
   sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(!drag){if(d>8&&sh.scrollTop<=0)drag=true;else{if(d<-4)y0=null;return}}dy=Math.max(0,d);if(e.cancelable)e.preventDefault();sh.style.transition='none';sh.style.transform=`translateY(${dy}px)`},{passive:false});
