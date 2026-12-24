@@ -253,7 +253,7 @@ KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const free=()=>KK.hold&&KK.hold('dl
   if(!document.getElementById('ksCss2')){const st=document.createElement('style');st.id='ksCss2';st.textContent=css;document.head.appendChild(st)}
   document.body.appendChild(d);try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}
   d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave();free()}};
-KK.leaveNow=()=>{const b=document.getElementById('back')||document.getElementById('cBack');if(!b){location.href='index.html';return}allow=true;try{b.click()}finally{allow=false}};
+KK.leaveNow=()=>{const b=document.getElementById('back')||document.getElementById('cBack');if(!b){KK.home();return}allow=true;try{b.click()}finally{allow=false}};
 document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');if(!b||allow||window.KS_OFF||GID==='pan')return;if(!inGame())return;e.preventDefault();e.stopImmediatePropagation();
   if(END&&END())return;
   KK.confirmLeave(()=>{allow=true;b.click();allow=false})},true);

@@ -33,7 +33,7 @@ window.NG=function(cfg){
     let pool=[...Array(n).keys()].filter(i=>!used.includes(i));if(!pool.length){/* everything seen: start again, but not with the cards of the last minutes */used=used.filter(i=>i<n).slice(-Math.floor(n/4));pool=[...Array(n).keys()].filter(i=>!used.includes(i))}
     const i=pool[Math.floor(Math.random()*pool.length)];used.push(i);try{localStorage.setItem(ukey,JSON.stringify(used))}catch(e){}return i};
   N.board=(sc,unit)=>Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([n,s],i,a)=>`<li><span class="r">${a.findIndex(x=>x[1]===s)+1}</span><span class="nm">${esc(n)}</span><b>${s}${unit||''}</b></li>`).join('');
-  $('back').onclick=()=>{if(N.VIEW==='setup')location.href='index.html';else{N.renderSetup();N.show('setup')}};
+  $('back').onclick=()=>{if(N.VIEW==='setup')KK.home();else{N.renderSetup();N.show('setup')}};
   /* online: show all texts right away, before the server has answered */
   if(window.KO&&KO.code)N.applyLang();
   return N;

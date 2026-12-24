@@ -45,7 +45,7 @@ function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(id
   const ord=N.shuffle(ids.slice()),mode=ids.length>=4?'t':'s';const teams=mode==='t'?[ord.filter((_,i)=>i%2===0),ord.filter((_,i)=>i%2===1)]:ord.map(id=>[id]);
   const x={g:'pan',seq:1,mode,teams,sc:teams.map(()=>0),pos:{},turn:0,total:(S.rounds||2)*teams.length,dur:(S.time||60)*1000,phase:'ready',log:[],used:KO.used('pan',[])};setActor(x);KO.setSt(C,x)}
 $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
-$('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+$('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
 const isActor=()=>st&&st.actor===KO.uid;
 const ctrl=()=>st&&(isActor()||(host()&&!on(st.actor)));
 const adv=x=>{x.pos=x.pos||{};x.pos[x.ti]=(x.pos[x.ti]||0)+1;x.turn++;if(x.turn>=x.total){x.phase='over';x.seq++;return x}setActor(x);x.phase='ready';x.log=[];x.w=null;x.seq++;return x};

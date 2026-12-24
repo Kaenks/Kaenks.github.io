@@ -237,7 +237,7 @@ function addActs(el){if(el.querySelector('.kp-acts'))return;el.classList.add('kp
   const d=document.createElement('div');d.className='kp-acts';const set=el.querySelector('#toSetup'),own=el.querySelector('#shareB');if(own)own.style.display='none';
   d.innerHTML=tile('wheel','pen')+tile(own?'own':'share','share')+(KK.nightStats&&KK.nightStats().g>=1?tile('night','night'):'')+(set&&!ko?tile('set','set'):'');
   const row=el.querySelector('.row2,.wrow,.acts');if(row)row.classList.add('kp-main');el.insertBefore(d,row||null);
-  if(row&&set&&!ko){set.classList.add('e57h');const o=document.createElement('button');o.type='button';o.className='glass e57o';o.textContent=ETX.other;o.onclick=()=>{location.href='index.html'};row.appendChild(o)}
+  if(row&&set&&!ko){set.classList.add('e57h');const o=document.createElement('button');o.type='button';o.className='glass e57o';o.textContent=ETX.other;o.onclick=()=>{KK.home()};row.appendChild(o)}
   /* online: the host picks the next game right here, everyone comes along */
   if(ko&&window.KO&&KO.PAGES){const n=document.createElement('div');n.className='nx8';n.innerHTML=`<b>${esc(ETX.nx)}</b><div>${Object.keys(KO.PAGES).filter(g=>KO.PAGES[g]!==page).map(g=>`<button type="button" data-g="${g}">${window.KK_ART?KK_ART(g):''}</button>`).join('')}</div>`;
     n.onclick=e=>{const b=e.target.closest('[data-g]');if(!b||n.dataset.b)return;n.dataset.b=1;b.classList.add('on');KO.next(b.dataset.g).catch(()=>{delete n.dataset.b;b.classList.remove('on')})};d.after(n)}

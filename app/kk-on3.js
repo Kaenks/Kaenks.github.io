@@ -34,7 +34,7 @@ const draw=(x,n)=>{let u=(x.used||[]).slice();let p=[...Array(n).keys()].filter(
 function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<(X.min||2)){$('err').textContent=N.t(X.errMin||'errP');return}$('err').textContent='';
   const x=Object.assign({g:id,seq:1,order:KK.ordered(ids),sc:{},n:1,used:KO.used(id,[])},cfg());ids.forEach(i=>x.sc[i]=0);M.init(x);KO.setSt(C,x)}
 $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
-$('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+$('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
 const endB=()=>host()?`<button class="glass one5" type="button" data-a="end">${esc(t('end'))}</button>`:'';
 const wait=()=>`<p class="o3n">${esc(KO.t('wait',{n:nm(room.meta.host)}))}</p>`;
 /* same guards for every "next": only the host phone moves the round on */

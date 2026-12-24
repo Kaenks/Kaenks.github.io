@@ -137,7 +137,7 @@ function online(){
     const x={g:'wave',solo,goal:S.goal,sc:[0,0],ps:[0,0],team:Math.random()<.5?0:1,used:KO.used('wave',[])};if(solo){x.order=ids;x.i=0;x.ps2={};ids.forEach(id=>x.ps2[id]=0)}else x.tm=[ids.filter((_,i)=>i%2===0),ids.filter((_,i)=>i%2===1)];
     KO.setSt(C,turnX(x))}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
-  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
   $('tEnd').onclick=()=>{if(host())act(x=>{x.phase='over';x.seq++;return x})};
   /* the host can move on when the people who are needed have lost the connection */
   const mkS=(ref,ok,fn)=>{const b=document.createElement('button');b.type='button';b.className='koskip hide';ref.after(b);b.onclick=()=>{if(host()&&st&&ok(st))act(x=>{if(!ok(x))return;return fn(x)})};return x=>{b.textContent=KO.t('skip',{n:x.phase==='secret'?nm(x.psy):x.phase==='guess'?gName(x):tName(1-x.team)});b.classList.toggle('hide',!(host()&&ok(x)))}};

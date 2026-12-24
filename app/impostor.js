@@ -123,7 +123,7 @@ let paintResult=()=>{
 {const b=document.createElement('button');b.type='button';b.className='koskip';b.id='scR';b.style.margin='14px auto 6px';b.textContent={de:'Punkte zurücksetzen',tr:'Puanları sıfırla',en:'Reset scores'}[L]||'';$('sb').after(b);b.onclick=()=>{S.scores={};R.gain={};save();paintResult();b.classList.add('hide')};const p0=paintResult;paintResult=()=>{p0();b.classList.toggle('hide',!Object.values(S.scores).some(x=>x>0))};if(window.KO&&KO.code)b.remove()}
 $('again').onclick=startRound;$('go').onclick=startRound;
 $('toSetup').onclick=()=>{renderSetup();show('setup')};
-$('back').onclick=()=>{clearInterval(timer);if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
+$('back').onclick=()=>{clearInterval(timer);if(VIEW==='setup')KK.home();else{renderSetup();show('setup')}};
 function rerender(){if(!R)return;if(VIEW==='pass')showPass();else if(VIEW==='talk')paintTalk();else if(VIEW==='vote')paintVote();else if(VIEW==='result')paintResult()}
 $('hm').innerHTML=KK_ART('imp','','art hm');$('lockM').innerHTML=KK_ART('imp');
 if(window.KO&&KO.code){applyLang();online()}else{renderSetup();show('setup')}
@@ -151,7 +151,7 @@ function online(){
     const sc=keep&&st&&st.sc?st.sc:{};ids.forEach(id=>{if(sc[id]==null)sc[id]=0});
     KO.setSt(C,{g:'imp',seq:1,order:ids,imps:shuffle(ids.slice()).slice(0,impN()),par:!S.imp,w:pickWord(),hint:!!S.hint,time:S.time,phase:'role',seen:{},votes:{},sc,starter:ids[Math.floor(Math.random()*ids.length)]})}
   $('go').onclick=()=>{if(host())newRound(false)};$('again').onclick=()=>{if(host())newRound(true)};
-  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
   /* role: hold to look at your own secret */
   $('nextP').onclick=()=>{close();act(x=>{x.seen=x.seen||{};if(x.phase!=='role'||x.seen[KO.uid])return;x.seen[KO.uid]=true;const need=x.order.filter(id=>on(id));if(need.every(id=>x.seen[id])){x.phase='talk';x.t0=KO.now()}x.seq++;return x})};
   $('toVote').onclick=()=>{if(host())act(x=>{if(x.phase!=='talk')return;x.phase='vote';x.seq++;return x})};

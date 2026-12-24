@@ -55,7 +55,7 @@ $('endG').onclick=over;
 function over(){KK.undoClear&&KK.undoClear();const list=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);KK.record('tod',{players:Object.keys(G.sc),winners:top.map(x=>x[0])});$('oWin').textContent=top.length>1?t('tie'):t('won',{n:top[0][0]});
   $('sb').innerHTML=list.map(([n,s],i)=>`<li><span class="r">${i+1}</span><span class="nm">${esc(n)}</span><b>${s}</b></li>`).join('');show('over');[523,659,784,1047].forEach((f,i)=>tone(f,.25,.08,'sine',i*.13));buzz([60,40,60])}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{renderSetup();show('setup')};
-$('back').onclick=()=>{if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
+$('back').onclick=()=>{if(VIEW==='setup')KK.home();else{renderSetup();show('setup')}};
 function rerender(){if(!G)return;if(VIEW==='card')paintCard();else if(VIEW==='choose'&&G.cur)choose()}
 $('hm').innerHTML=KK_ART('tod','','art hm');$('oArt').innerHTML=KK_ART('cup');
 if(window.KO&&KO.code){applyLang();online()}else{renderSetup();show('setup')}
@@ -68,7 +68,7 @@ function online(){
   const wS=mk('div','kowait',$('go')),wC=mk('div','kowait',$('picks')||document.querySelector('#choose .picks')),wK=mk('div','kowait',document.querySelector('#card .acts3')),wO=mk('div','kowait',document.querySelector('#over .row2'));
   const sk=document.createElement('button');sk.className='koskip hide';$('endG').before(sk);
   $('toSetup').removeAttribute('data-i');
-  const lobby=()=>{location.href=KO.url('lobby.html',C)};
+  const lobby=r=>{if(r&&r.meta)KO.keep(C,r);KK.go(KO.url('lobby.html',C))};
   $('back').onclick=lobby;
   const linesO=(k,sp)=>{const c=BASE[L]||BASE.de;return deckOf(c,k,sp).map(x=>x.trim()).filter(Boolean)};
   function drawO(s,k){const kk=k==='t'?'t':'p',key=kk+s.spice,n=linesO(kk,s.spice).length;s.used=s.used||{};let used=(s.used[key]||[]).slice();let pool=[...Array(n).keys()].filter(i=>!used.includes(i));if(!pool.length){used=[];pool=[...Array(n).keys()]}
@@ -83,7 +83,7 @@ function online(){
     const s={g:'tod',seq:0,order:KK.ordered(ids),sc:{},i:0,cur:null,last:null,pick:S.pick,spice:S.spice,used:KO.used('tod',{})};ids.forEach(id=>s.sc[id]=0);KO.setSt(C,nextTurn(s))}
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!KO.isHost(room))return;S[g.dataset.k]=b.dataset.v;save();KO.setMeta(C,{cfg:{pick:S.pick,spice:S.spice}});applyLang()});
   $('go').onclick=()=>{if(KO.isHost(room))newGame()};$('again').onclick=()=>{if(KO.isHost(room))newGame()};
-  $('toSetup').onclick=async()=>{if(!KO.isHost(room)){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!KO.isHost(room)){lobby();return}await KO.toLobby(C)};
   $('pT').onclick=()=>act(s=>{if(s.phase!=='choose')return;s.k='t';s.ci=drawO(s,'t');s.phase='card';s.seq++;return s});
   $('pD').onclick=()=>act(s=>{if(s.phase!=='choose')return;s.k='d';s.ci=drawO(s,'d');s.phase='card';s.seq++;return s});
   $('kNew').onclick=()=>act(s=>{if(s.phase!=='card'||!s.re)return;s.re=false;s.ci=drawO(s,s.k);s.seq++;return s});
@@ -124,7 +124,7 @@ function online(){
           const xb=penO.querySelector('.pk-x');if(xb){if(mine)xb.style.display='none';else xb.addEventListener('click',()=>{penClosed=P.k;penO=null})}}
         else if(penO&&penO.sync)penO.sync(s.pen)}}}
   let prevSt=null;
-  function sync(){if(!room||!room.meta){lobby();return}if(room.meta.status!=='play'||room.meta.game!=='tod'){lobby();return}
+  function sync(){if(!room||!room.meta){lobby();return}if(room.meta.status!=='play'||room.meta.game!=='tod'){lobby(room);return}
     if(!(room.players&&room.players[KO.uid])){KO.join(C).catch(lobby);return}
     KO.autoHost(C,room);KO.badge(C,room);KO.reactions(C,room);KO.penSync(C,room);st=room.st&&room.st.g==='tod'?room.st:null;
     if(st&&prevSt&&prevSt.phase==='card'&&st.seq!==prevSt.seq&&st.phase==='choose'&&((st.sc||{})[prevSt.cur]||0)>((prevSt.sc||{})[prevSt.cur]||0)&&KK.nightLog)KK.nightLog(prevSt.k==='t'?'truth':'dare',{who:nm(prevSt.cur)});prevSt=st;

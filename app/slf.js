@@ -173,7 +173,7 @@ function newGame(){const ids=KK.ordered(KO.players(room).filter(p=>p.on).map(p=>
   const tot={};ids.forEach(i=>tot[i]=0);
   KO.setSt(C,{g:'slf',cats:sortCats(S.cats),time:S.time,rounds:S.rounds,lv:S.lv,lang:N.L,order:ids,ri:0,picker:ids[0],used:[''],phase:'roll',seq:1,tot})}
 $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
-$('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+$('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
 const rnd=x=>N.t('round',{r:x.ri+1,n:x.rounds});
 const inGame=x=>x.order.includes(KO.uid);
 

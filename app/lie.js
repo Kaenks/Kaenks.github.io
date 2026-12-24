@@ -97,7 +97,7 @@ function online(){
   function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
     const x={g:'lie',order:KK.ordered(ids),sc:{},i:0,rounds:S.rounds,mode:S.mode,used:KO.used('lie',{})};ids.forEach(id=>x.sc[id]=0);KO.setSt(C,prep(x))}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
-  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
   const isT=()=>st&&st.teller===KO.uid;
   $('tNew').onclick=()=>{if(isT())act(x=>{if(x.phase!=='prep'||x.teller!==KO.uid)return;pickTp(x);x.seq++;return x})};
   $('wr').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-lie]');if(!b||!isT()||!prepK)return;prepK.lie=+b.dataset.lie;$('wr').querySelectorAll('label').forEach((l,i)=>l.classList.toggle('lie',i===prepK.lie));$('tErr').textContent=''},true);

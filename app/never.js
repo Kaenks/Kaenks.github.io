@@ -55,7 +55,7 @@ function online(){
   function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<2){$('err').textContent=N.t('errP');return}$('err').textContent='';
     const x={g:'never',seq:1,order:KK.ordered(ids),lv:{},hit:{},n:1,lives:S.lives||5,mode:S.mode,phase:'q',used:KO.used('never',{})};ids.forEach(id=>x.lv[id]=x.lives);x.reader=x.order[0];x.q=pick(x);KO.setSt(C,x)}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
-  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
   const canRead=()=>st&&(st.reader===KO.uid||(host()&&!on(st.reader)));
   const alive=x=>x.order.filter(id=>room.players[id]&&(x.lv[id]||0)>0);
   $('nGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled||!st||st.phase!=='q'||b.dataset.p!==KO.uid)return;const was=!!(st.hit||{})[KO.uid];

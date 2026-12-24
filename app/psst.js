@@ -68,7 +68,7 @@ const isFinal=()=>S.rounds>1&&Math.floor(G.turn/G.teams.length)+1===S.rounds;
 $('nextT').onclick=()=>{const tm=cur();tm.s+=score()*(isFinal()?2:1);tm.a++;G.turn++;if(G.turn>=G.teams.length*S.rounds)return over();showReady()};
 function over(){const list=[...G.teams].sort((a,b)=>b.s-a.s),top=list.filter(x=>x.s===list[0].s);KK.record('tabu',{players:G.teams.flatMap(x=>x.ps||[]),winners:top.flatMap(x=>x.ps||[])});$('oWin').textContent=top.length>1?t('tie'):t('won',{n:top[0].n});board($('oBoard'));show('over');[523,659,784,1047].forEach((f,i)=>tone(f,.25,.08,'sine',i*.13));buzz([60,40,60])}
 $('go').onclick=start;$('again').onclick=start;$('toSetup').onclick=()=>{renderSetup();show('setup')};
-$('back').onclick=()=>{clearInterval(timer);if(G)G.cd=false;if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
+$('back').onclick=()=>{clearInterval(timer);if(G)G.cd=false;if(VIEW==='setup')KK.home();else{renderSetup();show('setup')}};
 document.addEventListener('visibilitychange',()=>{if(!G||VIEW!=='play'||G.cd)return;if(document.hidden){clearInterval(timer);G.rem=G.end-Date.now()}else if(G.rem!=null){G.end=Date.now()+G.rem;G.rem=null;timer=setInterval(tick,200)}});
 function rerender(){if(!G)return;if(VIEW==='ready')showReady();else if(VIEW==='end')renderEnd();else if(VIEW==='over')over()}
 $('hm').innerHTML=KK_ART('tabu','','art hm');$('rArt').innerHTML=KK_ART('tabu');$('oArt').innerHTML=KK_ART('cup');

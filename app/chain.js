@@ -57,7 +57,7 @@ function online(){
   const wS=mk('kowait',$('go')),wO=mk('kowait',document.querySelector('#over .row2'));
   const sk=document.createElement('button');sk.className='koskip hide';$('cEnd').before(sk);
   $('toSetup').removeAttribute('data-i');
-  const lobby=()=>{cancelAnimationFrame(raf2);location.href=KO.url('lobby.html',C)};
+  const lobby=r=>{cancelAnimationFrame(raf2);if(r&&r.meta)KO.keep(C,r);KK.go(KO.url('lobby.html',C))};
   $('back').onclick=lobby;$('cBack').onclick=lobby;
   const nCats=BLITZ.cats.de.trim().split('\n').length;
   const catTxt=i=>(BLITZ.cats[N.L]||BLITZ.cats.de).trim().split('\n')[i].trim();
@@ -70,7 +70,7 @@ function online(){
     const s={g:'chain',seq:1,order:KK.ordered(list),lv:{},dead:false,phase:'play',dur:S.time*1000,lives:S.lives,snd:S.snd,used:KO.used('chain',[])};list.forEach(id=>s.lv[id]=S.lives);s.cur=s.order[0];s.c=drawC(s);s.t0=KO.now()+1200;KO.setSt(C,s)}
   document.querySelectorAll('.seg[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||!KO.isHost(room))return;const v=b.dataset.v;S[g.dataset.k]=isNaN(+v)?v:+v;N.save();KO.setMeta(C,{cfg:{lives:S.lives,time:S.time,snd:S.snd}});N.applyLang()});
   $('go').onclick=()=>{if(KO.isHost(room))newGame()};$('again').onclick=()=>{if(KO.isHost(room))newGame()};
-  $('toSetup').onclick=async()=>{if(!KO.isHost(room)){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!KO.isHost(room)){lobby();return}await KO.toLobby(C)};
   $('cTap').onclick=()=>{if(!st||st.phase!=='play')return;const mine=st.cur===KO.uid,host=KO.isHost(room),q=st.seq;
     if(st.dead){if(!(mine||host)||st.fin)return;act(s=>{if(!s.dead||s.seq!==q||aliveIds(s).length<=1)return;if((s.lv[s.cur]||0)<=0)s.cur=nextAlive(s);s.c=drawC(s);s.t0=KO.now()+400;s.dead=false;s.undo=null;s.seq++;return s});return}
     if(!mine||performance.now()<lock)return;N.tone(700+Math.random()*300,.05,.07);N.buzz(15);
@@ -112,7 +112,7 @@ function online(){
     if(recK!==s.seq){recK=s.seq;const lv={};ids(s).forEach(id=>lv[nm(id)]=Math.max(0,s.lv[id]||0));const list=Object.entries(lv).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);
       KK.record('chain',{players:list.map(x=>x[0]),winners:top.map(x=>x[0])});$('oWin').textContent=top.length>1?N.t('tie'):N.t('won',{n:top[0][0]});$('sb').innerHTML=N.board(lv,' ♥');if(!first)N.fanfare()}
     $('toSetup').textContent=KO.t('lobby');document.querySelector('#over .row2').classList.toggle('hide',!host);wO.textContent=host?'':KO.t('wait',{n:nm(room.meta.host)});N.show('over')}
-  function sync(){if(!room||!room.meta){lobby();return}if(room.meta.status!=='play'||room.meta.game!=='chain'){lobby();return}
+  function sync(){if(!room||!room.meta){lobby();return}if(room.meta.status!=='play'||room.meta.game!=='chain'){lobby(room);return}
     if(!(room.players&&room.players[KO.uid])){KO.join(C).catch(lobby);return}
     KO.autoHost(C,room);KO.badge(C,room);KO.reactions(C,room);KO.penSync(C,room);st=room.st&&room.st.g==='chain'?room.st:null;
     if(!st){cancelAnimationFrame(raf2);paintSetup();first=false;return}render();first=false}

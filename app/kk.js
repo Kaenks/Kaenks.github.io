@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.4.1',
+  VERSION:'7.4.2',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -366,7 +366,7 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
   document.addEventListener('touchstart',e=>{const t=e.touches&&e.touches[0];if(!t||e.touches.length>1)return;
     if((t.clientX<24||t.clientX>innerWidth-24)&&!(e.target.closest&&e.target.closest('button,a,input,select,textarea,label,[role=button],[contenteditable]')))e.preventDefault()},{passive:false,capture:true});
   const guard=()=>{try{if(!(history.state&&history.state.kkg))history.pushState({kkg:1},'')}catch(e){}};
-  const leave=()=>{leaving=true;const to=setTimeout(()=>location.href='index.html',400);try{history.go(-2)}catch(e){clearTimeout(to);location.href='index.html'}};
+  const leave=()=>{leaving=true;KK.home()};addEventListener('pageshow',e=>{if(e.persisted)leaving=false});
   const ask=()=>{if(open)return;open=true;const t=L(),w=document.createElement('div');w.className='kgx';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
     w.innerHTML=`<style>.kgx{position:fixed;inset:0;z-index:9600;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:24px;animation:kgxF .18s}.kgx>div{width:100%;max-width:340px;background:#1c1c1e;border-radius:26px;padding:22px 18px 16px;color:#fff;text-align:center;font-family:var(--sf,system-ui);box-shadow:0 20px 50px rgba(0,0,0,.5)}.kgx b{display:block;font:700 20px/1.25 var(--sf,system-ui)}.kgx p{margin:8px 0 18px;color:rgba(235,235,245,.7);font:400 15px/1.4 var(--sf,system-ui)}.kgx button{display:block;width:100%;min-height:50px;border:0;border-radius:16px;font:600 17px var(--sf,system-ui);margin-top:8px}.kgx .s{background:#fff;color:#000}.kgx .l{background:rgba(120,120,128,.26);color:#ff453a}@keyframes kgxF{from{opacity:0}}</style><div><b>${t[0]}</b><p>${t[1]}</p><button type="button" class="s">${t[2]}</button><button type="button" class="l">${t[3]}</button></div>`;
     document.body.appendChild(w);const done=()=>{w.remove();open=false};w.querySelector('.s').onclick=done;w.querySelector('.l').onclick=()=>{done();leave()};w.onclick=e=>{if(e.target===w)done()}};
@@ -387,3 +387,14 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
     if(heroC&&h&&h.offsetParent!==null&&window.scrollY<Math.max(40,h.offsetHeight*.35))r.style.setProperty('--capC',heroC);else if(heroC)r.style.setProperty('--capC','#0b0914');else{const s=document.getElementById('setup');if(s&&s.classList.contains('ks5')&&!s.classList.contains('hide'))r.style.setProperty('--capC','var(--setTop)');else r.style.removeProperty('--capC')}};
   addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));setInterval(upd,700);
   if(document.body)mk();else addEventListener('DOMContentLoaded',mk)})();
+
+/* 7.4.2 — changing pages.
+   KK.go starts one page change and ignores further calls: setting location.href again restarts a running change, which made slow phones hang.
+   KK.home goes back to the home screen the player came from. The browser keeps it in memory, so it is there at once, at the same scroll position.
+   Without a home screen right before this page (direct link, next game, app restart) it is loaded normally. */
+(()=>{let busy=0;
+  KK.go=u=>{if(Date.now()-busy<8000)return false;busy=Date.now();location.href=u;return true};
+  const steps=()=>{try{const r=new URL(document.referrer),h=new URL('index.html',location.href);if(r.origin!==h.origin||r.pathname!==h.pathname&&r.pathname+'index.html'!==h.pathname||history.length<2)return 0;return history.state&&history.state.kkg?2:1}catch(e){return 0}};
+  KK.home=()=>{if(Date.now()-busy<8000)return;const n=steps();if(!n){KK.go('index.html');return}
+    busy=Date.now();const t=setTimeout(()=>{location.href='index.html'},1500);addEventListener('pagehide',()=>clearTimeout(t),{once:true});history.go(-n)};
+  addEventListener('pageshow',e=>{if(e.persisted)busy=0})})();

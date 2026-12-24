@@ -145,7 +145,7 @@ $('helpOk').onclick=()=>closeSheet('help');
 $('qNo').onclick=()=>closeSheet('quit');
 $('qYes').onclick=()=>{closeSheet('quit');clearInterval(timer);$('cd').classList.add('hide');$('pz').classList.add('hide');G=null;clearG();wake(false);show(start0())};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')['help','quit','stats','shareS'].forEach(closeSheet)});
-$('back').onclick=()=>{if(VIEW===start0()||VIEW==='home'){location.href='index.html';return}if(['turn','play','end','load'].includes(VIEW)&&G){if(VIEW==='play')pause();openSheet('quit')}else{if(VIEW==='over')G=null;show(start0())}};
+$('back').onclick=()=>{if(VIEW===start0()||VIEW==='home'){KK.home();return}if(['turn','play','end','load'].includes(VIEW)&&G){if(VIEW==='play')pause();openSheet('quit')}else{if(VIEW==='over')G=null;show(start0())}};
 $('hNew').onclick=()=>{renderSetup();show('setup')};
 $('hCont').onclick=()=>{const g=loadG();if(!g)return renderHome();G=Object.assign(g,{fetching:false,paused:false,cd:false});wake(true);if(Array.isArray(G.log)&&G.log.length&&G.atEnd){const tm=cur();$('eTeam').textContent=`${tm.av||''} ${tm.n}`;$('eTeam').style.color=tm.c;renderEnd();show('end');return}showTurn(false)};
 $('sStats5').onclick=$('hStats').onclick=()=>{renderStats(STAB);openSheet('stats')};

@@ -143,7 +143,7 @@ $('nextR').onclick=()=>{if(alive().length<=1)return winner();G.r++;if(G.ps[G.los
 function winner(){const w=alive()[0];KK.record('bomb',{players:G.ps.map(p=>p.n),winners:w?[w.n]:[]});$('wWho').textContent=w?w.n:'';show('win');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.25,.08,'sine'),i*130));buzz([60,40,60])}
 $('again').onclick=start;$('go').onclick=start;
 $('toSetup').onclick=()=>{renderSetup();show('setup')};
-$('back').onclick=()=>{if(G){G.running=false;cancelAnimationFrame(raf);TB&&TB.stop()}if(VIEW==='setup')location.href='index.html';else{renderSetup();show('setup')}};
+$('back').onclick=()=>{if(G){G.running=false;cancelAnimationFrame(raf);TB&&TB.stop()}if(VIEW==='setup')KK.home();else{renderSetup();show('setup')}};
 document.addEventListener('visibilitychange',()=>{if(!G||VIEW!=='tick')return;if(document.hidden){G.running=false;cancelAnimationFrame(raf);TB&&TB.stop()}else{G.running=true;G.last=performance.now();TB&&TB.resume();loop()}});
 function rerender(){if(!G)return;if(VIEW==='ready')paintReady();else if(VIEW==='tick')paintTick();else if(VIEW==='boom')$('bLives').innerHTML=livesHTML()}
 $('hm').innerHTML=KK_ART('bomb','','art hm');$('burst').innerHTML=KK_ART('boom');$('wArt').innerHTML=KK_ART('cup');
@@ -170,7 +170,7 @@ function online(){
   function newGame(){const ps=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ps.length<2){$('err').textContent=t('errP');return}if(!Object.values(S.ty).some(Boolean)){$('err').textContent=t('errT');return}$('err').textContent='';
     const x={g:'bomb',seq:1,order:KK.ordered(ps),lv:{},lives:S.lives,fuse:S.fuse,r:1,phase:'ready',pr:newPrompt()};ps.forEach(id=>x.lv[id]=S.lives);x.h=x.order[Math.floor(Math.random()*x.order.length)];KO.setSt(C,x)}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
-  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
   const mine=()=>st&&st.h===KO.uid;
   const ctrl=()=>st&&(mine()||(host()&&!on(st.h)));
   /* ignite: the holder slides; the explode time is fixed when it is lit */

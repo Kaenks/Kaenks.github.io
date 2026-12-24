@@ -19,7 +19,7 @@ document.documentElement.lang=L;
 document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
 const GN={take:{de:'Hot Takes',tr:'Hot Takes',en:'Hot Takes',page:'take.html',min:3},wolf:{de:'Werwolf',tr:'Vampir Köylü',en:'Werewolf',page:'wolf.html',min:4},draw:{de:'Doodle King',tr:'Doodle King',en:'Doodle King',page:'draw.html',min:2},slf:{de:'Stopp!',tr:'Dur!',en:'Stop!',page:'slf.html',min:2},tod:{de:'Wahrheit oder Pflicht',tr:'Doğruluk mu cesaret mi',en:'Truth or dare',page:'tod.html',min:2},chain:{de:'Kategorien-Kette',tr:'Kategori Zinciri',en:'Category Chain',page:'chain.html',min:2},imp:{de:'Impostor',tr:'Impostor',en:'Impostor',page:'impostor.html',min:3},rather:{de:'Wer würde eher…?',tr:'Kim daha çok…?',en:'Who would rather…?',page:'rather.html',min:3},lie:{de:'Lügendetektor',tr:'Yalan Makinesi',en:'Lie Detector',page:'lie.html',min:2},wave:{de:'Gedankenwelle',tr:'Aynı Dalga',en:'Same Wave',page:'wave.html',min:3},pan:{de:'Quiet Cinema',tr:'Quiet Cinema',en:'Quiet Cinema',page:'mime-on.html',min:2},never:{de:'Ich hab noch nie…',tr:'Daha önce hiç…',en:'Never have I ever',page:'never.html',min:2},guess:{de:'Schätz mal!',tr:'Tahmin Et!',en:'Guess it!',page:'guess.html',min:2},emoji:{de:'Emoji-Rätsel',tr:'Emoji Bilmecesi',en:'Emoji Riddles',page:'emoji.html',min:2},hot:{de:'Heißer Stuhl',tr:'Sıcak Koltuk',en:'Hot Seat',page:'hot.html',min:2},bomb:{de:'Bombe',tr:'Bomba',en:'Bomb',page:'bomb.html',min:2}};
 const AVS=['imp','pan','who','bomb','tabu','tod','chain','emoji','wave','lie','hot','guess'];
-const G0=new URLSearchParams(location.search).get('g');let me=KO.me(),code=KO.code,room=null,unw=null,sel=(g=>GN[g]?g:'tod')(new URLSearchParams(location.search).get('g')),leaving=false;const kicking={};
+const G0=new URLSearchParams(location.search).get('g');let me=KO.me(),code=KO.code,room=null,unw=null,sel=(g=>GN[g]?g:'tod')(new URLSearchParams(location.search).get('g')),leaving=false,preview=false;const kicking={};
 if(window.KK_FACES&&!KK_FACES.isF(me.av)&&!KK_FACES.isArt(me.av))me.av=KK_FACES.of(me.av,me.name);
 function paintMe(){$('meAv').innerHTML=KK_AV(me.av,me.name)}
 $('meName').value=me.name;paintMe();$('meBox').classList.toggle('hide',!!me.name);$('codeIn').setAttribute('aria-label',t('codeT'));
@@ -33,26 +33,27 @@ $('create').onclick=async()=>{if(!needName())return;$('err').textContent='';busy
   try{code=await TO(KO.create());if(new URLSearchParams(location.search).get('g')===sel)KO.setMeta(code,{game:sel});enter()}catch(e){console.error(e);$('err').textContent=why(e)}busy($('create'),false)};
 async function doJoin(c){$('err').textContent='';if(!needName())return;if(!c||c.length!==4){$('err').textContent=t('errCode');return}busy($('join'),true);
   try{const d=await TO(KO.db());const r=await TO(d.get('rooms/'+c));if(!r||!r.meta)throw new Error('notfound');if(!(r.players&&r.players[KO.uid])&&KO.players(r).length>=16){$('err').textContent=t('errFull');busy($('join'),false);return}
-    await TO(KO.join(c));code=c;enter()}catch(e){$('err').textContent=e.message==='notfound'?t('errNF'):e.message==='banned'?t('errBan'):why(e);code=null}busy($('join'),false)}
+    await TO(KO.join(c,r));code=c;enter()}catch(e){if(preview){preview=false;room=null;$('vRoom').classList.add('hide');$('vStart').classList.remove('hide')}$('err').textContent=e.message==='notfound'?t('errNF'):e.message==='banned'?t('errBan'):why(e);code=null}busy($('join'),false)}
 $('join').onclick=()=>doJoin(KO.clean($('codeIn').value));
 $('codeIn').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
-function enter(){KO.askPic(code);setTimeout(tvAuto,600);KO.remember(code);KO.watchNet();if(window.KF)KF.setRoom(code);$('vStart').classList.add('hide');$('vRoom').classList.remove('hide');$('rCode').textContent=code;
+function enter(){preview=false;KO.askPic(code);setTimeout(tvAuto,600);KO.remember(code);KO.watchNet();if(window.KF)KF.setRoom(code);$('vStart').classList.add('hide');$('vRoom').classList.remove('hide');$('rCode').textContent=code;
   try{const u=new URL(location.href);u.searchParams.set('room',code);history.replaceState(null,'',u.href)}catch(e){}
   if(unw)unw();KO.watch(code,r=>{room=r;KO.heal(code,r);paint()}).then(u=>unw=u)}
-let plH='',plN=0;
+let plH='',plN=0,gmH='';
 /* friend button: 0 = yourself or blocked, 1 = can be asked, 2 = asked, 3 = friend */
 const frSt=id=>id===KO.uid||KO.isBlocked(id)||!window.KF||!KF.request?0:KF.isFriend(id)?3:KF.asked(id)?2:1;
 const frBtn=id=>{const s=frSt(id);return s===1?`<button type="button" class="frb1" data-fr="${esc(id)}">＋ ${esc(t('frA'))}</button>`:s?`<span class="tg ${s===3?'you':'ask'}">${esc(t(s===3?'frY':'frW'))}</span>`:''};
 function paint(){if(leaving)return;if(!room||!room.meta){$('vRoom').classList.add('hide');$('vStart').classList.remove('hide');$('err').textContent=t('gone');code=null;KO.forget();return}
   if(!(room.players&&room.players[KO.uid])){if(room.ban&&room.ban[KO.uid]){if(unw)unw();unw=null;if(window.KF)KF.setRoom('');$('vRoom').classList.add('hide');$('vStart').classList.remove('hide');$('err').textContent=t('errBan');document.querySelectorAll('#koBadge,#koRx').forEach(x=>x.remove());code=null;try{const u=new URL(location.href);u.searchParams.delete('room');history.replaceState(null,'',u.href)}catch(e){}return}/* rejoining after a short disconnect */KO.join(code).catch(()=>{});return}
-  if(room.meta.status==='play'&&GN[room.meta.game]){location.href=KO.url(GN[room.meta.game].page,code);return}
-  KO.autoHost(code,room);KO.badge(code,room);KO.reactions(code,room);
+  if(room.meta.status==='play'&&GN[room.meta.game]){KK.go(KO.url(GN[room.meta.game].page,code));return}
+  if(!preview){
+  KO.autoHost(code,room);KO.badge(code,room);KO.reactions(code,room)}
   const ps=KO.players(room),host=KO.isHost(room),hn=KO.name(room,room.meta.host);
   if(host)ps.forEach(p=>{if(p.id!==KO.uid&&KO.isBlocked(p.id)&&!kicking[p.id]){kicking[p.id]=1;KO.kick(code,p.id).catch(()=>{delete kicking[p.id]})}});
   $('plT').textContent=t('plT',{n:ps.length});
   {const h=ps.map(p=>`<div class="p ${p.on?'':'off'}${p.id!==KO.uid?' tap':''}" data-id="${esc(p.id)}"><div class="av">${KO.avHTML(room,p)}<i></i></div><b>${esc(p.name||'?')}</b>${frBtn(p.id)}${p.id===room.meta.host?`<span class="tg">${t('host')}</span>`:''}${p.id===KO.uid?`<span class="tg you">${t('you')}</span>`:''}${KO.isBlocked(p.id)?`<span class="tg blk">${t('blk')}</span>`:''}</div>`).join('');const k=ps.map(p=>[p.id,p.name,p.on,p.av,KO.pic(room,p.id).length,p.id===room.meta.host,KO.isBlocked(p.id),frSt(p.id)].join()).join('|');if(k!==plH){plH=k;$('pl').innerHTML=h;$('pl').classList.toggle('still',plN>=ps.length);plN=ps.length}}
   if(room.meta.game&&GN[room.meta.game])sel=room.meta.game;
-  $('games').innerHTML=Object.keys(GN).sort((x,y)=>(y===G0)-(x===G0)).map(g=>`<button data-g="${g}" class="${g===sel?'on':''}" ${host?'':'disabled'}>${KK_ART(g)}<span>${esc(GN[g][L])}</span></button>`).join('');
+  {const k=[sel,host,L].join();if(k!==gmH){gmH=k;$('games').innerHTML=Object.keys(GN).sort((x,y)=>(y===G0)-(x===G0)).map(g=>`<button data-g="${g}" class="${g===sel?'on':''}" ${host?'':'disabled'}>${KK_ART(g)}<span>${esc(GN[g][L])}</span></button>`).join('')}}
   $('hostDock').classList.toggle('hide',!host);$('waitB').classList.toggle('hide',host);$('waitT').textContent=t('waitT',{n:hn})}
 $('games').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||!KO.isHost(room))return;sel=b.dataset.g;KO.setMeta(code,{game:sel});paint()};
 $('startG').onclick=async()=>{if(!KO.isHost(room))return;const ps=KO.players(room).filter(p=>p.on);if(ps.length<(GN[sel].min||2)){$('err2').textContent=t('errMin').replace('2',GN[sel].min||2);return}$('err2').textContent='';
@@ -108,6 +109,7 @@ $('pl').onclick=async e=>{const fb=e.target.closest('[data-fr]');if(fb){askFr(fb
   paint()};
 /* deep link ?room=XXXX */
 const wait5=p=>{document.body.classList.add('lwait');p.finally(()=>document.body.classList.remove('lwait'))};
-if(KO.ok()&&code){const c=code;code=null;if(me.name){wait5(doJoin(c))}else{$('codeIn').value=c;$('meName').focus()}}
+if(KO.ok()&&code){const c=code;code=null;if(me.name){const k=KO.kept(c);
+  if(k){KO.uid=k.uid;code=c;room=k.r;preview=true;plN=99;$('vStart').classList.add('hide');$('vRoom').classList.remove('hide');$('rCode').textContent=c;paint();doJoin(c)}else wait5(doJoin(c))}else{$('codeIn').value=c;$('meName').focus()}}
 else if(KO.ok()&&me.name&&new URLSearchParams(location.search).get('new')){try{const u=new URL(location.href);u.searchParams.delete('new');history.replaceState(null,'',u.href)}catch(e){}wait5($('create').onclick())}
 })();

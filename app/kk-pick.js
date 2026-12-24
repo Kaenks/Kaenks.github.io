@@ -185,7 +185,7 @@ KK.undoClear=()=>{if(undoEl){undoEl.remove();undoEl=null}clearTimeout(undoT)};
 
 /* ---------- pass the phone ---------- */
 KK.handoff=(name,sub)=>new Promise(res=>{const c=colOf(name);const o=overlay(`<div class="av" style="--c:${c}">${KK.face?KK.face(name):esc(([...name][0]||'?').toUpperCase())}</div><small>${esc(t('hand'))}</small><h2 style="--c:${c}">${esc(name)}</h2><p>${esc(sub||t('handB',{n:name}))}</p><button class="pk-btn">${esc(t('handGo',{n:name}))}</button>`,'pk-hand');
-  o.style.setProperty('--c',c);{const q=document.createElement('button');q.type='button';q.className='pk-quit';q.setAttribute('aria-label',t('quit'));q.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';o.appendChild(q);q.onclick=()=>{const go=()=>{o.remove();KK.leaveNow?KK.leaveNow():location.href='index.html'};KK.confirmLeave?KK.confirmLeave(go):go()}}tone(392,.12,.06);tone(523,.16,.06,'sine',.1);o.querySelector('.pk-btn').onclick=()=>{vib(20);o.remove();res()}});
+  o.style.setProperty('--c',c);{const q=document.createElement('button');q.type='button';q.className='pk-quit';q.setAttribute('aria-label',t('quit'));q.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';o.appendChild(q);q.onclick=()=>{const go=()=>{o.remove();KK.leaveNow?KK.leaveNow():KK.home()};KK.confirmLeave?KK.confirmLeave(go):go()}}tone(392,.12,.06);tone(523,.16,.06,'sine',.1);o.querySelector('.pk-btn').onclick=()=>{vib(20);o.remove();res()}});
 
 /* ---------- penalty wheel ---------- */
 const TIERS=['h','f','b'];

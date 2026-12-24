@@ -38,9 +38,9 @@ function mockDB(){const K='kk_mockdb',bc='BroadcastChannel' in window?new Broadc
     inc:async(p,n)=>{const d=load();setAt(d,p,(+getAt(d,p)||0)+(n||1));commit(d)},
     find:async(path,child,q,n)=>Object.entries(getAt(load(),path)||{}).filter(([,v])=>v&&typeof v[child]==='string'&&v[child].startsWith(q)).slice(0,n).map(([id,v])=>Object.assign({id},clone(v))),
     old:async(path,child,before,n)=>{const o=getAt(load(),path)||{};return Object.keys(o).filter(k=>((child?getAt(o[k],child):o[k])||0)<=before).slice(0,n)}}}
-const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=/^https?:/.test(src)?src:src+'?v='+KK.VERSION;s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
+const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.async=false;/* loaded side by side, run in order */s.src=/^https?:/.test(src)?src:src+'?v='+KK.VERSION;s.onload=res;s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
 async function fbDB(){const V='10.12.2';
-  if(!window.firebase||!firebase.database){await loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`);await Promise.all([loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-database-compat.js`),loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`).catch(()=>{})])}
+  if(!window.firebase||!firebase.database){await Promise.all([loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-app-compat.js`),loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-database-compat.js`),loadJs(`https://www.gstatic.com/firebasejs/${V}/firebase-auth-compat.js`).catch(()=>{})])}
   const app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG);
   /* invisible sign-in: every phone gets its own protected id (falls back to the local id if Anonymous Auth is off) */
   if(firebase.auth){try{const au=firebase.auth(app);const u=await new Promise(res=>{const un=au.onAuthStateChanged(x=>{un();res(x)})})||(await Promise.race([au.signInAnonymously(),new Promise((_,r)=>setTimeout(()=>r(new Error('authTO')),6000))])).user;
@@ -66,8 +66,11 @@ KO.create=async()=>{const d=await KO.db(),me=KO.me();let code='';
   d.set('rc/'+code,KO.now()).catch(()=>{});await KO.presence(code);KO.sendPic(code);KO.cleanup();try{d.inc('an/l/'+KK.day(),1)}catch(e){}return code};
 /* remove lobbies older than a day so the database stays small */
 KO.cleanup=async()=>{try{const d=await KO.db();const ks=await d.old('rc','',KO.now()-864e5,25);for(const k of ks){await d.set(R(k),null).catch(()=>{});await d.set('rc/'+k,null).catch(()=>{})}}catch(e){}};
-KO.join=async code=>{const d=await KO.db(),meta=await d.get(R(code)+'/meta');if(!meta)throw new Error('notfound');if(await d.get(R(code)+'/ban/'+KO.uid))throw new Error('banned');
-  const me=KO.me(),all=await d.get(R(code)+'/players')||{},old=all[KO.uid];
+/* known: the lobby if it was just read; otherwise the three parts are asked for at the same time instead of one after the other */
+KO.join=async(code,known)=>{const d=await KO.db(),ask=p=>{const q=d.get(R(code)+p);q.catch(()=>{});return q};
+  const q=known?[known.meta,known.ban&&known.ban[KO.uid],known.players]:[ask('/meta'),ask('/ban/'+KO.uid),ask('/players')];
+  const meta=await q[0];if(!meta)throw new Error('notfound');if(await q[1])throw new Error('banned');
+  const me=KO.me(),all=await q[2]||{},old=all[KO.uid];
   /* two people with the same name: the second one becomes "Alex 2", otherwise their points would be mixed up */
   {const tk=new Set(Object.entries(all).filter(([i,p])=>i!==KO.uid&&p&&p.name).map(([,p])=>String(p.name).toLowerCase()));let n=me.name,k=2;while(tk.has(n.toLowerCase()))n=me.name.slice(0,20)+' '+k++;me.name=n}
   await d.update(R(code)+'/players/'+KO.uid,{name:me.name,av:me.av,on:true,j:old&&old.j||KO.now()});await KO.presence(code);KO.sendPic(code);return meta};
@@ -103,7 +106,7 @@ KO.quitAsk=(code,inGame)=>{if(document.getElementById('koQuit'))return;const T={
   css18();const o=document.createElement('div');o.id='koQuit';o.className='ko18';o.style.zIndex=9500;o.setAttribute('role','alertdialog');o.setAttribute('aria-modal','true');const host=inGame&&KO.isHost(KO.room);
   o.innerHTML='<div><span aria-hidden="true">👋</span><h2></h2><p></p></div>';o.querySelector('h2').textContent=T[inGame?1:0];o.querySelector('p').textContent=T[!inGame?7:host?3:2];
   const add=(t,fn,c)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=c||'';b.onclick=()=>fn(b);o.firstChild.appendChild(b)};
-  if(host)add(T[4],async b=>{b.disabled=true;b.textContent=T[8];try{await KO.setSt(code,null);await KO.setMeta(code,{status:'lobby'})}catch(e){}o.remove()},'m');
+  if(host)add(T[4],async b=>{b.disabled=true;b.textContent=T[8];try{await KO.toLobby(code)}catch(e){}o.remove()},'m');
   add(T[5],b=>{o.querySelectorAll('button').forEach(x=>x.disabled=true);b.textContent=T[8];KO.quit(code)},host?'':'m');add(T[6],()=>o.remove());o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o)};
 /* the back arrow inside an online game: before 7.1.2 a guest was sent to the lobby and from there straight back into the game */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#back,#cBack');if(!b||!KO.code||/(lobby|tv|index)\.html$|\/$/.test(location.pathname))return;e.preventDefault();e.stopImmediatePropagation();KO.quitAsk(KO.code,true)},true);
@@ -118,7 +121,9 @@ KO.players=room=>Object.entries((room&&room.players)||{}).filter(([,p])=>p&&type
 KO.name=(room,id)=>{const p=room&&room.players&&room.players[id];return p?p.name:'?'};
 /* ---------- 5.8: stay in the game ---------- */
 /* after changing pages the server can mark the old connection as "gone" late – then this phone would look offline although it is here */
-let hT=0;KO.heal=(code,room)=>{const me=room&&room.players&&room.players[KO.uid];if(!me||me.on!==false||Date.now()-hT<1500)return;hT=Date.now();
+let hT=0,hW=null;KO.heal=(code,room)=>{const me=room&&room.players&&room.players[KO.uid];if(!me||me.on!==false)return;
+  /* just repaired: look again in a moment instead of staying offline until the next change */
+  if(Date.now()-hT<1500){clearTimeout(hW);hW=setTimeout(()=>{if(KO.roomC===code)KO.heal(code,KO.room)},1600);return}hT=Date.now();
   KO.db().then(d=>{if(KO.quitting)return;const p=R(code)+'/players/'+KO.uid+'/on';d.onDisc(p,false);return d.set(p,true)}).catch(()=>{})};
 /* remember the lobby for two hours, so the app can offer the way back */
 KO.remember=c=>KK.set('kk_lastroom',JSON.stringify({c,at:Date.now()}));KO.forget=()=>KK.set('kk_lastroom','null');
@@ -132,7 +137,7 @@ KO.watchNet=()=>{if(wOn)return;wOn=true;const X={de:['Verbindung weg – wir ver
   KO.db().then(d=>d.onConn(c=>{const b=document.getElementById('koBadge');if(b)b.classList.toggle('off',!c);clearTimeout(wT);if(c){if(wEl&&wEl.style.display!=='none'){show(X[1],true);wT=setTimeout(()=>{wEl.style.display='none'},1800)}wWas=true}else if(wWas)wT=setTimeout(()=>show(X[0]),2500)})).catch(()=>{})};
 /* every online game, also for "next game" on the end screen */
 KO.PAGES={take:'take.html',slf:'slf.html',tod:'tod.html',chain:'chain.html',imp:'impostor.html',rather:'rather.html',lie:'lie.html',wave:'wave.html',pan:'mime-on.html',never:'never.html',guess:'guess.html',emoji:'emoji.html',hot:'hot.html',draw:'draw.html',wolf:'wolf.html',bomb:'bomb.html'};
-KO.next=async g=>{if(!KO.code||!KO.PAGES[g])return;await KO.setMeta(KO.code,{game:g,status:'play',cfg:null,pen:null});await KO.setSt(KO.code,null);location.href=KO.url(KO.PAGES[g],KO.code)};
+KO.next=async g=>{if(!KO.code||!KO.PAGES[g])return;await KO.setMeta(KO.code,{game:g,status:'play',cfg:null,pen:null});await KO.setSt(KO.code,null);KK.go(KO.url(KO.PAGES[g],KO.code))};
 /* ---------- block, kick, report ---------- */
 KO.blocked=()=>{try{const b=JSON.parse(KK.get('kk_block','{}'));return b&&typeof b==='object'?b:{}}catch(e){return {}}};
 KO.isBlocked=id=>!!KO.blocked()[id];
@@ -142,6 +147,8 @@ KO.unblock=id=>{const b=KO.blocked();delete b[id];KK.set('kk_block',JSON.stringi
 KO.kick=async(code,id)=>{const d=await KO.db();await d.set(R(code)+'/ban/'+id,true);await d.set(R(code)+'/players/'+id,null)};
 KO.report=async(code,id,name,why)=>{const d=await KO.db();await d.set('reports/'+KO.uid+'/'+id,{n:String(name||'?').slice(0,24),w:why,r:code||'',at:KO.now(),by:KO.me().name||'?'})};
 KO.isHost=room=>!!(room&&room.meta&&room.meta.host===KO.uid);
+/* end the game for everybody: one single change, so all phones switch once and nobody waits for the server */
+KO.toLobby=async code=>{const d=await KO.db();await d.update(R(code),{st:null,'meta/status':'lobby'})};
 KO.setMeta=async(code,o)=>{const d=await KO.db();await d.update(R(code)+'/meta',o)};
 KO.setSt=async(code,st)=>{const d=await KO.db();if(is18(st)&&GAMEPG)st={g:'a18',seq:KO.now(),ids:st.order||[],ok:KK.adultOk()&&!KK.under18()?{[KO.uid]:true}:{},next:st};await d.set(R(code)+'/st',st)};
 /* ---------- 18+ online: a round only starts after every phone has said yes itself; one "no" and the group plays with "friends" ---------- */
@@ -184,9 +191,13 @@ let ahT=null;KO.autoHost=(code,room)=>{clearTimeout(ahT);if(!room||!room.meta)re
   if(h&&h.on)return;const first=ps.find(p=>p.on);if(!first||first.id!==KO.uid)return;
   ahT=setTimeout(async()=>{const d=await KO.db();d.tx(R(code)+'/meta',m=>{const hp=room.players[m.host];if(hp&&hp.on)return;m.host=KO.uid;return m})},h?6000:500)};
 
+/* the lobby as last seen by this phone: on the way back from a game it is shown at once while the connection is still being made */
+KO.keep=(code,r)=>ss('kk_room',JSON.stringify({code,uid:KO.uid,at:Date.now(),r:{meta:r.meta,players:r.players||{},rx:r.rx||null}}));
+KO.kept=code=>{try{const k=JSON.parse(ss('kk_room')||'null');ss('kk_room','null');return k&&k.code===code&&Date.now()-k.at<30000&&k.r.meta.status==='lobby'&&k.r.players[k.uid]?k:null}catch(e){return null}};
+
 /* standard wiring for an online game page: join, watch, leave to lobby when the host ends the game */
-KO.boot=(gid,sync)=>{const C=KO.code;KO.remember(C);KO.watchNet();const lobby=()=>{location.href=KO.url('lobby.html',C)};
-  KO.join(C).then(()=>KO.watch(C,r=>{if(!r||!r.meta){lobby();return}if(r.meta.status!=='play'||r.meta.game!==gid){lobby();return}
+KO.boot=(gid,sync)=>{const C=KO.code;KO.remember(C);KO.watchNet();const lobby=r=>{if(r&&r.meta)KO.keep(C,r);KK.go(KO.url('lobby.html',C))};
+  KO.join(C).then(()=>KO.watch(C,r=>{if(!r||!r.meta){lobby();return}if(r.meta.status!=='play'||r.meta.game!==gid){lobby(r);return}
     if(!(r.players&&r.players[KO.uid])){KO.join(C).catch(lobby);return}KO.room=r;KO.heal(C,r);KO.autoHost(C,r);KO.badge(C,r);document.documentElement.classList.toggle('kohost',KO.isHost(r));KO.reactions(C,r);KO.penSync(C,r);if(late(C,r))return;sync(r)})).catch(lobby);waitAll();return lobby};
 /* somebody who joins in the middle of a round watches a friendly screen until the next one – no secrets, no votes */
 const LATE=['imp','rather','guess','emoji','draw','hot','take','lie'];let lateE=null;
@@ -195,7 +206,7 @@ function late(C,r){const s=r.st,no=s&&LATE.includes(s.g)&&Array.isArray(s.order)
   const T={de:['Du bist gleich dabei!','Gerade läuft eine Runde. Beim nächsten Spiel spielst du mit.','Alle zurück zur Lobby'],tr:['Birazdan sen de varsın!','Şu an bir tur oynanıyor. Bir sonraki oyunda sen de oynarsın.','Herkes lobiye dönsün'],en:['You’re in next!','A round is running right now. You’ll play in the next game.','Everyone back to the lobby']}[KK.lang()];
   if(!lateE){lateE=document.createElement('div');lateE.id='koLate';lateE.style.cssText='position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:12px;padding:32px;text-align:center;color:#fff;background:#0f0b1c;font:500 17px/1.4 -apple-system,Inter,system-ui,sans-serif';
     lateE.innerHTML='<div style="font-size:64px">🍿</div><h2 style="margin:0;font:800 28px/1.15 -apple-system,Inter,sans-serif"></h2><p style="margin:0;max-width:300px;color:rgba(235,235,245,.7)"></p><button type="button" style="margin-top:14px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--y,#ffd84d);color:#140a00;font:700 16px Inter,sans-serif"></button>';
-    lateE.querySelector('h2').textContent=T[0];lateE.querySelector('p').textContent=T[1];const b=lateE.querySelector('button');b.textContent=T[2];b.onclick=async()=>{b.disabled=true;await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};document.body.appendChild(lateE)}
+    lateE.querySelector('h2').textContent=T[0];lateE.querySelector('p').textContent=T[1];const b=lateE.querySelector('button');b.textContent=T[2];b.onclick=async()=>{b.disabled=true;await KO.toLobby(C)};document.body.appendChild(lateE)}
   lateE.querySelector('button').style.display=KO.isHost(r)?'':'none';return true}
 /* "start" waits a moment for phones that are still loading the game */
 function waitAll(){let pass=false,busy=false;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#go,#again');if(!b||pass||!KO.isHost(KO.room))return;const off=()=>KO.players(KO.room).filter(p=>!p.on);if(!off().length)return;

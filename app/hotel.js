@@ -201,7 +201,7 @@ function endScreen(won,ms,sub){const e=$('end');e.classList.toggle('lost',!won);
 $('eShare').onclick=async()=>{tap();const txt=t('shareT',{t:fmt($('end')._ms||0)}),url=new URL('hotel.html',location.href).href;try{if(navigator.share){await navigator.share({title:t('title'),text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt+' '+url)}catch(e){prompt('',txt+' '+url)}};
 $('eAgain').onclick=()=>{tap();start()};
-const home=()=>{const go=()=>{if(G&&!G.over)finish();stopAll();location.href='index.html'};if(!G||G.over)return go();const T={de:['Spiel verlassen?','Dein Fortschritt geht verloren.','Weiterspielen','Verlassen'],tr:['Oyundan çıkılsın mı?','İlerlemen kaybolur.','Devam et','Çık'],en:['Leave the game?','Your progress will be lost.','Keep playing','Leave']}[KK.lang()];zoom(T[0],`<p>${T[1]}</p><button class="act">${T[3]}</button>`,c=>c.querySelector('.act').onclick=go)};
+const home=()=>{const go=()=>{if(G&&!G.over)finish();stopAll();KK.home()};if(!G||G.over)return go();const T={de:['Spiel verlassen?','Dein Fortschritt geht verloren.','Weiterspielen','Verlassen'],tr:['Oyundan çıkılsın mı?','İlerlemen kaybolur.','Devam et','Çık'],en:['Leave the game?','Your progress will be lost.','Keep playing','Leave']}[KK.lang()];zoom(T[0],`<p>${T[1]}</p><button class="act">${T[3]}</button>`,c=>c.querySelector('.act').onclick=go)};
 $('eHome').onclick=home;$('iBack').onclick=home;$('gBack').onclick=home;
 
 /* ---------- intro ---------- */

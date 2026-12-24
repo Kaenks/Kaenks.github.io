@@ -59,7 +59,7 @@ function online(){
   function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<(S.mode==='c'?2:3)){$('err').textContent=N.t('errP');return}$('err').textContent='';
     const x={g:'rather',seq:1,order:KK.ordered(ids),sc:{},n:1,rounds:S.rounds,mode:S.mode,phase:'q',votes:{},used:KO.used('rather',{})};ids.forEach(id=>x.sc[id]=0);x.reader=x.order[0];x.q=pick(x);KO.setSt(C,x)}
   $('go').onclick=()=>{if(host())newGame()};$('again').onclick=()=>{if(host())newGame()};
-  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
   const canRead=()=>st&&(st.reader===KO.uid||(host()&&!on(st.reader)));
   $('rSkip').onclick=()=>{if(canRead())act(x=>{if(x.phase!=='q')return;x.q=pick(x);x.seq++;return x})};
   $('rCount').onclick=()=>{if(canRead())act(x=>{if(x.phase!=='q')return;x.phase='vote';x.votes={};x.cdAt=KO.now();x.seq++;return x})};

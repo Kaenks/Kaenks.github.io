@@ -65,7 +65,7 @@ function online(){
   function newGame(){const ids=KO.players(room).filter(p=>p.on).map(p=>p.id);if(ids.length<3){$('err').textContent=N.t('errP');return}$('err').textContent='';
     const x={g:'take',seq:1,order:KK.ordered(ids),sc:{},n:1,rounds:S.rounds,mode:S.mode,names:S.names!==false,phase:'q',votes:{},used:KO.used('take',{})};ids.forEach(i=>x.sc[i]=0);x.q=pick(x);KO.setSt(C,x)}
   $('go').onclick=$('again').onclick=()=>{if(host())newGame()};
-  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.setSt(C,null);await KO.setMeta(C,{status:'lobby'})};
+  $('toSetup').onclick=async()=>{if(!host()){lobby();return}await KO.toLobby(C)};
   const pairs=x=>x.order.filter(i=>(x.votes||{})[i]!=null&&room.players[i]).map(i=>[i,x.votes[i]===1?1:0]);
   function finish(x){const c=count(pairs(x));x.sc=x.sc||{};if(c.maj!==null)(c.maj?c.y:c.n).forEach(i=>{x.sc[i]=(x.sc[i]||0)+1});x.phase='res';x.seq++;return x}
   const send=v=>{if(!st||st.phase!=='q'||(st.votes||{})[KO.uid]!=null)return;N.tone(620,.07,.08);N.buzz(15);const k=st.n;act(x=>{if(x.phase!=='q'||x.n!==k)return;x.votes=x.votes||{};if(x.votes[KO.uid]!=null)return;x.votes[KO.uid]=v;if(x.order.filter(on).every(i=>x.votes[i]!=null))return finish(x);x.seq++;return x})};
