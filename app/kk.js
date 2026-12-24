@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.6.0',
+  VERSION:'7.7.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -163,7 +163,11 @@ KK.nightStats=()=>{const n=KK.night(),ev=n.ev,cnt=o=>Object.entries(o).sort((a,b
   ev.forEach(e=>{if(e.t==='g'){games[e.g]=(games[e.g]||0)+1;(e.p||[]).forEach(x=>pl.add(x));(e.w||[]).forEach(x=>{wins[x]=(wins[x]||0)+1})}if(e.t==='dare'&&e.who)dares[e.who]=(dares[e.who]||0)+1;if(e.t==='truth'&&e.who)truths[e.who]=(truths[e.who]||0)+1;if(e.t==='pen')pens.push(e)});
   const pen=pens.filter(p=>p.tier==='b').pop()||pens.filter(p=>p.tier==='f').pop()||pens.pop()||null;
   return {g:ev.filter(e=>e.t==='g').length,mvp:cnt(wins)[0]||null,fav:cnt(games)[0]||null,dare:cnt(dares)[0]||null,truth:cnt(truths)[0]||null,pen,pens:pens.length,players:pl.size,start:ev.length?ev[0].at:n.start,end:n.last}};
-KK._nightDraw=async(TH)=>{const L=KK.lang(),s=KK.nightStats();const T={de:{t:'HIGHLIGHT DES ABENDS',g:'Spiele gespielt',p:'Spieler',mvp:'MVP des Abends',w:'{n} Siege',fav:'Lieblingsspiel',dare:'Pflicht-Held',d:'{n}× Pflicht',pen:'Strafe des Abends',for:'für {n}',none:'Noch keine Highlights – spielt erst ein paar Runden!',foot:'Gespielt mit Känks · kaenks.github.io'},
+/* QR code on the card: always the short start address, it opens the newest version */
+KK.START='https://kaenks.github.io/start';
+KK.qrLoad=()=>window.qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='qrcode.js?v='+KK.VERSION;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+KK.HOSTT={de:{h:['Nächste Party?','Du bist Host.'],s:'Scannen und losspielen',txt:'Unser Abend mit Känks 🌙 Nächste Party? Du bist Host:',hide:'Namen ausblenden',show:'Namen zeigen'},tr:{h:['Sıradaki parti?','Ev sahibi sensin.'],s:'Tara ve oynamaya başla',txt:'Känks ile gecemiz 🌙 Sıradaki parti? Ev sahibi sensin:',hide:'İsimleri gizle',show:'İsimleri göster'},en:{h:['Next party?','You’re the host.'],s:'Scan and start playing',txt:'Our night with Känks 🌙 Next party? You’re the host:',hide:'Hide names',show:'Show names'}};
+KK._nightDraw=async(TH,noNames)=>{const L=KK.lang(),s=KK.nightStats(),H=KK.HOSTT[L]||KK.HOSTT.de;await KK.qrLoad().catch(()=>{});const T={de:{t:'HIGHLIGHT DES ABENDS',g:'Spiele gespielt',p:'Spieler',mvp:'MVP des Abends',w:'{n} Siege',fav:'Lieblingsspiel',dare:'Pflicht-Held',d:'{n}× Pflicht',pen:'Strafe des Abends',for:'für {n}',none:'Noch keine Highlights – spielt erst ein paar Runden!',foot:'Gespielt mit Känks · kaenks.github.io'},
     tr:{t:'GECENİN ÖZETİ',g:'Oynanan oyun',p:'Oyuncu',mvp:'Gecenin MVP’si',w:'{n} galibiyet',fav:'Favori oyun',dare:'Cesaret kahramanı',d:'{n}× cesaret',pen:'Gecenin cezası',for:'{n} için',none:'Henüz özet yok – önce birkaç tur oynayın!',foot:'Känks ile oynandı · kaenks.github.io'},
     en:{t:'HIGHLIGHT OF THE NIGHT',g:'Games played',p:'Players',mvp:'MVP of the night',w:'{n} wins',fav:'Favourite game',dare:'Dare hero',d:'{n}× dare',pen:'Forfeit of the night',for:'for {n}',none:'No highlights yet – play a few rounds first!',foot:'Played with Känks · kaenks.github.io'}}[L]||{};
   const f=(k,o)=>{let v=T[k]||k;for(const x in o||{})v=v.split('{'+x+'}').join(o[x]);return v};
@@ -183,19 +187,29 @@ KK._nightDraw=async(TH)=>{const L=KK.lang(),s=KK.nightStats();const T={de:{t:'HI
     x.font='96px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.fillText(emo,180,y+170);
     x.fillStyle='#fff';let fs=64;x.font=`900 ${fs}px Unbounded, Arial Black, sans-serif`;let b=String(big);while(x.measureText(b).width>640&&fs>30){fs-=2;x.font=`900 ${fs}px Unbounded, Arial Black, sans-serif`}x.fillText(b,570,y+150);
     x.font='600 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.75)';let sm=String(small||'');while(x.measureText(sm).width>760&&sm.length>4)sm=sm.slice(0,-2)+'…';x.fillText(sm,570,y+206);y+=285};
-  if(s.mvp)card(T.mvp,'👑 '+s.mvp[0],f('w',{n:s.mvp[1]}),'#ffd400','🏆');
-  if(s.fav){const names=KK.NAMES[L]||{};card(T.fav,names[s.fav[0]]||s.fav[0],s.fav[1]+'×','#ff4fd8','🎮')}
-  if(s.dare)card(T.dare,s.dare[0],f('d',{n:s.dare[1]}),'#ff7a00','🔥');
-  if(s.pen&&y<1560)card(T.pen,(s.pen.e||'💀')+' '+(s.pen.sh||''),s.pen.who?f('for',{n:s.pen.who}):'','#ff2d55','💀');
-  x.font='700 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.65)';x.fillText(T.foot,540,1850);
+  const cs=[];
+  if(s.mvp)cs.push(noNames?[T.mvp,f('w',{n:s.mvp[1]}),'','#ffd400','🏆']:[T.mvp,'👑 '+s.mvp[0],f('w',{n:s.mvp[1]}),'#ffd400','🏆']);
+  if(s.fav&&!(s.mvp&&s.dare&&s.pen)){const names=KK.NAMES[L]||{};cs.push([T.fav,names[s.fav[0]]||s.fav[0],s.fav[1]+'×','#ff4fd8','🎮'])}
+  if(s.dare)cs.push(noNames?[T.dare,f('d',{n:s.dare[1]}),'','#ff7a00','🔥']:[T.dare,s.dare[0],f('d',{n:s.dare[1]}),'#ff7a00','🔥']);
+  if(s.pen)cs.push([T.pen,(s.pen.e||'💀')+' '+(s.pen.sh||''),s.pen.who&&!noNames?f('for',{n:s.pen.who}):'','#ff2d55','💀']);
+  /* few cards: centre them between the numbers and the QR code */
+  y+=Math.max(0,(3-cs.length)*285/2);cs.slice(0,3).forEach(k=>card(...k));
+  /* invitation with QR code (black on white, quiet zone of 4 modules) */
+  x.save();x.beginPath();x.roundRect(90,1510,900,320,46);x.fillStyle='#fff';x.fill();x.restore();let tx=140;
+  if(window.qrcode){const q=qrcode(0,'M');q.addData(KK.START);q.make();const n=q.getModuleCount(),z=Math.floor(300/(n+8)),o=z*n,qx=90+z*4+8,qy=1510+Math.round((320-o)/2);x.fillStyle='#000';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(qx+j*z,qy+i*z,z,z);tx=qx+o+z*4+4}
+  x.textAlign='left';x.fillStyle='#000';let hs=52;const hf=()=>{x.font=`900 ${hs}px Unbounded, Arial Black, sans-serif`};hf();while(Math.max(...H.h.map(h=>x.measureText(h).width))>955-tx&&hs>24){hs-=2;hf()}
+  x.fillText(H.h[0],tx,1622);x.fillText(H.h[1],tx,1622+hs*1.25);x.font='600 32px Inter, Arial, sans-serif';x.fillStyle='#55555c';x.fillText(H.s,tx,1622+hs*1.25+58);
+  x.textAlign='center';x.font='700 34px Inter, Arial, sans-serif';x.fillStyle='rgba(235,235,245,.65)';x.fillText(T.foot+'/start',540,1885);
   return c};
-KK.nightCard=()=>{if(!KK.nightStats().g){KK.toast({de:'Noch keine Highlights – spielt erst ein paar Runden!',tr:'Henüz özet yok – önce birkaç tur oynayın!',en:'No highlights yet – play a few rounds first!'}[KK.lang()]);return}KK.sharePicker(KK._nightDraw,'kaenks-abend')};
+KK.nightCard=()=>{if(!KK.nightStats().g){KK.toast({de:'Noch keine Highlights – spielt erst ein paar Runden!',tr:'Henüz özet yok – önce birkaç tur oynayın!',en:'No highlights yet – play a few rounds first!'}[KK.lang()]);return}const H=KK.HOSTT[KK.lang()]||KK.HOSTT.de;KK.sharePicker(KK._nightDraw,'kaenks-abend',{text:H.txt+' '+KK.START,hide:H.hide,show:H.show})};
+/* once per evening, after the third game: offer the card in full size */
+KK.nightOffer=()=>{const n=KK.night();if(KK.nightStats().g<3||KK.get('kk_nightoff','')===String(n.start))return false;KK.set('kk_nightoff',String(n.start));KK.nightCard();return true};
 /* ---------- share picker: big swipeable previews in several designs ---------- */
 KK.SHT={neon:{n:'Neon',bg:['#1d0b36','#0b0618','#050309'],glow:['#ff2d8f','#8f6bff','#22d3ff','#c6ff3d'],acc:['#ff4fd8','#ffb020','#c6ff3d']},
   sunset:{n:'Sunset',bg:['#3a0d1e','#1a0710','#090306'],glow:['#ff7a00','#ff2d55','#ffd400','#ff4fd8'],acc:['#ffd400','#ff7a00','#ff2d55']},
   ocean:{n:'Ocean',bg:['#04203a','#06101f','#02060c'],glow:['#22d3ff','#5a7dff','#00e08a','#9ffbff'],acc:['#9ffbff','#22d3ff','#5a7dff']},
   gold:{n:'Gold',bg:['#241b06','#110d04','#060402'],glow:['#ffd400','#ffb020','#fff1a8','#ff9500'],acc:['#fff1a8','#ffd400','#ff9500']}};
-KK.sharePicker=async(draw,fname)=>{const L=KK.lang(),T={de:{t:'Wähle dein Design',s:'Wische nach links oder rechts',share:'Teilen',load:'Bilder werden erstellt …'},tr:{t:'Tasarımını seç',s:'Sola veya sağa kaydır',share:'Paylaş',load:'Görseller hazırlanıyor …'},en:{t:'Pick your design',s:'Swipe left or right',share:'Share',load:'Creating images …'}}[L]||{};
+KK.sharePicker=async(draw,fname,opt)=>{opt=opt||{};let noN=false;const L=KK.lang(),T={de:{t:'Wähle dein Design',s:'Wische nach links oder rechts',share:'Teilen',load:'Bilder werden erstellt …'},tr:{t:'Tasarımını seç',s:'Sola veya sağa kaydır',share:'Paylaş',load:'Görseller hazırlanıyor …'},en:{t:'Pick your design',s:'Swipe left or right',share:'Share',load:'Creating images …'}}[L]||{};
   if(!document.getElementById('spkCss')){const st=document.createElement('style');st.id='spkCss';st.textContent=`.spk{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:rgba(6,4,12,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;font-family:Inter,system-ui,sans-serif;animation:spkIn .3s ease}
 @keyframes spkIn{from{opacity:0}}.spk .spt{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 18px 4px}
 .spk .spb{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
@@ -205,17 +219,21 @@ KK.sharePicker=async(draw,fname)=>{const L=KK.lang(),T={de:{t:'Wähle dein Desig
 .spk .spi.on{opacity:1;transform:none}.spk .spi img{max-width:100%;max-height:calc(100svh - 250px);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:block}
 .spk .spi span{font-weight:800;font-size:14px}.spk .spd{display:flex;justify-content:center;gap:6px;margin-bottom:12px}.spk .spd i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.3);transition:width .3s}.spk .spd i.on{width:22px;background:#fff}
 .spk .spf{padding:0 22px calc(env(safe-area-inset-bottom) + 18px)}.spk .spg{width:100%;min-height:58px;border-radius:999px;border:0;font:800 17px Inter,system-ui,sans-serif;color:#000;background:#c6ff3d;box-shadow:0 0 30px rgba(198,255,61,.35)}
+.spk .spn{display:block;margin:0 auto 12px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 15px Inter,system-ui,sans-serif;color:#fff;background:rgba(120,120,128,.32)}
 .spk .spl{flex:1;display:grid;place-items:center;color:rgba(235,235,245,.7);font-weight:700}`;document.head.appendChild(st)}
-  const o=document.createElement('div');o.className='spk';o.innerHTML=`<div class="spt"><button class="spb" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2>${T.t}</h2><div class="sps">${T.s}</div></div></div><div class="spl">${T.load}</div><div class="spf"><button class="spg" type="button" disabled>📤 ${T.share}</button></div>`;
+  const o=document.createElement('div');o.className='spk';o.innerHTML=`<div class="spt"><button class="spb" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h2>${T.t}</h2><div class="sps">${T.s}</div></div></div><div class="spl">${T.load}</div><div class="spf">${opt.hide?`<button class="spn" type="button" aria-pressed="false" disabled>${opt.hide}</button>`:''}<button class="spg" type="button" disabled>📤 ${T.share}</button></div>`;
   document.body.appendChild(o);const close=()=>{o.remove()};o.querySelector('.spb').onclick=close;
   try{await Promise.all(['900 60px Unbounded','800 40px Inter','600 30px Inter'].map(f=>document.fonts.load(f)));await document.fonts.ready}catch(e){}
   const keys=Object.keys(KK.SHT),items=[];
-  for(const k of keys){try{const c=await draw(KK.SHT[k]);if(!c)continue;const blob=await new Promise(r=>c.toBlob(r,'image/png'));items.push({k,url:URL.createObjectURL(blob),file:new File([blob],(fname||'kaenks')+'-'+k+'.png',{type:'image/png'}),blob})}catch(e){console.warn(e)}}
+  for(const k of keys){try{const c=await draw(KK.SHT[k],noN);if(!c)continue;const blob=await new Promise(r=>c.toBlob(r,'image/png'));items.push({k,url:URL.createObjectURL(blob),file:new File([blob],(fname||'kaenks')+'-'+k+'.png',{type:'image/png'}),blob})}catch(e){console.warn(e)}}
   if(!o.isConnected)return;if(!items.length){close();return}
   const row=document.createElement('div');row.className='spr';row.innerHTML=items.map((it,i)=>`<div class="spi${i?'':' on'}"><img src="${it.url}" alt=""><span>${KK.SHT[it.k].n}</span></div>`).join('');o.querySelector('.spl').replaceWith(row);
   const dots=document.createElement('div');dots.className='spd';dots.innerHTML=items.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');row.after(dots);
   let idx=0;row.addEventListener('scroll',()=>{const cs=[...row.children];const mid=row.scrollLeft+row.clientWidth/2;let best=0,bd=1e9;cs.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});if(best!==idx){idx=best;cs.forEach((c,i)=>c.classList.toggle('on',i===idx));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));try{KK.vib()&&navigator.vibrate&&navigator.vibrate(8)}catch(e){}}},{passive:true});
-  const btn=o.querySelector('.spg');btn.disabled=false;btn.onclick=async()=>{const it=items[idx];try{if(navigator.canShare&&navigator.canShare({files:[it.file]})){await navigator.share({files:[it.file],title:'Känks'});KK.flag&&KK.flag('shared');return}}catch(e){if(e&&e.name==='AbortError')return}
+  const nb=o.querySelector('.spn');if(nb){nb.disabled=false;nb.onclick=async()=>{nb.disabled=btn.disabled=true;noN=!noN;
+    for(let i=0;i<items.length;i++){const it=items[i];try{const c=await draw(KK.SHT[it.k],noN),b=await new Promise(r=>c.toBlob(r,'image/png'));URL.revokeObjectURL(it.url);it.url=URL.createObjectURL(b);it.file=new File([b],it.file.name,{type:'image/png'});row.children[i].querySelector('img').src=it.url}catch(e){console.warn(e);close();return}}
+    nb.textContent=noN?opt.show:opt.hide;nb.setAttribute('aria-pressed',noN);nb.disabled=btn.disabled=false}}
+  const btn=o.querySelector('.spg');btn.disabled=false;btn.onclick=async()=>{const it=items[idx];try{const d={files:[it.file],title:'Känks'},dt=Object.assign({},d,opt.text?{text:opt.text}:{});if(navigator.canShare&&navigator.canShare(d)){await navigator.share(navigator.canShare(dt)?dt:d);KK.flag&&KK.flag('shared');return}}catch(e){if(e&&e.name==='AbortError')return}
     const a=document.createElement('a');a.href=it.url;a.download=it.file.name;document.body.appendChild(a);a.click();a.remove();KK.flag&&KK.flag('shared')}};
 /* ---------- vibration everywhere: Android = Vibration API, iPhone (iOS 18+) = system haptic via a hidden switch ---------- */
 (()=>{const orig=typeof navigator.vibrate==='function'?navigator.vibrate.bind(navigator):null;let lab=null;
