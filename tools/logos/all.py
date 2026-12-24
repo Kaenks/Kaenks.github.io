@@ -12,6 +12,11 @@ with sync_playwright() as p:
         o=o.crop(bb);k=min(780/o.width,820/o.height);o=o.resize((round(o.width*k),round(o.height*k)),Image.LANCZOS)
         c=Image.new('RGBA',(960,960));w=o.width*.6;ImageDraw.Draw(c).ellipse((480-w/2,868,480+w/2,920),fill=(30,6,0,150));c=c.filter(ImageFilter.GaussianBlur(16));c.alpha_composite(o,((960-o.width)//2,896-o.height));c.resize((480,480),Image.LANCZOS).save(f'out/{i}.webp',quality=92,method=6)
     b.close()
+if only:
+  C=dict(hotel='#ff2d4b',emoji='#ffb020',cup='#ff9d00',guess='#ffd400');m=Image.new('RGB',(1060,1060),'#14101f')
+  for n,i in enumerate(C):
+    t=Image.new('RGB',(510,510),C[i]);q=Image.open(f'out/{i}.webp').convert('RGBA');t.paste(q,(15,15),q);m.paste(t,(13+(n%2)*524,13+(n//2)*524))
+  m.save('../shots/Kaenks geaenderte Logos.png');sys.exit()
 C=dict(x.split('=') for x in 'take=#ffb800 hotel=#ff2d4b draw=#ff7a3d wolf=#7c8cff vamp=#7c8cff five=#2ee6a6 esc=#29f0ff slf=#ff2d55 imp=#ff2d55 tod=#ff4fd8 bomb=#ff7a00 pan=#8f6bff who=#ffb020 never=#ff2d8f rather=#22d3ff lie=#ff2d55 emoji=#ffb020 guess=#ffd400 hot=#ff5a1f chain=#22d3ff wave=#22d3ff bolt=#ffd400 tabu=#00e08a cup=#ff9d00 party=#ff2d55 bid=#7c8cff boom=#1c1c2a'.split())
 L=[i for i in C if os.path.exists(f'out/{i}.webp')]
 m=Image.new('RGB',(1960,1640),'#14101f')
