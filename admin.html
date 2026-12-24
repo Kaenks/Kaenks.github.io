@@ -10,139 +10,73 @@
 <meta name="apple-mobile-web-app-title" content="Känks Admin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#07060c">
+<meta name="theme-color" content="#141119">
 <style>
-  :root{
-    --bg:#07060c; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.08);
-    --txt:#f2f0fa; --mut:#8d89a6; --neon:#b14cff; --neon2:#27e6ff; --ok:#3dff9a; --warn:#ff4d8d;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:radial-gradient(1200px 600px at 10% -10%,rgba(177,76,255,.18),transparent 60%),
-       radial-gradient(900px 500px at 110% 10%,rgba(39,230,255,.12),transparent 60%),var(--bg);
-       color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;
-       min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
-  .wrap{max-width:1100px;margin:0 auto}
-  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-  h1{font-size:26px;letter-spacing:-.5px;font-weight:800}
-  h1 span{background:linear-gradient(90deg,var(--neon),var(--neon2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .pill{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
-  .dot.off{background:#555;box-shadow:none}
-  .demo{color:#ffd36b;border-color:rgba(255,211,107,.35)}
-  .grid{display:grid;gap:12px}
-  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-  .kpi .l{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
-  .kpi .v{font-size:34px;font-weight:800;letter-spacing:-1px;margin-top:4px;font-variant-numeric:tabular-nums}
-  .kpi.live .v{color:var(--ok);text-shadow:0 0 18px rgba(61,255,154,.45)}
-  .kpi .s{font-size:12px;color:var(--mut)}
-  .two{grid-template-columns:1fr;margin-bottom:12px}
-  @media(min-width:820px){.two{grid-template-columns:1.2fr 1fr}}
-  h2{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .seg{display:flex;background:rgba(255,255,255,.06);border-radius:10px;padding:2px}
-  .seg button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:5px 9px;border-radius:8px;cursor:pointer}
-  .seg button.on{background:rgba(255,255,255,.12);color:var(--txt)}
-  .bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 44px;align-items:center;gap:10px;margin:9px 0;font-size:14px}
-  .bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .track{height:12px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
-  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--neon),var(--neon2));box-shadow:0 0 12px rgba(177,76,255,.5);transition:width .5s}
-  .bar .c{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
-  .cols{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:8px}
-  .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-  .col .b{width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:linear-gradient(0deg,rgba(177,76,255,.55),var(--neon2));min-height:2px;position:relative;transition:height .5s}
-  .col .b:hover::after{content:attr(data-v);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;background:#000;padding:2px 6px;border-radius:6px;white-space:nowrap}
-  .col .d{font-size:10px;color:var(--mut)}
-  .list{display:flex;flex-direction:column;gap:2px;max-height:330px;overflow:auto}
-  .row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
-  .row:last-child{border:0}
-  .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;color:#07060c}
-  .row .m{flex:1;min-width:0}
-  .row .m b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .row .m small{color:var(--mut);font-size:12px}
-  .row .r{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}
-  .empty{color:var(--mut);font-size:13px;padding:14px 0;text-align:center}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
-  td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-  .tbl{overflow:auto}
-  input[type=search]{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;width:160px}
-  .login{max-width:360px;margin:15vh auto;text-align:center}
-  .login p{color:var(--mut);margin:10px 0 20px}
-  .btn{background:linear-gradient(90deg,var(--neon),var(--neon2));color:#07060c;border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
-  .ghost{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
-  footer{text-align:center;color:var(--mut);font-size:11px;margin-top:22px}
-  .tabs{margin-bottom:14px;border-radius:24px;padding:4px}.tabs button{flex:1;min-height:40px;font-size:15px;font-weight:600;border-radius:20px}
-  .bdg{font-style:normal;font-size:11px;background:var(--warn);color:#07060c;border-radius:9px;padding:1px 6px}
-  .filt{margin:10px 0}.filt button{flex:1;min-height:34px;font-size:13px}
-  #q{width:100%;font-size:16px;min-height:44px;border-radius:22px;padding:0 16px;-webkit-appearance:none;appearance:none}
-  .hint{color:var(--mut);font-size:12.5px;margin:4px 4px 8px}
-  .pl{border-bottom:1px solid var(--line)}.pl:last-child{border:0}.pl summary{list-style:none;cursor:pointer;border:0}.pl summary::-webkit-details-marker{display:none}
-  .pl dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;padding:2px 4px 14px 46px;font-size:13px}.pl dt{color:var(--mut)}.pl dd{text-align:right}
-  .unk{color:var(--mut);font-weight:500!important}.on-t{color:var(--ok)}
-  @media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:30px}h1{font-size:22px}}
-  .hidden{display:none!important}
+:root{--bg:#141119;--bg2:#1d1826;--pan:rgba(255,255,255,.065);--pan2:rgba(255,255,255,.1);--line:rgba(255,255,255,.1);--txt:#f6f3fb;--mut:#aaa3b8;--ok:#5fe39a;--bad:#ff7a92;--dock:rgba(46,40,58,.72);--sh:0 18px 50px rgba(0,0,0,.35);
+--w1:#4a2468;--w2:#6a3522;--w3:#16394a}
+[data-th=light]{--bg:#ece8f1;--bg2:#fff;--pan:rgba(255,255,255,.72);--pan2:rgba(30,16,50,.08);--line:rgba(30,16,50,.1);--txt:#1a1423;--mut:#655d74;--ok:#0a7a42;--bad:#c2203f;--dock:rgba(255,255,255,.78);--sh:0 18px 50px rgba(50,30,80,.14);--w1:#d9c2f2;--w2:#f7d5c0;--w3:#c3e1ee}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}*{scrollbar-width:none}::-webkit-scrollbar{display:none}
+html{background:var(--bg)}body{color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;min-height:100dvh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 8% 0,var(--w1),transparent),radial-gradient(50% 50% at 100% 25%,var(--w2),transparent),radial-gradient(60% 50% at 40% 110%,var(--w3),transparent),var(--bg)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #9d7bff;outline-offset:2px}
+.hidden{display:none!important}svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+#app{max-width:1360px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px;margin-bottom:16px}h1{font-size:25px;font-weight:700;letter-spacing:-.6px;line-height:1.15;flex:1;min-width:0}h1 small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--mut);margin-top:3px}
+.ib{width:42px;height:42px;border-radius:50%;background:var(--pan);display:grid;place-items:center;flex:none;transition:transform .2s}.ib:active{transform:scale(.92)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px}.dot.off{background:var(--mut)}
+.seg{display:flex;background:var(--pan);border-radius:22px;padding:4px;margin-bottom:14px}.seg button{flex:1;min-height:36px;padding:0 14px;border-radius:18px;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}.seg .on{background:var(--pan2);color:var(--txt)}
+.g{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.t{border-radius:26px;padding:16px;background:var(--pan);min-width:0;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.t.w{grid-column:1/-1}.t h2{font-size:14px;font-weight:650;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.t h2 span,.t h2 button{font-size:12.5px;font-weight:500;opacity:.82}
+.big{font-size:32px;font-weight:750;letter-spacing:-1.2px;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:3px}.big em{font:500 13px/1.3 inherit;font-family:inherit;font-style:normal;font-size:13px;font-weight:500;letter-spacing:0;opacity:.86;margin-left:4px}
+@media(max-width:759px){.c3 .big em{display:block;margin:2px 0 0}}.mt p{gap:8px;white-space:nowrap}.mt span{overflow:hidden;text-overflow:ellipsis}.c1{background:linear-gradient(160deg,#a3259a,#641468);color:#fff}.c2{background:linear-gradient(165deg,#a9ccff,#79a9f8);color:#0c1c40}.c3{background:linear-gradient(165deg,#1f5a43,#123b2c);color:#fff}.c4{background:linear-gradient(160deg,#ffae45,#f48420);color:#3a1a00}.c5{background:linear-gradient(165deg,#2c2739,#1a1623);color:#fff}
+.c1,.c2,.c3,.c4,.c5{box-shadow:none}
+.k{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}.k div b{display:block;font-size:28px;font-weight:750;letter-spacing:-.8px;line-height:1.15;font-variant-numeric:tabular-nums}.k div,.k small{font-size:13px;color:var(--mut)}.k b{color:var(--txt)}.k small{display:block}
+.ch{display:block;width:100%;height:170px;margin-top:10px;overflow:visible}.ax{display:flex;justify-content:space-between;font-size:11.5px;opacity:.8;margin-top:4px}
+.ln{stroke-dasharray:1;animation:dr 1.1s cubic-bezier(.3,.7,.2,1) both}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.gr{display:grid;grid-template-columns:30px 1fr auto;gap:2px 9px;align-items:center;margin-top:9px;font-size:13.5px;font-weight:600}.gr img{width:30px;height:30px;object-fit:contain;grid-row:span 2}.gr i{grid-column:2/4;height:7px;border-radius:4px;background:rgba(12,28,64,.16);overflow:hidden}.gr i u{display:block;height:100%;border-radius:4px;background:#1746b8;transform-origin:left;animation:gw .8s cubic-bezier(.2,.8,.2,1) both}@keyframes gw{from{transform:scaleX(0)}}
+.gr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr b{font-variant-numeric:tabular-nums}
+.bs{display:flex;align-items:flex-end;gap:5px;height:118px;margin-top:12px}.bs div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:11px;gap:4px}.bs u{display:block;border-radius:6px;background:#ffb38f;min-height:3px;transform-origin:bottom;animation:gh .7s cubic-bezier(.2,.8,.2,1) both}@keyframes gh{from{transform:scaleY(0)}}.bs .h u{background:#fff}
+.dn{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}.dn svg{width:104px;height:104px;flex:none;transform:rotate(-90deg)}.lg{flex:1;min-width:96px;font-size:13px;font-weight:600;display:grid;gap:5px}.lg div{display:flex;gap:7px;align-items:center}.lg i{width:10px;height:10px;border-radius:3px;flex:none}.lg span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt{margin-top:12px;font-size:13px;font-weight:600}.mt p{display:flex;justify-content:space-between;margin-bottom:5px}.mt i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}.mt u{display:block;height:100%;border-radius:4px;background:#ff5c7f}
+.row{display:flex;align-items:center;gap:11px;padding:9px 0;min-height:54px}.row+.row,.pl+.pl{border-top:1px solid var(--line)}.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:14px;flex:none;color:#1a1423}.m{flex:1;min-width:0}.m b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m small{color:var(--mut);font-size:12.5px}.r{font-size:12.5px;color:var(--mut);text-align:right;white-space:nowrap}.unk{color:var(--mut);font-weight:500!important}.on-t{color:var(--ok);font-weight:650}
+.pl summary{list-style:none;cursor:pointer}.pl summary::-webkit-details-marker{display:none}.pl dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:0 0 14px 47px;font-size:13.5px}.pl dt{color:var(--mut)}.pl dd{text-align:right}
+input[type=search]{width:100%;font:inherit;font-size:16px;min-height:46px;border-radius:23px;border:0;padding:0 18px;margin-bottom:12px;background:var(--pan);color:var(--txt);-webkit-appearance:none;appearance:none}input::placeholder{color:var(--mut)}.hint,.empty{color:var(--mut);font-size:13px;margin:0 4px 12px}.t .empty,.empty{padding:10px 0;margin:0;color:inherit;opacity:.8}
+.gc{display:flex;align-items:center;gap:12px}.gc img{width:52px;height:52px;object-fit:contain}.gc .m small b{display:inline}.gc strong{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}.up{color:var(--ok)}.dw{color:var(--bad)}
+.dock{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:40px;background:var(--dock);-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.25),var(--sh)}
+.dock>*{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}.dock>*:active{transform:scale(.9)}.dock svg.i{width:23px;height:23px}.dock .on::after{content:"";position:absolute;bottom:-6px;width:5px;height:5px;border-radius:50%;background:var(--txt)}
+.dock span{display:none}.dock sup{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:#e8173f;font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 5px;line-height:1}
+.pg{animation:pi .35s cubic-bezier(.2,.8,.2,1)}@keyframes pi{from{opacity:0;transform:translateY(10px)}}
+.login{max-width:360px;margin:16vh auto 0;text-align:center}.login p{color:var(--mut);margin:10px 0 20px}.btn{background:var(--txt);color:var(--bg);border-radius:26px;min-height:52px;padding:0 26px;font-weight:700}
+.still *,.still *::before{animation:none!important}
+@media(hover:hover){.dock>*:hover{transform:translateY(-6px) scale(1.08)}}
+@media(max-width:374px){.dock>*{width:46px;height:46px}.big{font-size:27px}}
+@media(min-width:760px){#app{padding-top:26px}h1{font-size:30px}.hd{display:flex;align-items:center;gap:14px}.g{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.t{padding:20px}.t.w{grid-column:span 2}.t.f{grid-column:1/-1}.k{grid-template-columns:repeat(4,1fr)}.k b{font-size:34px!important}.seg{width:max-content;margin-bottom:18px}.ch{height:200px}.bs{height:190px}.wide .g{grid-template-columns:repeat(3,minmax(0,1fr))}#p-games .t{grid-column:auto}}
+@media(min-width:1040px){#app{padding-left:104px;padding-bottom:40px}.dock{left:18px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}.dock .on::after{bottom:auto;left:-6px}.dock span{display:block;position:absolute;left:62px;white-space:nowrap;background:var(--bg2);color:var(--txt);font-size:13px;font-weight:600;padding:7px 12px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:var(--sh)}.dock>*:hover span,.dock>*:focus-visible span{opacity:1}.dock>*:hover{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <!-- Login (nur wenn Firebase eingetragen ist) -->
-  <div id="login" class="card login hidden">
-    <h1><span>Känks</span> Admin</h1>
-    <p>Nur für dich. Melde dich mit deinem Google-Konto an.</p>
-    <button class="btn" id="loginBtn">Mit Google anmelden</button>
-    <p id="loginErr" style="color:var(--warn);font-size:13px"></p>
-  </div>
-
-  <div id="app" class="hidden">
-    <header>
-      <h1><span>Känks</span> Dashboard</h1>
-      <div style="display:flex;gap:8px;align-items:center">
-        <span class="pill" id="mode"><i class="dot"></i>Live</span>
-        <button class="ghost hidden" id="logoutBtn">Abmelden</button>
-      </div>
-    </header>
-
-    <nav class="seg tabs" id="tabs"><button data-t="home" class="on">Übersicht</button><button data-t="players">Spieler</button><button data-t="tech">Technik <i class="bdg hidden" id="techN"></i></button></nav>
-
-    <div id="t-home">
-      <section class="grid kpis">
-        <div class="card kpi live"><div class="l">Online</div><div class="v" id="kOnline">0</div><div class="s" id="kOnlineS">&nbsp;</div></div>
-        <div class="card kpi"><div class="l">Aktiv heute</div><div class="v" id="kToday">0</div><div class="s" id="kWeek">&nbsp;</div></div>
-        <div class="card kpi"><div class="l">Spieler</div><div class="v" id="kPlayers">0</div><div class="s" id="kNew">&nbsp;</div></div>
-        <div class="card kpi"><div class="l">Runden heute</div><div class="v" id="kRoundsToday">0</div><div class="s" id="kRounds">&nbsp;</div></div>
-      </section>
-      <section class="grid two">
-        <div class="card"><h2>Zuletzt aktiv <button class="ghost" id="allP">Alle</button></h2><div id="online"></div></div>
-        <div class="card"><h2>Beliebteste Spiele
-          <div class="seg" id="segGames"><button data-r="1">Heute</button><button data-r="7" class="on">7 Tage</button><button data-r="0">Alle</button></div></h2>
-          <div id="games"></div></div>
-      </section>
-      <section class="grid two">
-        <div class="card"><h2>Runden pro Tag <span class="pill">14 Tage</span></h2><div class="cols" id="days"></div></div>
-        <div class="card"><h2>Woher sie Känks kennen</h2><div id="srcs"></div></div>
-      </section>
-    </div>
-
-    <div id="t-players" class="hidden">
-      <section class="card">
-        <input type="search" id="q" placeholder="Name suchen" aria-label="Name suchen">
-        <div class="seg filt" id="segP"><button data-f="all" class="on">Alle</button><button data-f="on">Online</button><button data-f="named">Namen</button><button data-f="new">Neu</button></div>
-        <p class="hint" id="nameInfo"></p>
-        <div id="players"></div>
-      </section>
-    </div>
-
-    <div id="t-tech" class="hidden">
-      <section class="card"><h2>Meldungen <span class="pill" id="repCount">0</span></h2><div class="list" id="reports"></div></section>
-      <section class="card" style="margin-top:12px"><h2>Fehler in der App <span class="pill" id="errCount">0</span></h2><div class="list" id="errors"></div></section>
-    </div>
-
-    <footer>Känks Dashboard v3.0</footer>
-  </div>
+<div id="login" class="login hidden"><h1>Känks Admin</h1><p>Nur für dich. Melde dich mit deinem Google-Konto an.</p><button class="btn" id="loginBtn">Mit Google anmelden</button><p id="loginErr" style="color:var(--bad)"></p></div>
+<div id="app" class="hidden">
+<header><h1><span id="hi"></span><small id="mode"><i class="dot"></i>Live</small></h1><button class="ib" id="th" aria-label="Hell oder dunkel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><button class="ib hidden" id="logoutBtn" aria-label="Abmelden"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h9"/></svg></button></header>
+<main>
+<div id="p-home" class="pg"><div class="seg" id="segR"><button data-r="7" class="on">7 Tage</button><button data-r="30">30 Tage</button><button data-r="90">90 Tage</button></div>
+<div class="g">
+<section class="t w f"><div class="k"><div>Gerade online<b id="kOnline">0</b><small id="kOnlineS"></small></div><div>Heute aktiv<b id="kToday">0</b><small id="kWeek"></small></div><div>Runden heute<b id="kRT">0</b><small id="kRY"></small></div><div>Spieler gesamt<b id="kPl">0</b><small id="kNew"></small></div></div></section>
+<section class="t w c1"><h2>Gespielte Runden <span>gestrichelt: davor</span></h2><div class="big" id="rSum"></div><div id="rCh"></div></section>
+<section class="t c2"><h2>Top-Spiele</h2><div id="top"></div></section>
+<section class="t c3"><h2>Aktive Spieler</h2><div class="big" id="aSum"></div><div class="bs" id="aBs"></div></section>
+<section class="t w"><h2>Zuletzt aktiv <button id="allP">Alle ansehen</button></h2><div id="act" style="margin-top:6px"></div></section>
+<section class="t c4"><h2>Woher sie kommen</h2><div id="src"></div></section>
+<section class="t c5"><h2>Bindung</h2><div id="bind"></div></section>
+</div></div>
+<div id="p-games" class="pg hidden wide"><p class="hint" id="gInfo"></p><div class="g" id="gAll"></div></div>
+<div id="p-players" class="pg hidden"><input type="search" id="q" placeholder="Name suchen" aria-label="Name suchen"><div class="seg" id="segP"><button data-f="all" class="on">Alle</button><button data-f="on">Online</button><button data-f="named">Namen</button><button data-f="new">Neu</button></div><p class="hint" id="nameInfo"></p><section class="t"><div id="players"></div></section></div>
+<div id="p-tech" class="pg hidden"><div class="g"><section class="t w"><h2>Meldungen <span id="repCount"></span></h2><div id="reports"></div></section><section class="t w"><h2>Fehler in der App <span id="errCount"></span></h2><div id="errors"></div></section></div></div>
+</main>
+<nav class="dock" id="dock" aria-label="Bereiche"><button data-t="home" class="on" aria-label="Übersicht" style="background:linear-gradient(#5a9bff,#2563e8)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19zM9.500 20.500V14h5v6.500"/></svg><span>Übersicht</span></button><button data-t="games" aria-label="Spiele" style="background:linear-gradient(#e54fd0,#a3259a)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="7" width="19" height="11" rx="5.500"/><path d="M7.500 10.500v4M5.500 12.500h4M15 11.500h.01M17.500 14h.01"/></svg><span>Spiele</span></button><button data-t="players" aria-label="Spieler" style="background:linear-gradient(#9b7bff,#6a42e0)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg><span>Spieler</span></button><button data-t="tech" aria-label="Technik" style="background:linear-gradient(#ffa03d,#e0650f)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6zM12 8.500v4M12 15.800h.01"/></svg><span>Technik</span><sup id="techN" class="hidden"></sup></button><a href="https://claude.ai/artifact/Tu9fn25oV45c7XVULsuXNQ" target="_blank" rel="noopener" aria-label="Känks Company" style="background:linear-gradient(#3fc97d,#168a4c)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500L4.500 14H11l-1 7.500L19.500 10H13z"/></svg><span>Känks Company</span></a></nav>
 </div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -166,7 +100,7 @@ const ROOT = "kaenks";
 const $ = id => document.getElementById(id);
 const DAY = 864e5;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const colors = ["#b14cff","#27e6ff","#3dff9a","#ff4d8d","#ffd36b","#7c8cff","#ff8a3d"];
+const colors = ["#c79bff","#7fd6ff","#7be0a8","#ff9dbb","#ffd479","#a9b4ff","#ffb184"];
 const colorFor = s => colors[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0) % colors.length];
 const dayKey = d => { d = d || new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const weekKey = d => { d=d||new Date(); const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const n=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-n); const y=new Date(Date.UTC(t.getUTCFullYear(),0,1)); return t.getUTCFullYear()+"-W"+Math.ceil(((t-y)/DAY+1)/7); };
@@ -185,123 +119,77 @@ function ago(t){
 const fmtDate = t => t ? new Date(t).toLocaleDateString("de-AT",{day:"2-digit",month:"2-digit",year:"2-digit"}) : "–";
 const fmtTime = t => new Date(t).toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"});
 
-/* ---------------- Zustand ---------------- */
-let AN = {}, USERS = {}, REP = {};
-const WHY = {pic:"Unangemessenes Bild", name:"Unangemessener Name", beh:"Beleidigend / belästigend", other:"Etwas anderes"};
-let gameRange = 7, pFilter = "all";
-const SRC = {tiktok:"TikTok",instagram:"Instagram",youtube:"YouTube",friends:"Freunde & Familie",appstore:"App Store",google:"Google",other:"Sonstiges"};
-const LANG = {de:"Deutsch",tr:"Türkisch",en:"Englisch"};
-const avatar = p => `<div class="av" style="background:${p.name ? colorFor(p.name) : "rgba(255,255,255,.14);color:#f2f0fa"}">${esc(p.name ? [...p.name][0].toUpperCase() : p.no)}</div>`;
-const label = p => p.name ? `<b>${esc(p.name)}</b>` : `<b class="unk">Spieler ${p.no}</b>`;
-const bars = (list, max) => list.map(([n,c]) => `<div class="bar"><div class="n">${esc(n)}</div><div class="track"><div class="fill" style="width:${(c/max*100).toFixed(1)}%"></div></div><div class="c">${c}</div></div>`).join("");
 
-/* ---------------- Darstellung ---------------- */
+let AN={},USERS={},REP={},range=7,pFilter="all",page="home",who="";
+const WHY={pic:"Unangemessenes Bild",name:"Unangemessener Name",beh:"Beleidigend / belästigend",other:"Etwas anderes"};
+const SRC={tiktok:"TikTok",instagram:"Instagram",youtube:"YouTube",friends:"Freunde",appstore:"App Store",google:"Google",other:"Sonstiges"};
+const LANG={de:"Deutsch",tr:"Türkisch",en:"Englisch"},TITLE={home:"",games:"Spiele",players:"Spieler",tech:"Technik"};
+const ART=g=>"app/art/"+g+".webp";
+const pic=g=>GAME[g]?`<img src="${ART(g)}" alt="" loading="lazy">`:`<img alt="">`;
+const avatar=p=>`<div class="av" style="background:${p.name?colorFor(p.name):"var(--pan2);color:var(--txt)"}">${esc(p.name?[...p.name][0].toUpperCase():p.no)}</div>`;
+const label=p=>p.name?`<b>${esc(p.name)}</b>`:`<b class="unk">Spieler ${p.no}</b>`;
+const nf=n=>n.toLocaleString("de-AT"),shift=(n,d)=>{const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()-n);return x};
+const diff=(a,b,t)=>b?`${a>=b?"+":"−"}${Math.abs(Math.round((a-b)/b*100))} % ${t}`:"";
+const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
+const curve=p=>{let s="M"+p[0].join(" ");for(let i=1;i<p.length;i++){const m=(p[i-1][0]+p[i][0])/2;s+=` C${m.toFixed(1)} ${p[i-1][1].toFixed(1)} ${m.toFixed(1)} ${p[i][1].toFixed(1)} ${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)}`}return s};
+function chart(a,b){const W=600,H=170,mx=Math.max(1,...a,...b),pt=x=>x.map((v,i)=>[i/(x.length-1)*W,H-6-v/mx*(H-22)]),A=curve(pt(a)),B=curve(pt(b));
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Runden pro Tag, höchster Tag ${mx}"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 ${H-6}H${W}M0 ${(H-6)/2+8}H${W}" stroke="#fff" stroke-opacity=".16" vector-effect="non-scaling-stroke"/><path d="${A} L${W} ${H-6} L0 ${H-6}Z" fill="url(#gf)"/><path d="${B}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="${A}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+function donut(l){const s=l.reduce((a,x)=>a+x[1],0),C=["#5b2500","#fff3dc","#c8321c","#ffd98a","#8a4a12"];let o=0;
+ return `<div class="dn"><svg viewBox="0 0 42 42" role="img" aria-label="Herkunft">${l.map((x,i)=>{const p=x[1]/s*100,r=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${C[i%5]}" stroke-width="7" stroke-dasharray="${Math.max(p-1,.5)} ${100-Math.max(p-1,.5)}" stroke-dashoffset="${-o}"/>`;o+=p;return r}).join("")}</svg><div class="lg">${l.map((x,i)=>`<div><i style="background:${C[i%5]}"></i><span>${esc(x[0])}</span>${Math.round(x[1]/s*100)} %</div>`).join("")}</div></div>`}
 function render(){
-  const now = Date.now(), today = dayKey(), wk = weekKey();
-  const U = AN.u || {}, D = AN.d || {}, G = AN.g || {};
-  const ids = new Set([...Object.keys(U), ...Object.keys(USERS)]);
-  const sumDay = k => Object.values(G[k] || {}).reduce((a,b)=>a+(+b||0),0);
-
-  // Spieler zusammenführen (Statistik + Profil)
-  const people = [...ids].map(id => {
-    const a = U[id] || {}, p = USERS[id] || {}, st = p.st || {};
-    return {
-      id, name: (p.n && p.n !== "?") ? String(p.n) : a.nm ? String(a.nm).slice(0,24) : "", src: a.src || "", txt: a.txt || "", lang: a.lang || "", v: a.v || "", pwa: a.pwa === true, on: p.on === true, room: p.r || "",
-      since: p.s || 0, wk: st.w === wk ? (st.g || 0) : 0, fav: st.fav || "",
-      days: a.days || 0, plat: a.plat || "", first: a.first || p.s || 0,
-      last: Math.max(a.last || 0, p.s || 0)
-    };
-  });
-  // feste Nummern nach Beitritt, damit man auch Spieler ohne Namen wiedererkennt
-  [...people].sort((a,b)=>(a.first-b.first)||(a.id<b.id?-1:1)).forEach((p,i)=>p.no=i+1);
-  const online = people.filter(p => p.on);
-
-  // KPIs
-  $("kOnline").textContent = online.length;
-  const inLobby = online.filter(o => o.room).length;
-  $("kOnlineS").textContent = `${inLobby} in Lobbys`;
-  $("kPlayers").textContent = people.length;
-  $("kNew").textContent = `+${people.filter(p => p.first > now-7*DAY).length} in 7 Tagen`;
-  $("kToday").textContent = Object.keys(D[today] || {}).length;
-  $("kWeek").textContent = `${people.filter(p => p.last > now-7*DAY).length} in 7 Tagen`;
-  $("kRoundsToday").textContent = sumDay(today);
-  $("kRounds").textContent = `${Object.keys(G).reduce((a,k)=>a+sumDay(k),0)} insgesamt`;
-
-  // Top-Spiele
-  const from = gameRange===0 ? "" : dayKey(new Date(now-(gameRange-1)*DAY));
-  const gc = {};
-  Object.entries(G).forEach(([k,o]) => { if(k >= from) for(const g in o) gc[g] = (gc[g]||0) + (+o[g]||0); });
-  const gl = Object.entries(gc).sort((a,b)=>b[1]-a[1]);
-  const gmax = gl[0]?.[1] || 1;
-  $("games").innerHTML = gl.length ? bars(gl.slice(0,6).map(([g,c])=>[gname(g),c]), gmax) : `<div class="empty">Noch keine Runden in diesem Zeitraum</div>`;
-
-  // Zuletzt aktiv (online zuerst)
-  const act = [...people].sort((a,b)=>(b.on-a.on)||(b.last-a.last)).slice(0,6);
-  $("online").innerHTML = act.length ? act.map(o => `<div class="row">${avatar(o)}<div class="m">${label(o)}<small>${o.room ? "in einer Lobby" : esc(PLAT[o.plat]||"–")}</small></div><div class="r">${o.on ? '<span class="on-t">online</span>' : ago(o.last)}</div></div>`).join("") : `<div class="empty">Noch keine Spieler</div>`;
-
-  // Herkunft
-  const sc = {}; people.forEach(p => { if(p.src){ const n = SRC[p.src]||"Sonstiges"; sc[n]=(sc[n]||0)+1; } });
-  const sl = Object.entries(sc).sort((a,b)=>b[1]-a[1]);
-  $("srcs").innerHTML = sl.length ? bars(sl, sl[0][1]) : `<div class="empty">Noch keine Antworten</div>`;
-
-  // Runden pro Tag
-  const days = [];
-  for(let i=13;i>=0;i--){ const d = new Date(now - i*DAY); days.push({d, c: sumDay(dayKey(d))}); }
-  const dmax = Math.max(1,...days.map(d=>d.c));
-  $("days").innerHTML = days.map(d => `
-    <div class="col"><div class="b" data-v="${d.c} Runden" style="height:${(d.c/dmax*85).toFixed(1)}%"></div>
-    <div class="d">${d.d.toLocaleDateString("de-AT",{weekday:"short"}).slice(0,2)}</div></div>`).join("");
-
-  // Meldungen
-  const reps = [];
-  Object.entries(REP).forEach(([from,o]) => Object.entries(o||{}).forEach(([to,r]) => reps.push({from,to,...r})));
-  reps.sort((a,b)=>(b.at||0)-(a.at||0));
-  const cnt = {}; reps.forEach(r => cnt[r.to] = (cnt[r.to]||0)+1);
-  $("repCount").textContent = reps.length;
-  $("reports").innerHTML = reps.length ? reps.slice(0,50).map(r => `
-    <div class="row"><div class="av" style="background:#ff453a">!</div>
-    <div class="m"><b>${esc(r.n||"?")}${cnt[r.to]>1 ? ` · ${cnt[r.to]}× gemeldet` : ""}</b><small>${esc(WHY[r.w]||r.w||"–")} · von ${esc(r.by||"?")}${r.r ? " · Lobby "+esc(r.r) : ""}</small></div>
-    <div class="r">${ago(r.at)}</div></div>`).join("") : `<div class="empty">Keine Meldungen 🎉</div>`;
-
-  // Fehler: gleiche Meldungen zusammengefasst, neueste zuerst
-  const em = {};
-  Object.entries(U).forEach(([id,a]) => Object.values(a.err||{}).forEach(e => { if(!e||!e.m) return; const k = e.m+"|"+e.p; const o = em[k] || (em[k] = {m:e.m,p:e.p,w:e.w,v:e.v,at:0,n:0,ids:new Set(),pl:new Set()}); o.n += +e.n||1; o.ids.add(id); if(a.plat) o.pl.add(PLAT[a.plat]||a.plat); if((e.at||0)>o.at){ o.at=e.at; o.v=e.v; o.w=e.w; } }));
-  const el = Object.values(em).sort((a,b)=>b.at-a.at);
-  $("errCount").textContent = el.length;
-  $("errors").innerHTML = el.length ? el.slice(0,50).map(e => `
-    <div class="row"><div class="av" style="background:#ff9f0a">!</div>
-    <div class="m"><b style="white-space:normal">${esc(e.m)}</b><small>${esc(e.p)} · ${esc(e.w||"")} · v${esc(e.v||"?")} · ${[...e.pl].map(esc).join(", ")}</small></div>
-    <div class="r">${e.n}× · ${e.ids.size} Handy${e.ids.size>1?"s":""}<br>${ago(e.at)}</div></div>`).join("") : `<div class="empty">Keine Fehler 🎉</div>`;
-
-  const tn = reps.length + el.length; $("techN").textContent = tn; $("techN").classList.toggle("hidden", !tn);
-
-  // Spielerliste: antippen zeigt Details
-  const q = $("q").value.trim().toLowerCase(), named = people.filter(p=>p.name).length;
-  $("nameInfo").textContent = `${named} von ${people.length} mit Namen. Namen siehst du, wenn jemand zustimmt oder Freunde nutzt.`;
-  const open = new Set([...document.querySelectorAll("#players details[open]")].map(e=>e.dataset.id));
-  const rows = people.filter(p => (!q || (p.name||"Spieler "+p.no).toLowerCase().includes(q)) && (pFilter==="all" || pFilter==="on"&&p.on || pFilter==="named"&&p.name || pFilter==="new"&&p.first>now-7*DAY))
-    .sort((a,b)=> pFilter==="new" ? b.first-a.first : (b.on-a.on)||(b.last-a.last));
-  $("players").innerHTML = rows.length ? rows.map(p => `<details class="pl" data-id="${esc(p.id)}"${open.has(p.id)?" open":""}><summary class="row">${avatar(p)}<div class="m">${label(p)}<small>${esc(PLAT[p.plat]||"–")}${p.days ? ` · ${+p.days} ${+p.days===1?"Tag":"Tage"} aktiv` : ""}</small></div><div class="r">${p.on ? '<span class="on-t">online</span>' : ago(p.last)}</div></summary>
-    <dl><dt>Dabei seit</dt><dd>${fmtDate(p.first)}</dd><dt>Kennt Känks von</dt><dd>${esc(SRC[p.src]||"–")}${p.txt?" ("+esc(p.txt)+")":""}</dd><dt>Sprache</dt><dd>${esc(LANG[p.lang]||p.lang||"–")}</dd><dt>Am Home-Bildschirm</dt><dd>${p.pwa?"Ja":"Nein"}</dd><dt>Version</dt><dd>${esc(p.v||"–")}</dd>${p.fav?`<dt>Lieblingsspiel</dt><dd>${esc(gname(p.fav))}</dd><dt>Runden diese Woche</dt><dd>${+p.wk||0}</dd>`:""}</dl></details>`).join("") : `<div class="empty">Keine Spieler gefunden</div>`;
+ const now=Date.now(),today=dayKey(),wk=weekKey(),U=AN.u||{},D=AN.d||{},G=AN.g||{};
+ const h=new Date().getHours(),gr=h<5?"Gute Nacht":h<11?"Guten Morgen":h<18?"Hallo":"Guten Abend";$("hi").textContent=TITLE[page]||gr+(who?", "+who:"");
+ const sumDay=k=>Object.values(G[k]||{}).reduce((a,b)=>a+(+b||0),0),actDay=k=>Object.keys(D[k]||{}).length;
+ const people=[...new Set([...Object.keys(U),...Object.keys(USERS)])].map(id=>{const a=U[id]||{},p=USERS[id]||{},st=p.st||{};return{id,name:(p.n&&p.n!=="?")?String(p.n):a.nm?String(a.nm).slice(0,24):"",src:a.src||"",txt:a.txt||"",lang:a.lang||"",v:a.v||"",pwa:a.pwa===true,on:p.on===true,room:p.r||"",wk:st.w===wk?(st.g||0):0,fav:st.fav||"",days:+a.days||0,plat:a.plat||"",first:a.first||p.s||0,last:Math.max(a.last||0,p.s||0)}});
+ [...people].sort((a,b)=>(a.first-b.first)||(a.id<b.id?-1:1)).forEach((p,i)=>p.no=i+1);
+ const online=people.filter(p=>p.on),key=n=>dayKey(shift(n));
+ $("kOnline").textContent=nf(online.length);$("kOnlineS").textContent=online.filter(o=>o.room).length+" in Lobbys";
+ $("kToday").textContent=nf(actDay(today));$("kWeek").textContent=nf(people.filter(p=>p.last>now-7*DAY).length)+" in 7 Tagen";
+ $("kRT").textContent=nf(sumDay(today));$("kRY").textContent="gestern "+nf(sumDay(key(1)));
+ $("kPl").textContent=nf(people.length);$("kNew").textContent="+"+nf(people.filter(p=>p.first>now-7*DAY).length)+" in 7 Tagen";
+ const ser=(f,o)=>Array.from({length:range},(_,i)=>f(key(range-1-i+o))),a=ser(sumDay,0),b=ser(sumDay,range),sa=a.reduce((x,y)=>x+y,0),sb=b.reduce((x,y)=>x+y,0);
+ const f=d=>d.toLocaleDateString("de-AT",{day:"numeric",month:"numeric"});
+ put("rSum",`${nf(sa)} <em>${diff(sa,sb,`zu den ${range} Tagen davor`)}</em>`);put("rCh",chart(a,b)+`<div class="ax"><span>${f(shift(range-1))}</span><span>${f(shift(Math.round((range-1)/2)))}</span><span>Heute</span></div>`);
+ const cnt=o=>{const c={};for(let i=0;i<range;i++)for(const[g,n]of Object.entries(G[key(i+o)]||{}))c[g]=(c[g]||0)+(+n||0);return c},gc=cnt(0),gp=cnt(range),gl=Object.entries(gc).sort((x,y)=>y[1]-x[1]);
+ put("top",gl.length?gl.slice(0,5).map(([g,n])=>`<div class="gr">${pic(g)}<span>${esc(gname(g))}</span><b>${nf(n)}</b><i><u style="width:${n/gl[0][1]*100}%"></u></i></div>`).join(""):`<div class="empty">Noch keine Runden</div>`);
+ const dd=Array.from({length:7},(_,i)=>({d:shift(6-i),n:actDay(key(6-i))})),dm=Math.max(1,...dd.map(x=>x.n));
+ put("aSum",`${nf(Math.round(dd.reduce((x,y)=>x+y.n,0)/7))} <em>pro Tag, letzte Woche</em>`);
+ put("aBs",dd.map((x,i)=>`<div class="${i===6?"h":""}">${x.n}<u style="height:${x.n/dm*66}%"></u>${x.d.toLocaleDateString("de-AT",{weekday:"short"}).slice(0,2)}</div>`).join(""));
+ const act=[...people].sort((x,y)=>(y.on-x.on)||(y.last-x.last)).slice(0,4);
+ put("act",act.length?act.map(o=>`<div class="row">${avatar(o)}<div class="m">${label(o)}<small>${o.room?"in einer Lobby":esc(PLAT[o.plat]||"–")}</small></div><div class="r">${o.on?'<span class="on-t">online</span>':ago(o.last)}</div></div>`).join(""):`<div class="empty">Noch keine Spieler</div>`);
+ const sc={};people.forEach(p=>{if(p.src){const n=SRC[p.src]||"Sonstiges";sc[n]=(sc[n]||0)+1}});let sl=Object.entries(sc).sort((x,y)=>y[1]-x[1]);if(sl.length>4)sl=[...sl.slice(0,3),["Andere",sl.slice(3).reduce((x,y)=>x+y[1],0)]];
+ put("src",sl.length?donut(sl):`<div class="empty">Noch keine Antworten</div>`);
+ const pc=n=>people.length?Math.round(n/people.length*100):0,bd=[["Wieder da",people.filter(p=>p.days>1).length],["Als App",people.filter(p=>p.pwa).length],["iPhone",people.filter(p=>p.plat==="ios").length]];
+ put("bind",bd.map(([n,c])=>`<div class="mt"><p><span>${n}</span>${pc(c)} %</p><i><u style="width:${pc(c)}%"></u></i></div>`).join(""));
+ $("gInfo").textContent=`Runden in den letzten ${range} Tagen, verglichen mit den ${range} Tagen davor`;
+ put("gAll",Object.keys(GAME).filter(g=>g!=="party"||gc[g]).map(g=>[g,gc[g]||0,gp[g]||0]).sort((x,y)=>y[1]-x[1]).map(([g,n,v])=>`<section class="t w gc">${pic(g)}<div class="m"><b>${esc(gname(g))}</b><small>${v?`<b class="${n>=v?"up":"dw"}">${diff(n,v,"")}</b>`:n?"neu gespielt":"noch nicht gespielt"}</small></div><strong>${nf(n)}</strong></section>`).join(""));
+ const reps=[];Object.entries(REP).forEach(([from,o])=>Object.entries(o||{}).forEach(([to,r])=>reps.push({from,to,...r})));reps.sort((x,y)=>(y.at||0)-(x.at||0));const rc={};reps.forEach(r=>rc[r.to]=(rc[r.to]||0)+1);
+ $("repCount").textContent=reps.length||"";
+ put("reports",reps.length?reps.slice(0,50).map(r=>`<div class="row"><div class="av" style="background:#ff7a92">!</div><div class="m"><b>${esc(r.n||"?")}${rc[r.to]>1?` · ${rc[r.to]}× gemeldet`:""}</b><small>${esc(WHY[r.w]||r.w||"–")} · von ${esc(r.by||"?")}${r.r?" · Lobby "+esc(r.r):""}</small></div><div class="r">${ago(r.at)}</div></div>`).join(""):`<div class="empty">Keine Meldungen. Alles ruhig.</div>`);
+ const em={};Object.entries(U).forEach(([id,a])=>Object.values(a.err||{}).forEach(e=>{if(!e||!e.m)return;const k=e.m+"|"+e.p,o=em[k]||(em[k]={m:e.m,p:e.p,w:e.w,v:e.v,at:0,n:0,ids:new Set(),pl:new Set()});o.n+=+e.n||1;o.ids.add(id);if(a.plat)o.pl.add(PLAT[a.plat]||a.plat);if((e.at||0)>o.at){o.at=e.at;o.v=e.v;o.w=e.w}}));const el=Object.values(em).sort((x,y)=>y.at-x.at);
+ $("errCount").textContent=el.length||"";
+ put("errors",el.length?el.slice(0,50).map(e=>`<div class="row"><div class="av" style="background:#ffd479">!</div><div class="m"><b style="white-space:normal">${esc(e.m)}</b><small>${esc(e.p)} · ${esc(e.w||"")} · v${esc(e.v||"?")} · ${[...e.pl].map(esc).join(", ")}</small></div><div class="r">${e.n}× · ${e.ids.size} Handy${e.ids.size>1?"s":""}<br>${ago(e.at)}</div></div>`).join(""):`<div class="empty">Keine Fehler. Alles läuft.</div>`);
+ const tn=reps.length+el.length;$("techN").textContent=tn;$("techN").classList.toggle("hidden",!tn);
+ const q=$("q").value.trim().toLowerCase();$("nameInfo").textContent=`${people.filter(p=>p.name).length} von ${people.length} mit Namen. Namen siehst du, wenn jemand zustimmt oder Freunde nutzt.`;
+ const open=new Set([...document.querySelectorAll("#players details[open]")].map(e=>e.dataset.id));
+ const rows=people.filter(p=>(!q||(p.name||"Spieler "+p.no).toLowerCase().includes(q))&&(pFilter==="all"||pFilter==="on"&&p.on||pFilter==="named"&&p.name||pFilter==="new"&&p.first>now-7*DAY)).sort((x,y)=>pFilter==="new"?y.first-x.first:(y.on-x.on)||(y.last-x.last));
+ put("players",rows.length?rows.map(p=>`<details class="pl" data-id="${esc(p.id)}"${open.has(p.id)?" open":""}><summary class="row">${avatar(p)}<div class="m">${label(p)}<small>${esc(PLAT[p.plat]||"–")}${p.days?` · ${p.days} ${p.days===1?"Tag":"Tage"} aktiv`:""}</small></div><div class="r">${p.on?'<span class="on-t">online</span>':ago(p.last)}</div></summary><dl><dt>Dabei seit</dt><dd>${fmtDate(p.first)}</dd><dt>Kennt Känks von</dt><dd>${esc(SRC[p.src]||"–")}${p.txt?" ("+esc(p.txt)+")":""}</dd><dt>Sprache</dt><dd>${esc(LANG[p.lang]||p.lang||"–")}</dd><dt>Am Home-Bildschirm</dt><dd>${p.pwa?"Ja":"Nein"}</dd><dt>Version</dt><dd>${esc(p.v||"–")}</dd>${p.fav?`<dt>Lieblingsspiel</dt><dd>${esc(gname(p.fav))}</dd><dt>Runden diese Woche</dt><dd>${+p.wk||0}</dd>`:""}</dl></details>`).join(""):`<div class="empty">Keine Spieler gefunden</div>`);
 }
-
-/* ---------------- Bedienung ---------------- */
-$("segGames").onclick = e => {
-  const b = e.target.closest("button"); if(!b) return;
-  [...$("segGames").children].forEach(x=>x.classList.toggle("on", x===b));
-  gameRange = +b.dataset.r; render();
-};
-$("q").oninput = render;
-function tab(n){ [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===n)); ["home","players","tech"].forEach(x=>$("t-"+x).classList.toggle("hidden",x!==n)); scrollTo(0,0); }
-$("tabs").onclick = e => { const b = e.target.closest("button"); if(b) tab(b.dataset.t); };
-$("allP").onclick = () => tab("players");
-$("segP").onclick = e => { const b = e.target.closest("button"); if(!b) return; [...$("segP").children].forEach(x=>x.classList.toggle("on",x===b)); pFilter = b.dataset.f; render(); };
-setInterval(render, 30000);
-
-/* ---------------- Start ---------------- */
-if(typeof firebase === "undefined"){
+const pick=(box,b)=>[...$(box).children].forEach(x=>x.classList.toggle("on",x===b));
+function go(n){page=n;[...$("dock").children].forEach(x=>x.classList.toggle("on",x.dataset.t===n));Object.keys(TITLE).forEach(x=>$("p-"+x).classList.toggle("hidden",x!==n));scrollTo(0,0);render()}
+$("dock").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};$("allP").onclick=()=>go("players");
+$("segR").onclick=e=>{const b=e.target.closest("button");if(b){pick("segR",b);range=+b.dataset.r;render()}};
+$("segP").onclick=e=>{const b=e.target.closest("button");if(b){pick("segP",b);pFilter=b.dataset.f;render()}};$("q").oninput=render;
+const theme=t=>{document.documentElement.dataset.th=t;document.querySelector("meta[name=theme-color]").content=t==="light"?"#ece8f1":"#141119"};let TH="dark";try{TH=localStorage.kk_adm_th||"dark"}catch(e){}theme(TH);
+$("th").onclick=()=>{TH=TH==="dark"?"light":"dark";theme(TH);try{localStorage.kk_adm_th=TH}catch(e){}};
+setInterval(render,30000);
+function demo(){let s=11;const r=()=>(s=s*16807%2147483647)/2147483647,n=Date.now(),ks=Object.keys(GAME).filter(g=>g!=="party"),N=["Lena","Emre","Mia","Jonas","Sude","Paul","Elif","Noah","Can","Emma"],u={},us={},d={},g={};
+ for(let i=0;i<64;i++){const f=n-r()*80*DAY,l=i<5?n-i*6e5:n-r()*r()*20*DAY;u["d"+i]={first:Math.min(f,l),last:l,days:1+Math.floor(r()*r()*14),plat:r()<.66?"ios":"android",pwa:r()<.34,src:["tiktok","tiktok","instagram","friends","friends","google"][Math.floor(r()*6)],lang:r()<.7?"de":"tr",v:"7.6.0"};if(i<10)us["d"+i]={n:N[i],on:i<3,r:i<2?"ABCD":"",s:l,st:{w:weekKey(),g:3+i,fav:ks[i]}}}
+ for(let i=0;i<180;i++){const k=dayKey(shift(i)),w=[1.5,.6,.6,.7,.8,1.5,1.9][shift(i).getDay()],b=Math.max(.15,1-i/110);d[k]={};for(let j=0;j<Math.round((7+r()*7)*w*b);j++)d[k][j]=1;g[k]={};ks.forEach((x,j)=>{const c=Math.round(r()*9*w*b/(1+j*.16));if(c)g[k][x]=c})}
+ u.d7.err={a:{m:"Beispiel-Fehler: Bild nicht geladen",p:"draw.html",w:"Zeile 12",v:"7.5.1",n:2,at:n-3*36e5}};AN={u,d,g};USERS=us;who="Yunus";$("app").classList.remove("hidden");$("mode").textContent="Beispieldaten";render()}
+if(new URLSearchParams(location.search).get("demo")==="1") demo(); else if(typeof firebase === "undefined"){
   $("login").classList.remove("hidden");
-  $("login").innerHTML = '<h1><span>Känks</span> Admin</h1><p>Keine Verbindung zu Firebase.<br>Öffne das Dashboard unter <b>kaenks.github.io/admin.html</b></p>';
+  $("login").innerHTML = '<h1>Känks Admin</h1><p>Keine Verbindung zu Firebase.<br>Öffne das Dashboard unter <b>kaenks.github.io/admin.html</b></p>';
 } else {
   firebase.initializeApp(FIREBASE_CONFIG);
   const auth = firebase.auth(), db = firebase.database();
@@ -311,8 +199,8 @@ if(typeof firebase === "undefined"){
   auth.onAuthStateChanged(user => {
     refs.forEach(r => r.off()); refs = [];
     if(!user || user.isAnonymous){ $("login").classList.remove("hidden"); $("app").classList.add("hidden"); return; }
-    $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden");
-    const fail = err => { $("mode").innerHTML = "Kein Zugriff – trag diese UID in die Regeln ein: " + esc(user.uid); $("mode").classList.add("demo"); $("mode").style.whiteSpace="normal"; console.error(err); };
+    who = String(user.displayName||"").split(" ")[0]; $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden");
+    const fail = err => { $("mode").innerHTML = "Kein Zugriff – trag diese UID in die Regeln ein: " + esc(user.uid); $("mode").classList.add("demo"); console.error(err); };
     const listen = (path, set) => { const ref = db.ref(path); refs.push(ref); ref.on("value", s => { set(s.val() || {}); render(); }, fail); };
     listen("an", v => AN = v);
     listen("users", v => USERS = v);
@@ -320,7 +208,6 @@ if(typeof firebase === "undefined"){
     const conn = db.ref(".info/connected"); refs.push(conn);
     conn.on("value", s => { if(!$("mode").classList.contains("demo")) $("mode").innerHTML = s.val() ? '<i class="dot"></i>Live' : '<i class="dot off"></i>Verbinde…'; });
   });
-}
-</script>
+}</script>
 </body>
 </html>
