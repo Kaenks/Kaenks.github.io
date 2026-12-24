@@ -72,6 +72,15 @@
   .btn{background:linear-gradient(90deg,var(--neon),var(--neon2));color:#07060c;border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
   .ghost{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
   footer{text-align:center;color:var(--mut);font-size:11px;margin-top:22px}
+  .tabs{margin-bottom:14px;border-radius:24px;padding:4px}.tabs button{flex:1;min-height:40px;font-size:15px;font-weight:600;border-radius:20px}
+  .bdg{font-style:normal;font-size:11px;background:var(--warn);color:#07060c;border-radius:9px;padding:1px 6px}
+  .filt{margin:10px 0}.filt button{flex:1;min-height:34px;font-size:13px}
+  #q{width:100%;font-size:16px;min-height:44px;border-radius:22px;padding:0 16px;-webkit-appearance:none;appearance:none}
+  .hint{color:var(--mut);font-size:12.5px;margin:4px 4px 8px}
+  .pl{border-bottom:1px solid var(--line)}.pl:last-child{border:0}.pl summary{list-style:none;cursor:pointer;border:0}.pl summary::-webkit-details-marker{display:none}
+  .pl dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;padding:2px 4px 14px 46px;font-size:13px}.pl dt{color:var(--mut)}.pl dd{text-align:right}
+  .unk{color:var(--mut);font-weight:500!important}.on-t{color:var(--ok)}
+  @media(max-width:560px){.kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:30px}h1{font-size:22px}}
   .hidden{display:none!important}
 </style>
 </head>
@@ -95,69 +104,42 @@
       </div>
     </header>
 
-    <section class="grid kpis">
-      <div class="card kpi live"><div class="l">Online jetzt</div><div class="v" id="kOnline">0</div><div class="s" id="kOnlineS">&nbsp;</div></div>
-      <div class="card kpi"><div class="l">Spieler gesamt</div><div class="v" id="kPlayers">0</div><div class="s" id="kNew">&nbsp;</div></div>
-      <div class="card kpi"><div class="l">Aktiv heute</div><div class="v" id="kToday">0</div><div class="s" id="kWeek">&nbsp;</div></div>
-      <div class="card kpi"><div class="l">Runden heute</div><div class="v" id="kRoundsToday">0</div><div class="s" id="kRounds">&nbsp;</div></div>
-    </section>
+    <nav class="seg tabs" id="tabs"><button data-t="home" class="on">Übersicht</button><button data-t="players">Spieler</button><button data-t="tech">Technik <i class="bdg hidden" id="techN"></i></button></nav>
 
-    <section class="grid two">
-      <div class="card">
-        <h2>Meistgespielte Spiele
-          <div class="seg" id="segGames">
-            <button data-r="1">Heute</button><button data-r="7" class="on">7 Tage</button><button data-r="0">Alle</button>
-          </div>
-        </h2>
-        <div id="games"></div>
-      </div>
-      <div class="card">
-        <h2>Gerade online <span class="pill" id="onlineCount">0</span></h2>
-        <div class="list" id="online"></div>
-      </div>
-    </section>
+    <div id="t-home">
+      <section class="grid kpis">
+        <div class="card kpi live"><div class="l">Online</div><div class="v" id="kOnline">0</div><div class="s" id="kOnlineS">&nbsp;</div></div>
+        <div class="card kpi"><div class="l">Aktiv heute</div><div class="v" id="kToday">0</div><div class="s" id="kWeek">&nbsp;</div></div>
+        <div class="card kpi"><div class="l">Spieler</div><div class="v" id="kPlayers">0</div><div class="s" id="kNew">&nbsp;</div></div>
+        <div class="card kpi"><div class="l">Runden heute</div><div class="v" id="kRoundsToday">0</div><div class="s" id="kRounds">&nbsp;</div></div>
+      </section>
+      <section class="grid two">
+        <div class="card"><h2>Zuletzt aktiv <button class="ghost" id="allP">Alle</button></h2><div id="online"></div></div>
+        <div class="card"><h2>Beliebteste Spiele
+          <div class="seg" id="segGames"><button data-r="1">Heute</button><button data-r="7" class="on">7 Tage</button><button data-r="0">Alle</button></div></h2>
+          <div id="games"></div></div>
+      </section>
+      <section class="grid two">
+        <div class="card"><h2>Runden pro Tag <span class="pill">14 Tage</span></h2><div class="cols" id="days"></div></div>
+        <div class="card"><h2>Woher sie Känks kennen</h2><div id="srcs"></div></div>
+      </section>
+    </div>
 
-    <section class="grid two">
-      <div class="card">
-        <h2>Runden pro Tag <span class="pill">letzte 14 Tage</span></h2>
-        <div class="cols" id="days"></div>
-      </div>
-      <div class="card">
-        <h2>Neu dabei</h2>
-        <div class="list" id="recent"></div>
-      </div>
-    </section>
+    <div id="t-players" class="hidden">
+      <section class="card">
+        <input type="search" id="q" placeholder="Name suchen" aria-label="Name suchen">
+        <div class="seg filt" id="segP"><button data-f="all" class="on">Alle</button><button data-f="on">Online</button><button data-f="named">Namen</button><button data-f="new">Neu</button></div>
+        <p class="hint" id="nameInfo"></p>
+        <div id="players"></div>
+      </section>
+    </div>
 
-    <section class="card">
-      <h2>Meldungen <span class="pill" id="repCount">0</span></h2>
-      <div class="list" id="reports"></div>
-    </section>
+    <div id="t-tech" class="hidden">
+      <section class="card"><h2>Meldungen <span class="pill" id="repCount">0</span></h2><div class="list" id="reports"></div></section>
+      <section class="card" style="margin-top:12px"><h2>Fehler in der App <span class="pill" id="errCount">0</span></h2><div class="list" id="errors"></div></section>
+    </div>
 
-    <section class="card">
-      <h2>Fehler in der App <span class="pill" id="errCount">0</span></h2>
-      <div class="list" id="errors"></div>
-    </section>
-
-    <section class="card">
-      <h2>Alle Spieler <input type="search" id="q" placeholder="Name suchen…"></h2>
-      <div class="tbl">
-        <table>
-          <thead><tr>
-            <th data-k="name">Name</th>
-            <th data-k="wk" class="num">Runden (Woche)</th>
-            <th data-k="fav">Lieblingsspiel</th>
-            <th data-k="days" class="num">Tage aktiv</th>
-            <th data-k="plat">Gerät</th>
-            <th data-k="last">Zuletzt</th>
-            <th data-k="first">Dabei seit</th>
-          </tr></thead>
-          <tbody id="players"></tbody>
-        </table>
-      </div>
-      <p style="color:var(--mut);font-size:12px;margin-top:10px">Namen gibt es nur von Spielern, die in Känks ein Profil angelegt haben. Alle anderen stehen als „Anonym“ da.</p>
-    </section>
-
-    <footer>Känks Dashboard v2.3</footer>
+    <footer>Känks Dashboard v3.0</footer>
   </div>
 </div>
 
@@ -206,7 +188,12 @@ const fmtTime = t => new Date(t).toLocaleTimeString("de-AT",{hour:"2-digit",minu
 /* ---------------- Zustand ---------------- */
 let AN = {}, USERS = {}, REP = {};
 const WHY = {pic:"Unangemessenes Bild", name:"Unangemessener Name", beh:"Beleidigend / belästigend", other:"Etwas anderes"};
-let gameRange = 7, sortKey = "last", sortDir = -1;
+let gameRange = 7, pFilter = "all";
+const SRC = {tiktok:"TikTok",instagram:"Instagram",youtube:"YouTube",friends:"Freunde & Familie",appstore:"App Store",google:"Google",other:"Sonstiges"};
+const LANG = {de:"Deutsch",tr:"Türkisch",en:"Englisch"};
+const avatar = p => `<div class="av" style="background:${p.name ? colorFor(p.name) : "rgba(255,255,255,.14);color:#f2f0fa"}">${esc(p.name ? [...p.name][0].toUpperCase() : p.no)}</div>`;
+const label = p => p.name ? `<b>${esc(p.name)}</b>` : `<b class="unk">Spieler ${p.no}</b>`;
+const bars = (list, max) => list.map(([n,c]) => `<div class="bar"><div class="n">${esc(n)}</div><div class="track"><div class="fill" style="width:${(c/max*100).toFixed(1)}%"></div></div><div class="c">${c}</div></div>`).join("");
 
 /* ---------------- Darstellung ---------------- */
 function render(){
@@ -219,24 +206,26 @@ function render(){
   const people = [...ids].map(id => {
     const a = U[id] || {}, p = USERS[id] || {}, st = p.st || {};
     return {
-      id, name: (p.n && p.n !== "?") ? p.n : "", on: p.on === true, room: p.r || "",
+      id, name: (p.n && p.n !== "?") ? String(p.n) : a.nm ? String(a.nm).slice(0,24) : "", src: a.src || "", txt: a.txt || "", lang: a.lang || "", v: a.v || "", pwa: a.pwa === true, on: p.on === true, room: p.r || "",
       since: p.s || 0, wk: st.w === wk ? (st.g || 0) : 0, fav: st.fav || "",
       days: a.days || 0, plat: a.plat || "", first: a.first || p.s || 0,
       last: Math.max(a.last || 0, p.s || 0)
     };
   });
+  // feste Nummern nach Beitritt, damit man auch Spieler ohne Namen wiedererkennt
+  [...people].sort((a,b)=>(a.first-b.first)||(a.id<b.id?-1:1)).forEach((p,i)=>p.no=i+1);
   const online = people.filter(p => p.on);
 
   // KPIs
   $("kOnline").textContent = online.length;
   const inLobby = online.filter(o => o.room).length;
-  $("kOnlineS").textContent = online.length ? `${inLobby} davon in einer Lobby` : "niemand online";
+  $("kOnlineS").textContent = `${inLobby} in Lobbys`;
   $("kPlayers").textContent = people.length;
-  $("kNew").textContent = `+${people.filter(p => p.first > now-7*DAY).length} neu in 7 Tagen`;
+  $("kNew").textContent = `+${people.filter(p => p.first > now-7*DAY).length} in 7 Tagen`;
   $("kToday").textContent = Object.keys(D[today] || {}).length;
-  $("kWeek").textContent = `${people.filter(p => p.last > now-7*DAY).length} in den letzten 7 Tagen`;
+  $("kWeek").textContent = `${people.filter(p => p.last > now-7*DAY).length} in 7 Tagen`;
   $("kRoundsToday").textContent = sumDay(today);
-  $("kRounds").textContent = `${Object.keys(G).reduce((a,k)=>a+sumDay(k),0)} Runden insgesamt`;
+  $("kRounds").textContent = `${Object.keys(G).reduce((a,k)=>a+sumDay(k),0)} insgesamt`;
 
   // Top-Spiele
   const from = gameRange===0 ? "" : dayKey(new Date(now-(gameRange-1)*DAY));
@@ -244,19 +233,16 @@ function render(){
   Object.entries(G).forEach(([k,o]) => { if(k >= from) for(const g in o) gc[g] = (gc[g]||0) + (+o[g]||0); });
   const gl = Object.entries(gc).sort((a,b)=>b[1]-a[1]);
   const gmax = gl[0]?.[1] || 1;
-  $("games").innerHTML = gl.length ? gl.map(([g,c],i) => `
-    <div class="bar"><div class="n">${i===0?"👑 ":""}${esc(gname(g))}</div>
-    <div class="track"><div class="fill" style="width:${(c/gmax*100).toFixed(1)}%"></div></div>
-    <div class="c">${c}</div></div>`).join("") : `<div class="empty">Noch keine Runden in diesem Zeitraum</div>`;
+  $("games").innerHTML = gl.length ? bars(gl.slice(0,6).map(([g,c])=>[gname(g),c]), gmax) : `<div class="empty">Noch keine Runden in diesem Zeitraum</div>`;
 
-  // Online
-  $("onlineCount").textContent = online.length;
-  online.sort((a,b)=>(a.since||0)-(b.since||0));
-  $("online").innerHTML = online.length ? online.map(o => `
-    <div class="row"><div class="av" style="background:${colorFor(o.name||o.id)}">${esc((o.name||"?")[0].toUpperCase())}</div>
-    <div class="m"><b>${esc(o.name||"Anonym")}</b><small>${o.room ? "🎮 Lobby "+esc(o.room) : "in der App"}${o.plat ? " · "+esc(PLAT[o.plat]||o.plat) : ""}</small></div>
-    <div class="r"><span class="dot" style="display:inline-block"></span><br>${o.since ? "seit "+fmtTime(o.since) : ""}</div></div>`).join("")
-    : `<div class="empty">Gerade ist niemand online</div>`;
+  // Zuletzt aktiv (online zuerst)
+  const act = [...people].sort((a,b)=>(b.on-a.on)||(b.last-a.last)).slice(0,6);
+  $("online").innerHTML = act.length ? act.map(o => `<div class="row">${avatar(o)}<div class="m">${label(o)}<small>${o.room ? "in einer Lobby" : esc(PLAT[o.plat]||"–")}</small></div><div class="r">${o.on ? '<span class="on-t">online</span>' : ago(o.last)}</div></div>`).join("") : `<div class="empty">Noch keine Spieler</div>`;
+
+  // Herkunft
+  const sc = {}; people.forEach(p => { if(p.src){ const n = SRC[p.src]||"Sonstiges"; sc[n]=(sc[n]||0)+1; } });
+  const sl = Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  $("srcs").innerHTML = sl.length ? bars(sl, sl[0][1]) : `<div class="empty">Noch keine Antworten</div>`;
 
   // Runden pro Tag
   const days = [];
@@ -265,13 +251,6 @@ function render(){
   $("days").innerHTML = days.map(d => `
     <div class="col"><div class="b" data-v="${d.c} Runden" style="height:${(d.c/dmax*85).toFixed(1)}%"></div>
     <div class="d">${d.d.toLocaleDateString("de-AT",{weekday:"short"}).slice(0,2)}</div></div>`).join("");
-
-  // Neu dabei
-  const fresh = people.filter(p=>p.first).sort((a,b)=>b.first-a.first).slice(0,25);
-  $("recent").innerHTML = fresh.length ? fresh.map(p => `
-    <div class="row"><div class="av" style="background:${colorFor(p.name||p.id)}">${esc((p.name||"?")[0].toUpperCase())}</div>
-    <div class="m"><b>${esc(p.name||"Anonym")}</b><small>${esc(PLAT[p.plat]||"–")}${+p.days ? ` · ${+p.days} Tag${+p.days>1?"e":""} aktiv` : ""}</small></div>
-    <div class="r">${ago(p.first)}</div></div>`).join("") : `<div class="empty">Noch keine Spieler</div>`;
 
   // Meldungen
   const reps = [];
@@ -294,17 +273,16 @@ function render(){
     <div class="m"><b style="white-space:normal">${esc(e.m)}</b><small>${esc(e.p)} · ${esc(e.w||"")} · v${esc(e.v||"?")} · ${[...e.pl].map(esc).join(", ")}</small></div>
     <div class="r">${e.n}× · ${e.ids.size} Handy${e.ids.size>1?"s":""}<br>${ago(e.at)}</div></div>`).join("") : `<div class="empty">Keine Fehler 🎉</div>`;
 
-  // Spieler-Tabelle
-  const q = $("q").value.trim().toLowerCase();
-  const rows = people.map(p => ({...p, name: p.name || "Anonym", favN: gname(p.fav), platN: PLAT[p.plat] || "–"}))
-    .filter(r => !q || r.name.toLowerCase().includes(q))
-    .sort((a,b) => { const k = sortKey==="fav" ? "favN" : sortKey==="plat" ? "platN" : sortKey;
-      return (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * sortDir; });
-  $("players").innerHTML = rows.length ? rows.map(r => `
-    <tr><td><span class="dot ${r.on?"":"off"}" style="display:inline-block;margin-right:8px"></span>${esc(r.name)}</td>
-    <td class="num">${+r.wk||0}</td><td>${esc(r.favN)}</td><td class="num">${+r.days||"–"}</td><td>${esc(r.platN)}</td>
-    <td>${r.on ? '<span style="color:var(--ok)">online</span>' : ago(r.last)}</td><td>${fmtDate(r.first)}</td></tr>`).join("")
-    : `<tr><td colspan="7" class="empty">Keine Spieler gefunden</td></tr>`;
+  const tn = reps.length + el.length; $("techN").textContent = tn; $("techN").classList.toggle("hidden", !tn);
+
+  // Spielerliste: antippen zeigt Details
+  const q = $("q").value.trim().toLowerCase(), named = people.filter(p=>p.name).length;
+  $("nameInfo").textContent = `${named} von ${people.length} mit Namen. Namen siehst du, wenn jemand zustimmt oder Freunde nutzt.`;
+  const open = new Set([...document.querySelectorAll("#players details[open]")].map(e=>e.dataset.id));
+  const rows = people.filter(p => (!q || (p.name||"Spieler "+p.no).toLowerCase().includes(q)) && (pFilter==="all" || pFilter==="on"&&p.on || pFilter==="named"&&p.name || pFilter==="new"&&p.first>now-7*DAY))
+    .sort((a,b)=> pFilter==="new" ? b.first-a.first : (b.on-a.on)||(b.last-a.last));
+  $("players").innerHTML = rows.length ? rows.map(p => `<details class="pl" data-id="${esc(p.id)}"${open.has(p.id)?" open":""}><summary class="row">${avatar(p)}<div class="m">${label(p)}<small>${esc(PLAT[p.plat]||"–")}${p.days ? ` · ${+p.days} ${+p.days===1?"Tag":"Tage"} aktiv` : ""}</small></div><div class="r">${p.on ? '<span class="on-t">online</span>' : ago(p.last)}</div></summary>
+    <dl><dt>Dabei seit</dt><dd>${fmtDate(p.first)}</dd><dt>Kennt Känks von</dt><dd>${esc(SRC[p.src]||"–")}${p.txt?" ("+esc(p.txt)+")":""}</dd><dt>Sprache</dt><dd>${esc(LANG[p.lang]||p.lang||"–")}</dd><dt>Am Home-Bildschirm</dt><dd>${p.pwa?"Ja":"Nein"}</dd><dt>Version</dt><dd>${esc(p.v||"–")}</dd>${p.fav?`<dt>Lieblingsspiel</dt><dd>${esc(gname(p.fav))}</dd><dt>Runden diese Woche</dt><dd>${+p.wk||0}</dd>`:""}</dl></details>`).join("") : `<div class="empty">Keine Spieler gefunden</div>`;
 }
 
 /* ---------------- Bedienung ---------------- */
@@ -314,9 +292,10 @@ $("segGames").onclick = e => {
   gameRange = +b.dataset.r; render();
 };
 $("q").oninput = render;
-document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
-  const k = th.dataset.k; sortDir = sortKey===k ? -sortDir : (["name","fav","plat"].includes(k) ? 1 : -1); sortKey = k; render();
-});
+function tab(n){ [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===n)); ["home","players","tech"].forEach(x=>$("t-"+x).classList.toggle("hidden",x!==n)); scrollTo(0,0); }
+$("tabs").onclick = e => { const b = e.target.closest("button"); if(b) tab(b.dataset.t); };
+$("allP").onclick = () => tab("players");
+$("segP").onclick = e => { const b = e.target.closest("button"); if(!b) return; [...$("segP").children].forEach(x=>x.classList.toggle("on",x===b)); pFilter = b.dataset.f; render(); };
 setInterval(render, 30000);
 
 /* ---------------- Start ---------------- */
