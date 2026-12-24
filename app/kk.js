@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.5.1',
+  VERSION:'7.6.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -398,3 +398,34 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
   KK.home=()=>{if(Date.now()-busy<8000)return;const n=steps();if(!n){KK.go('index.html');return}
     busy=Date.now();const t=setTimeout(()=>{location.href='index.html'},1500);addEventListener('pagehide',()=>clearTimeout(t),{once:true});history.go(-n)};
   addEventListener('pageshow',e=>{if(e.persisted)busy=0})})();
+
+/* 7.6 — no scroll bars anywhere; .kknos = this screen fits completely, so it stands still */
+(()=>{const c=document.createElement('style');c.textContent='*{scrollbar-width:none!important;-ms-overflow-style:none}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}html.kknos,html.kknos body{overflow:hidden!important;overscroll-behavior:none;height:100%}';document.head.appendChild(c)})();
+
+/* 7.6 — every screen of a game fits on the phone without scrolling (the start page does this itself in kk-setup.js).
+   1. compact (.kkc: smaller picture, score list in two columns), 2. shrink the rest of the way, 3. stand still. */
+(()=>{if(/(^|\/)(index|lobby|tv|creator|escape|hotel|impressum|datenschutz)?(\.html)?$/.test(location.pathname.split('/').pop()?'/'+location.pathname.split('/').pop():'/index.html'))return;
+  const st=document.createElement('style');st.textContent=`
+.kkc .sb,.kkc .board{display:grid!important;grid-template-columns:1fr 1fr;column-gap:0}.kkc .sb li{min-height:42px!important;padding:4px 10px!important;font-size:15px!important;min-width:0;gap:7px!important}
+.kkc .sb li .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kkc .nextc{padding-block:12px!important}.kkc #nArt svg,.kkc #nArt img{width:96px!important;height:96px!important}
+.kkc .steps{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center;gap:6px!important}.kkc .steps li{width:auto!important;min-height:36px!important;padding:2px 10px!important;font-size:13px!important}
+.kkc [id$=Art]:not(#nArt){max-width:112px!important}`;document.head.appendChild(st);
+  const R=document.documentElement,seen=e=>e.offsetWidth>0&&!e.classList.contains('hide'),MIN=.6;let cur=null,t=0,last=0;
+  const clear=e=>{if(!e)return;e.classList.remove('kkc');e.style.removeProperty('scale');e.style.removeProperty('transform-origin');e.style.removeProperty('margin-bottom')};
+  const fit=()=>{t=0;last=performance.now();const S=document.getElementById('setup');if(S&&seen(S)){clear(cur);cur=null;return}
+    if(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))return; /* the keyboard is open */
+    const e=[...document.querySelectorAll('main,section')].filter(x=>x!==S&&seen(x)&&getComputedStyle(x).position!=='fixed'&&!(x.parentElement.closest('main,section')&&seen(x.parentElement.closest('main,section'))))[0];
+    clear(cur);cur=e;if(!e){R.classList.remove('kknos');return}
+    const y=scrollY;R.classList.remove('kknos');const H=innerHeight,top=()=>e.getBoundingClientRect().top+scrollY,over=()=>document.scrollingElement.scrollHeight-H;
+    let o=over();if(o>8){e.classList.add('kkc');o=over()}
+    let ok=o<=8;
+    if(!ok){/* real end of the content: the minimum height of a screen is no reason to shrink it */
+      e.style.setProperty('min-height','0','important');const T=top(),h=e.offsetHeight,z=(H-T-4)/h;e.style.removeProperty('min-height');
+      if(z>=1)ok=true;else{const k=Math.max(MIN,z);e.style.transformOrigin='50% 0';e.style.scale=k.toFixed(3);e.style.marginBottom=-Math.ceil(e.offsetHeight*(1-k))+'px';ok=z>=MIN}}
+    R.classList.toggle('kknos',ok);if(!ok&&y)scrollTo(0,y)};
+  /* right away when the screen changes, otherwise at most five times a second */
+  const later=()=>{if(!t)t=setTimeout(fit,Math.max(0,200-(performance.now()-last)))};
+  const start=()=>{new MutationObserver(m=>{if(m.some(x=>x.type==='attributes'&&/^(MAIN|SECTION)$/.test(x.target.tagName)&&(x.oldValue||'').split(' ').includes('hide')!==x.target.classList.contains('hide'))){clearTimeout(t);fit()}else if(m.some(x=>x.type==='childList'))later()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+    addEventListener('resize',later);document.addEventListener('focusout',()=>setTimeout(later,250));fit()};
+  if(document.body&&document.readyState!=='loading')start();else addEventListener('DOMContentLoaded',start)})();

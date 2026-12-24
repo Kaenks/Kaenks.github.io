@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000">
 <title>Zimmer 313 – Känks Escape Room</title>
 <link rel="preload" as="image" href="esc/h/room_p0.webp">
-<link rel="stylesheet" href="fonts.css?v=7.5.1">
+<link rel="stylesheet" href="fonts.css?v=7.6.0">
 <style>@view-transition{navigation:auto}
 :root{--neon:#29f0ff;--red:#ff2d4b;--sf:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -38,6 +38,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .warn{max-width:440px;margin:14px auto 18px;text-align:center;font-size:14px;line-height:1.4;color:rgba(235,235,245,.6)}
 .cta{display:block;width:100%;max-width:440px;margin:auto auto 0;min-height:60px;border-radius:999px;font-weight:800;font-size:18px;color:#00161a;background:linear-gradient(180deg,#c4fdff,#29f0ff);box-shadow:0 0 34px rgba(41,240,255,.45),inset 0 1px 0 rgba(255,255,255,.8)}
 .cta:active{transform:scale(.97)}
+@media (max-height:900px){#intro .art{margin-top:1.5vh;width:min(38vw,150px)}#intro .story{margin-top:12px}.opts{margin-top:14px}}
+@media (max-height:480px){#intro .art,.warn{display:none}#intro .story{font-size:14px;margin-top:6px}.opts{margin-top:8px}.opt{min-height:40px}.cta{min-height:46px}#intro{padding-bottom:8px}}
 /* ---------- game ---------- */
 #game{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;background:#000}
 .hud{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;z-index:20}
@@ -178,9 +180,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
   <p id="eBest"></p>
   <div class="btns"><button class="lg" id="eHome"></button><button class="lg" id="eShare"></button><button class="cta" id="eAgain"></button></div>
 </section>
-<script src="kk.js?v=7.5.1"></script>
-<script src="art.js?v=7.5.1"></script>
-<script src="kk-face.js?v=7.5.1"></script>
-<script src="hotel.js?v=7.5.1"></script>
+<script src="kk.js?v=7.6.0"></script>
+<script src="art.js?v=7.6.0"></script>
+<script src="kk-face.js?v=7.6.0"></script>
+<script src="hotel.js?v=7.6.0"></script>
 </body>
 </html>

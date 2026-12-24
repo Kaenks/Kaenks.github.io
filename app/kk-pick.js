@@ -28,7 +28,7 @@ const css=`
 .pk-in{width:min(440px,100%);display:grid;gap:14px;justify-items:center;text-align:center;color:#fff}
 .pk-t{margin:0;font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(22px,6.6vw,30px);letter-spacing:.01em;text-shadow:0 0 24px rgba(138,125,255,.6)}
 .pk-x{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:20px;display:grid;place-items:center}
-.pk-stage{position:relative;width:min(88vw,380px);aspect-ratio:1;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.pk-stage{position:relative;width:min(88vw,380px,calc(100vh - 262px));aspect-ratio:1;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .pk-table{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#2b1d4a 0%,#170f2b 45%,#0a0614 75%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06),inset 0 18px 40px rgba(255,255,255,.06),inset 0 -30px 60px rgba(0,0,0,.6),0 30px 60px rgba(0,0,0,.55)}
 .pk-table::before{content:"";position:absolute;inset:-7%;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#ff2d8f,#8a7dff,#22d3ff,#c6ff3d,#ffb020,#ff2d8f);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:blur(.4px) drop-shadow(0 0 10px rgba(138,125,255,.8));animation:pkRot 8s linear infinite}
 .pk-table::after{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 62%)}

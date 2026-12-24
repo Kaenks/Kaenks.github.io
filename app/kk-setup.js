@@ -260,14 +260,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('#back,#cBack');i
 KK.setupSheet=sheet;
 /* 7.0: use the loosest step in which the whole start page fits on the screen */
 /* measured by its content, not by the scroll height: during the entrance and in the installed iPhone app that was a few pixels too much and everything shrank */
-function fit(){const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5')||S.classList.contains('hide'))return;const F=['f1','f2','f3','f4','f5','f6'],st=S.style,H=Math.max(innerHeight,parseFloat(document.documentElement.style.getPropertyValue('--H'))||0)+3;
-  S.classList.remove(...F);st.setProperty('min-height','0','important');const top=S.getBoundingClientRect().top+scrollY;for(const f of F){if(top+S.offsetHeight<=H)break;S.classList.add(f)}st.removeProperty('min-height')}
+const lock=on=>document.documentElement.classList.toggle('kknos',on);
+function fit(){const S=document.getElementById('setup');if(!S||!S.classList.contains('ks5')||S.classList.contains('hide')){lock(false);return}const F=['f1','f2','f3','f4','f5','f6'],st=S.style,H=Math.max(innerHeight,parseFloat(document.documentElement.style.getPropertyValue('--H'))||0)+3;
+  S.classList.remove(...F);st.setProperty('min-height','0','important');const top=S.getBoundingClientRect().top+scrollY;for(const f of F){if(top+S.offsetHeight<=H)break;S.classList.add(f)}
+  /* it fits: the page itself must not move, not even by the few pixels of tolerance */
+  lock(top+S.offsetHeight<=H);st.removeProperty('min-height')}
 let fitR=0;const fitQ=()=>{if(!fitR)fitR=requestAnimationFrame(()=>{fitR=0;fit()})};
 addEventListener('resize',fitQ);
 /* 7.2: the page stays hidden (see <head>) until design and size are final, so nothing jumps when a game opens */
 {const show=()=>document.documentElement.classList.add('rdy'),built=new Promise(r=>{const t0=Date.now(),w=setInterval(()=>{const S=document.getElementById('setup');if((S&&S.classList.contains('ks5')&&!S.querySelector('#q7g'))||Date.now()-t0>900){clearInterval(w);r(S)}},8)});
   Promise.all([built,KK.cssReady]).then(([S])=>{if(!S){show();return}fit();show();let was=S.classList.contains('hide');
-  new MutationObserver(m=>{const h=S.classList.contains('hide');if(m.some(x=>x.type==='childList')||(was&&!h))fitQ();was=h}).observe(S,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  new MutationObserver(m=>{const h=S.classList.contains('hide');if(m.some(x=>x.type==='childList')||was!==h)fitQ();was=h}).observe(S,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
   S.addEventListener('click',e=>{if(e.target.closest('.ks-more'))setTimeout(fitQ,0)})}).catch(show)}
 /* whoever gets the phone is shown with a face */
 function faces(){const M={who:['rWho','rArt'],wave:['tWho','tArt'],imp:['passName',null]}[GID];if(!M)return;const n=document.getElementById(M[0]);let a=M[1]&&document.getElementById(M[1]);if(!n)return;if(!a){a=document.createElement('div');n.before(a)}a.style.cssText='width:96px;margin:14px auto 12px';
