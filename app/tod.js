@@ -32,7 +32,7 @@ $('pList').onclick=e=>{const b=e.target.closest('[data-del]');if(b){S.players.sp
 let ac=null;function tone(f,d,v,type,delay){if(!KK.snd())return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(delay||0);o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(v||.1,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
 function buzz(p){if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
 /* mild = family, frech = friends, c = couple (with the mild cards), x = 18+ (with the cheeky cards) */
-const deckOf=(C,k,sp)=>({mild:[k],frech:[k,k+'w'],c:[k+'c',k],x:[k+'x',k+'w']}[sp]||[k]).flatMap(d=>(C[d]||'').trim().split('\n'));
+const deckOf=(C,k,sp)=>C[k+sp]&&/^pk_/.test(sp)?C[k+sp].trim().split('\n'):({mild:[k],frech:[k,k+'w'],c:[k+'c',k],x:[k+'x',k+'w']}[sp]||[k]).flatMap(d=>(C[d]||'').trim().split('\n'));
 const lines=(L2,k)=>{const C=window.TOD_CARDS[L2];return deckOf(C,k,S.spice).map(x=>x.trim()).filter(Boolean)};
 function draw(k){const key='kk_tod_u_'+k+'_'+S.spice+'_'+L;let used=[];try{used=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
   const n=lines(L,k).length;let pool=[...Array(n).keys()].filter(i=>!used.includes(i));if(!pool.length){used=used.filter(i=>i<n).slice(-Math.floor(n/4));pool=[...Array(n).keys()].filter(i=>!used.includes(i))}

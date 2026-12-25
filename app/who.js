@@ -14,6 +14,8 @@ en:{quit:'Leave game',title:'Who am I?',tag:'Phone on your forehead – everyone
 round:'Round {r} / {n}',readyB:'Phone on your forehead, screen facing the others. Go when you’re ready!',leftL:'Skip',rightL:'Got it',leftS:'SKIP',rightS:'GOT IT',startT:'Go',timeUp:'Time’s up',fix:'Marked wrong? Tap the word.',next:'Next player',pts:'{n} points',overE:'Game over',won:'{n} wins!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
 const DEF={players:[],time:60,rounds:1,diff:'x',tilt:false,inv:false,cats:['animal','job','film','food','object']};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('kk_who')||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+/* only categories and packs this phone can pick */
+S.cats=(Array.isArray(S.cats)?S.cats:[]).filter(c=>CATS.includes(c));if(!S.cats.length)S.cats=DEF.cats.slice();
 {const sp=KK.players();if(sp)S.players=sp.slice(0,16);}
 if(!S.players.length){for(const k of['kk_bomb','kk_imp']){try{const q=JSON.parse(localStorage.getItem(k)||'{}');if(Array.isArray(q.players)&&q.players.length){S.players=q.players.slice(0,16);break}}catch(e){}}}
 let L='de';try{const k=localStorage.getItem('kk_lang');if(T[k])L=k;else{const n=(navigator.language||'de').slice(0,2);L=T[n]?n:'en'}}catch(e){}

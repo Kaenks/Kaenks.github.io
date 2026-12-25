@@ -8,4 +8,6 @@ austria:{n:['Avusturya','Österreich','Austria'],w:'Viyana|Wien|Vienna;Şnitzel|
 turkey:{n:['Türkiye','Türkei','Türkiye'],w:'Simit|Simit|Simit;Çay|Çay|Turkish tea;Kapadokya|Kappadokien|Cappadocia;Boğaz|Bosporus|Bosphorus;Lokum|Lokum|Turkish delight;Baklava|Baklava|Baklava;Kebap|Kebab|Kebab;Hamam|Hamam|Turkish bath;Nazar boncuğu|Nazar|Evil eye bead;Tavla|Tavla|Backgammon;Kapalıçarşı|Großer Basar|Grand Bazaar;Ayran|Ayran|Ayran;Balon turu|Ballonfahrt|Balloon ride;Pamukkale|Pamukkale|Pamukkale;Martı|Möwe|Seagull;Vapur|Fähre|Ferry;Kahvaltı|Frühstück|Breakfast;Lahmacun|Lahmacun|Lahmacun;Düğün|Hochzeit|Wedding;Halay|Halay|Halay dance'}
 };
 /* add packs as categories (call from Impostor / Wer bin ich?) */
-window.KK_ADD_PACKS=(W,CN,CATS)=>{Object.entries(window.KK_PACKS).forEach(([k,p])=>{const id='pk_'+k;W[id]={e:p.w,m:'',h:''};CN[id]=p.n;if(!CATS.includes(id))CATS.push(id)})};
+window.KK_ADD_PACKS=(W,CN,CATS)=>{Object.entries(window.KK_PACKS).forEach(([k,p])=>{const id='pk_'+k;W[id]={e:p.w,m:'',h:''};CN[id]=p.n;if(!CATS.includes(id))CATS.push(id)});
+  /* collected packs: every phone knows the words (needed online), only owned ones can be picked */
+  if(window.KK_PK)KK_PK.list.forEach(p=>{if(!p.w)return;const id='pk_'+p.id;W[id]={e:p.w.split(';').map(x=>{const a=x.split('|');return a[1]+'|'+a[0]+'|'+a[2]}).join(';'),m:'',h:''};CN[id]=[p.nm[1],p.nm[0],p.nm[2]];if(KK_PK.has(p.id)&&!CATS.includes(id))CATS.push(id)})};

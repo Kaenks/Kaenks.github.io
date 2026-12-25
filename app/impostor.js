@@ -21,6 +21,8 @@ voteE:'Vote',voteT:'Who is the impostor?',reveal:'Reveal',caught:'Caught!',escap
 const DEF={diff:'m',players:[],imp:1,time:180,hint:true,cats:['animal','food','object','place','job'],scores:{}};
 for(const l in T)Object.assign(T[l],KK.DIFFT[l]);
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('kk_imp')||'{}'))}catch(e){S={...DEF}}
+/* only categories and packs this phone can pick */
+S.cats=(Array.isArray(S.cats)?S.cats:[]).filter(c=>CATS.includes(c));if(!S.cats.length)S.cats=DEF.cats.slice();
 {const sp=KK.players();if(sp)S.players=sp.slice(0,16);else if(!S.players.length){try{const q=JSON.parse(localStorage.getItem('qc_v6')||'{}');if(Array.isArray(q.players))S.players=q.players.map(p=>p.n).slice(0,16)}catch(e){}}}
 let L='de';try{const k=localStorage.getItem('kk_lang');if(T[k])L=k;else{const n=(navigator.language||'de').slice(0,2);L=T[n]?n:'en'}}catch(e){}
 const save=()=>{try{localStorage.setItem('kk_imp',JSON.stringify(S))}catch(e){}KK.setPlayers(S.players)};

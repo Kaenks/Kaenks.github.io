@@ -27,7 +27,7 @@ window.NG=function(cfg){
   N.noise=(d,v,delay)=>{if(!KK.snd())return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=900;s.buffer=b;s.connect(f);f.connect(g);g.connect(ac.destination);g.gain.value=v||.4;s.start(ac.currentTime+(delay||0))}catch(e){}};
   N.buzz=p=>{if(KK.vib()&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
   N.fanfare=()=>{[523,659,784,1047].forEach((f,i)=>N.tone(f,.25,.08,'sine',i*.13));N.buzz([60,40,60])};
-  N.lines=(src,lang,k)=>src[lang][k].trim().split('\n').map(x=>x.trim()).filter(Boolean);
+  N.lines=(src,lang,k)=>((src[lang]||{})[k]||'').trim().split('\n').map(x=>x.trim()).filter(Boolean);
   /* draw an index that hasn't been used recently (remembered across games) */
   N.draw=(ukey,n)=>{let used=[];try{used=JSON.parse(localStorage.getItem(ukey)||'[]')}catch(e){}if(!Array.isArray(used))used=[];
     let pool=[...Array(n).keys()].filter(i=>!used.includes(i));if(!pool.length){/* everything seen: start again, but not with the cards of the last minutes */used=used.filter(i=>i<n).slice(-Math.floor(n/4));pool=[...Array(n).keys()].filter(i=>!used.includes(i))}

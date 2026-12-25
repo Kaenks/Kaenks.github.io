@@ -428,12 +428,9 @@ if(window.KF&&KF.sub)KF.sub(()=>{if(document.body.dataset.tab==='friends')paintF
 pgFr.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;if(e.target.closest('#frMe')){openGC();return}const pf=e.target.closest('[data-pf]');if(pf){KF.profile(pf.dataset.pf);return}const k=e.target.closest('[data-kf]');if(k)openFriends(k.dataset.kf)});
 function openFriends(go){const pr=KK.profile()||{};if(!pr.name){openEdit();return}if(window.KF)KF.open(null,go)}
 
-/* word packs (star) */
-const PKI={silvester:['🎆','#c98a00'],trend:['🔥','#ff2d87'],gaming:['🎮','#7b2cff'],football:['⚽','#1f9d55'],austria:['🏔️','#e0103a'],turkey:['🧿','#0a84ff']};
-function openPacks(){vib(10);const P=window.KK_PACKS||{},li=['tr','de','en'].indexOf(KK.lang());const o=document.createElement('div');o.className='ksh';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="p"><div class="nb"><button type="button" aria-label="${esc(t('cancel'))}">${IC.x}</button><b>${esc(t('pkT'))}</b><span></span></div><div class="ult"><div class="uh"><i>${IC.star}</i><span><b>Känks Ultimate</b><small>${esc(t('ulL'))}</small></span></div><ul>${['ul1','ul2','ul3','ul4'].map(x=>`<li>${esc(t(x))}</li>`).join('')}</ul><div class="us">${esc(t('ulS'))}</div><p>${esc(t('ulF'))}</p></div><p class="osb" style="margin:18px 2px 8px">${esc(t('pkB'))}</p>${Object.keys(P).map(k=>`<button class="pkr" type="button" data-p="${k}" style="--c:${(PKI[k]||['','#7b2cff'])[1]}"><i>${(PKI[k]||['✨'])[0]}</i><span><b>${esc(P[k].n[li<0?1:li])}</b><small>${esc(t('pkN',{n:P[k].w.split(';').filter(Boolean).length}))}</small></span>${IC.chev}</button>`).join('')}</div>`;
-  document.body.appendChild(o);const close=()=>o.remove();o.querySelector('.nb button').onclick=close;swipeClose(o.querySelector('.p'),close);
-  o.addEventListener('click',e=>{if(e.target===o){close();return}const b=e.target.closest('[data-p]');if(!b)return;const c=KK.json('kk_imp',{});c.cats=['pk_'+b.dataset.p];KK.set('kk_imp',JSON.stringify(c));location.href='impostor.html'})}
+/* packs (star): see kk-packs.js */
+function openPacks(){KK_PACKUI.open({title:t('pkT'),x:IC.x,swipeClose,toast,ult:`<div class="ult"><div class="uh"><i>${IC.star}</i><span><b>Känks Ultimate</b><small>${esc(t('ulL'))}</small></span></div><ul>${['ul1','ul2','ul3','ul4'].map(x=>`<li>${esc(t(x))}</li>`).join('')}</ul><div class="us">${esc(t('ulS'))}</div><p>${esc(t('ulF'))}</p></div>`})}
+KK_PACKUI.css();KK_PACKUI.dot();
 $('ahPk').onclick=openPacks;
 
 /* show a tab */
