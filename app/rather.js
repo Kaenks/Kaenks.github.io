@@ -6,9 +6,9 @@ de:{title:'Wer würde eher…?',tag:'Zählt runter, zeigt aufeinander, keine Aus
 howT:'So geht’s',howB:'Eine Frage erscheint. Tippt auf „3, 2, 1 – Zeigen!“ und alle zeigen gleichzeitig auf die Person, die es am ehesten tun würde. Wer die meisten Finger abbekommt, kriegt einen Punkt. Am Ende seht ihr, wer der Gruppe am meisten zugetraut wird.',start:'Spiel starten',errP:'Füge mindestens 3 Spieler hinzu.',
 pre:'Wer würde eher…',q:'Frage {n} / {r}',roundsT:'Anzahl Fragen',count:'3, 2, 1 – Zeigen!',go:'ZEIGT!',skip:'Andere Frage',end:'Spiel beenden',voteE:'Abstimmung',voteH:'Wen hat’s erwischt?',tie2:'Unentschieden',none:'Keiner',
 overE:'Spiel vorbei',won:'{n} würde am ehesten alles tun!',tie:'Gleichstand an der Spitze!',settings:'Einstellungen',again:'Nochmal'},
-tr:{title:'Kim daha çok…?',tag:'Geri say, birbirinizi gösterin, bahane yok.',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',dup:'zaten var.',optT:'AYARLAR',modeT:'Sorular',m_f:'Aile',m_p:'Parti',m_a:'İkisi de',
+tr:{title:'Hangimiz…?',tag:'Geri say, birbirinizi gösterin, bahane yok.',playersT:'OYUNCULAR',ph:'İsim yaz…',add:'Ekle',dup:'zaten var.',optT:'AYARLAR',modeT:'Sorular',m_f:'Aile',m_p:'Parti',m_a:'İkisi de',
 howT:'Nasıl oynanır?',howB:'Bir soru çıkar. „3, 2, 1 – Göster!“e dokunun ve herkes aynı anda bunu en çok kimin yapacağını göstersin. En çok parmağı alan 1 puan kazanır. Sonunda grubun en çok kimden şüphelendiğini görürsünüz.',start:'Oyunu başlat',errP:'En az 3 oyuncu ekle.',
-pre:'Kim daha çok…',q:'Soru {n} / {r}',roundsT:'Soru sayısı',count:'3, 2, 1 – Göster!',go:'GÖSTER!',skip:'Başka soru',end:'Oyunu bitir',voteE:'Oylama',voteH:'Kim yakalandı?',tie2:'Berabere',none:'Kimse',
+pre:'Hangimiz…',q:'Soru {n} / {r}',roundsT:'Soru sayısı',count:'3, 2, 1 – Göster!',go:'GÖSTER!',skip:'Başka soru',end:'Oyunu bitir',voteE:'Oylama',voteH:'Kim yakalandı?',tie2:'Berabere',none:'Kimse',
 overE:'Oyun bitti',won:'Her şeyi en çok {n} yapar!',tie:'Zirvede beraberlik!',settings:'Ayarlar',again:'Tekrar oyna'},
 en:{title:'Who would rather…?',tag:'Count down, point at each other, no excuses.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',modeT:'Questions',m_f:'Family',m_p:'Party',m_a:'Both',
 howT:'How to play',howB:'A question appears. Tap “3, 2, 1 – Point!” and everyone points at the person most likely to do it at the same time. Whoever gets the most fingers gets a point. At the end you’ll see who the group suspects the most.',start:'Start game',errP:'Add at least 3 players.',
@@ -42,7 +42,7 @@ if(window.KO&&KO.code)online();else{N.renderSetup();N.show('setup')}
 /* ================= online: everyone votes secretly on their own phone ================= */
 function online(){
   const OT={de:{reads:'{n} liest vor',cnt:'3, 2, 1 – Abstimmen!',voteH:'Tipp auf die Person!',voted:'Abgestimmt ✓',votedN:'{a}/{b} haben abgestimmt',force:'Jetzt auflösen',res:'Ergebnis',next:'Nächste Frage',last:'Zum Ergebnis',got:'{n} bekommt den Punkt!',tieP:'Gleichstand – alle bekommen einen Punkt',noV:'Keine Stimmen'},
-    tr:{reads:'{n} okuyor',cnt:'3, 2, 1 – Oyla!',voteH:'Kişiye dokun!',voted:'Oy verildi ✓',votedN:'{a}/{b} oy verdi',force:'Şimdi açıkla',res:'Sonuç',next:'Sonraki soru',last:'Sonuca git',got:'Puan {n}’in!',tieP:'Beraberlik – hepsi bir puan alır',noV:'Oy yok'},
+    tr:{reads:'{n} okuyor',cnt:'3, 2, 1 – Oyla!',voteH:'Kişiye dokun!',voted:'Oy verildi ✓',votedN:'{a}/{b} oy verdi',force:'Şimdi açıkla',res:'Sonuç',next:'Sonraki soru',last:'Sonuca git',got:'{n} için +1',tieP:'Beraberlik – hepsi bir puan alır',noV:'Oy yok'},
     en:{reads:'{n} reads it out',cnt:'3, 2, 1 – Vote!',voteH:'Tap the person!',voted:'Voted ✓',votedN:'{a}/{b} have voted',force:'Reveal now',res:'Result',next:'Next question',last:'To the results',got:'{n} gets the point!',tieP:'Tie – everyone tied gets a point',noV:'No votes'}};
   const o=(k,x)=>{let v=(OT[N.L]||OT.de)[k]||k;if(x)for(const y in x)v=v.split('{'+y+'}').join(x[y]);return v};
   const C=KO.code;let room=null,st=null,cdK=null,recK=null,lastSeq=null;

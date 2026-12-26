@@ -185,7 +185,7 @@ Bu gruptan ıssız bir adaya kimi götürürdün – neden?
 Söylediğin son yalan neydi?
 Gizlice en çok hangi uygulamayı kullanıyorsun?
 En kötü buluşman nasıldı?
-En çok neden korkuyorsun?
+Seni en çok ne korkutur?
 Hangi mesajı geri almak isterdin?
 En tuhaf hobin ne?
 Hiç birinin profilini en aşağıya kadar kaydırdın mı?
@@ -218,12 +218,12 @@ En son ne zaman gerçekten kahkaha attın – neye?
 Düzenli yaptığın en sinir bozucu şey ne?
 Kendinde en çok sevdiğin özellik ne?
 Bir ay boyunca başka biri olabilsen kim olurdun?
-Paçayı kurtardığın en kötü bahane neydi?
+Seni kurtaran en kötü bahane neydi?
 En son neye fazla para harcadın?
 Uyumadan hemen önce aklına gelen en tuhaf düşünce ne?
 Hiç unutmadığın iltifat ne?
 Eskiden inandığın ve tamamen yanlış olan şey neydi?
-Bir tişörtte hayat sloganın ne yazardı?
+Hayat sloganını tişörte bassan ne yazardı?
 Ailenin en çok çiğnediğin kuralı neydi?
 Hayalini kurduğun ama cesaret edemediğin şey ne?
 Seni ağlatan en tuhaf şey ne?
@@ -283,7 +283,7 @@ Grubun seçtiği bir şarkıyla 30 saniye dans et.
 Ünlü birini biri tahmin edene kadar taklit et.
 Cumhurbaşkanıymış gibi çoraplar hakkında 30 saniyelik konuşma yap.
 En sevdiğin şarkının nakaratını avazın çıktığı kadar söyle.
-15 şınav ya da 30 zıplama yap.
+15 şınav çek ya da 30 kez zıpla.
 1 dakika gözünü kırpmamaya çalış.
 10 saniye boyunca her şeyi tersten söyle.
 Biri telefonunu alıp seninle komik bir selfie çeksin.
@@ -319,16 +319,16 @@ Biri için yaptığın en klişe romantik şey neydi?
 Buradaki en şık kişi kim – ve en kötü giyinen?
 En son biri hakkında Google’da ne aradın?
 Hiç birini görmemiş gibi yaptın mı?
-Buradan kim en çok bir realite şovunda olurdu?
+Buradan kim bir reality şova katılırdı?
 Hiç kimseye anlatmadığın (şimdi anlatabileceğin) bir sır ne?
-Yediğin en kötü ret hangisiydi?
+En kötü nasıl reddedildin?
 Hangi ünlüyle buluşmak isterdin?
 Birine söylediğin en kaba şey neydi?
 Hiç bir hediyeyi başkasına hediye ettin mi?
 Gece 3’te yardıma ihtiyacın olsa buradan kimi arardın?
 Son eski sevgilin ya da hoşlandığın kişi hakkında dürüstçe ne düşünüyorsun?
 Buradan kimin gizlice zengin olma ihtimali en yüksek?
-En kötü öpücüğün (ya da neredeyse öpücüğün) neydi?
+En kötü öpücüğün (ya da son anda olmayan öpüşmen) neydi?
 Sosyal medya profilindeki en büyük yalan ne?
 Bu gruptan kime şifreni asla vermezdin?
 En son kimi gizlice kıskandın?
@@ -342,7 +342,7 @@ Biri son kullandığın 5 emojiyi okusun.
 Buradaki herkese dürüst ama nazik bir iltifat et.
 Rehberinden birini ara ve „Aklıma geldin“ de.
 Grubun seçtiği bir fotoğrafla hikâye paylaş.
-Silinebilir kalemle sana bıyık çizsinler.
+Suyla çıkan kalemle sana bıyık çizsinler.
 Odadaki bir eşyayla 20 saniye flört et.
 Dünkü ekran süreni göster.
 Biri 3 uygulamanda gezinip gördüklerini okusun.
@@ -351,7 +351,7 @@ Google’da aradığın son üç şeyi oku.
 Bir sonraki Instagram gönderinin yazısını grup yazsın.
 En utanç verici çalma listeni göster.
 Bir arkadaşına en tuhaf suratınla selfie gönder.
-Grup seni 1 dakika röportaj yapsın – dürüst cevap vermek zorundasın.
+Grup seninle 1 dakika röportaj yapsın – dürüst cevap vermek zorundasın.
 Telefonundaki en eski fotoğrafını göster.
 Karşında oturan kişi için bir aşk şarkısı söyle.
 Biri durumunu bir saatliğine değiştirsin.

@@ -69,19 +69,19 @@ Bir günlüğüne bu gruptan biri olabilsen – kim olurdun?
 En kötü alışkanlığın ne?
 En uzun süre sakladığın sır ne?
 Görünmez olsaydın ne yapardın?
-Gerçekten neden korkarsın?
+Seni en çok ne korkutur?
 Hangi şarkı seni her zaman dans ettirir?
 Birinin senin için yaptığı en güzel şey neydi?
 En sık söylediğin yalan ne?
 Hemen hangi ülkeye taşınırdın?
 İlk platonik aşkın kimdi?
 Issız bir adaya hangi üç şeyi götürürdün?
-En büyük gereksiz alışverişin ne?
+Aldığına en çok pişman olduğun şey ne?
 Hayatında hemen neyi değiştirirdin?
 En kötü saç kesimin neydi?
 Çok iyi yaptığın ama kimsenin bilmediği şey ne?
 Hangi süper gücün olsun isterdin?
-Bu gruptan en uzun kimi tanıyorsun?
+Bu gruptan en uzun zamandır kimi tanıyorsun?
 En güzel tatilin neydi?
 Kimse bakmazken ne yaparsın?
 Hangi kuralı çiğnemeyi seversin?
@@ -96,14 +96,14 @@ Saatlerce hangi konuda konuşabilirsin?
 Bir gün görünmez olsaydın ne yapardın?
 Hangi cümle seni anında sinirlendirir?
 En son ne zaman kendinle gerçekten gurur duydun?
-İnsanlar hakkında en çok neyi yanlış düşünüyor?
+İnsanlar senin hakkında en çok neyi yanlış biliyor?
 Hangi kuralı hemen kaldırırdın?
 Şu an hayatını hangi şarkı anlatıyor?
 Bu gruptan seni en iyi kim tanıyor?
 Buradaki kimseye daha önce anlatmadığın şey ne?
 En yakın arkadaşının hangi özelliği sende olsun isterdin?
 Başına gelen en güzel tesadüf neydi?
-Neden asla vazgeçemezsin?
+Asla vazgeçemeyeceğin şey ne?
 Hangi koku sana çocukluğunu hatırlatır?
 Seni anında ne neşelendirir?`,
 en:`What’s your biggest dream?

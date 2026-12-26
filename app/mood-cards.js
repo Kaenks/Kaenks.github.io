@@ -20,7 +20,7 @@ never:{c:`…heimlich das Handy meines Partners angeschaut.|…sevgilimin telefo
 …heimlich das Profilbild meines Schwarms gezoomt.|…hoşlandığım kişinin profil fotoğrafına gizlice zoom yapmadım.|…secretly zoomed in on my crush’s profile picture.
 …eine Ausrede erfunden, um länger zu bleiben.|…daha uzun kalmak için bahane uydurmadım.|…made up an excuse to stay longer.
 …mit Absicht spät geantwortet, um cool zu wirken.|…havalı görünmek için bilerek geç cevap vermedim.|…replied late on purpose to seem cool.
-…beim Kochen für ein Date alles anbrennen lassen.|…date için yemek yaparken her şeyi yakmadım.|…burnt everything while cooking for a date.
+…beim Kochen für ein Date alles anbrennen lassen.|…buluşma için yemek yaparken her şeyi yakmadım.|…burnt everything while cooking for a date.
 …den Namen vom Partner falsch gesagt.|…sevgilimin adını yanlış söylemedim.|…said my partner’s name wrong.
 …zusammen in einer Karaokebar gesungen.|…sevgilimle karaokede şarkı söylemedim.|…sung karaoke together with my partner.
 …heimlich alte Chats von uns gelesen.|…eski mesajlarımızı gizlice okumadım.|…secretly read our old chats.
@@ -74,7 +74,7 @@ rather:{c:`…beim Filmabend als Erstes einschlafen?|…film gecesinde önce uyu
 …ein Überraschungsdate planen?|…sürpriz bir buluşma planlar?|…plan a surprise date?
 …den Wecker fünfmal wegdrücken?|…alarmı beş kez erteler?|…hit snooze five times?
 …die Fernbedienung nicht hergeben?|…kumandayı vermez?|…refuse to hand over the remote?
-…beim Abschied am längsten brauchen?|…vedalaşırken en uzun süren kişi olur?|…take the longest to say goodbye?
+…beim Abschied am längsten brauchen?|…vedalaşmayı en çok uzatır?|…take the longest to say goodbye?
 …heimlich Fotos vom anderen beim Schlafen machen?|…diğeri uyurken gizlice fotoğrafını çeker?|…secretly take photos of the other one sleeping?
 …im Urlaub alles bis auf die Minute planen?|…tatili dakikasına kadar planlar?|…plan a holiday down to the minute?`,
 x:`…dem Ex um 3 Uhr früh schreiben?|…gece üçte eski sevgilisine yazar?|…text their ex at 3 am?
@@ -133,7 +133,7 @@ Was war deine schlimmste Nacht nach zu viel Alkohol?|İçkiyi kaçırdığın en
 Hast du schon mal jemandem falsche Hoffnungen gemacht?|Hiç birine boş umut verdin mi?|Have you ever led someone on?
 Was ist dein absoluter Abturner?|Seni anında soğutan şey ne?|What’s your absolute turn-off?
 Welche Nachricht auf deinem Handy dürfte hier keiner lesen?|Telefonundaki hangi mesajı burada kimse okumamalı?|Which message on your phone must nobody here read?
-Mit wem hattest du mal etwas, wovon hier keiner weiß?|Buradakilerin bilmediği kiminle bir şeyler yaşadın?|Who did you have a thing with that nobody here knows about?
+Mit wem hattest du mal etwas, wovon hier keiner weiß?|Kiminle, buradakilerin bilmediği bir şey yaşadın?|Who did you have a thing with that nobody here knows about?
 Was ist der schlechteste Grund, aus dem du Schluss gemacht hast?|Birinden ayrılmanın en saçma sebebi neydi?|What’s the worst reason you’ve broken up with someone?
 Würdest du mit deinem Ex nochmal etwas anfangen?|Eski sevgilinle yeniden bir şeyler yaşar mıydın?|Would you get back with your ex?
 Was war dein peinlichster Moment auf einem Date?|Bir buluşmadaki en utanç verici anın neydi?|What was your most embarrassing moment on a date?
@@ -156,9 +156,9 @@ Füttere dein Gegenüber mit verbundenen Augen mit einem Snack.|Gözlerin kapal�
 Schreib deinem Gegenüber jetzt eine Liebesnachricht mit nur 5 Emojis.|Karşındakine sadece 5 emojiyle aşk mesajı yaz.|Send the other person a love message using only 5 emojis.
 Mach dein Gegenüber 30 Sekunden lang nach.|Karşındakini 30 saniye taklit et.|Imitate the other person for 30 seconds.
 Sing die erste Zeile eines Liebeslieds.|Bir aşk şarkısının ilk cümlesini söyle.|Sing the first line of a love song.
-Gib deinem Gegenüber einen Kuss auf die Stirn.|Karşındakinin alnından öp.|Give the other person a kiss on the forehead.
+Gib deinem Gegenüber einen Kuss auf die Stirn.|Karşındakini alnından öp.|Give the other person a kiss on the forehead.
 Plant jetzt euer nächstes Date – du entscheidest, wo.|Bir sonraki buluşmanızı şimdi planlayın – yeri sen seç.|Plan your next date right now – you choose where.
-Zeig deinem Gegenüber dein Lieblingsfoto von euch.|Karşındakine ikinizin en sevdiğin fotoğrafını göster.|Show your partner your favourite photo of you two.
+Zeig deinem Gegenüber dein Lieblingsfoto von euch.|Karşındakine birlikte en sevdiğin fotoğrafınızı göster.|Show your partner your favourite photo of you two.
 Erfinde in 20 Sekunden einen Kosenamen und erklär ihn.|20 saniyede bir lakap bul ve açıkla.|Invent a pet name in 20 seconds and explain it.
 Halte die Hand deines Gegenübers bis zu deinem nächsten Zug.|Bir sonraki sırana kadar karşındakinin elini tut.|Hold your partner’s hand until your next turn.
 Mach einen Heiratsantrag mit einem Gegenstand vom Tisch.|Masadaki bir eşyayla evlenme teklif et.|Propose with something from the table.
@@ -179,7 +179,7 @@ Mach der Person links von dir ein Kompliment zu ihrem Körper – nett!|Solundak
 Beschreib dein Traumdate in genau drei Wörtern.|Hayalindeki buluşmayı tam üç kelimeyle anlat.|Describe your dream date in exactly three words.
 Lass die Runde entscheiden, wem du jetzt „Ich vermiss dich“ schreibst.|Kime „seni özledim“ yazacağına grup karar versin.|Let the group decide who you text “I miss you”.
 Gib jemandem, der einverstanden ist, einen Kuss auf die Wange.|İsteyen birini yanağından öp.|Give someone who’s up for it a kiss on the cheek.
-Verrate, wen aus der Runde du zuerst daten würdest.|Gruptan önce kiminle çıkacağını söyle.|Reveal who in the group you’d date first.
+Verrate, wen aus der Runde du zuerst daten würdest.|Bu gruptan ilk kiminle çıkmak isterdin?|Reveal who in the group you’d date first.
 Mach der Person gegenüber 20 Sekunden lang schöne Augen.|Karşındaki kişiye 20 saniye göz süz.|Make eyes at the person opposite you for 20 seconds.
 Lies ein Rezept oder eine Nachricht so sexy vor, wie du kannst.|Bir tarifi ya da mesajı olabildiğince çekici oku.|Read out a recipe or message as seductively as you can.
 Stell dich der Runde vor wie in einem Dating-Profil.|Gruba kendini flört profili gibi tanıt.|Introduce yourself to the group like a dating profile.
@@ -187,7 +187,7 @@ Zeig deinen besten Flirtblick – die Runde gibt Punkte.|En iyi flört bakışı
 Tanz 30 Sekunden mit jemandem, der einverstanden ist.|Kabul eden biriyle 30 saniye dans et.|Dance with someone who agrees for 30 seconds.
 Erzähl in 30 Sekunden von deinem schlimmsten Date.|En kötü buluşmanı 30 saniyede anlat.|Tell us about your worst date in 30 seconds.
 Lass die Runde deinen nächsten Anmachspruch schreiben und lies ihn vor.|Bir sonraki tavlama cümleni grup yazsın, sesli oku.|Let the group write your next chat-up line and read it out.
-Sag jeder Person in der Runde, was an ihr anziehend ist.|Gruptaki herkese çekici bir yanını söyle.|Tell everyone in the group what’s attractive about them.
+Sag jeder Person in der Runde, was an ihr anziehend ist.|Gruptaki herkese, onu çekici yapan bir özelliğini söyle.|Tell everyone in the group what’s attractive about them.
 Trag bis zu deinem nächsten Zug ein Kleidungsstück von jemand anderem.|Bir sonraki sırana kadar başkasının bir kıyafetini giy.|Wear someone else’s item of clothing until your next turn.
 Rate, wer aus der Runde am besten küsst – und begründe es.|Gruptan kimin en iyi öpüştüğünü tahmin et ve açıkla.|Guess who here is the best kisser – and explain why.`},
 hot:{c:`Was war dein erster Gedanke, als du mich gesehen hast?|Beni ilk gördüğünde ne düşündün?|What was your first thought when you saw me?
@@ -224,7 +224,7 @@ Hast du schon mal jemanden betrogen?|Hiç birini aldattın mı?|Have you ever ch
 Würdest du etwas mit einem Freund anfangen?|Bir arkadaşınla bir şeyler yaşar mıydın?|Would you get involved with a friend?
 Welcher Promi dürfte alles?|Hangi ünlüye her şey serbest?|Which celebrity gets a free pass?
 Was ist dein bester Trick beim Flirten?|Flört ederken en iyi numaran ne?|What’s your best flirting trick?
-Wann warst du das letzte Mal so richtig verknallt?|En son ne zaman fena hâlde tutuldun?|When did you last have a massive crush?
+Wann warst du das letzte Mal so richtig verknallt?|En son ne zaman birine sırılsıklam âşık oldun?|When did you last have a massive crush?
 Was findest du im Bett wichtiger: kuscheln oder schlafen?|Yatakta hangisi daha önemli: sarılmak mı uyumak mı?|What matters more in bed: cuddling or sleeping?
 Hast du noch Fotos von deinem Ex?|Eski sevgilinin fotoğrafları hâlâ duruyor mu?|Do you still have photos of your ex?
 Was war dein schlimmster Korb?|En kötü nasıl reddedildin?|What’s the worst rejection you’ve had?
@@ -238,7 +238,7 @@ Hast du schon mal so getan, als wärst du betrunkener als du warst?|Hiç olduğu
 Was ist der seltsamste Ort, an dem du je geflirtet hast?|Flört ettiğin en garip yer neresiydi?|What’s the strangest place you’ve ever flirted?
 Wie viele Leute hast du auf Dating-Apps schon getroffen?|Flört uygulamalarından kaç kişiyle buluştun?|How many people have you met from dating apps?
 Wer aus der Runde wäre dein perfekter Wingman?|Gruptan flörtte sana en iyi kim yardım ederdi?|Who here would be your perfect wingman?
-Was findest du heißer: Stimme, Augen oder Hände?|Hangisi daha çekici: ses, göz mü, eller mi?|What’s hotter: voice, eyes or hands?
+Was findest du heißer: Stimme, Augen oder Hände?|Hangisi daha çekici: ses mi, gözler mi, eller mi?|What’s hotter: voice, eyes or hands?
 Bei wem hast du es bereut, nichts gesagt zu haben?|Kime duygularını söylemediğine pişmansın?|Who do you regret not telling how you felt?`}};
 const L=['de','tr','en'],col=(s,i)=>s.trim().split('\n').map(l=>l.split('|')[i]).join('\n');
 L.forEach((l,i)=>{

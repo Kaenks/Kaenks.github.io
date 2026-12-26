@@ -33,7 +33,7 @@ de:{night:'🌙 Highlight des Abends',share:'Siegerkarte teilen',wheel:'Strafe d
 🍋|Sauer|Mach das sauerste Gesicht, das du kannst – 10 Sekunden.
 🖐️|Ohne Hände|Spiel die nächste Runde, ohne deine Hände zu benutzen (so gut es geht).
 🙃|Rückwärts|Sag deinen vollen Namen rückwärts.`},
-tr:{night:'🌙 Gecenin özeti',share:'Zafer kartını paylaş',wheel:'Ceza çarkı',wheelT:'Ceza Çarkı',spin:'Çevir!',close:'Kapat',starter:'Kim başlıyor?',rulesT:'15 saniyede nasıl oynanır',rulesGo:'Anladım – başla!',rate:'Nasıldı?',thanks:'Puan verdiğin için teşekkürler!',own:'Kendi kartların',ownT:'Kendi kartların',ownSave:'Kaydet',ownHint:'Her satıra bir kart. Normal kartlarla karıştırılır.',ownSaved:'Kaydedildi',oT:'Doğruluk soruları',oP:'Cesaret görevleri',oStory:'Sorular (Hızlı mod)',oList:'„3 tane söyle“ konuları',oHot:'Sorular',oNf:'Ben daha önce hiç … (Aile)',oNp:'Ben daha önce hiç … (Parti)',oRf:'Kim daha çok … (Aile)',oRp:'Kim daha çok … (Parti)',ordFix:'Sabit sıra',ordRnd:'Rastgele sıra',ordHint:'Sıralamak için basılı tut ve sürükle',starterT:'Kim başlıyor?',starts:'{n} başlıyor!',read:'Sesli oku',
+tr:{night:'🌙 Gecenin özeti',share:'Zafer kartını paylaş',wheel:'Ceza çarkı',wheelT:'Ceza Çarkı',spin:'Çevir!',close:'Kapat',starter:'Kim başlıyor?',rulesT:'15 saniyede nasıl oynanır',rulesGo:'Anladım – başla!',rate:'Nasıldı?',thanks:'Puan verdiğin için teşekkürler!',own:'Kendi kartların',ownT:'Kendi kartların',ownSave:'Kaydet',ownHint:'Her satıra bir kart. Normal kartlarla karıştırılır.',ownSaved:'Kaydedildi',oT:'Doğruluk soruları',oP:'Cesaret görevleri',oStory:'Sorular (Hızlı mod)',oList:'„3 tane söyle“ konuları',oHot:'Sorular',oNf:'Ben daha önce hiç … (Aile)',oNp:'Ben daha önce hiç … (Parti)',oRf:'Hangimiz … (Aile)',oRp:'Hangimiz … (Parti)',ordFix:'Sabit sıra',ordRnd:'Rastgele sıra',ordHint:'Sıralamak için basılı tut ve sürükle',starterT:'Kim başlıyor?',starts:'{n} başlıyor!',read:'Sesli oku',
  groups:'Gruplar',save:'Grubu kaydet',shuffle:'Karıştır',clear:'Hepsini sil',count:'{n} oyuncu',groupName:'Grubun adı?',saved:'„{n}“ grubu kaydedildi',noGroups:'Henüz kayıtlı grup yok',load:'Yükle',del:'Sil',
  copied:'Resim kaydedildi',won:'Sonuç · {g}',made:'Känks ile oynandı · reklamsız',
  pen:`🐸|Hayvan sesi|10 saniye en iyi hayvan sesini çıkar.
@@ -60,7 +60,7 @@ tr:{night:'🌙 Gecenin özeti',share:'Zafer kartını paylaş',wheel:'Ceza çar
 🎙️|Spiker|30 saniye boyunca odada olanları anlat.
 👋|Çak bir beşlik|Herkese çok yaratıcı bir beşlik çak.
 🐔|Tavuk|Bir tur boyunca biri adını söyleyince tavuk gibi gıdakla.
-🎬|Ödül konuşması|„Kaybeden ödülün“ için 30 saniyelik teşekkür konuşması yap.
+🎬|Ödül konuşması|Kazandığın „en iyi kaybeden“ ödülü için 30 saniyelik teşekkür konuşması yap.
 🍋|Ekşi surat|10 saniye boyunca en ekşi suratını yap.
 🖐️|Elsiz|Sonraki turu elini kullanmadan oyna (elinden geldiğince).
 🙃|Tersten|Tam adını tersten söyle.`},

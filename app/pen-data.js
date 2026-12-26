@@ -82,7 +82,7 @@ tr:{h:`🐸|Hayvan sesi|10 saniye en iyi hayvan sesini çıkar.
 🎙️|Spiker|30 saniye boyunca odada olanları anlat.
 👋|Çak bir beşlik|Herkese çok yaratıcı bir beşlik çak.
 🐔|Tavuk|Bir tur boyunca biri adını söyleyince tavuk gibi gıdakla.
-🎬|Ödül konuşması|„Kaybeden ödülün“ için 30 saniyelik teşekkür konuşması yap.
+🎬|Ödül konuşması|Kazandığın „en iyi kaybeden“ ödülü için 30 saniyelik teşekkür konuşması yap.
 🍋|Ekşi surat|10 saniye boyunca en ekşi suratını yap.
 🖐️|Elsiz|Sonraki turu elini kullanmadan oyna (elinden geldiğince).
 🙃|Tersten|Tam adını tersten söyle.`,

@@ -10,7 +10,7 @@ tr:{title:'Sıcak Koltuk',tag:'Biri sıcak koltukta – diğerleri soruyor.',pla
 howT:'Nasıl oynanır?',howB:'Sıcak koltuktaki kişi süre boyunca soruları dürüstçe cevaplamalı. Diğerleri soruları okur. Cevaplamak istemeyen pas geçebilir – bu sayılır. Sonunda en az pas geçen kazanır.',start:'Oyunu başlat',errP:'En az 2 oyuncu ekle.',
 no:'TUR {n} / {r}',readyHint:'Otur – şimdi ortalık ısınıyor!',startT:'Koltuğu ısıt 🔥',skipP:'Atla',end:'Oyunu bitir',
 onSeat:'{n} koltukta',askT:'Sana soru',answered:'Cevapladım – sonraki',refuse:'Pas',stopT:'Süreyi durdur',timeUp:'Süre doldu!',
-overE:'Oyun bitti',won:'En dürüst: {n}!',tie:'Herkes eşit dürüst!',settings:'Ayarlar',again:'Tekrar oyna',ans:'{a} ✓ · {k} pas'},
+overE:'Oyun bitti',won:'En dürüst: {n}!',tie:'Herkes aynı derecede dürüst!',settings:'Ayarlar',again:'Tekrar oyna',ans:'{a} ✓ · {k} pas'},
 en:{title:'Hot Seat',tag:'One person in the hot seat – everyone else asks.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',timeT:'Seconds per person',roundsT:'Rounds',
 howT:'How to play',howB:'Whoever’s in the hot seat has to answer honestly while the clock runs. The others read out the questions. Don’t want to answer? You can pass – it gets counted. Whoever passed the least wins.',start:'Start game',errP:'Add at least 2 players.',
 no:'Round {n} / {r}',readyHint:'Take a seat – it’s about to get hot!',startT:'Heat up the seat 🔥',skipP:'Skip',end:'End game',

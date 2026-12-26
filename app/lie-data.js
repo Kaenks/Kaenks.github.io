@@ -90,9 +90,9 @@ Hiç denemediğim yemekler
 Bir kulüpte yaptığım sporlar
 Gece kaldığım yerler
 Gittiğim konserler ya da festivaller
-Bir zamanlar sahip olduğum evcil hayvanlar
+Eskiden beslediğim hayvanlar
 Gerçekten korktuğum şeyler
-Bir zamanlar takılan lakaplarım
+Bana takılan lakaplar
 Baştan sona izlediğim diziler
 Hayatımda hiç yapmadığım şeyler
 En az bir cümle kurabildiğim diller

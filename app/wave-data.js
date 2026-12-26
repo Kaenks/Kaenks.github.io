@@ -119,7 +119,7 @@ Tamamen masum|Tamamen suç
 Kötü pizza malzemesi|En iyi pizza malzemesi
 Tehlikesiz iş|Tehlikeli iş
 Hafif kahve|Sert kahve
-Kötü şarkı|Kulaktan çıkmayan şarkı`,
+Kötü şarkı|Dile dolanan şarkı`,
 en:`Cold|Hot
 Boring|Exciting
 Underrated|Overrated

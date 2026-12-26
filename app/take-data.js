@@ -6,7 +6,7 @@ Hunde sind besser als Katzen.|Köpekler kedilerden iyidir.|Dogs are better than 
 Winter ist schöner als Sommer.|Kış yazdan daha güzel.|Winter is better than summer.
 Ketchup gehört nicht auf Pommes.|Patates kızartmasına ketçap olmaz.|Ketchup doesn’t belong on fries.
 Man darf im Kino leise reden.|Sinemada kısık sesle konuşulabilir.|Quiet talking at the cinema is fine.
-Erst die Milch, dann das Müsli.|Önce süt, sonra gevrek.|Milk first, then cereal.
+Erst die Milch, dann das Müsli.|Önce süt, sonra mısır gevreği.|Milk first, then cereal.
 Hausaufgaben gehören abgeschafft.|Ödevler kaldırılmalı.|Homework should be abolished.
 Der Film ist nie so gut wie das Buch.|Film asla kitap kadar iyi olamaz.|The film is never as good as the book.
 Socken im Bett sind völlig okay.|Yatakta çorap giymek gayet normal.|Socks in bed are totally fine.
@@ -23,7 +23,7 @@ Ein Haustier gehört nicht ins Bett.|Evcil hayvan yatağa alınmaz.|Pets don’t
 Geburtstage werden überbewertet.|Doğum günleri abartılıyor.|Birthdays are overrated.
 Regenwetter ist gemütlich.|Yağmurlu hava huzurludur.|Rainy weather is cosy.
 Das letzte Stück gehört dem, der am schnellsten ist.|Son dilim en hızlı olanındır.|The last slice goes to whoever is fastest.
-Eis schmeckt im Winter genauso gut.|Dondurma kışın da aynı güzel.|Ice cream is just as good in winter.
+Eis schmeckt im Winter genauso gut.|Dondurma kışın da bir o kadar güzel.|Ice cream is just as good in winter.
 Fliegen ist besser als mit dem Zug fahren.|Uçak trenden iyidir.|Flying beats taking the train.
 Karaoke macht nur den Singenden Spaß.|Karaoke sadece söyleyene eğlenceli.|Karaoke is only fun for the singer.
 Kaugummi unter dem Tisch ist unverzeihlich.|Masanın altına sakız yapıştırmak affedilmez.|Gum under the table is unforgivable.
@@ -99,7 +99,7 @@ Man sollte Kontakte nach einem Jahr Funkstille löschen.|Bir yıl konuşulmayan 
 x:`Flirten in einer Beziehung ist harmlos.|İlişkideyken flörtleşmek zararsızdır.|Flirting while in a relationship is harmless.
 Küssen beim ersten Date gehört dazu.|İlk buluşmada öpüşmek normaldir.|Kissing on a first date is part of it.
 Dating-Apps haben das Dating ruiniert.|Flört uygulamaları flörtü bitirdi.|Dating apps ruined dating.
-Freundschaft Plus geht immer schief.|Çıkar ilişkili arkadaşlık hep kötü biter.|Friends with benefits always goes wrong.
+Freundschaft Plus geht immer schief.|Sevgili olmadan yakınlaşan arkadaşların sonu hep kötü olur.|Friends with benefits always goes wrong.
 Der Ex-Chat gehört gelöscht.|Eski sevgiliyle sohbet silinmeli.|The chat with your ex belongs in the bin.
 Ein schlechter Kuss beendet alles.|Kötü bir öpücük her şeyi bitirir.|One bad kiss ends everything.
 Mit dem Ex einer Freundin datet man nicht.|Arkadaşın eski sevgilisiyle çıkılmaz.|You don’t date a friend’s ex.
@@ -110,7 +110,7 @@ Liebe auf den ersten Blick ist nur Anziehung.|İlk görüşte aşk sadece çekim
 Eine Nacht ohne Gefühle funktioniert.|Duygusuz bir gece mümkündür.|One night without feelings works.
 Beim ersten Date über den Ex reden ist ein No-Go.|İlk buluşmada eski sevgiliden bahsedilmez.|Talking about your ex on a first date is a no-go.
 Aussehen ist am Anfang wichtiger als Charakter.|Başta dış görünüş karakterden önemlidir.|At first, looks matter more than character.
-Mit Arbeitskollegen fängt man nichts an.|İş arkadaşıyla ilişkiye girilmez.|You don’t start anything with a colleague.
+Mit Arbeitskollegen fängt man nichts an.|İş arkadaşıyla aşk yaşanmaz.|You don’t start anything with a colleague.
 Zusammenziehen sollte man erst nach zwei Jahren.|İki yıl dolmadan aynı eve çıkılmaz.|You shouldn’t move in before two years.
 Guter Sex ist wichtiger als guter Humor.|İyi seks iyi espriden önemlidir.|Good sex matters more than good humour.
 Das dritte Date ist früh genug.|Üçüncü buluşma yeterince geç.|The third date is late enough.
@@ -134,9 +134,9 @@ Dirty Talk ist meistens peinlich.|Açık saçık konuşmak çoğunlukla utanç v
 Musik im Schlafzimmer lenkt nur ab.|Yatak odasında müzik dikkat dağıtır.|Music in the bedroom is just distracting.
 Teure Unterwäsche ist rausgeworfenes Geld.|Pahalı iç çamaşırı boşa giden paradır.|Expensive underwear is wasted money.
 Nackt schlafen ist die einzig richtige Art.|Tek doğru uyuma şekli çıplak uyumaktır.|Sleeping naked is the only right way.
-Knutschflecke sind ab 18 nur noch peinlich.|18’den sonra morluk sadece utanç vericidir.|Love bites after 18 are just embarrassing.
+Knutschflecke sind ab 18 nur noch peinlich.|18’den sonra boyundaki öpücük izi sadece utanç vericidir.|Love bites after 18 are just embarrassing.
 Zungenkuss in der Öffentlichkeit muss nicht sein.|Herkesin içinde ateşli öpüşmeye gerek yok.|Making out in public isn’t necessary.
-Ein Altersunterschied von zehn Jahren ist egal.|On yaş fark önemli değildir.|A ten-year age gap doesn’t matter.
+Ein Altersunterschied von zehn Jahren ist egal.|On yaş farkı önemli değildir.|A ten-year age gap doesn’t matter.
 Sex am ersten Abend ruiniert die Chance auf mehr.|İlk gece seks, ciddi ilişki şansını bitirir.|Sex on the first night ruins the chance of more.
 Wer nie den ersten Schritt macht, ist selbst schuld.|İlk adımı hiç atmayan kendi suçlusudur.|If you never make the first move, it’s your own fault.
 Eine heiße Affäre schlägt eine langweilige Beziehung.|Ateşli bir macera sıkıcı bir ilişkiden iyidir.|A hot fling beats a boring relationship.
@@ -150,7 +150,7 @@ Nacktfotos verschickt man niemals mit Gesicht.|Çıplak fotoğraf asla yüzle g�
 Man darf mehrere Leute gleichzeitig daten.|Aynı anda birden fazla kişiyle görüşülebilir.|You can date several people at once.
 Der Rebound nach der Trennung hilft wirklich.|Ayrılık sonrası kaçamak gerçekten iyi gelir.|A rebound after a break-up really helps.
 Ein Strip-Poker-Abend macht jede Runde lustiger.|Strip poker her geceyi eğlendirir.|Strip poker makes any night more fun.
-Kondome sind Aufgabe von beiden.|Prezervatif iki tarafın da işidir.|Bringing condoms is both people’s job.
+Kondome sind Aufgabe von beiden.|Prezervatif iki tarafın da sorumluluğudur.|Bringing condoms is both people’s job.
 Wer bei Tinder „nur Freunde“ schreibt, lügt.|Tinder’da „sadece arkadaşlık“ yazan yalan söylüyor.|Anyone writing “just friends” on Tinder is lying.
 Eine Woche ohne Sex ist kein Problem.|Seksiz bir hafta sorun değildir.|A week without sex is no problem.
 Kuscheln danach ist Pflicht.|Sonrasında sarılmak şarttır.|Cuddling afterwards is mandatory.

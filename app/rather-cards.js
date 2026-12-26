@@ -118,7 +118,7 @@ tr:{f:`…filmde ilk uyuyakalır?
 …bir bilgi yarışmasını kazanır?
 …yanlış trene biner?
 …kendi ayağına takılıp düşer?
-…gizli bir abur cubur deposu saklar?
+…evde gizli bir abur cubur zulası yapar?
 …belediye başkanı olur?`,
 p:`…yanlış kişiye mesaj atar?
 …gece 3’te eski sevgilisine yazar?
@@ -126,7 +126,7 @@ p:`…yanlış kişiye mesaj atar?
 …partide uyuyakalır?
 …randevuyu 10 dakikada bitirir?
 …viral olur – ama rezil şekilde?
-…sokakta dans trendi yapar?
+…sokakta dans akımı videosu çeker?
 …8 dakikalık sesli mesaj atar?
 …kulüpte güvenlikle tartışır?
 …yabancı bir köpeği insanlardan çok sever?
@@ -134,7 +134,7 @@ p:`…yanlış kişiye mesaj atar?
 …„son bir bölüm“ deyip sabah 5’e kadar izler?
 …en yakın arkadaşına âşık olur?
 …grup sohbetlerini sessize alıp hiç okumaz?
-…„Ben kimim?“de en uzun süreyi harcar?
+…„Ben kimim?“ oynarken en geç bilir?
 …ilk evlenir?
 …öğretmeniyle ya da patronuyla flört eder?
 …hikâye paylaşıp hemen siler?
@@ -148,10 +148,10 @@ p:`…yanlış kişiye mesaj atar?
 …kaçış odasında sinir krizi geçirir?
 …dövmesinden pişman olur?
 …sınavda kopya çeker?
-…„yoldayım“ yazıp hâlâ yatakta olur?
+…hâlâ yataktayken „yoldayım“ yazar?
 …trende yabancılarla arkadaş olur?
 …bir saat sonra eve gitmek ister?
-…arabadaki müzikle herkese şarkı söyletir?
+…arabada müziği açıp herkese şarkı söyletir?
 …eski sevgilisine bakarken yanlışlıkla beğeni atar?
 …bir yemek için ülkenin öbür ucuna gider?
 …bir reality şova katılır?

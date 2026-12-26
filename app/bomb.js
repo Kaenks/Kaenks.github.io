@@ -152,7 +152,7 @@ if(window.KO&&KO.code){applyLang();online()}else{renderSetup();show('setup')}
 /* ================= online: the bomb jumps from phone to phone ================= */
 function online(){
   const OT={de:{you:'Du hast die Bombe!',lightW:'{n} zündet die Bombe …',has:'{n} hat die Bombe',passTo:'Weiter an {n}'},
-    tr:{you:'Bomba sende!',lightW:'{n} fitili yakıyor …',has:'Bomba {n}’de',passTo:'{n}’e ver'},
+    tr:{you:'Bomba sende!',lightW:'{n} fitili yakıyor …',has:'Bombayı tutan: {n}',passTo:'Sıradaki: {n}'},
     en:{you:'You have the bomb!',lightW:'{n} is lighting the fuse …',has:'{n} has the bomb',passTo:'Pass to {n}'}};
   const o=(k,x)=>{let v=(OT[L]||OT.de)[k]||k;if(x)for(const y in x)v=v.split('{'+y+'}').join(x[y]);return v};
   const C=KO.code;let room=null,st=null,lastSeq=null,recK=null,boomK=null,litK=null,tk=null,nt=0;

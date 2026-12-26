@@ -101,22 +101,22 @@ tr:{f:`…bütün günü yatakta geçirmedim.
 …biri dinlerken şarkı söylemedim.
 …okulda ceza almadım.
 …bir kitabı bir günde bitirmedim.
-…ağzım doluyken konuşup boğulmadım.
+…ağzım doluyken konuşup lokmayı boğazıma kaçırmadım.
 …bana gelen hediyeyi başkasına vermedim.
 …uykumda konuşmadım.
 …ünlü biriyle tanışmadım.
 …lunaparkta hız trenine binmedim.
-…bir filmden o kadar korkmadım ki ışığı açık bırakayım.
+…korku filmi izleyip ışık açık uyumadım.
 …bir hayvanı kurtarmadım.
 …bir yarışma kazanmadım.
-…ödevimi köpek yedi demedim (ya da öyle yapmadım).
+…öğretmene „ödevimi köpek yedi“ demedim.
 …koca bir filmi telefondan izlemedim.
 …saklambaç oynarken uyuyakalmadım.
 …bir sokak müzisyenine para vermedim.
 …bir şeye şeker yerine tuz koymadım.
 …yangın alarmı çalarken işime devam etmedim.
 …elle mektup yazmadım.
-…elimdeki anahtarı aramadım.
+…anahtar elimdeyken onu aramadım.
 …yağmurda dans etmedim.
 …kendim bir şarkı yazmadım.
 …son dilim pastayı gizlice yemedim.`,
@@ -127,7 +127,7 @@ p:`…yanlış kişiye mesaj atmadım.
 …birinin telefonunu gizlice karıştırmadım.
 …az beğeni aldı diye fotoğraf silmedim.
 …bu gruptan birine abayı yakmadım.
-…dans trendi çekmedim.
+…dans akımı videosu çekmedim.
 …bir sınavı tamamen uyuyarak kaçırmadım.
 …çok kötü geçen bir randevum olmadı.
 …„geliyorum“ yazıp hâlâ evde olmadım.
@@ -151,13 +151,13 @@ p:`…yanlış kişiye mesaj atmadım.
 …bir influencer’a mesaj atmadım.
 …bir dizi karakterine âşık olmadım.
 …beş dakikadan uzun sesli mesaj atmadım.
-…bana el sallamayan birine el sallamadım.
+…başkasına el sallayan birine karşılık vermedim.
 …birinin adını unutup durumu idare etmedim.
 …sırf belli bir kişi görsün diye hikâye paylaşmadım.
 …hoşlandığım kişiyle düğünümü hayal etmedim.
 …ne olduğunu bilmeden „Tüm çerezleri kabul et“e basmadım.
 …birinden kaçmak için telefonla konuşuyormuş gibi yapmadım.
-…tek bir kişi için kıyafet seçmedim.
+…sırf biri görsün diye özel giyinmedim.
 …yanlışlıkla çok eski bir fotoğrafı beğenmedim.
 …anlamadığım bir şakaya gülmedim.`},
 en:{f:`…spent a whole day in bed.
