@@ -73,6 +73,8 @@ body:has(#setup.ks5:not(.hide)) .hdr .ib.glass{background:rgba(0,0,0,.2)!importa
 .ks-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 .ks-pills>*{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:0;border-radius:999px;color:#fff;text-decoration:none;background:rgba(120,120,128,.28);font:600 15px var(--sf)}
 .ks-pills>*:active{transform:scale(.96)}
+@media (max-width:345px){.ks-pills{gap:6px;flex-wrap:nowrap!important}.ks-pills>*{flex:0 1 auto;min-width:0;padding:0 9px!important;gap:5px;font-size:13px!important}.ks-pills svg{width:14px;height:14px}}
+@media (max-width:300px){.ks-pills svg{display:none}}
 .ks-pills svg{width:17px;height:17px;flex:none}
 .ks-pl{display:block;width:100%;margin:22px 0 0;padding:14px 12px 14px;border:0;border-radius:26px;background:var(--s1,#1c1c1e);color:#fff;cursor:pointer;min-height:0}
 .ks-pl .h{display:flex;align-items:baseline;gap:8px;padding:0 6px;font:600 17px var(--sf)}

@@ -339,7 +339,7 @@ window.KK_PK={list:P,week:WEEK,get:get,
   by:function(id){return P.filter(function(p){return p.id===id})[0]},
   has:function(id){return get().own.indexOf(id)>=0},
   /* time until the next free pack; 0 = ready */
-  wait:function(){var a=get().at,n=Date.now();return !a||a>n+864e5?0:Math.max(0,a+WEEK-n)},
+  wait:function(){var s=get(),n=Date.now();if(s.at>n+6e4){/* the clock was ahead when the pack was opened: the week starts now */s.at=n;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}return s.at?Math.max(0,s.at+WEEK-n):0},
   add:function(id,free){var s=get();if(s.own.indexOf(id)<0)s.own.push(id);if(free)s.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s));return true}catch(e){return false}},
   /* "pk_red" as mood of a game: only if it belongs to this phone */
   ok:function(m){return this.has(String(m).slice(3))}};

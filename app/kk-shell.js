@@ -528,7 +528,7 @@ function paintEdit(){const today=new Date().toISOString().slice(0,10);
   q('#eLang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;grab();EP.lang=b.dataset.l;vib(8);if(K.setLang)K.setLang(EP.lang);paintTexts();paintEdit()};
   q('#eUser').oninput=e=>{const v=e.target.value.replace(/[^A-Za-z0-9_.]/g,'');if(v!==e.target.value)e.target.value=v};
   q('#eName').onkeydown=e=>{if(e.key==='Enter')q('#eUser').focus()};swipeClose(q('.p'),closeEdit)}
-function grab(){if(!ed)return;const q=s=>ed.querySelector(s);EP.name=q('#eName').value.trim().slice(0,20);EP.user=q('#eUser').value.trim();EP.birth=q('#eBirth').value;EP.notif=q('#eNotif').checked}
+function grab(){if(!ed)return;const q=s=>ed.querySelector(s);EP.name=KK.cleanName(q('#eName').value);EP.user=q('#eUser').value.trim();EP.birth=q('#eBirth').value;EP.notif=q('#eNotif').checked}
 function saveEdit(){grab();const err=ed.querySelector('#eErr');
   if(!EP.name){err.textContent=t('errName');ed.querySelector('#eName').focus();return}
   if(!EP.user)EP.user=KK.userFrom(EP.name);

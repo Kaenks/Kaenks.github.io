@@ -27,7 +27,7 @@ $('codeIn').oninput=()=>{const v=KO.clean($('codeIn').value);if($('codeIn').valu
 const TO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms||9000))]);
 const why=e=>{const m=String(e&&(e.code||e.message)||e);return /permission/i.test(m)?t('errPerm'):/timeout/i.test(m)?t('errTO'):t('errNet')};
 const busy=(b,on)=>{b.disabled=on;b.style.opacity=on?.6:''};
-function needName(){$('meName').value||$('meBox').classList.remove('hide');me.name=$('meName').value.trim().slice(0,20);if(!me.name){$('err').textContent=t('errName');$('meName').focus();return false}KO.saveMe(me.name,me.av);return true}
+function needName(){$('meName').value||$('meBox').classList.remove('hide');me.name=KK.cleanName($('meName').value);if(!me.name){$('err').textContent=t('errName');$('meName').focus();return false}KO.saveMe(me.name,me.av);return true}
 if(!KO.ok()){$('notReady').classList.remove('hide');$('startUi').classList.add('hide')}
 $('create').onclick=async()=>{if(!needName())return;$('err').textContent='';busy($('create'),true);
   try{code=await TO(KO.create());if(new URLSearchParams(location.search).get('g')===sel)KO.setMeta(code,{game:sel});enter()}catch(e){console.error(e);$('err').textContent=why(e)}busy($('create'),false)};

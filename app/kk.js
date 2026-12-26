@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.8.0',
+  VERSION:'7.8.1',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -8,7 +8,7 @@ window.KK={
   get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
   json(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},
-  lang(){const l=KK.get('kk_lang','');return ['de','tr','en'].includes(l)?l:((navigator.language||'de').slice(0,2)==='tr'?'tr':(navigator.language||'de').slice(0,2)==='en'?'en':'de')},
+  lang(){const l=KK.get('kk_lang','');return ['de','tr','en'].includes(l)?l:((navigator.language||'de').slice(0,2)==='tr'?'tr':(navigator.language||'de').slice(0,2)==='de'?'de':'en')},
   snd(){return KK.get('kk_sound','1')!=='0'},
   vib(){return KK.get('kk_vib','1')!=='0'},
   players(){try{const p=JSON.parse(localStorage.getItem('kk_players')||'null');return Array.isArray(p)?p.filter(x=>typeof x==='string'&&x.trim()).slice(0,16):null}catch(e){return null}},
@@ -121,7 +121,7 @@ window.KK={
   ':root[data-th=gold]{--lime:#ffd400}:root[data-th=ice]{--lime:#7df9ff}:root[data-th=sunset]{--lime:#ffb020}:root[data-th=forest]{--lime:#7dffb8}:root[data-th=mono]{--lime:#fff}'+
   'html[data-th=sunset] .bg,html[data-th=sunset] .obg,html[data-th=sunset] .spg{filter:hue-rotate(28deg)}html[data-th=gold] .bg,html[data-th=gold] .obg,html[data-th=gold] .spg{filter:hue-rotate(52deg) saturate(1.1)}html[data-th=ice] .bg,html[data-th=ice] .obg,html[data-th=ice] .spg{filter:hue-rotate(-95deg)}html[data-th=forest] .bg,html[data-th=forest] .obg,html[data-th=forest] .spg{filter:hue-rotate(-150deg)}html[data-th=mono] .bg,html[data-th=mono] .obg,html[data-th=mono] .spg{filter:grayscale(1)}'+
   '.glass,.ib.glass,.kf-bk,.spb,.lbk,.onb .obk,#koBadge,#koRx>button,.pk-x{background:rgba(255,255,255,.055)!important;border:0!important;-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.12)!important;backdrop-filter:blur(16px) saturate(200%) brightness(1.12)!important;box-shadow:inset 0 0 0 .6px rgba(255,255,255,.32),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.75),inset -1px -1px .8px -.6px rgba(255,255,255,.35),0 8px 28px rgba(0,0,0,.28)!important}';(document.head||document.documentElement).appendChild(st)})();
-(()=>{const st=document.createElement('style');st.textContent='html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg{-webkit-user-drag:none}';(document.head||document.documentElement).appendChild(st)})();
+(()=>{const st=document.createElement('style');st.textContent=':root{color-scheme:dark}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,svg{-webkit-user-drag:none}';(document.head||document.documentElement).appendChild(st)})();
 /* ---------- anonymous usage statistics (queued here, sent by kk-stats.js) ---------- */
 KK.day=(d)=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 KK.statsOk=()=>{if(KK.get('kk_anon','1')==='0')return false;const a=+((KK.profile()||{}).age||0);return !(a&&a<14)};
@@ -135,6 +135,10 @@ KK.statsOk=()=>{if(KK.get('kk_anon','1')==='0')return false;const a=+((KK.profil
 KK.MOODT={de:{moodT:'Stimmung',mo_f:'👨‍👩‍👧 Familie',mo_a:'🎉 Freunde',mo_c:'❤️ Pärchen',mo_x:'🔞 Ab 18',xT:'Nur ab 18',xB:'Diese Karten sind frech. Sind alle in der Runde mindestens 18?',xY:'Ja, alle 18+',xN:'Nein',xO:'Bist du mindestens 18? Beim Start wird jeder am eigenen Handy gefragt.',xOY:'Ja, ich bin 18+',xW:'Der Host möchte mit den Karten ab 18 spielen. Bist du mindestens 18?',xWt:'Warte auf {n} …',xNA:'Ohne „Ab 18“: Ihr spielt mit „Freunde“',xIn:'Hier läuft gerade eine Runde ab 18.',xOut:'Lobby verlassen',xC:'Abbrechen',xNo:'Diese Karten gibt es erst ab 18. Es zählt das Geburtsdatum in deinem Profil.'},
  tr:{moodT:'Ortam',mo_f:'👨‍👩‍👧 Aile',mo_a:'🎉 Arkadaşlar',mo_c:'❤️ Çiftler',mo_x:'🔞 18+',xT:'Sadece 18+',xB:'Bu kartlar cüretkâr. Herkes en az 18 yaşında mı?',xY:'Evet, herkes 18+',xN:'Hayır',xO:'En az 18 yaşında mısın? Başlarken herkese kendi telefonunda sorulur.',xOY:'Evet, 18+',xW:'Host 18+ kartlarla oynamak istiyor. En az 18 yaşında mısın?',xWt:'{n} bekleniyor …',xNA:'18+ yok: „Arkadaşlar“ ile oynuyorsunuz',xIn:'Burada şu an 18+ bir tur oynanıyor.',xOut:'Lobiden çık',xC:'Vazgeç',xNo:'Bu kartlar 18 yaşından itibaren. Profilindeki doğum tarihi geçerlidir.'},
  en:{moodT:'Mood',mo_f:'👨‍👩‍👧 Family',mo_a:'🎉 Friends',mo_c:'❤️ Couple',mo_x:'🔞 18+',xT:'18+ only',xB:'These cards are cheeky. Is everyone in the group at least 18?',xY:'Yes, everyone’s 18+',xN:'No',xO:'Are you at least 18? At the start everyone is asked on their own phone.',xOY:'Yes, I’m 18+',xW:'The host wants to play with the 18+ cards. Are you at least 18?',xWt:'Waiting for {n} …',xNA:'No 18+: you’re playing with “Friends”',xIn:'An 18+ round is running here.',xOut:'Leave lobby',xC:'Cancel',xNo:'These cards are for 18 and over. The birthday in your profile counts.'}};
+/* names: no invisible characters, never cut an emoji in half, 20 characters at most */
+KK.cleanName=s=>{s=String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180e\u200b\u200c\u200e\u200f\u2028-\u202e\u2060-\u206f\u2800\u3164\ufeff\uffa0\ufff9-\uffff]/g,'').replace(/\s+/g,' ').trim();
+  if(!s.replace(/[\u200d\ufe00-\ufe0f\s]/g,''))return '';if(s.length<=20)return s;
+  let p;try{p=[...new Intl.Segmenter().segment(s.slice(0,200))].map(x=>x.segment)}catch(e){p=Array.from(s)}let o='';for(const c of p){if((o+c).length>20)break;o+=c}return o.trim()};
 KK.moodDeck=m=>{const r=Math.random();if(/^pk_/.test(m))return r<.8?m:'f';return m==='f'?'f':m==='p'?'p':m==='c'?(r<.6?'c':r<.85?'f':'p'):m==='x'?(r<.7?'x':'p'):r<.5?'f':'p'};
 /* pick one that did not come up recently (remembers about three quarters of the list) */
 KK.fresh=(key,a)=>{let u=KK.json(key,[]);if(!Array.isArray(u))u=[];let p=a.filter(x=>!u.includes(x));if(!p.length){u=u.filter(x=>a.includes(x)).slice(-Math.floor(a.length/4));p=a.filter(x=>!u.includes(x));if(!p.length)p=a}const x=p[Math.floor(Math.random()*p.length)];u.push(x);KK.set(key,JSON.stringify(u.slice(-500)));return x};

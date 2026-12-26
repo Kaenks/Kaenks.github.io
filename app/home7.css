@@ -68,3 +68,7 @@ body.ap .sthd,.ksh .nb{background:linear-gradient(180deg,color-mix(in srgb,var(-
 .gced{background:var(--y)!important;color:#140a00!important}
 body.ap .inext,body.ap .card .tag,.gt3 em{color:#140a00!important}
 .themes2 button.on .ck,.ckl button.on::after{filter:none}.themes2 button.on .ck{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23140a00' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")!important}
+/* very small phones and phones lying on their side */
+@media (max-width:345px){body.ap .cs .cart{width:112px}}
+@media (orientation:landscape) and (max-height:430px){body.ap .cs{min-height:165px}body.ap .cs .cart{width:112px}}
+@media (max-width:300px){.hqb b{font-size:12.5px!important}}

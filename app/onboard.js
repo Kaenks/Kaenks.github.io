@@ -134,7 +134,7 @@ function paint(){const b=el.querySelector('.obody'),S=STEPS[step];
   const nm=q('#oName'),us=q('#oUser');
   if(nm){nm.oninput=()=>{if(!userTouched)us.value=nm.value.trim()?userFrom(nm.value.trim()):''};nm.onkeydown=e=>{if(e.key==='Enter')us.focus()};if(!D.name)setTimeout(()=>nm.focus(),350)}
   if(us){us.oninput=()=>{userTouched=true;const v=us.value.replace(/[^A-Za-z0-9_.]/g,'');if(v!==us.value)us.value=v};us.onkeydown=e=>{if(e.key==='Enter'){us.blur();const bd=q('#oBirth');if(bd&&!bd.value)bd.focus();else next()}}}}
-function save(){const q=s=>el.querySelector(s);if(q('#oName'))D.name=q('#oName').value.trim().slice(0,20);if(q('#oUser'))D.user=q('#oUser').value.trim();if(q('#oBirth'))D.birth=q('#oBirth').value;if(q('#oSrcTxt'))D.srcTxt=q('#oSrcTxt').value.trim().slice(0,60);try{sessionStorage.setItem('kk_onbd',JSON.stringify({D}))}catch(e){}}
+function save(){const q=s=>el.querySelector(s);if(q('#oName'))D.name=KK.cleanName(q('#oName').value);if(q('#oUser'))D.user=q('#oUser').value.trim();if(q('#oBirth'))D.birth=q('#oBirth').value;if(q('#oSrcTxt'))D.srcTxt=q('#oSrcTxt').value.trim().slice(0,60);try{sessionStorage.setItem('kk_onbd',JSON.stringify({D}))}catch(e){}}
 function next(){save();const S=STEPS[step],e=el.querySelector('.oerr');
   if(S==='name'){if(!D.name){e.textContent=t('errName');el.querySelector('#oName').focus();return}if(!D.user)D.user=userFrom(D.name);if(!userOk(D.user)){e.textContent=t('errUser');el.querySelector('#oUser').focus();return}}
   if(S==='name'){if(!D.birth){e.textContent=t('errBirth');return}const a=ageOf(D.birth);if(a!=null&&(a<4||a>110)){e.textContent=t('errBirth2');return}}

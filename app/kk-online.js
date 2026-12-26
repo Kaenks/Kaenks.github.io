@@ -13,7 +13,7 @@ const rnd=(n,a)=>{a=a||'abcdefghijkmnpqrstuvwxyz23456789';const r=crypto.getRand
 KO.uid=(()=>{const k='kk_uid';if(KO.mock){let u=ss(k);if(!u){u=rnd(12);ss(k,u)}return u}let u=KK.get(k,'');if(!u){u=rnd(16);KK.set(k,u)}return u})();
 KO.clean=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/[O0]/g,'').slice(0,4);
 KO.code=(()=>{const c=KO.clean(qs.get('room'));return c.length===4?c:null})();
-KO.me=()=>{const p=(KO.mock&&JSON.parse(ss('kk_mprof')||'null'))||KK.profile()||{};return {name:String(p.name||'').trim().slice(0,20),av:p.av||''}};
+KO.me=()=>{const p=(KO.mock&&JSON.parse(ss('kk_mprof')||'null'))||KK.profile()||{};return {name:KK.cleanName(p.name),av:p.av||''}};
 KO.saveMe=(name,av)=>{const p=Object.assign({},KK.profile()||{},{name,av});if(KO.mock)ss('kk_mprof',JSON.stringify(p));else KK.setProfile(p)};
 KO.url=(page,code)=>{const u=new URL(page,location.href);u.search='';u.searchParams.set('room',code);if(KO.mock)u.searchParams.set('mock','1');return u.href};
 KO.shareUrl=code=>{const u=new URL('lobby.html',location.href);u.search='?room='+code;return u.href};
