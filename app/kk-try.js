@@ -4,6 +4,8 @@
 const gid=(Object.entries(KK.GAMES||{}).find(([,f])=>f===location.pathname.split('/').pop())||[])[0],L=KK.lang();
 const D={
 de:{
+rev:`tap~Azra nimmt einen Satz auf~🎙️ „Ich hab Hunger“~Rückwärts abspielen~„regnuh bah hci“ … jetzt ist Emre dran!
+tap~Emre spricht das Kauderwelsch nach~🎙️ „regnuh bah ssi“~Umdrehen~„Iss hab Hunger“. Fast! +1 ★`,
 take:`two~Du stimmst geheim ab~„Ananas gehört auf Pizza.“~👍 Stimme zu|👎 Nope~Keiner sieht, was du gewählt hast.
 tap~So gespalten ist die Gruppe~👍 75 % · 25 % 👎~Wer war dagegen?~Emre ist in der Minderheit und muss sich erklären!`,
 slf:`tap~Ein Buchstabe, alle schreiben~B~Los~Stadt: Berlin · Tier: Bär · Essen: Brot
@@ -45,6 +47,8 @@ pick~Am Tag stimmen alle ab~☀️ Wer ist der Werwolf?~Azra|Emre|Lena~Sind alle
 five:`tap~5 Sekunden. Los!~Nenn 3 Tiere mit Streifen~„Zebra, Tiger, Biene!“~Geschafft! +1 ★
 two~Zu langsam?~Nenn 3 Eissorten~Geschafft|Nicht geschafft~Wenn nicht, darf die nächste Person klauen.`},
 tr:{
+rev:`tap~Azra bir cümle kaydeder~🎙️ “Çok acıktım”~Tersten çal~“mıtkıca koç” … sıra Emre’de!
+tap~Emre ters sesleri taklit eder~🎙️ “mıtkıca koş”~Çevir~“Şok acıktım”. Az kaldı! +1 ★`,
 take:`two~Gizlice oy verirsin~“Ananas pizzaya yakışır.”~👍 Katılıyorum|👎 Hayır~Ne seçtiğini kimse görmez.
 tap~Grup bu kadar bölündü~👍 %75 · %25 👎~Kim karşıydı?~Emre azınlıkta kaldı, kendini savunmalı!`,
 slf:`tap~Bir harf, herkes yazar~B~Başla~Şehir: Bursa · Hayvan: Balık · Yemek: Börek
@@ -86,6 +90,8 @@ pick~Gündüz herkes oylar~☀️ Vampir kim?~Azra|Emre|Lena~Tüm vampirler gidi
 five:`tap~5 saniye. Başla!~3 çizgili hayvan söyle~„Zebra, kaplan, arı!“~Başardın! +1 ★
 two~Çok mu yavaş?~3 dondurma çeşidi söyle~Başardı|Başaramadı~Başaramazsa sıradaki kişi puanı çalabilir.`},
 en:{
+rev:`tap~Azra records a sentence~🎙️ “I’m so hungry”~Play backwards~“yrgnuh os mi” … now it’s Emre’s turn!
+tap~Emre copies the gibberish~🎙️ “yrgnuh osh mi”~Flip it~“I’m sho hungry”. Almost! +1 ★`,
 take:`two~You vote in secret~“Pineapple belongs on pizza.”~👍 Agree|👎 Nope~Nobody sees what you picked.
 tap~That’s how split the group is~👍 75% · 25% 👎~Who disagreed?~Emre is outnumbered and has to explain!`,
 slf:`tap~One letter, everyone writes~B~Go~City: Berlin · Animal: Bear · Food: Bread

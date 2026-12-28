@@ -9,9 +9,9 @@ const T={de:{goal:'Ziel',how:'Anleitung',players:'Spieler',teams:'Teams',cats:'K
 /* 5.5: one calm start screen for every game: figure, players, the one or two settings that matter, start button always at the thumb */
 const GID=(Object.entries(KK.GAMES||{}).find(([,f])=>f===location.pathname.split('/').pop())||[])[0]||'';
 const ONLINE=['slf','tod','chain','imp','rather','lie','wave','pan','never','bomb','guess','emoji','hot','draw','wolf','take'];
-const MIN={take:3,imp:3,lie:3,rather:3,tabu:4,wave:4,wolf:4};
+const MIN={rev:2,take:3,imp:3,lie:3,rather:3,tabu:4,wave:4,wolf:4};
 /* settings that stay visible; everything else waits behind "more settings" */
-const PIN={take:['moodT','roundsT'],pan:['modeT','diffT'],who:['catsT'],imp:['impN','diffT','catsT'],tod:['moodT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT','diffT'],never:['moodT'],rather:['moodT'],bolt:['goalT'],chain:['livesT'],hot:['moodT','timeT'],lie:['modeT'],emoji:['diffT','catsT'],slf:['catsT'],draw:['diffT','timeT'],wolf:['timeT','wolvesT'],five:['diffT','roundsT']};
+const PIN={rev:['roundsT'],take:['moodT','roundsT'],pan:['modeT','diffT'],who:['catsT'],imp:['impN','diffT','catsT'],tod:['moodT'],bomb:['livesT'],wave:['modeT','teamsT'],tabu:['teamsT','diffT'],never:['moodT'],rather:['moodT'],bolt:['goalT'],chain:['livesT'],hot:['moodT','timeT'],lie:['modeT'],emoji:['diffT','catsT'],slf:['catsT'],draw:['diffT','timeT'],wolf:['timeT','wolvesT'],five:['diffT','roundsT']};
 const PAL=['#ff2d8f','#22d3ff','#c6ff3d','#ffb020','#8a7dff','#ff6b3d','#2ee6a6','#ff4d6d','#4da3ff','#f5d90a','#b45cff','#ff8fab','#00e0c6','#ffa94d','#7cf29a','#e879f9'];
 const colOf=n=>{let h=0;for(const c of String(n))h=(h*31+c.codePointAt(0))>>>0;return PAL[h%PAL.length]};
 /* Apple Settings look for every game setup (Känks 5) */

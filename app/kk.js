@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.8.2',
+  VERSION:'7.9.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -15,7 +15,7 @@ window.KK={
   setPlayers(a){KK.set('kk_players',JSON.stringify((a||[]).slice(0,16)))},
 
   /* ---------- all games (id → page) ---------- */
-  GAMES:{take:'take.html',draw:'draw.html',wolf:'wolf.html',five:'five.html',esc:'escape.html',hotel:'hotel.html',slf:'slf.html',hot:'hot.html',wave:'wave.html',bolt:'blitz.html',guess:'guess.html',emoji:'emoji.html',lie:'lie.html',chain:'chain.html',rather:'rather.html',never:'never.html',who:'who.html',bomb:'bomb.html',imp:'impostor.html',pan:'pantomime.html',tabu:'psst.html',tod:'tod.html'},
+  GAMES:{rev:'rev.html',take:'take.html',draw:'draw.html',wolf:'wolf.html',five:'five.html',esc:'escape.html',hotel:'hotel.html',slf:'slf.html',hot:'hot.html',wave:'wave.html',bolt:'blitz.html',guess:'guess.html',emoji:'emoji.html',lie:'lie.html',chain:'chain.html',rather:'rather.html',never:'never.html',who:'who.html',bomb:'bomb.html',imp:'impostor.html',pan:'pantomime.html',tabu:'psst.html',tod:'tod.html'},
 
   /* ---------- custom words (used by Impostor & Wer bin ich?) ---------- */
   custom(){const a=KK.json('kk_custom',[]);return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,200):[]},
@@ -155,9 +155,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const T=KK.MOODT[KK.lang()],on=/[?&]room=/.test(location.search);if(KK.under18()){KK.toast('🔞 '+T.xNo);return}
   KK.confirmLeave(()=>{try{sessionStorage.setItem('kk_adult','1')}catch(x){}b.click()},null,{t:T.xT,b:on?T.xO:T.xB,go:on?T.xOY:T.xY,no:T.xN,calm:1})},true);
 /* other words people search for */
-KK.ALIAS={take:'hot take meinung these diskussion fikir iddia tartışma opinion debate',wolf:'werwolf werwölfe mafia vampir köylü kurt adam werewolf dorf gece village',draw:'doodle king malen zeichnen kritzeln montagsmaler çizim çizmek resim drawing draw paint',five:'5 sekunden 5 saniye 5 seconds drei 3'};
+KK.ALIAS={rev:'rückwärts reverse stimme mikrofon aufnahme nachsprechen ters geri ses kayıt taklit voice backwards record mic',take:'hot take meinung these diskussion fikir iddia tartışma opinion debate',wolf:'werwolf werwölfe mafia vampir köylü kurt adam werewolf dorf gece village',draw:'doodle king malen zeichnen kritzeln montagsmaler çizim çizmek resim drawing draw paint',five:'5 sekunden 5 saniye 5 seconds drei 3'};
 /* game names in every language */
-KK.NAMES={de:{take:'Hot Takes',draw:'Doodle King',wolf:'Werwolf',five:'Schnell, 3!',slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},tr:{take:'Hot Takes',draw:'Doodle King',wolf:'Vampir Köylü',five:'Çabuk, 3 tane!',slf:'Dur!',hot:'Sıcak Koltuk',guess:'Tahmin et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',rather:'Hangimiz…?',never:'Daha önce hiç…',imp:'Impostor',bomb:'Bomba',who:'Ben kimim?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},en:{take:'Hot Takes',draw:'Doodle King',wolf:'Werewolf',five:'Quick, 3!',slf:'Stop!',hot:'Hot Seat',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',wave:'Same Wave',bolt:'Word Flash',rather:'Who would rather…?',never:'Never have I ever',imp:'Impostor',bomb:'Bomb',who:'Who am I?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}};
+KK.NAMES={de:{rev:'Rückwärts',take:'Hot Takes',draw:'Doodle King',wolf:'Werwolf',five:'Schnell, 3!',slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},tr:{rev:'Tersten',take:'Hot Takes',draw:'Doodle King',wolf:'Vampir Köylü',five:'Çabuk, 3 tane!',slf:'Dur!',hot:'Sıcak Koltuk',guess:'Tahmin et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',rather:'Hangimiz…?',never:'Daha önce hiç…',imp:'Impostor',bomb:'Bomba',who:'Ben kimim?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},en:{rev:'Backwards',take:'Hot Takes',draw:'Doodle King',wolf:'Werewolf',five:'Quick, 3!',slf:'Stop!',hot:'Hot Seat',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',wave:'Same Wave',bolt:'Word Flash',rather:'Who would rather…?',never:'Never have I ever',imp:'Impostor',bomb:'Bomb',who:'Who am I?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Truth or dare'}};
 (()=>{const g=Object.keys(KK.GAMES).find(k=>location.pathname.endsWith('/'+KK.GAMES[k])),n=g&&(KK.NAMES[KK.lang()]||{})[g];if(n&&g!=='esc'&&g!=='hotel')document.title=n})();
 KK.anQueue=(game)=>{try{if(!KK.statsOk())return;const q=KK.json('kk_anq',{}),d=KK.day();q[d]=q[d]||{};q[d][game]=(q[d][game]||0)+1;KK.set('kk_anq',JSON.stringify(q))}catch(e){}};
 /* ---------- tonight's highlights (games, wins, dares, penalties) ---------- */
@@ -299,7 +299,7 @@ KK.face=n=>{const p=KK.profile()||{},me=p.name&&String(n).toLowerCase()===String
   return `<span class="face" style="--c:${KK.faceCol(n)}">${me&&ph?`<img src="${ph}" alt="">`:me&&window.KK_FACES&&KK_FACES.isArt(p.av)?KK_AV(p.av,p.name):!me&&window.KO&&KO.code&&KO.faceOf&&KO.faceOf(n)||e}</span>`};
 
 /* 5.7 sound: one instrument per game – start, buttons, next card, win. Everything is made on the phone, no files. */
-KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262],draw:['triangle',[0,4,7,9],392],wolf:['sine',[0,3,7,8],196],five:['triangle',[0,7,12,14],349],take:['sawtooth',[0,4,7,12],233]};
+KK.sfx=(()=>{const V={rev:['triangle',[12,7,4,0],262],who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12],196],tod:['sine',[0,4,9,14],440],bomb:['square',[0,3,7,10],165],pan:['triangle',[0,5,9,12],349],wave:['sine',[0,7,12,16],330],tabu:['triangle',[0,2,7,9],415],never:['sine',[0,3,7,12],370],rather:['triangle',[0,4,7,11],440],bolt:['square',[0,7,12,19],294],guess:['sine',[0,4,7,12],494],chain:['triangle',[0,5,7,12],330],hot:['sawtooth',[0,3,7,10],220],lie:['sine',[0,1,6,12],262],emoji:['triangle',[0,4,9,12],523],slf:['square',[0,4,7,12],262],draw:['triangle',[0,4,7,9],392],wolf:['sine',[0,3,7,8],196],five:['triangle',[0,7,12,14],349],take:['sawtooth',[0,4,7,12],233]};
   const gid=(Object.entries(KK.GAMES||{}).find(([,v])=>v===location.pathname.split('/').pop())||[])[0],menu=!gid&&/(^|\/)(index|lobby)?(\.html)?$/.test(location.pathname),P=V[gid]||(menu?['sine',[0,4,7,12],466]:null);let ac=null,bus=null;
   const A=()=>{if(!KK.snd())return null;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
       if(!bus||bus.context!==KK.audio.ctx()){bus=ac.createGain();bus.gain.value=.9;const n=Math.floor(ac.sampleRate*1.1),b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}const v=ac.createConvolver();v.buffer=b;const w=ac.createGain();w.gain.value=.22;bus.connect(ac.destination);bus.connect(v);v.connect(w);w.connect(ac.destination)}return ac}catch(e){return null}};
@@ -341,7 +341,7 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
   const page=location.pathname.split('/').pop().replace('.html','')||'index',isGame=!/^(index|lobby|creator|datenschutz|escape)$/.test(page);
   let ctx=null,out=null,keep=null,force=isGame||page==='escape',seen=null,rebuilt=-9e9;
   /* games: heard even when the iPhone is on silent. Menus: quiet clicks that leave the music of other apps alone */
-  const loud=()=>{try{const w=force?'playback':'ambient',s=navigator.audioSession;if(s&&s.type!==w)s.type=w}catch(e){}};
+  let mic=false;const loud=()=>{try{const w=mic?'play-and-record':force?'playback':'ambient',s=navigator.audioSession;if(s&&s.type!==w)s.type=w}catch(e){}};
   const get=()=>{if(!ctx||ctx.state==='closed'){loud();ctx=new AC();seen=null;
       out=ctx.createGain();out.gain.value=2.6;const c=ctx.createDynamicsCompressor();c.threshold.value=-9;c.knee.value=6;c.ratio.value=14;c.attack.value=.002;c.release.value=.12;const e=ctx.createGain();e.gain.value=.82;out.connect(c);c.connect(e);e.connect(ctx.destination)}return ctx};
   const stand=new Proxy({},{get(_,k){const c=get();if(k==='destination')return out;const v=c[k];return typeof v==='function'?v.bind(c):v},set(_,k,v){get()[k]=v;return true}});
@@ -356,6 +356,7 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
   const hold=()=>{if(!IOS||!force)return;if(!keep){keep=wav(1);keep.loop=true}if(keep.paused){const p=keep.play();p&&p.catch&&p.catch(()=>{})}};
   const kick=()=>{const s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start(0)};
   const wake=()=>{
+    if(mic)return;/* a tap must not switch the iPhone away from recording */
     if(!KK.snd()&&page!=='escape'){try{keep&&keep.pause()}catch(e){}return}
     if(page==='creator'||page==='datenschutz'||(page==='escape'&&!ctx))return;
     try{loud();get();
@@ -371,6 +372,10 @@ KK.sfx=(()=>{const V={who:['triangle',[0,4,7,12],392],imp:['sawtooth',[0,3,6,12]
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else{resume();if(KK.snd()&&keep)hold()}});
   window.addEventListener('pagehide',pause);window.addEventListener('pageshow',resume);
   KK.audio={ctx:get,
+    /* recording (Rückwärts): switches the iPhone to microphone and back */
+    mic(on){mic=!!on;try{if(on&&keep)keep.pause()}catch(e){}loud();if(!on){resume();if(KK.snd()&&keep)hold()}},
+    /* the output does not start: build a new one */
+    fresh(){const old=ctx;ctx=null;try{old&&old.close().catch(()=>{})}catch(e){}get();resume();try{kick()}catch(e){}return ctx},
     /* settings > test sound: first the way the games use, then a normal sound file. Tells what the phone says about it. */
     test(){force=true;loud();get();resume();kick();const t0=ctx.currentTime,a=stand;
       [523,659,784,1047].forEach((f,i)=>{const t=t0+.05+i*.16,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)});
