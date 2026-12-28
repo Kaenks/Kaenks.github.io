@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.9.0',
+  VERSION:'7.9.1',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -69,9 +69,9 @@ window.KK={
     return fresh},
 
   /* ---------- toast ---------- */
-  toast(msg){let el=document.getElementById('kkToast');
+  toast(msg,ms=2800){let el=document.getElementById('kkToast');
     if(!el){el=document.createElement('div');el.id='kkToast';el.style.cssText='position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(var(--tx,-50%),-180%);z-index:9700;max-width:92vw;padding:12px 18px;border-radius:999px;color:#fff;font:700 14px/1.3 Inter,system-ui,sans-serif;background:linear-gradient(180deg,rgba(60,44,90,.85),rgba(26,18,40,.9));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);text-align:center;pointer-events:none';document.body.appendChild(el)}
-    el.textContent=msg;requestAnimationFrame(()=>{el.style.transform='translate(var(--tx,-50%),0)'});clearTimeout(KK._tt);KK._tt=setTimeout(()=>{el.style.transform='translate(var(--tx,-50%),-180%)'},2800)},
+    el.textContent=msg;requestAnimationFrame(()=>{el.style.transform='translate(var(--tx,-50%),0)'});clearTimeout(KK._tt);KK._tt=setTimeout(()=>{el.style.transform='translate(var(--tx,-50%),-180%)'},ms)},
 
   /* ---------- party mode ---------- */
   own(g){return KK.json('kk_own_'+g,{})},
