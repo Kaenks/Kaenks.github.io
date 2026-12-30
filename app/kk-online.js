@@ -229,6 +229,7 @@ if(KO.code){document.documentElement.classList.add('ko');const st=document.creat
 .kowait{min-height:22px;margin:12px auto 0;text-align:center;font-weight:800;font-size:15px;color:var(--mut,#aaa)}.kowait:empty{display:none}
 .kowait.me{color:#c6ff3d;text-shadow:0 0 16px rgba(198,255,61,.5)}
 html.ko button:disabled{opacity:.42;filter:saturate(.5)}
+html.ko .vgrid .on:disabled,html.ko .vbtn .on:disabled,html.ko .opts .on:disabled{opacity:1;filter:none}
 
 .koskip{display:block;margin:12px auto 0;min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:rgba(255,45,85,.22);border:1px solid rgba(255,45,85,.55)}
 .chipsb span.koff,.lv span.koff{opacity:.45}.chipsb span.koff::after,.lv span.koff::after{content:" · offline";font-size:11px}`;document.head.appendChild(st)}
