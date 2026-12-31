@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party-Modus</title>
 <style>html{background:#0a0a12}html:not(.rdy) body{visibility:hidden;animation:kkR 0s 1.500s forwards}@keyframes kkR{to{visibility:visible}}.ball img{display:block;width:140px;height:140px;margin:0 auto}</style>
-<link rel="stylesheet" href="inter.css?v=7.9.2">
-<link rel="stylesheet" href="fonts.css?v=7.9.2">
-<link rel="stylesheet" href="ui.css?v=7.9.2">
-<link rel="stylesheet" href="ng.css?v=7.9.2">
+<link rel="stylesheet" href="inter.css?v=7.10.0">
+<link rel="stylesheet" href="fonts.css?v=7.10.0">
+<link rel="stylesheet" href="ui.css?v=7.10.0">
+<link rel="stylesheet" href="ng.css?v=7.10.0">
 <style>
 :root{--acc:#ff2d55;--acc2:#8f6bff;--accInk:#fff;--plusInk:#fff;--glow:rgba(255,45,85,.45);--c1:#8f6bff;--c2:#ff2d55}
 .bg{background:radial-gradient(45% 30% at 15% 10%,rgba(143,107,255,.45),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,45,85,.35),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,176,32,.25),transparent 70%)}
@@ -83,13 +83,13 @@
   <ul class="steps" id="oSteps"></ul>
   <div class="row2"><button class="glass" id="toHub" data-i="home"></button><button class="pri" id="again" data-i="again"></button></div>
 </section>
-<script src="kk.js?v=7.9.2"></script>
-<script src="kk-plus.js?v=7.9.2"></script>
-<script src="pen-data.js?v=7.9.2"></script>
-<script src="kk-pick.js?v=7.9.2"></script>
-<script src="art.js?v=7.9.2"></script>
-<script src="kk-face.js?v=7.9.2"></script>
-<script src="ng.js?v=7.9.2"></script>
+<script src="kk.js?v=7.10.0"></script>
+<script src="kk-plus.js?v=7.10.0"></script>
+<script src="pen-data.js?v=7.10.0"></script>
+<script src="kk-pick.js?v=7.10.0"></script>
+<script src="art.js?v=7.10.0"></script>
+<script src="kk-face.js?v=7.10.0"></script>
+<script src="ng.js?v=7.10.0"></script>
 <script>
 (()=>{
 const NAMES={
@@ -110,7 +110,7 @@ howT:'How to play',howB:'Pick 2 to 6 games. Play them one after another. Win a g
 no:'GAME {a} OF {b}',upNext:'Up next',letsgo:'Let’s go!',standT:'STANDINGS',errN:'{g} needs at least {n} players.',skip:'Skip game',stopT:'Cancel the party?',stopB:'All party points will be lost.',stopN:'Keep playing',stop:'Cancel party',pts:' pts',
 overE:'Party over',won:'{n} is the party king!',tie:'Tie at the top!',home:'Home',again:'New party',winOf:'Winner: {n}',noWin:'no winner'}};
 const N=NG({key:'kk_partyset',T,def:{players:[],sel:['imp','bomb','guess']},views:['setup','next','over']});
-const {$,esc,S}=N;const IDS=Object.keys(KK.GAMES).filter(g=>!['slf','esc','hotel'].includes(g));
+const {$,esc,S}=N;const IDS=Object.keys(KK.GAMES).filter(g=>!['slf','esc','hotel','touch'].includes(g));
 const MINP={wolf:4,wave:3,tabu:4,pan:4},okP=id=>(MINP[id]||3)<=Math.max(3,S.players.length);
 S.sel=(S.sel||[]).filter(x=>IDS.includes(x));
 const gname=id=>NAMES[N.L][id]||id;
@@ -150,6 +150,6 @@ N.renderSetup();
 const P=KK.json('kk_party',null);if(P&&P.list)showNext();else N.show('setup');
 })();
 </script>
-<script src="kk-setup.js?v=7.9.2"></script>
+<script src="kk-setup.js?v=7.10.0"></script>
 </body>
 </html>

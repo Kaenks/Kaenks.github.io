@@ -1,7 +1,7 @@
 /* Känks game logos: ready-made 3D pictures in art/ (480 px, transparent).
    To change one, replace its file. New logo: add the file here, in IDS and in FILES of app/sw.js. */
 (()=>{
-const IDS=['rev', 'imp', 'pan', 'who', 'bomb', 'esc', 'hotel', 'tabu', 'tod', 'rather', 'never', 'bolt', 'bid', 'slf', 'wave', 'guess', 'emoji', 'lie', 'chain', 'hot', 'boom', 'draw', 'wolf', 'five', 'vamp', 'cup','party', 'take'],DIR='art/';
+const IDS=['touch', 'rev', 'imp', 'pan', 'who', 'bomb', 'esc', 'hotel', 'tabu', 'tod', 'rather', 'never', 'bolt', 'bid', 'slf', 'wave', 'guess', 'emoji', 'lie', 'chain', 'hot', 'boom', 'draw', 'wolf', 'five', 'vamp', 'cup','party', 'take'],DIR='art/';
 /* special poses; everything else always uses the normal picture */
 const POSE={'imp:caught':'imp-caught','slf:win':'cup'};
 /* in Turkish the werewolf game is known as Vampir Köylü */

@@ -382,7 +382,7 @@ function paintOnline(){pgOn.innerHTML=`<div class="atop"><h1>${esc(t('online'))}
 pgOn.addEventListener('click',e=>{if(e.target.closest('a.jn'))return;const pf=e.target.closest('[data-pf]');if(pf){KF.profile(pf.dataset.pf);return}const k=e.target.closest('[data-kf]');if(k)openFriends(k.dataset.kf)});
 addEventListener('pageshow',e=>{if(e.persisted&&document.body.dataset.tab==='online')paintOnline()});
 const AR=g=>window.KK_ART?KK_ART(g):'';
-const CATS=[['new','#3b3fa8','#2a2580',g=>g.isNew],['online','#f08a5d','#e04a55',g=>ONLINE.includes(g.id)],['two','#3c9be2','#1f5c99',g=>g.p==='p_2'],['group','#3b4452','#151a22',g=>g.p==='p_3'||g.p==='p_4'],
+const CATS=[['new','#3b3fa8','#2a2580',g=>g.isNew],['online','#f08a5d','#e04a55',g=>ONLINE.includes(g.id)],['two','#3c9be2','#1f5c99',g=>g.p==='p_2'||g.p==='p_25'],['group','#3b4452','#151a22',g=>g.p==='p_3'||g.p==='p_4'],
   ['teams','#d8423c','#86201f',g=>g.p==='p_teams'||g.id==='tabu'],['party','#9aa1ab','#4d525b',null,'party.html'],['fav','#2f8f52','#185a32',g=>K.FAV().includes(g.id)],['all','#2d3542','#10151c',()=>true]];
 let curCat=null;
 function paintCats(){$('aCats').innerHTML=CATS.map(([k,c1,c2,f,href])=>{const gs=f?K.GAMES.filter(f):[];if(k==='new'&&!gs.length)return '';const arts=href?`<span class="ic2 one">${AR('cup')}</span>`:`<span class="ic2${gs.length<2?' one':''}">${gs.slice(0,2).map(g=>AR(g.id)).join('')||AR('cup')}</span>`;

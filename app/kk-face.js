@@ -1,6 +1,6 @@
 /* Känks 7.2 – profile pictures: your photo, a game figure you picked, or simply your first letter. No drawn people any more. */
 (()=>{
-const ART=['rev','imp','pan','who','bomb','tabu','tod','chain','emoji','wave','lie','hot','guess','wolf','draw','slf','five','never','rather','bolt','take','esc','hotel'];
+const ART=['touch','rev','imp','pan','who','bomb','tabu','tod','chain','emoji','wave','lie','hot','guess','wolf','draw','slf','five','never','rather','bolt','take','esc','hotel'];
 const isArt=a=>ART.includes(a);let U=0;
 const hash=s=>{let h=0;for(const c of String(s||''))h=(h*31+c.codePointAt(0))>>>0;return h};
 const BG=[['#3a2f6b','#6d5bd0'],['#1f4d6b','#3d9bd6'],['#6b2f4d','#d0507f'],['#2f5b3f','#4fb37a'],['#6b4a1f','#e09a3d'],['#2d2d36','#5a5a6e']];
