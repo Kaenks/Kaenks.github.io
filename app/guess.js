@@ -45,7 +45,7 @@ function next(){G.lk=0;stopRoll();document.querySelectorAll('.gkpl,.gksp').forEa
   const el=$('qc');el.style.animation='none';void el.offsetWidth;el.style.animation='';if(gold()){chime();N.buzz([20,40,20])}else N.tone(660,.12,.08)}
 $('qReveal').onclick=()=>{if(G.rev)return;G.rev=true;const v=Q[G.q].v;$('qReveal').classList.add('hide');$('ans').classList.remove('hide');$('qGrid').classList.remove('hide');paint();
   roll($('aNum'),fmt(v))};
-$('qGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||G.lk)return;G.lk=1;stopRoll();{const p=gold()?2:1;b.classList.add('sel');b.style.position='relative';G.sc[b.dataset.p]+=p;$('aNum').textContent=fmt(Q[G.q].v);b.insertAdjacentHTML('beforeend',`<span class="gkpl">+${p}</span>`);if(p>1)chime()}N.tone(988,.08);N.buzz(30);setTimeout(next,650)};
+$('qGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||G.lk)return;G.lk=1;stopRoll();{const p=gold()?2:1;b.classList.add('sel');b.style.position='relative';G.sc[b.dataset.p]+=p;$('aNum').textContent=fmt(Q[G.q].v);b.insertAdjacentHTML('beforeend',`<span class="gkpl">+${p}</span>`);if(p>1)chime()}N.tone(988,.08);N.buzz(30);{const g=G;setTimeout(()=>{if(g===G&&N.VIEW==='play')next()},650)}};
 $('qTie').onclick=()=>{if(G.lk)return;N.tone(400,.12,.08,'triangle');next()};
 $('qEnd').onclick=over;
 function over(){stopRoll();light('');const list=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=list.filter(x=>x[1]===list[0][1]);KK.record('guess',{players:Object.keys(G.sc),winners:top.map(x=>x[0])});
