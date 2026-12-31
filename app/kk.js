@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.10.1',
+  VERSION:'7.10.2',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -430,16 +430,23 @@ KK.sfx=(()=>{const V={touch:['sine',[0,4,7,12],392],rev:['triangle',[12,7,4,0],2
 (()=>{const c=document.createElement('style');c.textContent='*{scrollbar-width:none!important;-ms-overflow-style:none}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}html.kknos,html.kknos body{overflow:hidden!important;overscroll-behavior:none;height:100%}';document.head.appendChild(c)})();
 
 /* 7.6 — every screen of a game fits on the phone without scrolling (the start page does this itself in kk-setup.js).
-   1. compact (.kkc: smaller picture, score list in two columns), 2. shrink the rest of the way, 3. stand still. */
+   1. compact (.kkc: smaller picture, score list in two columns), 2. shrink the rest of the way, 3. stand still.
+   7.10.2: a screen that would need more than that keeps its normal size and scrolls, so the text stays readable. */
 (()=>{if(/(^|\/)(index|lobby|tv|creator|escape|hotel|touch|impressum|datenschutz)?(\.html)?$/.test(location.pathname.split('/').pop()?'/'+location.pathname.split('/').pop():'/index.html'))return;
   const st=document.createElement('style');st.textContent=`
-.kkc .sb,.kkc .board{display:grid!important;grid-template-columns:1fr 1fr;column-gap:0}.kkc .sb li{min-height:42px!important;padding:4px 10px!important;font-size:15px!important;min-width:0;gap:7px!important}
-.kkc .sb li .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kkc .sb,.kkc .board{display:grid!important;grid-template-columns:1fr 1fr;column-gap:0}.kkc .sb li{min-height:42px!important;padding:4px 8px!important;font-size:15px!important;min-width:0;gap:5px!important}
+.kkc .sb li .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px!important;letter-spacing:-.02em}.kkc .sb li .nm small{display:block;font-size:11px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.kkc .sb li .r{width:21px!important;height:21px!important;font-size:12px!important}.kkc .sb li b{font-size:14px!important;flex:none}.kkc .sb li .plus{margin:0!important;font-size:12px!important}
+.sb li:first-child .r{background:linear-gradient(180deg,#ffd60a,#ff9f0a)!important;color:#000!important}
+.kkc .votes:not(:has(.opts)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}.kkc .votes:not(:has(.opts)) .vr{min-width:0;min-height:40px;padding:4px 10px 4px 8px!important;gap:6px}.kkc .votes:not(:has(.opts)) .nm{font-size:14px!important}
+.kkc .res.glass{padding:12px 18px!important;margin-top:6px!important}.kkc .res.glass #rM{width:84px!important;margin-top:-4px!important}.kkc .res.glass .big2{font-size:32px!important}.kkc .res.glass p{margin-top:4px!important;font-size:15px!important}.kkc .res.glass .w{margin-top:10px!important;padding:8px!important}.kkc .res.glass .w b{font-size:20px!important}
+@media (max-width:340px){.kkc .sb li .r{display:none!important}}
+.kkz .kp-main{position:static!important;background:none!important;padding-bottom:0!important}
 .kkc .nextc{padding-block:12px!important}.kkc #nArt svg,.kkc #nArt img{width:96px!important;height:96px!important}
 .kkc .steps{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center;gap:6px!important}.kkc .steps li{width:auto!important;min-height:36px!important;padding:2px 10px!important;font-size:13px!important}
 .kkc [id$=Art]:not(#nArt){max-width:112px!important}`;document.head.appendChild(st);
   const R=document.documentElement,seen=e=>e.offsetWidth>0&&!e.classList.contains('hide'),MIN=.6;let cur=null,t=0,last=0;
-  const clear=e=>{if(!e)return;e.classList.remove('kkc');e.style.removeProperty('scale');e.style.removeProperty('transform-origin');e.style.removeProperty('margin-bottom')};
+  const clear=e=>{if(!e)return;e.classList.remove('kkc','kkz');e.style.removeProperty('scale');e.style.removeProperty('transform-origin');e.style.removeProperty('margin-bottom')};
   const fit=()=>{t=0;last=performance.now();const S=document.getElementById('setup');if(S&&seen(S)){clear(cur);cur=null;return}
     if(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))return; /* the keyboard is open */
     const e=[...document.querySelectorAll('main,section')].filter(x=>x!==S&&seen(x)&&getComputedStyle(x).position!=='fixed'&&!(x.parentElement.closest('main,section')&&seen(x.parentElement.closest('main,section'))))[0];
@@ -449,7 +456,7 @@ KK.sfx=(()=>{const V={touch:['sine',[0,4,7,12],392],rev:['triangle',[12,7,4,0],2
     let ok=o<=8;
     if(!ok){/* real end of the content: the minimum height of a screen is no reason to shrink it */
       e.style.setProperty('min-height','0','important');const T=top(),h=e.offsetHeight,z=(H-T-4)/h;e.style.removeProperty('min-height');
-      if(z>=1)ok=true;else{const k=Math.max(MIN,z);e.style.transformOrigin='50% 0';e.style.scale=k.toFixed(3);e.style.marginBottom=-Math.ceil(e.offsetHeight*(1-k))+'px';ok=z>=MIN}}
+      if(z>=1)ok=true;else if(z>=(e.querySelector('.vr')?.7:MIN)){const k=z;ok=true;e.classList.add('kkz');e.style.transformOrigin='50% 0';e.style.scale=k.toFixed(3);e.style.marginBottom=-Math.ceil(e.offsetHeight*(1-k))+'px'}}
     R.classList.toggle('kknos',ok);if(!ok&&y)scrollTo(0,y)};
   /* right away when the screen changes, otherwise at most five times a second */
   const later=()=>{if(!t)t=setTimeout(fit,Math.max(0,200-(performance.now()-last)))};
