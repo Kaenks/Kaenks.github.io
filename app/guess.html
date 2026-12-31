@@ -5,16 +5,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Schätz mal!</title>
 <style>html{background:#0a0a12}html:not(.rdy) body{visibility:hidden;animation:kkR 0s 1.500s forwards}@keyframes kkR{to{visibility:visible}}</style>
-<link rel="stylesheet" href="inter.css?v=7.10.0">
-<link rel="stylesheet" href="fonts.css?v=7.10.0">
-<link rel="stylesheet" href="ui.css?v=7.10.0">
-<link rel="stylesheet" href="ng.css?v=7.10.0">
+<link rel="stylesheet" href="inter.css?v=7.10.1">
+<link rel="stylesheet" href="fonts.css?v=7.10.1">
+<link rel="stylesheet" href="ui.css?v=7.10.1">
+<link rel="stylesheet" href="ng.css?v=7.10.1">
 <style>
-:root{--acc:#ffd400;--acc2:#fff36b;--accInk:#231a00;--glow:rgba(255,212,0,.45);--c1:#2a6a3a;--c2:#0b2a14}
-.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(0,224,138,.32),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,212,0,.25),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,45,85,.2),transparent 70%)}
-.ans{display:grid;justify-items:center;gap:2px;margin:18px auto 0;max-width:440px;padding:18px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16)}
+:root{--acc:#ffd400;--acc2:#fff36b;--accInk:#231a00;--glow:rgba(255,212,0,.45);--c1:#ff2484;--c2:#960078}
+.bg{background:radial-gradient(45% 30% at 15% 10%,rgba(255,36,132,.32),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,212,0,.25),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(255,45,85,.2),transparent 70%)}
+.ans{position:relative;display:grid;justify-items:center;gap:2px;margin:18px auto 0;max-width:440px;padding:18px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16)}
 .ans b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:900;font-size:clamp(40px,14vw,64px);line-height:1;color:var(--acc);text-shadow:0 0 30px var(--glow);white-space:nowrap}
 .ans small{font-weight:700;color:var(--mut)}
+/* bright cards: the next two colours already peek out underneath */
+.stage .qcard.gk{position:relative;color:#fff;background:radial-gradient(90% 60% at 20% 0,rgba(255,255,255,.32),transparent 62%),linear-gradient(155deg,var(--c1),var(--c2))!important;margin-bottom:18px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.4),0 9px 0 -4px var(--n1),0 18px 0 -9px var(--n2),0 26px 60px -10px rgba(var(--g1),.6)!important;animation:gkIn .55s cubic-bezier(.2,1.25,.4,1)}
+@keyframes gkIn{from{transform:translateY(34px) rotate(5deg) scale(.86);opacity:0}}
+.qcard.gk .qt{text-shadow:0 1px 10px rgba(0,0,0,.22)}.qcard.gk small{opacity:1}
+.qcard.gk.gold{color:#2b1400}.qcard.gk.gold .qt{text-shadow:none}.qcard.gk.gold .kp-say{color:#2b1400}
+.qcard.gk.gold::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%) no-repeat;background-size:260% 100%;background-position:130% 0;animation:gkSh 2.6s .35s ease-in-out infinite}
+@keyframes gkSh{0%{background-position:130% 0}55%,100%{background-position:-60% 0}}
+.gkbg{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity .5s;background:radial-gradient(90% 55% at 50% 0,rgba(var(--g1),.5),transparent 75%),radial-gradient(90% 45% at 50% 105%,rgba(var(--g2),.55),transparent 75%)}
+/* big groups: flat rows, so everybody fits without shrinking */
+#play.many.rv>.qcard.gk{min-height:112px!important;padding:14px 18px!important}#play.many.rv .qt{font-size:19px;padding:0 22px}#play.many.rv>.ans{padding:10px!important}#play.many.rv>.ans b{font-size:40px}
+#play.many .pgrid{gap:8px}#play.many .pt{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px!important;padding:4px 12px!important;font-size:14.5px}#play.many .pt small{flex:none}#play.many .gkpl{right:10px;background:#1d1236;border-radius:9px;padding:0 6px}
+@media (max-width:374px){#play.many .pt{font-size:12.5px;padding:4px 8px!important;gap:3px}#play.many .pt small{font-size:11px}}
+@media (max-height:620px){#play.many .pt{min-height:38px!important}#play.many .pgrid{gap:6px}#play.many.rv>.qcard.gk{min-height:84px!important;padding:10px 16px!important}#play.many.rv .qt{font-size:17px!important}#play.many.rv>.ans b{font-size:30px!important}}
+/* rolling digits */
+.rl{display:inline-flex;text-shadow:none;font-variant-numeric:tabular-nums;line-height:1.12;vertical-align:top}.rl i{font-style:normal;display:block;height:1.12em;overflow:hidden}.rl i>u{display:block;text-decoration:none;transform:translateY(0)}.rl i>u>s{display:block;text-decoration:none;height:1.12em;text-align:center}
+.gkhit{animation:gkHit .6s cubic-bezier(.2,1.6,.4,1)}@keyframes gkHit{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}
+.gksp{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;pointer-events:none;animation:gkSp .8s cubic-bezier(.1,.8,.3,1) forwards}@keyframes gkSp{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.gkpl{position:absolute;right:12px;top:50%;margin-top:-14px;font:800 22px/28px var(--sf);color:#ffd84d;pointer-events:none;animation:gkPl .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes gkPl{from{transform:translateY(14px) scale(.4);opacity:0}}
+html.rm .qcard.gk,html.rm .qcard.gk::after,html.rm .gkhit,html.rm .gkpl{animation:none!important}html.rm .gksp{display:none}
+@media (prefers-reduced-motion:reduce){.qcard.gk,.qcard.gk::after,.gkhit,.gkpl{animation:none!important}.gksp{display:none}}
 </style>
 </head>
 <body>
@@ -43,7 +63,7 @@
 </main>
 <section class="stage hide" id="play">
   <div class="eyebrow" id="qNo"></div>
-  <div class="qcard" id="qc"><small data-i="qT"></small><div class="qt" id="qTxt"></div></div>
+  <div class="qcard gk" id="qc"><small id="qK" data-i="qT"></small><div class="qt" id="qTxt"></div></div>
   <div class="ans hide" id="ans"><b id="aNum"></b><small id="aUnit"></small></div>
   <p class="hint" id="qHint" data-i="sayHint"></p>
   <div class="pgrid hide" id="qGrid"></div>
@@ -56,19 +76,19 @@
   <ul class="sb glass" id="sb"></ul>
   <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
 </section>
-<script src="kk.js?v=7.10.0"></script>
-<script src="kk-plus.js?v=7.10.0"></script>
-<script src="pen-data.js?v=7.10.0"></script>
-<script src="kk-pick.js?v=7.10.0"></script>
-<script src="art.js?v=7.10.0"></script>
-<script src="kk-face.js?v=7.10.0"></script>
-<script src="ng.js?v=7.10.0"></script>
-<script src="guess-data.js?v=7.10.0"></script>
-<script src="kk-fb.js?v=7.10.0"></script>
-<script src="kk-online.js?v=7.10.0"></script>
-<script src="kk-on3.js?v=7.10.0"></script>
-<script src="guess.js?v=7.10.0"></script>
-<script src="kk-try.js?v=7.10.0"></script>
-<script src="kk-setup.js?v=7.10.0"></script>
+<script src="kk.js?v=7.10.1"></script>
+<script src="kk-plus.js?v=7.10.1"></script>
+<script src="pen-data.js?v=7.10.1"></script>
+<script src="kk-pick.js?v=7.10.1"></script>
+<script src="art.js?v=7.10.1"></script>
+<script src="kk-face.js?v=7.10.1"></script>
+<script src="ng.js?v=7.10.1"></script>
+<script src="guess-data.js?v=7.10.1"></script>
+<script src="kk-fb.js?v=7.10.1"></script>
+<script src="kk-online.js?v=7.10.1"></script>
+<script src="kk-on3.js?v=7.10.1"></script>
+<script src="guess.js?v=7.10.1"></script>
+<script src="kk-try.js?v=7.10.1"></script>
+<script src="kk-setup.js?v=7.10.1"></script>
 </body>
 </html>

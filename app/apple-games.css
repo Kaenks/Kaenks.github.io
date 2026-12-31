@@ -446,7 +446,7 @@ html.rm .stage,html.rm #setup{animation:none!important}
   .stage.s5>.grow5{min-height:104px!important;margin-top:8px!important;padding:12px 16px!important}
   .stage.s5 .qt,.stage.s5 .card3 .ctx{font-size:19px!important}
   .stage.s5 .em{font-size:46px!important}
-  .stage.s5>.hint{display:none}
+  .stage.s5>.hint:not(.need){display:none}
   .stage.s5>.pgrid{gap:8px!important}.stage.s5 .pt{min-height:48px!important;padding:6px 12px!important}
   .stage.s5>.low5+.acts{margin-top:10px}.stage.s5>.grow5~.low5{padding-top:10px}
   .stage.s5>.acts,.stage.s5>.acts3,.stage.s5>.btns{gap:8px!important}
