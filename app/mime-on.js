@@ -12,7 +12,7 @@ howT:'Nasıl oynanır?',howB:'Sırası gelen kelimeyi kendi telefonunda görür 
 round:'Tur {r} / {n}',acts:'{n} anlatıyor',you:'Sıra sende!',youH:'Başla’ya dokun – kelimeyi sadece sen görürsün.',wait:'{n} başlatana kadar bekle …',letsgo:'Başla!',
 guessH:'Tahmin et!',guessS:'{n} anlatıyor – tahminlerinizi bağırın!',seeH:'{n} anlatıyor – takımın tahmin etmiyor, sadece izle.',ok:'✓ Bildi',skip:'Geç',sc:'Bu turda {n} puan',
 timeUp:'Süre doldu!',nextT:'Devam',teamA:'Takım Neon',teamB:'Takım Lime',overE:'Oyun bitti',won:'{n} kazandı!',tie:'Berabere!',settings:'Ayarlar',again:'Tekrar oyna'},
-en:{title:'Quiet Cinema',tag:'Charades online – everyone on their own phone.',playersT:'PLAYERS',ph:'',add:'+',dup:'',optT:'SETTINGS',timeT:'Time per turn',roundsT:'Rounds',
+en:{title:'Charades',tag:'Online – everyone on their own phone.',playersT:'PLAYERS',ph:'',add:'+',dup:'',optT:'SETTINGS',timeT:'Time per turn',roundsT:'Rounds',
 howT:'How to play',howB:'Whoever’s turn it is sees the word on their phone and acts it out without words. With 4+ players there are two teams: your team guesses, the other team sees the word too. With 2–3 players everyone else guesses. Every word guessed is a point.',start:'Start game',errP:'You need at least 2 players.',
 round:'Round {r} / {n}',acts:'{n} is acting',you:'Your turn!',youH:'Tap Go – only you see the word.',wait:'Waiting for {n} to start …',letsgo:'Go!',
 guessH:'Guess!',guessS:'{n} is acting – shout your guesses!',seeH:'{n} is acting – your team isn’t guessing, just watch.',ok:'✓ Got it',skip:'Next',sc:'{n} points this turn',

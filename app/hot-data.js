@@ -147,7 +147,7 @@ What makes you laugh even though it isn’t really funny?
 What could you talk about for hours?
 What’s your plan for the next 5 years?
 What would you get out of bed for in the middle of the night?
-Which sentence makes you angry straight away?
+Which phrase instantly makes you angry?
 When were you last really proud of yourself?
 What do people often get wrong about you?
 Which rule would you scrap immediately?
@@ -155,7 +155,7 @@ Which song describes your life right now?
 Who in this group knows you best?
 What have you never told anyone here?
 Which of your best friend’s qualities would you like to have?
-What was your best coincidence?
+What’s the best coincidence you’ve ever had?
 What could you never give up?
 Which smell reminds you of your childhood?
 What cheers you up instantly?`};

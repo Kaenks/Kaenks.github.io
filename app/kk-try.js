@@ -109,7 +109,7 @@ lie:`hold~Only Azra sees the role~Lie! 🤥~Press and hold the card~Azra now has
 two~Azra: “I once met a celebrity.”~Do you believe her?~True|Lie~It was a lie! Whoever was right gets a point.`,
 chain:`tap~Topic: fruit. Your turn!~Apple …~Said it – next~Quick! It’s Emre’s turn.
 tap~Time is running out …~3 … 2 … 1~Oh no~Run out of time or repeat something and you lose a life.`,
-rather:`tap~Everyone points at once~Who would rather fall asleep at the cinema?~3, 2, 1 – Point!~All fingers go to …
+rather:`tap~Everyone points at once~Who’s most likely to fall asleep at the cinema?~3, 2, 1 – Point!~All fingers go to …
 pick~Who got the most fingers?~👉👉👉~Azra|Emre|Lena~Point! At the end you’ll see who got picked most.`,
 never:`pick~Never have I ever …~… eaten a whole pizza by myself.~Azra|Emre|Lena~Caught! One life gone. The last one left wins.`,
 who:`tap~Phone on your forehead~🐧 Penguin~The others explain~“A bird that can’t fly …”

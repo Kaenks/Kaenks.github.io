@@ -217,7 +217,7 @@ What’s a lie you once told your parents?
 What’s the bravest thing you’ve ever done?
 Have you ever been on TV, radio or in the newspaper?
 What did you do at a party that you regret?
-What was the craziest pet in your life?
+What’s the craziest pet you’ve ever had?
 When did you last make a total fool of yourself?
 Have you ever broken a bone? How did it happen?
 What’s the furthest place you’ve ever travelled to?

@@ -48,8 +48,10 @@ function applySkin(){
   const sn=$('snow');sn.classList.toggle('hide',S.skin!=='xmas');
   if(S.skin==='xmas'&&!sn.childElementCount)sn.innerHTML=Array.from({length:42},()=>{const s=2+Math.random()*5;return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;opacity:${(.35+Math.random()*.55).toFixed(2)};animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('');
 }
+const gameName=()=>S.lang==='en'?'Charades':'Quiet Cinema';
 function applyLang(){
-  document.documentElement.lang=S.lang;
+  document.documentElement.lang=S.lang;document.title=gameName();
+  document.querySelectorAll('[data-gn]').forEach(e=>e.textContent=gameName());
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
@@ -342,7 +344,7 @@ function shareImage(){
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d'),P=PAL[S.skin]||PAL.glass;
   x.fillStyle=P[0];x.fillRect(0,0,1080,1350);
   [[200,260,P[1]],[900,360,P[2]],[620,1180,P[3]]].forEach(([cx,cy,c])=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,620);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,1080,1350)});
-  x.textAlign='center';x.fillStyle='rgba(255,255,255,.75)';x.font='600 40px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif';x.fillText('Quiet Cinema',540,130);
+  x.textAlign='center';x.fillStyle='rgba(255,255,255,.75)';x.font='600 40px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif';x.fillText(gameName(),540,130);
   const win=winnersOf(),one=win.length===1,title=one?t('won',{n:win[0].n}):t('tie');
   x.fillStyle='#fff';fitFont(x,title,960,96,800);x.fillText(title,540,250);
   const list=[...G.teams].sort((a,b)=>b.s-a.s);let y=340+(4-list.length)*88;
@@ -359,7 +361,7 @@ function shareImage(){
 }
 $('shareB').onclick=()=>{if(!G)return;const cv=shareImage();
   const fallback=()=>{$('shImg').src=cv.toDataURL('image/png');$('shImg').alt=t('share');openSheet('shareS')};
-  try{cv.toBlob(async b=>{try{const f=new File([b],'quiet-cinema.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Quiet Cinema'});return}}catch(e){if(e&&e.name==='AbortError')return}fallback()},'image/png')}catch(e){fallback()}};
+  try{cv.toBlob(async b=>{try{const f=new File([b],'quiet-cinema.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:gameName()});return}}catch(e){if(e&&e.name==='AbortError')return}fallback()},'image/png')}catch(e){fallback()}};
 
 /* ---------- start ---------- */
 applySkin();renderSetup();show(start0());{const t0=Date.now(),w=setInterval(()=>{const l=document.querySelector('.ks-list');if(!l&&Date.now()-t0<3000)return;clearInterval(w);paintTeams();document.querySelector('#q7g .seg').classList.add('hide');if(l)l.before($('q7t'))},8)}

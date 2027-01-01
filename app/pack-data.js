@@ -101,7 +101,7 @@ r:`…aus Versehen ein uraltes Foto liken?|…yanlışlıkla çok eski bir foto�
 …über Nacht viral gehen?|…bir gecede viral olur?|…go viral overnight?
 …drei Stunden scrollen und es fünf Minuten nennen?|…üç saat kaydırıp beş dakika der?|…scroll for three hours and call it five minutes?
 …für jedes Konto das gleiche Passwort nehmen?|…her hesapta aynı şifreyi kullanır?|…use the same password for everything?
-…bei jeder Umfrage im Chat vergessen abzustimmen?|…gruptaki her ankete cevap vermeyi unutur?|…forget to answer every poll in the chat?
+…bei jeder Umfrage im Chat vergessen abzustimmen?|…gruptaki her ankete cevap vermeyi unutur?|…never answer a poll in the chat?
 …einen ganzen Streit nur mit Emojis führen?|…bütün bir tartışmayı sadece emojiyle yapar?|…have a whole argument in emojis?
 …im Videocall vergessen, dass das Mikro an ist?|…görüntülü aramada mikrofonun açık olduğunu unutur?|…forget their mic is on in a video call?
 …27 Selfies machen und keins posten?|…27 selfie çekip hiçbirini paylaşmaz?|…take 27 selfies and post none?
@@ -246,7 +246,7 @@ r:`…heimlich ein Werwolf sein?|…gizlice kurt adam olur?|…secretly be a wer
 …bei der Nachtwanderung vorausgehen?|…gece yürüyüşünde en önde gider?|…lead the way on a night hike?
 …mit einer Taschenlampe schlafen?|…el feneriyle uyur?|…sleep with a torch?
 …bei Vollmond komplett durchdrehen?|…dolunayda tamamen çıldırır?|…go completely wild at full moon?
-…drei Nächte hintereinander nicht vor vier schlafen?|…üç gece üst üste dörtten önce uyumaz?|…stay up past four three nights running?
+…drei Nächte hintereinander nicht vor vier schlafen?|…üç gece üst üste dörtten önce uyumaz?|…stay up past 4 a.m. three nights in a row?
 …nachts heimlich den Kühlschrank plündern?|…gece gizlice buzdolabını yağmalar?|…secretly raid the fridge at night?
 …allein in einer Hütte im Wald wohnen?|…ormandaki kulübede tek başına yaşar?|…live alone in a cabin in the woods?`},
 
@@ -273,7 +273,7 @@ n:`…eine Party als Letztes verlassen.|…bir partiden en son ayrılan olmadım
 …eine Wette verloren und musste sie einlösen.|…iddia kaybedip cezasını çekmedim.|…lost a bet and done the forfeit.
 …mitten in der Nacht Hunger gehabt und gekocht.|…gecenin ortasında acıkıp yemek yapmadım.|…cooked in the middle of the night.
 …vor Fremden Karaoke gesungen.|…yabancıların önünde karaoke yapmadım.|…sung karaoke in front of strangers.
-…eine Überraschungsparty verraten.|…sürpriz partiyi ağzımdan kaçırmadım.|…given away a surprise party.
+…eine Überraschungsparty verraten.|…sürpriz partiyi ağzımdan kaçırmadım.|…spoiled a surprise party.
 …„nur kurz“ gesagt und bin fünf Stunden geblieben.|…„beş dakika“ deyip beş saat kalmadım.|…said “just for a bit” and stayed five hours.
 …ein Kostüm getragen, obwohl es keine Mottoparty war.|…kostüm partisi olmayan bir partiye kostümle gitmedim.|…worn a costume to a party that wasn’t fancy dress.
 …in der Öffentlichkeit eine Wasserschlacht angefangen.|…dışarıda su savaşı başlatmadım.|…started a water fight in public.`,
@@ -304,7 +304,7 @@ Halte 30 Sekunden ein Pokerface, während die Runde dich zum Lachen bringen will
 Behaupte etwas über dich. Die Runde stimmt ab: wahr oder gelogen?|Kendin hakkında bir şey iddia et. Grup oylasın: doğru mu, yalan mı?|Claim something about yourself. The group votes: true or false?
 Entschuldige dich feierlich bei einem Gegenstand im Raum.|Odadaki bir eşyadan resmî bir şekilde özür dile.|Formally apologise to an object in the room.
 Beschreib dich in drei ehrlichen Wörtern.|Kendini üç dürüst kelimeyle anlat.|Describe yourself in three honest words.
-Lies aus dem Gesicht einer Person, was sie gerade denkt.|Birinin yüzünden şu an ne düşündüğünü oku.|Read from someone’s face what they’re thinking right now.`,
+Lies aus dem Gesicht einer Person, was sie gerade denkt.|Birinin yüzünden şu an ne düşündüğünü oku.|Look at someone and say what they’re thinking right now.`,
 k:`Notlügen sind völlig okay.|Beyaz yalanlar gayet normaldir.|White lies are totally fine.
 Beste Freunde sollten sich wirklich alles sagen.|En iyi arkadaşlar birbirine gerçekten her şeyi söylemeli.|Best friends should tell each other absolutely everything.
 Eine schlechte Ausrede ist schlimmer als gar keine.|Kötü bahane, hiç bahane olmamasından beterdir.|A bad excuse is worse than none.

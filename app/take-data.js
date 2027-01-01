@@ -5,7 +5,7 @@ Frühstück ist die beste Mahlzeit.|Kahvaltı en güzel öğündür.|Breakfast i
 Hunde sind besser als Katzen.|Köpekler kedilerden iyidir.|Dogs are better than cats.
 Winter ist schöner als Sommer.|Kış yazdan daha güzel.|Winter is better than summer.
 Ketchup gehört nicht auf Pommes.|Patates kızartmasına ketçap olmaz.|Ketchup doesn’t belong on fries.
-Man darf im Kino leise reden.|Sinemada kısık sesle konuşulabilir.|Quiet talking at the cinema is fine.
+Man darf im Kino leise reden.|Sinemada kısık sesle konuşulabilir.|Talking quietly at the cinema is fine.
 Erst die Milch, dann das Müsli.|Önce süt, sonra mısır gevreği.|Milk first, then cereal.
 Hausaufgaben gehören abgeschafft.|Ödevler kaldırılmalı.|Homework should be abolished.
 Der Film ist nie so gut wie das Buch.|Film asla kitap kadar iyi olamaz.|The film is never as good as the book.
@@ -65,21 +65,21 @@ Spoiler sind gar nicht so schlimm.|Spoiler o kadar da kötü değil.|Spoilers ar
 Man darf Geschenke weiterverschenken.|Gelen hediyeyi başkasına vermek normaldir.|Regifting is fine.
 Festivals sind dreckig und überteuert.|Festivaller pis ve pahalıdır.|Festivals are dirty and overpriced.
 Eifersucht ist ein Liebesbeweis.|Kıskançlık sevginin kanıtıdır.|Jealousy is proof of love.
-Ein Gym-Selfie muss man posten.|Spor salonu selfie’si paylaşılmalı.|You have to post the gym selfie.
+Ein Gym-Selfie muss man posten.|Spor salonu selfie’si paylaşılmalı.|A gym selfie has to be posted.
 Ehrlichkeit ist wichtiger als Höflichkeit.|Dürüstlük nezaketten önemlidir.|Honesty matters more than politeness.
 Mit 30 sollte man nicht mehr in einer WG wohnen.|30 yaşında ev arkadaşıyla yaşanmaz.|You shouldn’t live in a shared flat at 30.
 Geld macht glücklich.|Para mutluluk getirir.|Money makes you happy.
 Gruppenchats gehören stummgeschaltet.|Grup sohbetleri sessize alınmalı.|Group chats belong on mute.
 Man darf den Eltern nicht alles erzählen.|Anne babaya her şey anlatılmaz.|You can’t tell your parents everything.
 Fernbeziehungen funktionieren nicht.|Uzak mesafe ilişkisi yürümez.|Long-distance relationships don’t work.
-Jogginghose geht auch im Restaurant.|Restorana eşofmanla gidilir.|Joggers are fine at a restaurant.
+Jogginghose geht auch im Restaurant.|Restorana eşofmanla gidilir.|Wearing joggers to a restaurant is fine.
 Trinkgeld sollte freiwillig bleiben.|Bahşiş isteğe bağlı kalmalı.|Tipping should stay voluntary.
 KI schreibt bessere Nachrichten als Menschen.|Yapay zekâ insanlardan iyi mesaj yazar.|AI writes better messages than people.
 Haustiere brauchen kein eigenes Instagram.|Evcil hayvana ayrı Instagram gerekmez.|Pets don’t need their own Instagram.
 Wer absagt, soll es spätestens am Vortag tun.|İptal edecek olan bir gün önceden söylemeli.|If you cancel, do it the day before.
-Tattoos mit Partnernamen sind eine schlechte Idee.|Sevgilinin adını dövme yaptırmak kötü fikirdir.|Tattooing your partner’s name is a bad idea.
+Tattoos mit Partnernamen sind eine schlechte Idee.|Sevgilinin adını dövme yaptırmak kötü fikirdir.|Getting your partner’s name tattooed is a bad idea.
 Horoskope stimmen erstaunlich oft.|Burçlar şaşırtıcı derecede tutuyor.|Horoscopes are right surprisingly often.
-Man merkt in fünf Minuten, ob jemand passt.|Birinin uyup uymadığı beş dakikada anlaşılır.|You know within five minutes if someone fits.
+Man merkt in fünf Minuten, ob jemand passt.|Birinin uyup uymadığı beş dakikada anlaşılır.|You know within five minutes if someone is right for you.
 Wer im Gruppenchat nie antwortet, gehört raus.|Grup sohbetinde hiç cevap vermeyen atılmalı.|Anyone who never replies in the group chat should be kicked.
 Zu viele Emojis sind peinlich.|Çok fazla emoji utanç verici.|Too many emojis are embarrassing.
 Man darf beim Essen das Handy benutzen.|Yemekte telefon kullanılabilir.|Using your phone at dinner is fine.
@@ -97,7 +97,7 @@ Filme schaut man nur im Originalton.|Filmler sadece orijinal dilinde izlenir.|Fi
 Kleine Partys sind besser als große.|Küçük partiler büyüklerden iyidir.|Small parties are better than big ones.
 Man sollte Kontakte nach einem Jahr Funkstille löschen.|Bir yıl konuşulmayan kişi rehberden silinmeli.|Delete contacts after a year of silence.`,
 x:`Flirten in einer Beziehung ist harmlos.|İlişkideyken flörtleşmek zararsızdır.|Flirting while in a relationship is harmless.
-Küssen beim ersten Date gehört dazu.|İlk buluşmada öpüşmek normaldir.|Kissing on a first date is part of it.
+Küssen beim ersten Date gehört dazu.|İlk buluşmada öpüşmek normaldir.|A first date should end with a kiss.
 Dating-Apps haben das Dating ruiniert.|Flört uygulamaları flörtü bitirdi.|Dating apps ruined dating.
 Freundschaft Plus geht immer schief.|Sevgili olmadan yakınlaşan arkadaşların sonu hep kötü olur.|Friends with benefits always goes wrong.
 Der Ex-Chat gehört gelöscht.|Eski sevgiliyle sohbet silinmeli.|The chat with your ex belongs in the bin.
@@ -107,13 +107,13 @@ Getrennte Schlafzimmer retten Beziehungen.|Ayrı yatak odaları ilişkiyi kurtar
 Ghosten ist manchmal okay.|Ghostlamak bazen normaldir.|Ghosting is sometimes okay.
 Heimlich das Handy checken ist ein Trennungsgrund.|Gizlice telefona bakmak ayrılık sebebidir.|Secretly checking a phone is a reason to break up.
 Liebe auf den ersten Blick ist nur Anziehung.|İlk görüşte aşk sadece çekimdir.|Love at first sight is just attraction.
-Eine Nacht ohne Gefühle funktioniert.|Duygusuz bir gece mümkündür.|One night without feelings works.
+Eine Nacht ohne Gefühle funktioniert.|Duygusuz bir gece mümkündür.|A one-night stand without feelings can work.
 Beim ersten Date über den Ex reden ist ein No-Go.|İlk buluşmada eski sevgiliden bahsedilmez.|Talking about your ex on a first date is a no-go.
 Aussehen ist am Anfang wichtiger als Charakter.|Başta dış görünüş karakterden önemlidir.|At first, looks matter more than character.
-Mit Arbeitskollegen fängt man nichts an.|İş arkadaşıyla aşk yaşanmaz.|You don’t start anything with a colleague.
+Mit Arbeitskollegen fängt man nichts an.|İş arkadaşıyla aşk yaşanmaz.|Never date a colleague.
 Zusammenziehen sollte man erst nach zwei Jahren.|İki yıl dolmadan aynı eve çıkılmaz.|You shouldn’t move in before two years.
 Guter Sex ist wichtiger als guter Humor.|İyi seks iyi espriden önemlidir.|Good sex matters more than good humour.
-Das dritte Date ist früh genug.|Üçüncü buluşma yeterince geç.|The third date is late enough.
+Das dritte Date ist früh genug.|Üçüncü buluşma yeterince geç.|Waiting until the third date is long enough.
 Sexting ist besser als telefonieren.|Sexting telefonlaşmaktan iyidir.|Sexting beats phone calls.
 Ein One-Night-Stand gehört ins Leben.|Tek gecelik ilişki hayatın bir parçasıdır.|Everyone should have one one-night stand.
 Über die Anzahl der Ex-Partner spricht man nicht.|Eski sevgili sayısı konuşulmaz.|You don’t talk about your number of exes.
@@ -140,7 +140,7 @@ Ein Altersunterschied von zehn Jahren ist egal.|On yaş farkı önemli değildir
 Sex am ersten Abend ruiniert die Chance auf mehr.|İlk gece seks, ciddi ilişki şansını bitirir.|Sex on the first night ruins the chance of more.
 Wer nie den ersten Schritt macht, ist selbst schuld.|İlk adımı hiç atmayan kendi suçlusudur.|If you never make the first move, it’s your own fault.
 Eine heiße Affäre schlägt eine langweilige Beziehung.|Ateşli bir macera sıkıcı bir ilişkiden iyidir.|A hot fling beats a boring relationship.
-Freunde dürfen wissen, was im Bett läuft.|Yatakta olanları arkadaşlar bilebilir.|Friends may know what happens in bed.
+Freunde dürfen wissen, was im Bett läuft.|Yatakta olanları arkadaşlar bilebilir.|It’s fine to tell friends what happens in bed.
 Spielzeug gehört in jedes Schlafzimmer.|Her yatak odasında oyuncak olmalı.|Toys belong in every bedroom.
 Mundgeruch ist der größte Stimmungskiller.|En büyük keyif kaçıran ağız kokusudur.|Bad breath is the biggest mood killer.
 Socken anlassen geht gar nicht.|Çorapla olmaz.|Keeping your socks on is a no-go.

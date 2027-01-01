@@ -10,9 +10,9 @@ tr:{title:'Hangimiz…?',tag:'Geri say, birbirinizi gösterin, bahane yok.',play
 howT:'Nasıl oynanır?',howB:'Bir soru çıkar. „3, 2, 1 – Göster!“e dokunun ve herkes aynı anda bunu en çok kimin yapacağını göstersin. En çok parmağı alan 1 puan kazanır. Sonunda grubun en çok kimden şüphelendiğini görürsünüz.',start:'Oyunu başlat',errP:'En az 3 oyuncu ekle.',
 pre:'Hangimiz…',q:'Soru {n} / {r}',roundsT:'Soru sayısı',count:'3, 2, 1 – Göster!',go:'GÖSTER!',skip:'Başka soru',end:'Oyunu bitir',voteE:'Oylama',voteH:'Kim yakalandı?',tie2:'Berabere',none:'Kimse',
 overE:'Oyun bitti',won:'Her şeyi en çok {n} yapar!',tie:'Zirvede beraberlik!',settings:'Ayarlar',again:'Tekrar oyna'},
-en:{title:'Who would rather…?',tag:'Count down, point at each other, no excuses.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',modeT:'Questions',m_f:'Family',m_p:'Party',m_a:'Both',
-howT:'How to play',howB:'A question appears. Tap “3, 2, 1 – Point!” and everyone points at the person most likely to do it at the same time. Whoever gets the most fingers gets a point. At the end you’ll see who the group suspects the most.',start:'Start game',errP:'Add at least 3 players.',
-pre:'Who would rather…',q:'Question {n} / {r}',roundsT:'Number of questions',count:'3, 2, 1 – Point!',go:'POINT!',skip:'Other question',end:'End game',voteE:'The vote',voteH:'Who got caught?',tie2:'It’s a tie',none:'Nobody',
+en:{title:'Who’s most likely to…?',tag:'Count down, point at each other, no excuses.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',modeT:'Questions',m_f:'Family',m_p:'Party',m_a:'Both',
+howT:'How to play',howB:'A question appears. Tap “3, 2, 1 – Point!” and everyone points at once at the person most likely to do it. Whoever gets the most fingers gets a point. At the end you’ll see who the group suspects the most.',start:'Start game',errP:'Add at least 3 players.',
+pre:'Who’s most likely to…',q:'Question {n} / {r}',roundsT:'Number of questions',count:'3, 2, 1 – Point!',go:'POINT!',skip:'Other question',end:'End game',voteE:'The vote',voteH:'Who got caught?',tie2:'It’s a tie',none:'Nobody',
 overE:'Game over',won:'{n} would do anything!',tie:'Tie at the top!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_rather',T,def:{players:[],mode:'a',rounds:10},views:['setup','play','vote','over']});
 const {$,esc,S}=N;if(S.mode==='p')S.mode='a';S.mode=KK.moodFix(S.mode,'a');let G=null;

@@ -394,7 +394,7 @@ What’s the most embarrassing thing you’ve said out loud without realising?
 Which lie did you keep up the longest as a kid?
 What food would you never eat again – and why?
 What’s your secret favourite song that nobody should know about?
-When did you last really laugh – about what?
+When did you last laugh really hard, and what about?
 What’s the most annoying thing you do regularly?
 What do you like most about yourself?
 If you could be someone else for a month – who?
@@ -425,7 +425,7 @@ What are you secretly jealous of?
 What was your most embarrassing slip of the tongue?
 When did you last pretend to have understood everything?
 Which of your habits annoys others the most?`,
-p:`Do 10 squats and count out loud in Turkish.
+p:`Do 10 squats and count out loud in a language you barely speak.
 Impersonate someone in this group – the others guess who.
 Talk in an accent of your choice for the next two rounds.
 Show the fifth photo in your gallery.

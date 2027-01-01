@@ -190,7 +190,7 @@ Tattoo|skin|needle|ink|arm
 Gym|workout|weights|muscles|exercise
 Supermarket|shopping|checkout|food|trolley
 Netflix|series|film|stream|subscription
-Homework|school|teacher|do|notebook
+Homework|school|teacher|exercise|notebook
 Snow|white|cold|winter|flake
 Train|rail|track|station|carriage
 Party|celebrate|music|dance|guests
@@ -226,7 +226,7 @@ Perfume|smell|scent|bottle|spray
 Shadow|sun|dark|light|ground
 Jealousy|relationship|partner|feeling|envy
 Power cut|light|dark|candle|electricity
-Sat nav|way|car|right|map
+Sat nav|way|car|directions|map
 Potato|chips|earth|peel|vegetable
 Pilot|plane|fly|cockpit|captain
 Hammock|lie|tree|swing|garden

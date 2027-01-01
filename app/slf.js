@@ -48,7 +48,7 @@ tr:{title:'Dur!',tag:'Bir harf, altı kategori – ve biri DUR’a basıyor.',pl
 en:{title:'Stop!',tag:'One letter, six categories – and then someone hits STOP.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',
  catsT:'Categories',catsB:'Pick exactly 6 categories.',catN:'{n} of 6 picked',catMax:'Already 6 – tap one first to remove it.',
  timeT:'Time',timeB:'Your time per round. If someone hits STOP, only 10 seconds are left.',min:'min',sec:'sec',
- roundsT:'Rounds',diffT:'Letters',lvEasy:'Easy only',lvAll:'All',lvB:'“Easy only” leaves out letters like J, Q, X, Y, Z.',
+ roundsT:'Rounds',diffT:'Letters',lvEasy:'Easy only',lvAll:'All',lvB:'“Easy only” leaves out J, U, V, Y and Z.',
  howT:'How to play',howB:'Players take turns stopping the letter. Then everyone writes a word starting with that letter for all 6 categories on their own phone. Once you’ve filled in everything you can hit STOP – then everyone has only 10 seconds left. Afterwards everyone shows their words and the others vote 👍 or 👎. Same word as someone else: 5 points. Your own word: 10 points. The only word in the category: 20 points.',
  onlyOnline:'Stop! is played online – everyone writes on their own phone. Open a lobby and pick Stop! there.',start:'Start game',openLobby:'Open online lobby',
  errMin:'You need at least 2 players.',errCats:'Pick exactly 6 categories.',

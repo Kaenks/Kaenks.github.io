@@ -151,7 +151,7 @@ Schaut euch 30 Sekunden in die Augen, ohne zu lachen.|30 saniye gülmeden göz g
 Mach ein Selfie mit deinem Gegenüber – mit dem lustigsten Gesicht.|Karşındakiyle en komik suratla selfie çek.|Take a selfie together with your silliest faces.
 Tanzt eine Minute lang langsam – auch ohne Musik.|Bir dakika yavaş dans edin – müzik olmasa da.|Slow dance for a minute – even without music.
 Massier deinem Gegenüber eine Minute die Schultern.|Karşındakinin omuzlarına bir dakika masaj yap.|Massage the other person’s shoulders for a minute.
-Beschreib euer erstes Treffen wie ein Filmsprecher.|İlk buluşmanızı film seslendirmeni gibi anlat.|Describe your first meeting like a movie trailer voice.
+Beschreib euer erstes Treffen wie ein Filmsprecher.|İlk buluşmanızı film seslendirmeni gibi anlat.|Describe how you first met in a movie trailer voice.
 Füttere dein Gegenüber mit verbundenen Augen mit einem Snack.|Gözlerin kapalıyken karşındakine bir şey yedir.|Feed the other person a snack with your eyes closed.
 Schreib deinem Gegenüber jetzt eine Liebesnachricht mit nur 5 Emojis.|Karşındakine sadece 5 emojiyle aşk mesajı yaz.|Send the other person a love message using only 5 emojis.
 Mach dein Gegenüber 30 Sekunden lang nach.|Karşındakini 30 saniye taklit et.|Imitate the other person for 30 seconds.

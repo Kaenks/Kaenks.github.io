@@ -40,7 +40,7 @@ Dinge mit Rädern|Tekerlekli şey|things with wheels
 Obstsorten|Meyve|kinds of fruit
 Sachen, die man nur im Winter macht|Sadece kışın yapılan şey|things you only do in winter
 Dinge, die man teilen kann|Paylaşılabilen şey|things you can share
-Schimpfwörter, die Oma sagen darf|Büyükannenin bile söyleyebileceği kızgın söz|swear words grandma may say
+Schimpfwörter, die Oma sagen darf|Büyükannenin bile söyleyebileceği kızgın söz|swear words even grandma could say
 Apps auf deinem Handy|Telefonundaki uygulama|apps on your phone
 Dinge, die man beim ersten Date nicht sagt|İlk buluşmada söylenmeyecek şey|things not to say on a first date
 Körperteile unter dem Hals|Boynun altındaki vücut parçası|body parts below the neck

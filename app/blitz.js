@@ -11,10 +11,10 @@ r:'TUR {n}',catT:'Konu',newCat:'Yeni konu',newL:'Yeni harf',gotIt:'Bildi! Devam'
 whoH:'Kim bildi?',info:'„{c}“ – {l} harfiyle',none:'Kimse – sonraki tur',
 overE:'Oyun bitti',won:'Şimşek {n}!',tie:'Berabere!',settings:'Ayarlar',again:'Tekrar oyna'},
 en:{title:'Word Blitz',tag:'Topic, letter, bam – who’s the fastest?',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',goalT:'Points to win',lvT:'Letters',lvAll:'All (A–Z)',lvEasy:'Easy only',
-howT:'How to play',howB:'A topic appears, then a storm rolls in and lightning strikes a letter. The first to shout a matching word with that letter has it. Tap “Got it! Next” and pick who gets the point. Too hard? New letter or new topic. First to reach the points wins.',start:'Start game',errP:'Add at least 2 players.',
+howT:'How to play',howB:'A topic appears, then a storm rolls in and lightning strikes a letter. The first to shout a matching word with that letter has it. Tap “Got it! Next” and pick who gets the point. Too hard? New letter or new topic. First to reach the target wins.',start:'Start game',errP:'Add at least 2 players.',
 r:'Round {n}',catT:'Topic',newCat:'New topic',newL:'New letter',gotIt:'Got it! Next',end:'End game',
 whoH:'Who got it?',info:'“{c}” with {l}',none:'Nobody – next round',
-overE:'Game over',won:'{n} is the lightning!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
+overE:'Game over',won:'{n} is lightning fast!',tie:'It’s a tie!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_blitz',T,def:{players:[],goal:10,lv:'all'},views:['setup','play','score','over']});
 const {$,esc,S}=N;let G=null,rolling=false,timers=[];
 const later=(f,ms)=>timers.push(setTimeout(f,ms));

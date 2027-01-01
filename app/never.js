@@ -13,7 +13,7 @@ overE:'Oyun bitti',won:'En temiz sicil: {n}!',tie:'Birden fazla melek var!',sett
 en:{title:'Never have I ever',tag:'Who’s done it? Time to confess.',playersT:'PLAYERS',ph:'Enter a name…',add:'Add',dup:'already exists.',optT:'SETTINGS',modeT:'Cards',m_f:'Family',m_p:'Party',m_a:'Both',livesT:'Lives per player',
 howT:'How to play',howB:'A card is read out. Anyone who has done it taps their name and loses a life. Tap again to undo. Out of lives means you’re out. Whoever is left at the end has the cleanest record.',start:'Start game',errP:'Add at least 2 players.',
 pre:'Never have I ever…',k:'Card {n}',tapHint:'Done it? Tap your name.',next:'Next card',skip:'Other card',end:'End game',
-overE:'Game over',won:'{n} has the cleanest record!',tie:'Several angels left!',settings:'Settings',again:'Play again'}};
+overE:'Game over',won:'{n} has the cleanest record!',tie:'More than one angel left!',settings:'Settings',again:'Play again'}};
 const N=NG({key:'kk_never',T,def:{players:[],mode:'a',lives:5},views:['setup','play','over']});
 const {$,esc,S}=N;if(S.mode==='p')S.mode='a';S.mode=KK.moodFix(S.mode,'a');let G=null;
 function pickQ(){const m=KK.moodDeck(S.mode);const n=N.lines(NEVER_CARDS,'de',m).length;return {m,i:N.draw('kk_never_used_'+m,n)}}

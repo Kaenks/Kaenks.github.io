@@ -189,7 +189,7 @@ en:{f:`…spent a whole day in bed.
 …been so scared of a movie I left the light on.
 …rescued an animal.
 …won a competition.
-…blamed the dog for my homework (or pretended to).
+…said the dog ate my homework.
 …watched a whole film on my phone.
 …fallen asleep while playing hide and seek.
 …given money to a street musician.
