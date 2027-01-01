@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.10.2',
+  VERSION:'7.10.3',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -257,7 +257,7 @@ KK.applyIcon=()=>{const k=KK.get('kk_icon','original');if(!['original','lime','o
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',KK.applyIcon);else KK.applyIcon();
 /* ---------- always up to date: service worker + version check ---------- */
 (()=>{if(location.protocol!=='https:'&&location.hostname!=='127.0.0.1')return;
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async r=>{
+  if('serviceWorker' in navigator)new Promise(r=>document.readyState==='complete'?r():addEventListener('load',()=>r(),{once:true})).then(()=>navigator.serviceWorker.register('sw.js')).then(()=>navigator.serviceWorker.ready).then(async r=>{
     /* storage cleared by the phone? fill it again */
     const n=(await (await caches.open('kaenks-'+KK.VERSION)).keys()).length;if(n<100&&r.active)setTimeout(()=>r.active.postMessage('fill'),4000)}).catch(()=>{});
   const newer=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false};
@@ -278,12 +278,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const d=document.createElement('div');d.id='kkUpd';d.setAttribute('role','status');
     d.innerHTML=`<img src="${ic}" alt=""><i></i><span>${{de:'Wird aktualisiert',tr:'Güncelleniyor',en:'Updating'}[L]||'Updating'}</span>`;
     document.head.appendChild(st);document.body.appendChild(d)};
-  let touched=false;['pointerdown','keydown'].forEach(x=>addEventListener(x,()=>touched=true,{once:true,capture:true}));
+  let touched=false,waiting=false,ready='';['pointerdown','keydown'].forEach(x=>addEventListener(x,()=>touched=true,{once:true,capture:true}));
   const check=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!newer(j.v,KK.VERSION))return;
     /* never interrupt a running game: only the home screen reloads, everywhere else the new version is just prepared */
     if(!/(^|\/)(index\.html)?$/.test(location.pathname)||(document.querySelector('.onb')&&touched)){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});return}
-    let tries=0;try{const d=(sessionStorage.getItem('kk_upd')||'').split('|');if(d[0]===j.v)tries=+d[1]||0}catch(e){}if(tries>=3)return;try{sessionStorage.setItem('kk_upd',j.v+'|'+(tries+1))}catch(e){}
-    KK.updScreen();setTimeout(KK.hardReload,900)}).catch(()=>{});
+    const go=()=>{let tries=0;try{const d=(sessionStorage.getItem('kk_upd')||'').split('|');if(d[0]===j.v)tries=+d[1]||0}catch(e){}if(tries>=3)return;try{sessionStorage.setItem('kk_upd',j.v+'|'+(tries+1))}catch(e){}KK.updScreen();setTimeout(KK.hardReload,900)},sw=navigator.serviceWorker;
+    if(!sw||!sw.controller)return go();
+    /* the new version is complete and the phone comes back to the home screen: now is a good moment */
+    if(ready===j.v)return go();
+    if(waiting)return;waiting=true;const over=()=>{waiting=false;ready=j.v;if(!touched)go()};sw.addEventListener('controllerchange',over,{once:true});
+    /* download failed or nothing to download: try again the next time */
+    const fail=()=>{waiting=false;sw.removeEventListener('controllerchange',over)};
+    sw.getRegistration().then(r=>r?r.update().then(()=>{const w=r.installing||r.waiting;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant')fail()});else if(ready!==j.v)fail()}):go()).catch(fail)}).catch(()=>{});
   check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
 })();
 /* Känks 5: Apple look for every game page (loaded after the page's own styles) */

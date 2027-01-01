@@ -50,9 +50,9 @@ f|🧸🤠🚀|Toy Story|Oyuncak Hikayesi|Toy Story|Film
 f|🍫🏭|Charlie und die Schokoladenfabrik|Charlie’nin Çikolata Fabrikası|Charlie and the Chocolate Factory|Film
 f|🦇👨|Batman|Batman|Batman|Film
 f|⭐⚔️🌌|Star Wars|Yıldız Savaşları|Star Wars|Film
-f|🧪💰🚐|Breaking Bad|Breaking Bad|Breaking Bad|Serie
-f|🦑🎮|Squid Game|Squid Game|Squid Game|Serie
-f|🧟🚶|The Walking Dead|The Walking Dead|The Walking Dead|Serie
+f|🧪💰🚐|Breaking Bad|Breaking Bad|Breaking Bad|Serie~Dizi~Series
+f|🦑🎮|Squid Game|Squid Game|Squid Game|Serie~Dizi~Series
+f|🧟🚶|The Walking Dead|The Walking Dead|The Walking Dead|Serie~Dizi~Series
 f|🐼🥋|Kung Fu Panda|Kung Fu Panda|Kung Fu Panda|Film
 f|🏴‍☠️🌊⚓|Fluch der Karibik|Karayip Korsanları|Pirates of the Caribbean|Film
 f|👽📞🏠|E.T. – Der Außerirdische|E.T.|E.T. the Extra-Terrestrial|Film
@@ -60,8 +60,8 @@ f|🧜‍♀️🐚|Arielle, die Meerjungfrau|Küçük Deniz Kızı|The Little M
 f|🐭👨‍🍳|Ratatouille|Ratatuy|Ratatouille|Film
 f|🏹🔥👧|Die Tribute von Panem|Açlık Oyunları|The Hunger Games|Film
 f|🧙‍♂️⚡👓|Harry Potter|Harry Potter|Harry Potter|Film
-f|👨‍👩‍👧‍👦🏠💛|Die Simpsons|Simpsonlar|The Simpsons|Serie
-f|☕🛋️👫|Friends|Friends|Friends|Serie
+f|👨‍👩‍👧‍👦🏠💛|Die Simpsons|Simpsonlar|The Simpsons|Serie~Dizi~Series
+f|☕🛋️👫|Friends|Friends|Friends|Serie~Dizi~Series
 w|☀️🌻|Sonnenblume|Ayçiçeği|Sunflower|
 w|⭐🐟|Seestern|Denizyıldızı|Starfish|
 w|🌧️☂️|Regenschirm|Şemsiye|Umbrella|
@@ -77,7 +77,7 @@ w|🧠⛈️|Brainstorming|Beyin fırtınası|Brainstorm|
 w|🚀🌕|Mondlandung|Aya iniş|Moon landing|
 w|🌋💥|Vulkanausbruch|Yanardağ patlaması|Volcanic eruption|
 w|🕷️🕸️|Spinnennetz|Örümcek ağı|Spider web|
-w|💧🍈|Wassermelone|Karpuz|Watermelon|
+w|🟢🔴🍈|Wassermelone|Karpuz|Watermelon|
 w|🐶🏠|Hundehütte|Köpek kulübesi|Doghouse|
 w|🌈🦄|Einhorn|Tek boynuzlu at|Unicorn|
 w|📚🐛|Bücherwurm|Kitap kurdu|Bookworm|
@@ -174,9 +174,9 @@ e|🧅🍲|Zwiebelsuppe|Soğan çorbası|Onion soup|
 e|🍓🍰|Erdbeerkuchen|Çilekli pasta|Strawberry cake|
 e|🍉🧀|Wassermelone mit Käse|Karpuz peynir|Watermelon with cheese|
 e|🍝🍅|Spaghetti Bolognese|Bolonez soslu spagetti|Spaghetti bolognese|
-f|🐉👑⚔️|Game of Thrones|Game of Thrones|Game of Thrones|Serie
-f|🔴🏦🎭|Haus des Geldes|La Casa de Papel|Money Heist|Serie
-f|🙃🔦🚲|Stranger Things|Stranger Things|Stranger Things|Serie
+f|🐉👑⚔️|Game of Thrones|Game of Thrones|Game of Thrones|Serie~Dizi~Series
+f|🔴🏦🎭|Haus des Geldes|La Casa de Papel|Money Heist|Serie~Dizi~Series
+f|🙃🔦🚲|Stranger Things|Stranger Things|Stranger Things|Serie~Dizi~Series
 w|🌙🚶|Schlafwandler|Uyurgezer|Sleepwalker|
 w|🎢🎡|Freizeitpark|Lunapark|Theme park|
 w|🍀🎟️|Lotto|Piyango|Lottery|
@@ -356,7 +356,7 @@ f|🃏😈🪜|Joker|Joker|Joker|Film
 f|👱‍♀️💗🏖️|Barbie|Barbie|Barbie|Film
 f|💣🎩💥|Oppenheimer|Oppenheimer|Oppenheimer|Film
 f|✈️🕶️🔝|Top Gun|Top Gun|Top Gun|Film
-f|🕵️‍♂️💣🚫✅|Mission: Impossible|Mission: Impossible|Mission: Impossible|Film
+f|🕵️‍♂️💣🚫✅|Mission: Impossible|Görevimiz Tehlike|Mission: Impossible|Film
 f|🍸🔫0️⃣0️⃣7️⃣|James Bond|James Bond|James Bond|Film
 f|🏎️💨😡|Fast & Furious|Hızlı ve Öfkeli|Fast & Furious|Film
 f|🚗➡️🤖|Transformers|Transformers|Transformers|Film
@@ -370,7 +370,7 @@ f|🏢🔫🎄|Stirb langsam|Zor Ölüm|Die Hard|Film
 f|🥊🏃‍♂️🥩|Rocky|Rocky|Rocky|Film
 f|⚔️🏛️🦁|Gladiator|Gladyatör|Gladiator|Film
 f|🚗💇‍♂️🎶|Grease|Grease|Grease|Film
-f|💃🕺🍉|Dirty Dancing|Dirty Dancing|Dirty Dancing|Film
+f|💃🕺🍉|Dirty Dancing|İlk Aşk İlk Dans|Dirty Dancing|Film
 f|👩🎶🏝️|Mamma Mia!|Mamma Mia!|Mamma Mia!|Film
 f|🏫🏀🎤|High School Musical|High School Musical|High School Musical|Film
 f|🧛‍♂️🐺👩|Twilight|Alacakaranlık|Twilight|Film
@@ -710,7 +710,7 @@ l|🏛️🐐🇹🇷|Ankara|Ankara|Ankara|Stadt~Şehir~City
 l|🌊🫒🌅|İzmir|İzmir|Izmir|Stadt~Şehir~City
 l|🚡🌳🐻|Bursa|Bursa|Bursa|Stadt~Şehir~City
 l|🌶️🍢🇹🇷|Adana|Adana|Adana|Stadt~Şehir~City
-l|🐟🌉🌊|Bosporus|Boğaz|Bosphorus|Ort~Yer~Place
+l|🐟🌉🌊|Bosporus|İstanbul Boğazı|Bosphorus|Ort~Yer~Place
 l|🎭🌊🎶|Bregenz|Bregenz|Bregenz|Stadt~Şehir~City
 l|⛷️🏔️🏟️|Innsbruck|Innsbruck|Innsbruck|Stadt~Şehir~City
 l|🏦🍫⌚|Zürich|Zürih|Zurich|Stadt~Şehir~City
@@ -732,7 +732,7 @@ l|🏔️🇯🇵🌸|Fuji|Fuji Dağı|Mount Fuji|Ort~Yer~Place
 l|🏔️🧗‍♂️🥇|Mount Everest|Everest Dağı|Mount Everest|Ort~Yer~Place
 l|🌴🏝️🏨|Mallorca|Mayorka|Mallorca|Ort~Yer~Place
 l|🏝️🌋🍷|Santorini|Santorini|Santorini|Ort~Yer~Place
-l|🌴🐒🌧️|Amazonas|Amazon|Amazon|Ort~Yer~Place
+l|🌴🐒🌧️|Amazonas|Amazon Ormanları|Amazon|Ort~Yer~Place
 l|🏜️🐪☀️|Sahara|Sahra Çölü|Sahara|Ort~Yer~Place
 l|⛪🏛️🕌|Hagia Sophia|Ayasofya|Hagia Sophia|Ort~Yer~Place
 l|🌊🏛️🧜‍♀️|Atlantis|Atlantis|Atlantis|Ort~Yer~Place
@@ -798,8 +798,8 @@ e|🟫🍫🔲|Brownie|Brownie|Brownie|
 e|🍪🥛|Kekse mit Milch|Süt ve kurabiye|Milk and cookies|
 e|🌈🍪🗼|Macarons|Makaron|Macarons|
 e|🫓🍫🍌|Crêpes|Krep|Crêpes|
-e|🍪❤️🎡|Lebkuchenherz|Zencefilli kurabiye kalp|Gingerbread heart|
-e|🐌🍥|Zimtschnecke|Tarçınlı çörek|Cinnamon roll|
+e|🍪❤️🎡|Lebkuchenherz|Kalpli zencefilli kurabiye|Gingerbread heart|
+e|🟤🌀🥐|Zimtschnecke|Tarçınlı çörek|Cinnamon roll|
 e|🍮|Pudding|Puding|Pudding|
 e|🍓🍌🍇🥣|Obstsalat|Meyve salatası|Fruit salad|
 e|🍌🍨|Bananensplit|Banana split|Banana split|
@@ -808,10 +808,10 @@ e|🐻🍬🌈|Gummibärchen|Ayıcık şeker|Gummy bears|
 e|🍫🍞🌰|Schokoaufstrich|Çikolata kreması|Chocolate spread|
 e|🍯🍞🐝|Honigbrot|Ballı ekmek|Bread with honey|
 e|🥣🌾🍓|Müsli|Müsli|Muesli|
-e|🍳🪞|Spiegelei|Sahanda yumurta|Fried egg|
+e|🍳🧈|Spiegelei|Sahanda yumurta|Fried egg|
 e|🥚🌀🍳|Rührei|Çırpılmış yumurta|Scrambled eggs|
 e|🍞🍍🧀|Toast Hawaii|Hawaii tost|Toast Hawaii|
-e|🥪🏌️|Club Sandwich|Kulüp sandviç|Club sandwich|
+e|🥪🪩|Club Sandwich|Kulüp sandviç|Club sandwich|
 e|🥑🍞|Avocado-Toast|Avokadolu tost|Avocado toast|
 e|🏛️🥗|Caesar Salad|Sezar salata|Caesar salad|
 e|🫒🥒🧀🍅|Griechischer Salat|Yunan salatası|Greek salad|
@@ -865,10 +865,10 @@ w|💍🧎‍♂️|Heiratsantrag|Evlilik teklifi|Marriage proposal|
 w|🙈🌹☕|Blind Date|Kör randevu|Blind date|
 w|❌👦💔|Ex-Freund|Eski sevgili|Ex-boyfriend|
 w|💚👀😤|Eifersucht|Kıskançlık|Jealousy|
-w|🦋🦋❤️|Schmetterlinge im Bauch|Midede kelebekler|Butterflies in the stomach|
+w|🦋🦋❤️|Schmetterlinge im Bauch|Karnında kelebekler|Butterflies in the stomach|
 w|🍻➡️🤕|Kater|Akşamdan kalma|Hangover|
-w|💪🐱😣|Muskelkater|Kas ağrısı|Sore muscles|
-w|👂🐛🎵|Ohrwurm|Kulak kurdu|Earworm|
+w|🏋️💪😣|Muskelkater|Kas ağrısı|Sore muscles|
+w|🎵🔁🧠|Ohrwurm|Dile dolanan şarkı|Earworm|
 w|🌸🧹🧽|Frühjahrsputz|Bahar temizliği|Spring cleaning|
 w|📦🚚🏠|Umzug|Taşınma|Moving house|
 w|🏠📝|Hausaufgaben|Ev ödevi|Homework|
@@ -884,7 +884,7 @@ w|🍽️➡️😴|Mittagsschlaf|Öğle uykusu|Afternoon nap|
 w|⏰🔕😴|Verschlafen|Uyuyakalmak|Oversleeping|
 w|😴👕👖|Schlafanzug|Pijama|Pyjamas|
 w|🛏️⚔️🪶|Kissenschlacht|Yastık savaşı|Pillow fight|
-w|😴👹|Albtraum|Kabus|Nightmare|
+w|😴👹|Albtraum|Kâbus|Nightmare|
 w|☀️💭|Tagträumen|Hayal kurmak|Daydreaming|
 w|⏳🚀🔙|Zeitreise|Zaman yolculuğu|Time travel|
 w|🛸🔦🐄|Entführung durch Aliens|Uzaylılarca kaçırılmak|Alien abduction|
@@ -943,9 +943,9 @@ w|💉🎨💪|Tattoo|Dövme|Tattoo|
 w|☀️🔥🦞|Sonnenbrand|Güneş yanığı|Sunburn|
 w|🦟🩸|Mückenstich|Sivrisinek ısırığı|Mosquito bite|
 w|🍀🍄|Glückspilz|Şanslı kişi|Lucky devil|
-w|🦥🛋️|Faulpelz|Tembel hayvan gibi|Lazybones|
+w|🦥🛋️|Faulpelz|Tembellik|Lazybones|
 w|🌙🦉|Nachteule|Gece kuşu|Night owl|
-w|🌅⏰🐓|Frühaufsteher|Erkenci|Early bird|
+w|🌅⏰🐓|Frühaufsteher|Erkenci kuş|Early bird|
 w|🛋️🥔📺|Couch-Potato|Koltuk patatesi|Couch potato|
 w|🍬🐱|Naschkatze|Tatlı canavarı|Sweet tooth|
 w|😱🐰|Angsthase|Korkak tavşan|Scaredy-cat|
@@ -953,7 +953,7 @@ w|🫏🌉|Eselsbrücke|Akılda tutma ipucu|Mnemonic|
 w|🦁🦷🌼|Löwenzahn|Karahindiba|Dandelion|
 w|🌊🐴|Seepferdchen|Denizatı|Seahorse|
 w|🔥🐛|Glühwürmchen|Ateş böceği|Firefly|
-w|🖐️👟|Handschuh|Eldiven|Glove|
+w|❄️🖐️🧶|Handschuh|Eldiven|Glove|
 w|🥶🗄️|Kühlschrank|Buzdolabı|Fridge|
 w|☁️🏢|Wolkenkratzer|Gökdelen|Skyscraper|
 w|💡🗼🌊|Leuchtturm|Deniz feneri|Lighthouse|
@@ -970,7 +970,7 @@ w|🧍🧍🧍⏳|Warteschlange|Kuyruk|Queue|`;
 /* v4.4.0: neue Kategorien g = Spiele, m = Marken & Apps, b = Berufe, c = Figuren + neueste Serien, Filme & Songs – kommen ganz zuerst */
 window.EMOJI_NEW2=`t|🌙📖💑|Bir Gece Masalı|Bir Gece Masalı|Bir Gece Masalı|Serie~Dizi~Series
 t|⚖️👩❤️|Leyla: Hayat… Aşk… Adalet…|Leyla: Hayat… Aşk… Adalet…|Leyla: Hayat… Aşk… Adalet…|Serie~Dizi~Series
-t|🖤❤️‍🔥|Siyah Kalp|Siyah Kalp|Siyah Kalp|Serie~Dizi~Series
+t|⬛🫀|Siyah Kalp|Siyah Kalp|Siyah Kalp|Serie~Dizi~Series
 t|👵🏙️🚗|Annem Ankara|Annem Ankara|Annem Ankara|Serie~Dizi~Series
 t|⚔️👑🏰|Mehmed: Fetihler Sultanı|Mehmed: Fetihler Sultanı|Mehmed: Fetihler Sultanı|Serie~Dizi~Series
 t|💐🚢|Gülcemal|Gülcemal|Gülcemal|Serie~Dizi~Series
@@ -982,7 +982,7 @@ t|💭😴🙏|Eşref Rüya|Eşref Rüya|Eşref Rüya|Serie~Dizi~Series
 t|🧕📱|Kübra|Kübra|Kübra|Serie~Dizi~Series
 t|🎭👤🔄|Bambaşka Biri|Bambaşka Biri|Bambaşka Biri|Serie~Dizi~Series
 t|🐺🌲👦|Yabani|Yabani|Yabani|Serie~Dizi~Series
-t|❤️⛰️🏞️|Bir Sevdadır|Bir Sevdadır|Bir Sevdadır|Serie~Dizi~Series
+t|1️⃣❤️⛰️|Bir Sevdadır|Bir Sevdadır|Bir Sevdadır|Serie~Dizi~Series
 t|🪨📄✂️|Taş Kağıt Makas|Taş Kağıt Makas|Taş Kağıt Makas|Serie~Dizi~Series
 t|🚩🇹🇷⚔️|Al Sancak|Al Sancak|Al Sancak|Serie~Dizi~Series
 t|🎩👨‍👩‍👧‍👦🏛️|Şakir Paşa Ailesi|Şakir Paşa Ailesi|Şakir Paşa Ailesi|Serie~Dizi~Series
@@ -1005,7 +1005,7 @@ f|🏝️👧🔵👽|Lilo & Stitch|Lilo & Stitch|Lilo & Stitch|Film
 f|🏎️🏁🎬|F1: Der Film|F1|F1: The Movie|Film
 f|🐰🦊🚓2️⃣|Zoomania 2|Zootropolis 2|Zootopia 2|Film
 f|🔵👽🔥🌋|Avatar: Fire and Ash|Avatar: Ateş ve Kül|Avatar: Fire and Ash|Film
-f|💚🩷🫧|Wicked: Teil 2|Wicked: For Good|Wicked: For Good|Film
+f|💚🩷🫧|Wicked: Teil 2|Wicked: İyilik Uğruna|Wicked: For Good|Film
 f|🦍🦖🌍|Godzilla x Kong|Godzilla x Kong|Godzilla x Kong|Film
 f|👦🔪📱|Adolescence|Adolescence|Adolescence|Serie~Dizi~Series
 f|🌺🏨💀|The White Lotus|The White Lotus|The White Lotus|Serie~Dizi~Series
@@ -1167,14 +1167,14 @@ m|🤖💬✍️|ChatGPT|ChatGPT|ChatGPT|App & Internet~Uygulama ve internet~App
 m|📦👗😱|Zalando|Zalando|Zalando|Marke~Marka~Brand
 m|🐄💜🍫|Milka|Milka|Milka|Marke~Marka~Brand
 m|🌰🍫🥄|Nutella|Nutella|Nutella|Marke~Marka~Brand
-m|🥚🍫🎁|Kinder Überraschung|Kinder Überraschung|Kinder Überraschung|Marke~Marka~Brand
+m|🥚🍫🎁|Kinder Überraschung|Kinder Sürpriz|Kinder Surprise|Marke~Marka~Brand
 m|🥔👨🥸|Pringles|Pringles|Pringles|Marke~Marka~Brand
 m|🔵⚪🧴|Nivea|Nivea|Nivea|Marke~Marka~Brand
 m|⌚👑💰|Rolex|Rolex|Rolex|Marke~Marka~Brand
 m|👜🇮🇹💸|Gucci|Gucci|Gucci|Marke~Marka~Brand
 m|👜🟫🇫🇷|Louis Vuitton|Louis Vuitton|Louis Vuitton|Marke~Marka~Brand
 m|🍫🍪🇹🇷|Ülker|Ülker|Ülker|Marke~Marka~Brand
-m|✈️🇹🇷🔴|Turkish Airlines|Turkish Airlines|Turkish Airlines|Marke~Marka~Brand
+m|✈️🇹🇷🔴|Turkish Airlines|Türk Hava Yolları|Turkish Airlines|Marke~Marka~Brand
 m|🛒🧡🇹🇷|Trendyol|Trendyol|Trendyol|App & Internet~Uygulama ve internet~App & internet
 m|🛵💜📦|Getir|Getir|Getir|App & Internet~Uygulama ve internet~App & internet
 m|🔋🐰|Duracell|Duracell|Duracell|Marke~Marka~Brand
@@ -1253,7 +1253,7 @@ b|🐝🍯🧑‍🌾|Imker|Arıcı|Beekeeper|
 b|🌲🦌🧑|Förster|Orman muhafızı|Forester|
 b|🦁🍖🧑|Tierpfleger|Hayvan bakıcısı|Zookeeper|
 b|🚢⚓🧑‍✈️|Kapitän|Kaptan|Captain|
-b|🎩🏠⬛🍀|Schornsteinfeger|Baca temizleyicisi|Chimney sweep|
+b|🏠💨🧹|Schornsteinfeger|Baca temizleyicisi|Chimney sweep|
 b|🗑️🚛|Müllmann|Çöpçü|Bin man|
 b|🔑🧹🏢|Hausmeister|Kapıcı|Caretaker|
 b|👶🍼🧍‍♀️|Babysitter|Bebek bakıcısı|Babysitter|
@@ -1327,7 +1327,7 @@ c|🎅🦌🎁|Weihnachtsmann|Noel Baba|Santa Claus|Märchen & Sagen~Masal~Fairy
 c|🐰🥚🧺|Osterhase|Paskalya tavşanı|Easter Bunny|Märchen & Sagen~Masal~Fairy tale
 c|🩷🐆🎺|Der rosarote Panther|Pembe Panter|The Pink Panther|Zeichentrick~Çizgi film~Cartoon
 c|🏎️🔴9️⃣5️⃣|Lightning McQueen|Şimşek McQueen|Lightning McQueen|Film~Film~Film
-c|👷🔨🧰|Bob der Baumeister|Bob the Builder|Bob the Builder|Zeichentrick~Çizgi film~Cartoon
+c|👷🔨🧰|Bob der Baumeister|İnşaatçı Bob|Bob the Builder|Zeichentrick~Çizgi film~Cartoon
 c|🐷🩷☔💦|Peppa Wutz|Peppa Pig|Peppa Pig|Zeichentrick~Çizgi film~Cartoon
 c|🐶🚒🚓|Paw Patrol|Paw Patrol|Paw Patrol|Zeichentrick~Çizgi film~Cartoon
 c|🧞💙🪔|Dschinni|Cin|Genie|Film~Film~Film

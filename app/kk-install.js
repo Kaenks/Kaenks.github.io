@@ -52,7 +52,8 @@ const fill=s=>s.replace('{s}',SHARE).replace('{p}',PLUS);
 function sheet(){if(document.querySelector('.kis'))return;const o=document.createElement('div');o.className='kis';
   let steps='',warn='';
   if(INAPP)warn=`<div class="warn">${T.inapp}</div>`;
-  if(IOS)steps=`<ol><li><span>${fill(IOS_OTHER?T.i1o:T.i1)}</span></li><li><span>${fill(T.i2)}</span></li><li><span>${T.i3}</span></li></ol>`;
+  if(INAPP)steps='';
+  else if(IOS)steps=`<ol><li><span>${fill(IOS_OTHER?T.i1o:T.i1)}</span></li><li><span>${fill(T.i2)}</span></li><li><span>${T.i3}</span></li></ol>`;
   else if(!deferred)steps=`<ol><li><span>${T.a1}</span></li><li><span>${T.a2}</span></li><li><span>${T.a3}</span></li></ol>`;
   if(IOS&&!IOS_OTHER&&!INAPP)o.style.paddingBottom='calc(46px + env(safe-area-inset-bottom))';
   o.innerHTML=`<div class="c"><div class="hd"><img src="apple-touch-icon.png" alt=""><div><h3>${T.h}</h3><p class="b">${T.b}</p></div></div>${warn}${steps}
