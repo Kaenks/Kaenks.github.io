@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quiet Cinema – Online</title>
 <style>html{background:#0a0a12}html:not(.rdy) body{visibility:hidden;animation:kkR 0s 1.500s forwards}@keyframes kkR{to{visibility:visible}}</style>
-<link rel="stylesheet" href="inter.css?v=7.10.4">
-<link rel="stylesheet" href="fonts.css?v=7.10.4">
-<link rel="stylesheet" href="ui.css?v=7.10.4">
-<link rel="stylesheet" href="ng.css?v=7.10.4">
+<link rel="stylesheet" href="inter.css?v=7.11.0">
+<link rel="stylesheet" href="fonts.css?v=7.11.0">
+<link rel="stylesheet" href="ui.css?v=7.11.0">
+<link rel="stylesheet" href="ng.css?v=7.11.0">
+<link rel="stylesheet" href="teamgames.css?v=7.11.0">
 <style>
 :root{--acc:#8f6bff;--acc2:#c9b8ff;--accInk:#14072e;--glow:rgba(143,107,255,.5);--c1:#8f6bff;--c2:#3b1d8f}
 .bg{background:radial-gradient(45% 30% at 15% 10%,rgba(143,107,255,.42),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(255,45,143,.28),transparent 70%),radial-gradient(45% 32% at 50% 95%,rgba(34,211,255,.18),transparent 70%)}
@@ -38,7 +39,7 @@
 .tsb b{display:block;font:900 28px/1.1 Unbounded,"Arial Black",sans-serif;margin-top:4px}
 .tsb small{font-size:12px;font-weight:700;opacity:.75;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tsb.solo{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
-body #koRx,body:has(#play:not(.hide)) #koRx{top:calc(env(safe-area-inset-top) + 58px)!important}
+body:has(#play:not(.hide)) #koRx{top:calc(env(safe-area-inset-top) + 58px)!important}
 #rAv{border-radius:50%;overflow:hidden}#rAv img,#rAv svg{border-radius:50%}
 </style>
 </head>
@@ -80,12 +81,12 @@ body #koRx,body:has(#play:not(.hide)) #koRx{top:calc(env(safe-area-inset-top) + 
   <div class="acts" id="pActs"><button class="main limeb" id="pOk" data-i="ok"></button><button class="glass" id="pSkip" data-i="skip" style="grid-column:1/-1"></button></div>
   <div class="turnsc" id="pSc"></div>
 </section>
-<section class="stage hide" id="end">
+<section class="stage fx hide" id="end">
   <div class="eyebrow" data-i="timeUp"></div>
-  <h2 class="tname" id="eWho"></h2>
-  <ul class="wl" id="eList"></ul>
+  <h2 class="h7" id="eWho" style="margin-top:4px"></h2>
+  <div class="tsb" id="eSb" style="flex:none;width:100%;margin-top:12px"></div>
+  <div class="sc7"><ul class="wl" id="eList" style="margin-top:0"></ul></div>
   <div class="acts"><button class="main pri" id="eNext" data-i="nextT"></button></div>
-  <div class="tsb" id="eSb"></div>
 </section>
 <div class="cd hide" id="cd"><b id="cdN"></b></div>
 <section class="stage hide" id="over">
@@ -95,18 +96,18 @@ body #koRx,body:has(#play:not(.hide)) #koRx{top:calc(env(safe-area-inset-top) + 
   <ul class="sb glass" id="sb"></ul>
   <div class="row2"><button class="glass" id="toSetup" data-i="settings"></button><button class="pri" id="again" data-i="again"></button></div>
 </section>
-<script src="kk.js?v=7.10.4"></script>
-<script src="kk-plus.js?v=7.10.4"></script>
-<script src="pen-data.js?v=7.10.4"></script>
-<script src="kk-pick.js?v=7.10.4"></script>
-<script src="art.js?v=7.10.4"></script>
-<script src="kk-face.js?v=7.10.4"></script>
-<script src="ng.js?v=7.10.4"></script>
-<script src="kk-fb.js?v=7.10.4"></script>
-<script src="kk-online.js?v=7.10.4"></script>
-<script src="words.js?v=7.10.4"></script>
-<script src="mime-on.js?v=7.10.4"></script>
-<script src="kk-try.js?v=7.10.4"></script>
-<script src="kk-setup.js?v=7.10.4"></script>
+<script src="kk.js?v=7.11.0"></script>
+<script src="kk-plus.js?v=7.11.0"></script>
+<script src="pen-data.js?v=7.11.0"></script>
+<script src="kk-pick.js?v=7.11.0"></script>
+<script src="art.js?v=7.11.0"></script>
+<script src="kk-face.js?v=7.11.0"></script>
+<script src="ng.js?v=7.11.0"></script>
+<script src="kk-fb.js?v=7.11.0"></script>
+<script src="kk-online.js?v=7.11.0"></script>
+<script src="words.js?v=7.11.0"></script>
+<script src="mime-on.js?v=7.11.0"></script>
+<script src="kk-try.js?v=7.11.0"></script>
+<script src="kk-setup.js?v=7.11.0"></script>
 </body>
 </html>

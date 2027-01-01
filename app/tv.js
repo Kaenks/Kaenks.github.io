@@ -53,6 +53,9 @@ const emo=h=>eI?h.replace(RE,m=>{const k=m.replace(/\uFE0F/g,'');return eImg(k)|
 fetch('art/tv-emoji.bin?v='+KK.VERSION).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(!b)return;const n=new DataView(b).getUint32(0,true);eI=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));for(const k in eI)eI[k][0]+=4+n;eB=b;lastH='';paint()}).catch(()=>{});
 
 /* ---------- building blocks ---------- */
+/* team names in Gedankenwelle: own name, otherwise the colour (same order as KK.TEAM.COL in kk-teams.js) */
+const WCO=[['Rot','Kırmızı','Red'],['Blau','Mavi','Blue'],['Grün','Yeşil','Green'],['Lila','Mor','Purple'],['Orange','Turuncu','Orange'],['Pink','Pembe','Pink'],['Türkis','Turkuaz','Cyan'],['Gold','Altın','Gold']],
+  wTn=i=>{const q=(st.tn||[{c:5},{c:6}])[i]||{c:5},n=String(q.n||'').trim();if(n)return n;const w=(WCO[q.c]||WCO[0])[li];return L==='tr'?w+' Takım':'Team '+w},wNx=x=>(x.team+1)%((x.tm||[]).length||2);
 const has=i=>!!(R&&R.players&&R.players[i]),nm=i=>KO.name(R,i),on=i=>KO.online(R,i);
 const ids=()=>{const o=Array.isArray(st.order)?st.order:KO.players(R).map(p=>p.id);return o.filter(has)};
 const av=(i,s)=>{const p=(R.players||{})[i]||{},pic=KO.pic(R,i),a=KK_FACES.isArt(p.av)?p.av:'',n=p.name||'?';
@@ -126,12 +129,12 @@ lie(){const q=st.mode==='quick',w=st.teller,o=(st.order||[]).length||1,rd=t('rr'
   if(!done)return {k:'v'+st.i,rd,s:head+`<div style="height:22px"></div>`+big(t(q?'lieQ':'lieC'),88)+ans+dots(vs,i=>(st.votes||{})[i]!=null)+sub(t('voted',{a:cnt(st.votes,nd),b:nd.length})),b:board(st.sc,{now:w})};
   const r=st.res||{},ri=(r.right||[]).filter(has),g={};ri.forEach(i=>g[i]=1);if(r.fooled)g[w]=r.fooled;
   return {k:'r'+st.i,rd,s:head+`<div style="height:22px"></div>`+(q?`<div class="pop">${big(t(st.truth?'wasT':'wasL'),110)}</div>`:ans)+sub(ri.length?t('right',{n:names(ri)}):t('noRight'),'gr'),b:board(st.sc,{gain:g,now:w})}},
-wave(){const c=((WAVE[L]||WAVE.de).trim().split('\n')[st.card]||'|').split('|'),tn=i=>t(i?'wB':'wA'),x=st,p=x.psy;
-  const b=x.solo?side(t('board'),(x.order||[]).filter(has).map(i=>({k:i,n:nm(i),v:(x.ps2||{})[i]||0,av:av(i,54),now:i===p}))):side(t('board'),[0,1].map(i=>({k:'t'+i,n:tn(i),v:(x.sc||[])[i]||0,now:i===x.team})));
+wave(){const c=((WAVE[L]||WAVE.de).trim().split('\n')[st.card]||'|').split('|'),tn=wTn,x=st,p=x.psy;
+  const b=x.solo?side(t('board'),(x.order||[]).filter(has).map(i=>({k:i,n:nm(i),v:(x.ps2||{})[i]||0,av:av(i,54),now:i===p}))):side(t('board'),(x.tm||[0,1]).map((_,i)=>({k:'t'+i,n:tn(i),v:(x.sc||[])[i]||0,now:i===x.team})));
   if(x.phase==='secret')return {k:'s'+x.seq,s:who(p,270)+big(t('clue',{n:nm(p)}),92)+(x.solo?'':sub(tn(x.team),'y')),b};
   const pt=(v,r)=>{const a=Math.PI*(1-v);return (500+r*Math.cos(a)).toFixed(1)+' '+(520-r*Math.sin(a)).toFixed(1)},wedge=(a,z,col)=>`<path d="M500 520L${pt(Math.max(0,a),450)}A450 450 0 0 1 ${pt(Math.min(1,z),450)}Z" fill="${col}"/>`,rv=x.phase==='reveal',tg=x.target;
   const dial=`<svg data-k="dial" width="1000" height="570" viewBox="0 0 1000 570"><path d="M30 520A470 470 0 0 1 970 520Z" fill="#241c46" stroke="rgba(255,255,255,.35)" stroke-width="8"/>${rv?wedge(tg-.13,tg+.13,'#ffb020')+wedge(tg-.08,tg+.08,'#ff2d8f')+wedge(tg-.03,tg+.03,'#c6ff3d'):''}<g style="transform:rotate(${((x.needle-.5)*180).toFixed(2)}deg);transform-origin:500px 520px;transition:transform .16s linear"><path d="M500 520L500 92" stroke="#ff5a5a" stroke-width="13" stroke-linecap="round"/><circle cx="500" cy="96" r="19" fill="#ff5a5a" stroke="#fff" stroke-width="6"/></g><circle cx="500" cy="520" r="42" fill="#fff"/></svg><div class="two" style="margin-top:6px"><div style="font-size:46px;font-weight:800">${esc(c[0])}</div><div style="font-size:46px;font-weight:800">${esc(c[1])}</div></div>`;
-  const r=x.res||{};const say=x.phase==='guess'?(x.solo?t('setsS'):t('sets',{t:tn(x.team)})):x.phase==='side'?t('side',{t:tn(1-x.team)}):t('pts',{p:r.p||0,t:x.solo?nm(p):tn(x.team)})+(r.sp?' · '+t('pts',{p:1,t:tn(1-x.team)}):'');
+  const r=x.res||{};const say=x.phase==='guess'?(x.solo?t('setsS'):t('sets',{t:tn(x.team)})):x.phase==='side'?t('side',{t:tn(wNx(x))}):t('pts',{p:r.p||0,t:x.solo?nm(p):tn(x.team)})+(r.sp?' · '+t('pts',{p:1,t:tn(wNx(x))}):'');
   return {k:'d'+x.card,s:dial+`<p class="sub${rv?' gr':' y'}" style="font-size:42px">${esc(say)}</p>`,b}},
 tod(){const c=st.cur,sp=st.spin,b=board(st.sc,{now:c});
   if(st.phase==='choose'){if(sp&&spinLeft(sp)>0)return {k:'sp'+sp.id,s:eb(t('spin'))+`<div class="reel" data-live data-k="reel${sp.id}" style="margin-top:40px"></div>`,b:board(st.sc)};
@@ -180,7 +183,7 @@ function result(){const g=st.g;let l=[],title='',f=v=>v+' ★';
   if(g==='wolf'){const d=st.dead||{},w=ids().some(i=>!d[i]&&(st.r||{})[i]==='wolf');title=t(w?'wolfW':'wolfV');const ic={wolf:L==='tr'?'🧛':'🐺',seer:'🔮',guard:'🛡️',vil:'🧑‍🌾'};
     return {title,grid:ids().map(i=>`<div class="pp" style="width:200px;margin:0 14px 30px">${av(i,140)}<b style="font-size:29px">${esc(nm(i))}</b><span style="font-size:58px;line-height:1.3">${ic[(st.r||{})[i]]||ic.vil}</span></div>`).join('')}}
   if(g==='pan')l=st.teams.map((x,i)=>({n:st.mode==='t'?t(i?'teamB':'teamA'):nm(x[0]),v:(st.sc||[])[i]||0,av:x.filter(has).slice(0,3)}));
-  else if(g==='wave'&&!st.solo)l=[0,1].map(i=>({n:t(i?'wB':'wA'),v:(st.sc||[])[i]||0,av:(st.tm[i]||[]).filter(has).slice(0,3)}));
+  else if(g==='wave'&&!st.solo)l=(st.tm||[]).map((m,i)=>({n:wTn(i),v:(st.sc||[])[i]||0,av:(m||[]).filter(has).slice(0,3)}));
   else{const sc=g==='wave'?st.ps2:g==='slf'?st.tot:g==='never'||g==='chain'||g==='bomb'?st.lv:g==='hot'?st.a:st.sc;if(g==='never'||g==='chain'||g==='bomb')f=v=>'❤️ '+v;l=ids().map(i=>({n:nm(i),v:(sc||{})[i]||0,av:[i]}))}
   l.sort((a,b)=>b.v-a.v);const top=l.filter(x=>x.v===(l[0]||{}).v);title=top.length>1||!l.length?t('tie'):t('won',{n:top[0].n});let r=0,lv=null;l.forEach((x,i)=>{if(x.v!==lv){r=i+1;lv=x.v}x.r=r});return {title,l,f}}
 function overV(){const o=result(),l=o.l||[],pod=l.length>1?[l[1],l[0],l[2]].filter(Boolean):l,H={1:210,2:170,3:140};
