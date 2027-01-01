@@ -20,11 +20,11 @@ de:{f:`…beim Film als Erstes einschlafen?
 …alle Süßigkeiten auf einmal essen?
 …in der Wildnis überleben?
 …einen Kuchen anbrennen lassen?
-…bei Rot über die Ampel gehen, wenn niemand schaut?
+…im Aufzug mit allen ein Gespräch anfangen?
 …einen Monat ohne Handy schaffen?
 …mit dem Fernseher schimpfen?
 …Socken in Sandalen tragen?
-…einen Witz erzählen, über den nur er/sie lacht?
+…einen Witz erzählen, über den sonst niemand lacht?
 …Präsident:in werden?
 …einen Streit mit einem Kind verlieren?
 …alle Geburtstage auswendig wissen?
@@ -32,14 +32,14 @@ de:{f:`…beim Film als Erstes einschlafen?
 …beim Versteckspiel nie gefunden werden?
 …mit dem Staubsauger reden?
 …eine Reise planen und die Pässe vergessen?
-…beim Kochen alles anbrennen lassen?
+…im Restaurant immer das Gleiche bestellen?
 …ein Tier mit nach Hause bringen?
-…jeden Geburtstag vergessen?
-…bei einer Quizshow gewinnen?
-…im falschen Zug einsteigen?
+…im Kino den ganzen Film über Fragen stellen?
+…eine Sandburg bauen, die alle fotografieren?
+…in den falschen Zug einsteigen?
 …über die eigenen Füße stolpern?
 …ein Geheimversteck für Süßes haben?
-…Bürgermeister werden?`,
+…Bürgermeister:in werden?`,
 p:`…eine Nachricht an die falsche Person schicken?
 …den Ex um 3 Uhr nachts anschreiben?
 …heimlich das Profil vom Schwarm stalken?
@@ -56,7 +56,7 @@ p:`…eine Nachricht an die falsche Person schicken?
 …Gruppenchats auf stumm schalten und nie lesen?
 …bei „Wer bin ich?“ am längsten brauchen?
 …als Erstes heiraten?
-…mit dem Lehrer oder Chef flirten?
+…beim Spieleabend mittendrin die Regeln ändern?
 …eine Story posten und sofort wieder löschen?
 …ein Geheimnis ausplaudern?
 …wegen eines TikToks einen Urlaub buchen?
@@ -72,13 +72,13 @@ p:`…eine Nachricht an die falsche Person schicken?
 …mit Fremden in der Bahn Freundschaft schließen?
 …nach einer Stunde schon heimgehen wollen?
 …mit der Musik im Auto alle zum Mitsingen bringen?
-…den Ex stalken und aus Versehen liken?
+…ins Profil vom Ex schauen und aus Versehen etwas liken?
 …für ein Essen quer durchs Land fahren?
 …in einer Realityshow mitmachen?
 …eine Rede halten, ohne gefragt zu werden?
 …die Gruppe in Schwierigkeiten bringen?
 …den Türsteher überreden?
-…spontan ein Tattoo machen lassen?
+…sich spontan ein Tattoo stechen lassen?
 …mit 60 noch tanzen gehen?`},
 tr:{f:`…filmde ilk uyuyakalır?
 …markette kaybolur?
@@ -100,7 +100,7 @@ tr:{f:`…filmde ilk uyuyakalır?
 …bütün şekerleri bir seferde yer?
 …vahşi doğada hayatta kalır?
 …keki yakar?
-…kimse bakmıyorken kırmızıda karşıya geçer?
+…asansörde herkesle sohbet başlatır?
 …bir ay telefonsuz dayanır?
 …televizyona bağırır?
 …sandaletle çorap giyer?
@@ -112,10 +112,10 @@ tr:{f:`…filmde ilk uyuyakalır?
 …saklambaçta hiç bulunmaz?
 …elektrikli süpürgeyle konuşur?
 …tatil planlayıp pasaportları unutur?
-…yemek yaparken her şeyi yakar?
+…restoranda hep aynı şeyi sipariş eder?
 …eve hayvan getirir?
-…her doğum gününü unutur?
-…bir bilgi yarışmasını kazanır?
+…sinemada film boyunca soru sorar?
+…herkesin fotoğrafını çektiği bir kumdan kale yapar?
 …yanlış trene biner?
 …kendi ayağına takılıp düşer?
 …evde gizli bir abur cubur zulası yapar?
@@ -136,7 +136,7 @@ p:`…yanlış kişiye mesaj atar?
 …grup sohbetlerini sessize alıp hiç okumaz?
 …„Ben kimim?“ oynarken en geç bilir?
 …ilk evlenir?
-…öğretmeniyle ya da patronuyla flört eder?
+…oyun gecesinde oyunun ortasında kuralları değiştirir?
 …hikâye paylaşıp hemen siler?
 …bir sırrı ağzından kaçırır?
 …bir TikTok yüzünden tatil rezervasyonu yapar?
@@ -180,7 +180,7 @@ en:{f:`…fall asleep first during a movie?
 …eat all the sweets at once?
 …survive in the wild?
 …burn a cake?
-…cross on red when nobody’s looking?
+…start a chat with everyone in the lift?
 …last a month without a phone?
 …yell at the TV?
 …wear socks with sandals?
@@ -192,10 +192,10 @@ en:{f:`…fall asleep first during a movie?
 …never be found in hide and seek?
 …talk to the vacuum cleaner?
 …plan a trip and forget the passports?
-…burn everything while cooking?
+…always order the same thing at a restaurant?
 …bring an animal home?
-…forget every birthday?
-…win a quiz show?
+…ask questions all through the film?
+…build a sandcastle everyone takes photos of?
 …get on the wrong train?
 …trip over their own feet?
 …have a secret stash of sweets?
@@ -216,7 +216,7 @@ p:`…send a message to the wrong person?
 …mute group chats and never read them?
 …take the longest at “Who am I?”
 …get married first?
-…flirt with their teacher or boss?
+…change the rules halfway through game night?
 …post a story and delete it right away?
 …spill a secret?
 …book a holiday because of a TikTok?

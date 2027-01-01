@@ -52,12 +52,12 @@ w:`Popcorn|Patlamış mısır|Popcorn;Fernbedienung|Kumanda|Remote control;Kusch
 
 {id:'food',t:'std',a:'emoji',nm:'Foodies|Lezzet Avcıları|Foodies',
 w:`Lasagne|Lazanya|Lasagne;Sushi|Suşi|Sushi;Döner|Döner|Doner kebab;Pfannkuchen|Pankek|Pancake;Knoblauchsoße|Sarımsak sosu|Garlic sauce;Mikrowelle|Mikrodalga|Microwave;Essstäbchen|Yemek çubukları|Chopsticks;Wassermelone|Karpuz|Watermelon;Kühlschrank|Buzdolabı|Fridge;Grillfest|Mangal|Barbecue;Zimtschnecke|Tarçınlı çörek|Cinnamon roll;Avocado|Avokado|Avocado;Chili|Acı biber|Chilli;Eiswaffel|Dondurma külahı|Ice cream cone;Bubble Tea|Bubble tea|Bubble tea;Pommes|Patates kızartması|Fries;Burger|Hamburger|Burger;Rechnung|Hesap|Bill;Trinkgeld|Bahşiş|Tip;Buffet|Açık büfe|Buffet;Ramen|Ramen|Ramen;Croissant|Kruvasan|Croissant;Ketchup|Ketçap|Ketchup;Lieferdienst|Paket servis|Food delivery`,
-k:`Kalte Pizza am Morgen ist besser als frische.|Sabah soğuk pizza, sıcağından iyidir.|Cold pizza in the morning beats fresh pizza.
+k:`Ein Sandwich schmeckt besser, wenn man es schräg durchschneidet.|Sandviç çapraz kesilince daha lezzetli olur.|A sandwich tastes better cut diagonally.
 Scharf ist kein Geschmack, sondern Schmerz.|Acı bir tat değil, acının ta kendisidir.|Spicy isn’t a flavour, it’s pain.
 Wer nichts bestellt, darf auch nicht mitessen.|Sipariş vermeyen başkasınınkinden yiyemez.|If you didn’t order, you don’t get a bite.
 Das Beste am Brot ist die Kruste.|Ekmeğin en güzel yeri kabuğudur.|The crust is the best part of bread.
 Nudeln darf man kleinschneiden.|Makarna kesilerek yenebilir.|Cutting up spaghetti is allowed.
-Rosinen ruinieren jeden Kuchen.|Kuru üzüm her keki mahveder.|Raisins ruin every cake.
+Das Leckerste hebt man sich immer bis zum Schluss auf.|En lezzetli lokma hep sona saklanır.|You always save the best bite for last.
 Selbst gekocht schmeckt immer besser als bestellt.|Ev yemeği her zaman siparişten lezzetlidir.|Home-cooked always beats takeaway.
 Man darf jeden Tag das Gleiche essen.|Her gün aynı şeyi yemek normaldir.|Eating the same thing every day is fine.
 Foto zuerst, Essen danach.|Önce fotoğraf, sonra yemek.|Photo first, food second.
@@ -74,8 +74,8 @@ r:`…die Gruppe schon am Eingang verlieren?|…grubu daha girişte kaybeder?|�
 …nach zwei Liedern schon die Schuhe ausziehen?|…iki şarkı sonra ayakkabılarını çıkarır?|…take their shoes off after two songs?
 …das ganze Konzert nur durchs Handy sehen?|…bütün konseri telefon ekranından izler?|…watch the whole gig through their phone?
 …am nächsten Tag keine Stimme mehr haben?|…ertesi gün sesi kısılır?|…have no voice left the next day?`,
-n:`…in einem Zelt geschlafen.|…çadırda uyumadım.|…slept in a tent.
-…im Regen weitergetanzt.|…yağmurda dans etmeye devam etmedim.|…kept dancing in the rain.
+n:`…auf dem Heimweg das ganze Konzert noch einmal nachgesungen.|…eve dönerken bütün konseri baştan söylemedim.|…sung the whole concert again on the way home.
+…ein Autogramm bekommen.|…birinden imza almadım.|…got an autograph.
 …bei einem Konzert Gänsehaut bekommen.|…bir konserde tüylerim diken diken olmadı.|…got goosebumps at a concert.
 …so getan, als würde ich den Songtext kennen.|…şarkının sözlerini biliyormuş gibi yapmadım.|…pretended to know the lyrics.
 …in einer Menschenmenge meine Freunde verloren.|…kalabalıkta arkadaşlarımı kaybetmedim.|…lost my friends in a crowd.
@@ -179,7 +179,7 @@ tt:`Was glauben hier alle über dich, obwohl es gar nicht stimmt?|Buradaki herke
 Wer aus der Runde kennt dich am besten und warum?|Gruptan seni en iyi kim tanıyor, neden?|Who here knows you best, and why?
 Welche Meinung von dir hast du komplett geändert?|Hangi konuda fikrini tamamen değiştirdin?|Which opinion of yours have you completely changed?
 Worauf bist du stolz, erzählst es aber nie?|Gurur duyup hiç anlatmadığın şey ne?|What are you proud of but never mention?
-Was war das Unangenehmste, das dir diesen Monat passiert ist?|Bu ay başına gelen en utandırıcı şey neydi?|What’s the most awkward thing that happened to you this month?
+Was war das Unangenehmste, was dir diesen Monat passiert ist?|Bu ay başına gelen en utandırıcı şey neydi?|What’s the most awkward thing that happened to you this month?
 Welchen Rat hättest du besser befolgt?|Keşke hangi tavsiyeyi dinleseydin?|Which advice should you have followed?
 Bei wem aus der Runde würdest du dich zuerst melden, wenn du Mist gebaut hast?|Başın derde girse gruptan ilk kimi ararsın?|Who here would you call first if you messed up?
 Was kannst du richtig schlecht, tust aber so, als könntest du es?|Yapamadığın halde yapabiliyormuş gibi davrandığın şey ne?|What are you terrible at but pretend you can do?`,
@@ -247,7 +247,7 @@ r:`…heimlich ein Werwolf sein?|…gizlice kurt adam olur?|…secretly be a wer
 …mit einer Taschenlampe schlafen?|…el feneriyle uyur?|…sleep with a torch?
 …bei Vollmond komplett durchdrehen?|…dolunayda tamamen çıldırır?|…go completely wild at full moon?
 …drei Nächte hintereinander nicht vor vier schlafen?|…üç gece üst üste dörtten önce uyumaz?|…stay up past four three nights running?
-…im Dunkeln über die eigenen Füße stolpern?|…karanlıkta kendi ayağına takılır?|…trip over their own feet in the dark?
+…nachts heimlich den Kühlschrank plündern?|…gece gizlice buzdolabını yağmalar?|…secretly raid the fridge at night?
 …allein in einer Hütte im Wald wohnen?|…ormandaki kulübede tek başına yaşar?|…live alone in a cabin in the woods?`},
 
 {id:'esk',t:'leg',a:'boom',nm:'Eskalation|Kontrolden Çıktı|Out of control',

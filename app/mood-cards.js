@@ -15,13 +15,13 @@ never:{c:`…heimlich das Handy meines Partners angeschaut.|…sevgilimin telefo
 …den Ex meines Partners gegoogelt.|…sevgilimin eski sevgilisini internette aramadım.|…looked up my partner’s ex online.
 …so getan, als würde ich schon schlafen.|…uyuyormuş gibi yapmadım.|…pretended to be asleep.
 …einen Liebesbrief geschrieben.|…aşk mektubu yazmadım.|…written a love letter.
-…im Regen geküsst.|…yağmurda öpüşmedim.|…kissed in the rain.
+…jemanden im Regen geküsst.|…yağmurda öpüşmedim.|…kissed in the rain.
 …heimlich geweint, weil ich jemanden vermisst hab.|…birini özleyip gizlice ağlamadım.|…secretly cried because I missed someone.
 …heimlich das Profilbild meines Schwarms gezoomt.|…hoşlandığım kişinin profil fotoğrafına gizlice zoom yapmadım.|…secretly zoomed in on my crush’s profile picture.
 …eine Ausrede erfunden, um länger zu bleiben.|…daha uzun kalmak için bahane uydurmadım.|…made up an excuse to stay longer.
 …mit Absicht spät geantwortet, um cool zu wirken.|…havalı görünmek için bilerek geç cevap vermedim.|…replied late on purpose to seem cool.
 …beim Kochen für ein Date alles anbrennen lassen.|…buluşma için yemek yaparken her şeyi yakmadım.|…burnt everything while cooking for a date.
-…den Namen vom Partner falsch gesagt.|…sevgilimin adını yanlış söylemedim.|…said my partner’s name wrong.
+…meinen Partner mit dem falschen Namen angesprochen.|…sevgilimin adını yanlış söylemedim.|…said my partner’s name wrong.
 …zusammen in einer Karaokebar gesungen.|…sevgilimle karaokede şarkı söylemedim.|…sung karaoke together with my partner.
 …heimlich alte Chats von uns gelesen.|…eski mesajlarımızı gizlice okumadım.|…secretly read our old chats.
 …mich vor den Eltern meines Partners blamiert.|…sevgilimin ailesinin önünde rezil olmadım.|…embarrassed myself in front of my partner’s parents.
@@ -52,17 +52,17 @@ x:`…einen One-Night-Stand gehabt.|…tek gecelik bir ilişki yaşamadım.|…h
 …mich nach einem Date direkt wieder beim Ex gemeldet.|…bir buluşmadan sonra hemen eski sevgilime yazmadım.|…texted my ex right after a date.
 …jemandem gesagt, ich sei Single, obwohl das nicht stimmte.|…sevgilim varken bekârım demedim.|…said I was single when I wasn’t.
 …beim Tanzen im Club jemanden Fremden geküsst.|…kulüpte dans ederken bir yabancıyı öpmedim.|…kissed a stranger while dancing in a club.`},
-rather:{c:`…beim Filmabend als Erstes einschlafen?|…film gecesinde önce uyuyakalır?|…fall asleep first on movie night?
+rather:{c:`…beim Kuscheln zuerst aufs Handy schauen?|…sarılırken ilk telefona bakar?|…check their phone first while cuddling?
 …nach einem Streit zuerst schreiben?|…kavgadan sonra ilk mesajı atar?|…text first after a fight?
 …die Decke klauen?|…gece yorganı çalar?|…steal the blanket?
 …den Jahrestag vergessen?|…yıl dönümünü unutur?|…forget the anniversary?
 …beim Navi-Ansagen die Nerven verlieren?|…yol tarif ederken sinirlenir?|…lose it while giving directions?
-…ein Haustier mit nach Hause bringen?|…eve habersiz bir hayvan getirir?|…bring home a pet unannounced?
+…das gemeinsame Ladekabel verstecken?|…ortak şarj kablosunu saklar?|…hide the charger you share?
 …beim Kochen die Küche verwüsten?|…yemek yaparken mutfağı savaş alanına çevirir?|…wreck the kitchen while cooking?
-…bei einem kitschigen Film weinen?|…romantik filmde ağlar?|…cry at a cheesy film?
+…auf jedem Pärchenfoto die Augen zuhaben?|…birlikte çekilen her fotoğrafta gözü kapalı çıkar?|…have their eyes shut in every couple photo?
 …eifersüchtig werden und es nicht zugeben?|…kıskanır ama itiraf etmez?|…get jealous and not admit it?
 …eine spontane Reise buchen?|…bir anda tatil ayarlar?|…book a spontaneous trip?
-…ein Geheimnis aus Versehen ausplaudern?|…yanlışlıkla sır verir?|…blurt out a secret?
+…das Geschenk schon vor dem Geburtstag verraten?|…hediyeyi doğum gününden önce ağzından kaçırır?|…give away the present before the birthday?
 …im Restaurant vom anderen Teller essen?|…restoranda diğerinin tabağından yer?|…eat off the other’s plate?
 …mehr Zeit im Bad brauchen?|…banyoda daha çok kalır?|…take longer in the bathroom?
 …den anderen im Spiel gewinnen lassen?|…diğerinin kazanmasına izin verir?|…let the other one win?
@@ -77,7 +77,7 @@ rather:{c:`…beim Filmabend als Erstes einschlafen?|…film gecesinde önce uyu
 …beim Abschied am längsten brauchen?|…vedalaşmayı en çok uzatır?|…take the longest to say goodbye?
 …heimlich Fotos vom anderen beim Schlafen machen?|…diğeri uyurken gizlice fotoğrafını çeker?|…secretly take photos of the other one sleeping?
 …im Urlaub alles bis auf die Minute planen?|…tatili dakikasına kadar planlar?|…plan a holiday down to the minute?`,
-x:`…dem Ex um 3 Uhr früh schreiben?|…gece üçte eski sevgilisine yazar?|…text their ex at 3 am?
+x:`…von der Party mit der falschen Jacke heimgehen?|…partiden yanlış montla eve döner?|…go home from the party in the wrong coat?
 …heute Abend noch jemanden küssen?|…bu akşam birini öper?|…kiss someone tonight?
 …auf einer Party rumknutschen?|…partide biriyle öpüşür?|…make out at a party?
 …nackt baden gehen?|…çıplak yüzmeye gider?|…go skinny dipping?
@@ -88,7 +88,7 @@ x:`…dem Ex um 3 Uhr früh schreiben?|…gece üçte eski sevgilisine yazar?|�
 …morgens heimlich verschwinden?|…sabah gizlice ortadan kaybolur?|…sneak out in the morning?
 …als Erstes betrunken sein?|…ilk sarhoş olan olur?|…be the first one drunk?
 …beim Strip-Poker freiwillig mitmachen?|…strip pokere gönüllü katılır?|…volunteer for strip poker?
-…sich in den besten Freund verlieben?|…en yakın arkadaşına âşık olur?|…fall for their best friend?
+…die Nummer vom Flirt falsch abspeichern?|…flörtünün numarasını yanlış kaydeder?|…save a flirt’s number wrong?
 …in der Umkleide rumknutschen?|…soyunma kabininde öpüşür?|…make out in a changing room?
 …ein doppeltes Liebesleben führen?|…çifte aşk hayatı yaşar?|…lead a double love life?
 …den schlechtesten Anmachspruch bringen?|…en kötü tavlama cümlesini kurar?|…use the worst chat-up line?
@@ -114,7 +114,7 @@ Wie sieht unser perfekter Tag aus?|Birlikte geçireceğimiz mükemmel gün nası
 Was erzählst du deinen Freunden über mich?|Arkadaşlarına benden nasıl bahsediyorsun?|What do you tell your friends about me?
 Wobei soll ich dich mehr unterstützen?|Sana hangi konuda daha çok destek olayım?|Where could I support you more?
 Wo siehst du uns in fünf Jahren?|Bizi beş yıl sonra nerede görüyorsun?|Where do you see us in five years?
-Welche Nachricht von mir hast du am öftesten gelesen?|En çok hangi mesajımı okudun?|Which of my messages have you read most often?
+Welche Nachricht von mir hast du am häufigsten gelesen?|En çok hangi mesajımı okudun?|Which of my messages have you read most often?
 Was wusstest du über mich, bevor wir uns kannten?|Tanışmadan önce benim hakkımda ne biliyordun?|What did you know about me before we met?
 Welches Outfit von mir magst du am liebsten?|En sevdiğin kıyafetim hangisi?|Which of my outfits do you like most?
 Was würdest du an unserem ersten Date ändern?|İlk buluşmamızda neyi değiştirirdin?|What would you change about our first date?
@@ -139,13 +139,13 @@ Würdest du mit deinem Ex nochmal etwas anfangen?|Eski sevgilinle yeniden bir ş
 Was war dein peinlichster Moment auf einem Date?|Bir buluşmadaki en utanç verici anın neydi?|What was your most embarrassing moment on a date?
 Welcher Anmachspruch hat bei dir wirklich funktioniert?|Hangi tavlama cümlesi sende gerçekten işe yaradı?|Which chat-up line actually worked on you?
 Wen hier würdest du auf ein Date einladen?|Buradan kimi buluşmaya davet ederdin?|Who here would you ask out on a date?
-Was war dein schlechtester Kuss?|En kötü öpüşmen nasıldı?|What was your worst kiss?
+Was schreibst du als Erstes, wenn dir jemand gefällt?|Birinden hoşlanınca ona ilk ne yazarsın?|What do you text first when you like someone?
 Wie lange hast du es am längsten als Single ausgehalten?|En uzun ne kadar süre bekâr kaldın?|What’s the longest you’ve been single?
 Hast du schon mal etwas mit dem Ex von einem Freund gehabt?|Hiç bir arkadaşının eski sevgilisiyle bir şey yaşadın mı?|Have you ever had something with a friend’s ex?
 Was macht eine Person für dich sofort unattraktiv?|Bir insanı senin için anında itici yapan ne?|What makes a person instantly unattractive to you?
 Welche Dating-App-Nachricht bereust du?|Flört uygulamasında hangi mesajından pişmansın?|Which dating app message do you regret?
 Wann hast du das letzte Mal jemanden geküsst?|En son ne zaman birini öptün?|When did you last kiss someone?
-Was war das Verrückteste, das du für einen Flirt gemacht hast?|Flört için yaptığın en çılgınca şey neydi?|What’s the craziest thing you’ve done for a fling?`},
+Welche Ausrede hast du benutzt, um ein Date zu beenden?|Bir buluşmayı bitirmek için hangi bahaneyi uydurdun?|What excuse have you used to end a date?`},
 todp:{c:`Mach deinem Gegenüber drei ehrliche Komplimente.|Karşındakine üç içten iltifat et.|Give the other person three honest compliments.
 Schaut euch 30 Sekunden in die Augen, ohne zu lachen.|30 saniye gülmeden göz göze bakın.|Look into each other’s eyes for 30 seconds without laughing.
 Mach ein Selfie mit deinem Gegenüber – mit dem lustigsten Gesicht.|Karşındakiyle en komik suratla selfie çek.|Take a selfie together with your silliest faces.
@@ -219,7 +219,7 @@ x:`Was war dein schlechtestes Date aller Zeiten?|Hayatının en kötü buluşmas
 Wen aus der Runde findest du am attraktivsten?|Gruptan en çekici kimi buluyorsun?|Who here do you find most attractive?
 Worauf stehst du, was keiner vermuten würde?|Kimsenin tahmin etmeyeceği neye düşkünsün?|What are you into that nobody would guess?
 Wie viele Leute hast du schon geküsst?|Bugüne kadar kaç kişiyi öptün?|How many people have you kissed?
-Was war das Peinlichste, das dir betrunken passiert ist?|Sarhoşken başına gelen en utanç verici şey neydi?|What’s the most embarrassing thing you’ve done drunk?
+Was war das Peinlichste, was dir betrunken passiert ist?|Sarhoşken başına gelen en utanç verici şey neydi?|What’s the most embarrassing thing you’ve done drunk?
 Hast du schon mal jemanden betrogen?|Hiç birini aldattın mı?|Have you ever cheated on someone?
 Würdest du etwas mit einem Freund anfangen?|Bir arkadaşınla bir şeyler yaşar mıydın?|Would you get involved with a friend?
 Welcher Promi dürfte alles?|Hangi ünlüye her şey serbest?|Which celebrity gets a free pass?
@@ -227,14 +227,14 @@ Was ist dein bester Trick beim Flirten?|Flört ederken en iyi numaran ne?|What�
 Wann warst du das letzte Mal so richtig verknallt?|En son ne zaman birine sırılsıklam âşık oldun?|When did you last have a massive crush?
 Was findest du im Bett wichtiger: kuscheln oder schlafen?|Yatakta hangisi daha önemli: sarılmak mı uyumak mı?|What matters more in bed: cuddling or sleeping?
 Hast du noch Fotos von deinem Ex?|Eski sevgilinin fotoğrafları hâlâ duruyor mu?|Do you still have photos of your ex?
-Was war dein schlimmster Korb?|En kötü nasıl reddedildin?|What’s the worst rejection you’ve had?
+Wie hast du jemandem am nettesten einen Korb gegeben?|Birini en kibar nasıl reddettin?|What’s the nicest way you’ve ever turned someone down?
 Welche Dating-Lüge hast du schon erzählt?|Buluşmalarda hangi yalanı söyledin?|Which dating lie have you told?
 Was darf deine Mutter nie über dich erfahren?|Annenin asla öğrenmemesi gereken şey ne?|What must your mum never find out about you?
 Was war dein kürzester Flirt?|En kısa flörtün ne kadar sürdü?|What was your shortest fling?
 Welche rote Flagge hast du bei jemandem ignoriert?|Birinde hangi kötü işareti görmezden geldin?|Which red flag did you ignore in someone?
 Wem aus der Runde würdest du deinen Bruder oder deine Schwester niemals vorstellen?|Gruptan kimi kardeşinle asla tanıştırmazdın?|Who here would you never introduce to your sibling?
 Was war deine peinlichste Nachricht um 3 Uhr früh?|Gece 3’te attığın en utanç verici mesaj neydi?|What was your most embarrassing 3 a.m. message?
-Hast du schon mal so getan, als wärst du betrunkener als du warst?|Hiç olduğundan daha sarhoş gibi davrandın mı?|Have you ever pretended to be drunker than you were?
+Hast du schon mal so getan, als wärst du betrunkener, als du warst?|Hiç olduğundan daha sarhoş gibi davrandın mı?|Have you ever pretended to be drunker than you were?
 Was ist der seltsamste Ort, an dem du je geflirtet hast?|Flört ettiğin en garip yer neresiydi?|What’s the strangest place you’ve ever flirted?
 Wie viele Leute hast du auf Dating-Apps schon getroffen?|Flört uygulamalarından kaç kişiyle buluştun?|How many people have you met from dating apps?
 Wer aus der Runde wäre dein perfekter Wingman?|Gruptan flörtte sana en iyi kim yardım ederdi?|Who here would be your perfect wingman?

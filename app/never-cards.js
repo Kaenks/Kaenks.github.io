@@ -13,12 +13,12 @@ de:{f:`…einen ganzen Tag im Bett verbracht.
 …im Meer geschwommen.
 …einen Schneemann gebaut.
 …bei einem Spiel absichtlich verloren.
-…meinen Namen falsch geschrieben bekommen.
+…erlebt, dass jemand meinen Namen falsch schreibt.
 …den ganzen Tag nur Süßes gegessen.
 …einen Film mehr als fünfmal gesehen.
 …im Zelt übernachtet.
 …eine Pflanze sterben lassen.
-…gesungen, obwohl jemand zuhört.
+…gesungen, obwohl jemand zugehört hat.
 …in der Schule eine Strafarbeit bekommen.
 …ein Buch in einem Tag gelesen.
 …mit vollem Mund gesprochen und mich verschluckt.
@@ -50,7 +50,7 @@ p:`…eine Nachricht an die falsche Person geschickt.
 …einen Dance-Trend gefilmt.
 …eine Prüfung komplett verpennt.
 …ein Date gehabt, das richtig schiefging.
-…„bin gleich da“ geschrieben und war noch zu Hause.
+…„bin gleich da“ geschrieben, obwohl ich noch zu Hause war.
 …mich in der Öffentlichkeit richtig blamiert.
 …einen Screenshot an die falsche Person geschickt.
 …mir die Haare selbst geschnitten.

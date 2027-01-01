@@ -13,7 +13,7 @@ Wen aus dieser Runde kennst du am wenigsten?
 Was ist dein größter Fehlkauf?
 Was würdest du tun, wenn du einen Tag unsichtbar wärst?
 Wer war dein erster Schwarm?
-Was ist das Kindischste, das du heute noch machst?
+Was ist das Kindischste, was du heute noch machst?
 Welche Serie schaust du heimlich?
 Was war der dümmste Grund, warum du geweint hast?
 Was ist das Peinlichste in deinem Suchverlauf? (Nur grob!)
@@ -22,20 +22,20 @@ Was ist deine schlechteste Angewohnheit?
 Hast du schon mal so getan, als wärst du krank?
 Welchen Promi findest du heimlich richtig gut?
 Was war dein peinlichstes Outfit?
-Was ist das Mutigste, das du je gemacht hast?
+Was ist das Mutigste, was du je gemacht hast?
 Mit wem aus der Runde würdest du einen Tag lang tauschen?
 Welches Geheimnis hast du am längsten behalten?
 Was denkst du ehrlich über die Person links von dir?
 Wann hast du zuletzt jemanden geghostet?
-Was ist das Seltsamste, das du je gegessen hast?
+Was ist das Seltsamste, was du je gegessen hast?
 Welchen Spitznamen hattest du als Kind?
 Was würdest du an dir sofort ändern, wenn du könntest?
-Was ist das Peinlichste, das du je laut gesagt hast, ohne es zu merken?
+Was ist das Peinlichste, was du je laut gesagt hast, ohne es zu merken?
 Welche Lüge hast du als Kind am längsten aufrechterhalten?
 Welches Essen würdest du nie wieder essen – und warum?
 Was ist dein heimlicher Lieblingssong, den niemand kennen soll?
 Wann hast du zuletzt so richtig gelacht – worüber?
-Was ist das Nervigste, das du regelmäßig machst?
+Was ist das Nervigste, was du regelmäßig machst?
 Welche Eigenschaft magst du an dir am meisten?
 Wenn du einen Monat lang jemand anderes sein könntest – wer?
 Was ist die schlechteste Ausrede, mit der du durchgekommen bist?
@@ -46,21 +46,21 @@ Was hast du früher geglaubt, das völlig falsch war?
 Was wäre dein Lebensmotto auf einem T-Shirt?
 Welche Regel deiner Eltern hast du am häufigsten gebrochen?
 Wovon träumst du, traust dich aber nicht?
-Was ist das Seltsamste, das dich zum Weinen bringt?
+Was ist das Seltsamste, was dich zum Weinen bringt?
 Welche Person hier würde in einem Horrorfilm als Erste sterben?
 Was würdest du tun, wenn du morgen 1 Million Euro hättest?
 Welche App würdest du sofort löschen, wenn du müsstest?
 Was war dein peinlichster Moment in der Öffentlichkeit?
 Welche Gewohnheit von dir würde hier niemand vermuten?
-Was ist das Wertvollste, das du besitzt?
+Was ist das Wertvollste, was du besitzt?
 Welchen Fehler würdest du gern ungeschehen machen?
-Was war das Beste, das dir dieses Jahr passiert ist?
+Was war das Beste, was dir dieses Jahr passiert ist?
 Welche Nachricht hast du zuletzt gelöscht, bevor du sie abgeschickt hast?
 Was war dein schlimmster Haarschnitt?
 Bei wem aus dieser Runde würdest du dich entschuldigen – und wofür?
 Was tust du, wenn dich garantiert niemand sieht?
 Welchen Rat gibst du gern, hältst dich aber selbst nicht daran?
-Was ist das Teuerste, das du je verloren hast?
+Was ist das Teuerste, was du je verloren hast?
 Worauf bist du heimlich neidisch?
 Was war dein peinlichster Versprecher?
 Wann hast du zuletzt so getan, als hättest du alles verstanden?
@@ -90,30 +90,30 @@ Iss einen Snack, ohne die Hände zu benutzen.
 Tausch für eine Runde den Platz mit jemandem deiner Wahl.
 Erklär, wie man Spaghetti kocht – als Pirat.
 Rappe vier Zeilen über die Person links von dir.
-Balanciere 30 Sekunden auf einem Bein mit geschlossenen Augen.
+Nenn in 15 Sekunden fünf Dinge, die rot sind.
 Lass die Gruppe dein Handy-Hintergrundbild für einen Tag aussuchen.
 Schreib einen Satz mit deiner schwachen Hand und zeig ihn.
 Bleib 20 Sekunden lang eine Statue – egal was die anderen machen.
 Erzähl eine erfundene Geschichte, wie du heute hier gelandet bist.
-Sprich die nächsten 2 Runden in Reimen.
+Erfinde einen Feiertag und erklär, wie man ihn feiert.
 Mach 20 Sekunden lang ein Tier nach – die anderen raten.
 Erzähl einen Witz, ohne selbst zu lachen.
-Mach 20 Sekunden lang ein Tier nach, bis es jemand errät.
+Sprich 30 Sekunden lang wie ein Roboter, dessen Akku leer wird.
 Tanz 30 Sekunden zu einem Song, den die Runde aussucht.
 Imitiere einen bekannten Promi, bis es jemand errät.
 Halte eine 30-Sekunden-Rede über Socken, als wärst du Präsident.
-Sing den Refrain deines Lieblingssongs so laut du kannst.
+Summ ein Lied, bis es jemand errät.
 Mach 15 Liegestütze oder 30 Hampelmänner.
-Versuche 1 Minute lang, nicht zu blinzeln.
+Sag das Alphabet auf, aber lass jeden dritten Buchstaben weg.
 Sag 10 Sekunden lang alles rückwärts.
 Lass jemanden dein Handy nehmen und ein lustiges Selfie mit dir machen.
 Gib jedem in der Runde einen neuen Spitznamen.
 Erzähl die Geschichte von Rotkäppchen in 30 Sekunden, aber als Nachrichtensprecher.
-Mach deine beste Model-Pose und halte sie 20 Sekunden.
+Erklär jemandem aus dem Jahr 1500 dein Handy.
 Balanciere ein Buch auf dem Kopf und geh einmal durch den Raum.
-Sprich bis zu deinem nächsten Zug mit einem Akzent deiner Wahl.
+Beginn bis zu deinem nächsten Zug jeden Satz mit „Liebe Gäste“.
 Mach ein Gedicht über die Person rechts von dir.
-Iss etwas, ohne deine Hände zu benutzen.
+Stapel drei Gegenstände vom Tisch, ohne dass der Turm umfällt.
 Zeig deinen besten Tanzmove.
 Mach 30 Sekunden Beatbox.
 Spiel eine Szene aus deinem Lieblingsfilm nach.
@@ -123,7 +123,7 @@ Mach eine 20-Sekunden-Werbung für das Getränk vor dir.
 Erklär 30 Sekunden lang, warum du Präsident werden solltest.
 Sprich bis zu deinem nächsten Zug nur im Flüsterton.
 Mach jedem in der Runde ein ehrliches Kompliment.
-Stell ein Tier dar, bis jemand es errät.
+Stell pantomimisch dar, was du heute Morgen gemacht hast.
 Sing den Refrain deines Lieblingslieds, ohne den Text zu benutzen.
 Steh 30 Sekunden auf einem Bein und zähl rückwärts.
 Verkauf der Runde in 30 Sekunden einen Gegenstand vom Tisch.
@@ -135,15 +135,15 @@ Was war dein peinlichster Flirtversuch?
 Hast du schon mal jemanden heimlich gestalkt? Wen (ungefähr)?
 Was war die peinlichste Nachricht, die du an die falsche Person geschickt hast?
 In wen warst du heimlich verknallt, als du jünger warst?
-Was ist das Kitschigste, das du je für jemanden gemacht hast?
-Welche Person hier hat den besten Style – und wer den schlechtesten?
+Was ist das Kitschigste, was du je für jemanden gemacht hast?
+Welche Person hier hat den besten Style?
 Was ist das Letzte, was du über jemanden gegoogelt hast?
 Hast du schon mal so getan, als ob du jemanden nicht siehst?
 Wer hier würde am ehesten im Reality-TV landen?
 Welches Geheimnis hast du noch nie jemandem erzählt (das du jetzt erzählen kannst)?
 Was war dein schlimmster Korb?
 Mit welchem Promi hättest du gern ein Date?
-Was ist das Unhöflichste, das du je zu jemandem gesagt hast?
+Was ist das Unhöflichste, was du je zu jemandem gesagt hast?
 Hast du schon mal ein Geschenk weiterverschenkt?
 Wen hier würdest du nachts um 3 anrufen, wenn du Hilfe brauchst?
 Was denkst du ehrlich über deinen letzten Ex oder Schwarm?
@@ -152,14 +152,14 @@ Was war dein schlimmster Kuss (oder Beinahe-Kuss)?
 Was ist die größte Lüge in deinem Social-Media-Profil?
 Wem aus dieser Runde würdest du nie dein Passwort geben?
 Wen hast du zuletzt heimlich beneidet?
-Was ist das Verrückteste, das du für einen Schwarm gemacht hast?
-Was würdest du an der Person links von dir ändern?
+Was ist das Verrückteste, was du für einen Schwarm gemacht hast?
+Was kann die Person links von dir besser als du?
 Welches peinliche Foto von dir sollte nie jemand sehen?`,
 pw:`Lass die Runde eine Nachricht an deinen Gruppenchat schreiben (nichts Gemeines).
 Zeig das letzte Foto, das du gemacht hast.
 Lies deine letzte Sprachnachricht vor oder spiel sie ab.
 Lass jemanden deine letzten 5 Emojis vorlesen.
-Mach jedem hier ein ehrliches, aber nettes Kompliment.
+Lass die Runde entscheiden, welche Filmrolle zu dir passt.
 Ruf jemanden aus deinen Kontakten an und sag „Ich hab an dich gedacht“.
 Poste eine Story mit einem Foto, das die Runde aussucht.
 Lass dir mit abwaschbarem Stift einen Schnurrbart malen.
@@ -270,30 +270,30 @@ Ellerini kullanmadan bir atıştırmalık ye.
 Bir tur boyunca istediğin biriyle yer değiştir.
 Makarnanın nasıl pişirildiğini korsan gibi anlat.
 Solundaki kişi hakkında dört satır rap yap.
-Gözlerin kapalı 30 saniye tek ayak üstünde dur.
+15 saniyede kırmızı olan beş şey say.
 Grup bir günlüğüne telefonunun duvar kâğıdını seçsin.
 Zayıf elinle bir cümle yaz ve göster.
 Diğerleri ne yaparsa yapsın 20 saniye heykel gibi dur.
 Bugün buraya nasıl geldiğine dair uydurma bir hikâye anlat.
-Sonraki 2 tur boyunca kafiyeli konuş.
+Bir bayram uydur ve nasıl kutlandığını anlat.
 20 saniye bir hayvanı taklit et – diğerleri tahmin etsin.
 Kendin gülmeden bir fıkra anlat.
-Biri bilene kadar 20 saniye bir hayvanı taklit et.
+30 saniye boyunca pili biten bir robot gibi konuş.
 Grubun seçtiği bir şarkıyla 30 saniye dans et.
 Ünlü birini biri tahmin edene kadar taklit et.
 Cumhurbaşkanıymış gibi çoraplar hakkında 30 saniyelik konuşma yap.
-En sevdiğin şarkının nakaratını avazın çıktığı kadar söyle.
+Biri bilene kadar bir şarkı mırıldan.
 15 şınav çek ya da 30 kez zıpla.
-1 dakika gözünü kırpmamaya çalış.
+Alfabeyi say ama her üçüncü harfi atla.
 10 saniye boyunca her şeyi tersten söyle.
 Biri telefonunu alıp seninle komik bir selfie çeksin.
 Gruptaki herkese yeni bir lakap tak.
 Kırmızı Başlıklı Kız’ı 30 saniyede haber spikeri gibi anlat.
-En iyi model pozunu ver ve 20 saniye tut.
+1500 yılından gelen birine telefonunu anlat.
 Başında bir kitap dengeleyerek odada bir tur at.
-Bir sonraki turuna kadar istediğin bir aksanla konuş.
+Bir sonraki turuna kadar her cümleye „Sayın misafirler“ diye başla.
 Sağındaki kişi hakkında bir şiir yaz.
-Ellerini kullanmadan bir şey ye.
+Masadan üç eşyayı devirmeden üst üste koy.
 En iyi dans hareketini göster.
 30 saniye beatbox yap.
 En sevdiğin filmden bir sahne canlandır.
@@ -303,7 +303,7 @@ Grup sana bir kelime söylesin, onun hakkında 15 saniye rap yap.
 Neden başkan olman gerektiğini 30 saniye anlat.
 Bir sonraki sırana kadar sadece fısılda.
 Gruptaki herkese içten bir iltifat et.
-Biri bilene kadar bir hayvanı canlandır.
+Bu sabah ne yaptığını konuşmadan, hareketlerle anlat.
 En sevdiğin şarkının nakaratını sözsüz söyle.
 30 saniye tek ayak üstünde dur ve geriye say.
 Masadaki bir eşyayı 30 saniyede gruba sat.
@@ -316,7 +316,7 @@ Hiç birini gizlice stalkladın mı? Kimi (aşağı yukarı)?
 Yanlış kişiye gönderdiğin en utanç verici mesaj neydi?
 Daha küçükken gizlice kime âşıktın?
 Biri için yaptığın en klişe romantik şey neydi?
-Buradaki en şık kişi kim – ve en kötü giyinen?
+Buradaki en şık kişi kim?
 En son biri hakkında Google’da ne aradın?
 Hiç birini görmemiş gibi yaptın mı?
 Buradan kim bir reality şova katılırdı?
@@ -333,13 +333,13 @@ Sosyal medya profilindeki en büyük yalan ne?
 Bu gruptan kime şifreni asla vermezdin?
 En son kimi gizlice kıskandın?
 Hoşlandığın biri için yaptığın en çılgın şey neydi?
-Solundaki kişide neyi değiştirirdin?
+Solundaki kişi neyi senden daha iyi yapıyor?
 Kimsenin görmemesi gereken utanç verici fotoğrafın hangisi?`,
 pw:`Grup senin grup sohbetine bir mesaj yazsın (kırıcı bir şey olmasın).
 Çektiğin son fotoğrafı göster.
 Son sesli mesajını oku ya da dinlet.
 Biri son kullandığın 5 emojiyi okusun.
-Buradaki herkese dürüst ama nazik bir iltifat et.
+Grup sana hangi film rolünün yakıştığına karar versin.
 Rehberinden birini ara ve „Aklıma geldin“ de.
 Grubun seçtiği bir fotoğrafla hikâye paylaş.
 Suyla çıkan kalemle sana bıyık çizsinler.
@@ -450,30 +450,30 @@ Eat a snack without using your hands.
 Swap seats with anyone you like for one round.
 Explain how to cook spaghetti – as a pirate.
 Rap four lines about the person on your left.
-Balance on one leg with your eyes closed for 30 seconds.
+Name five red things in 15 seconds.
 Let the group pick your phone wallpaper for a day.
 Write a sentence with your weaker hand and show it.
 Stay frozen like a statue for 20 seconds, whatever the others do.
 Tell a made-up story about how you ended up here today.
-Speak in rhymes for the next 2 rounds.
+Invent a holiday and explain how people celebrate it.
 Act out an animal for 20 seconds – the others guess.
 Tell a joke without laughing yourself.
-Imitate an animal for 20 seconds until someone guesses it.
+Talk like a robot running out of battery for 30 seconds.
 Dance for 30 seconds to a song the group picks.
 Impersonate a famous person until someone guesses who.
 Give a 30-second speech about socks as if you were president.
-Sing the chorus of your favourite song as loud as you can.
+Hum a song until someone guesses it.
 Do 15 push-ups or 30 jumping jacks.
-Try not to blink for 1 minute.
+Say the alphabet, but skip every third letter.
 Say everything backwards for 10 seconds.
 Let someone take your phone and snap a funny selfie with you.
 Give everyone in the group a new nickname.
 Tell the story of Little Red Riding Hood in 30 seconds as a news anchor.
-Strike your best model pose and hold it for 20 seconds.
+Explain your phone to someone from the year 1500.
 Balance a book on your head and walk once across the room.
-Speak with an accent of your choice until your next turn.
+Start every sentence with “Dear guests” until your next turn.
 Make up a poem about the person on your right.
-Eat something without using your hands.
+Stack three things from the table without the tower falling over.
 Show your best dance move.
 Beatbox for 30 seconds.
 Act out a scene from your favourite film.
@@ -483,7 +483,7 @@ Do a 20-second commercial for the drink in front of you.
 Explain for 30 seconds why you should be president.
 Only whisper until your next turn.
 Give everyone in the group an honest compliment.
-Act out an animal until someone guesses it.
+Act out what you did this morning without saying a word.
 Sing the chorus of your favourite song without using the words.
 Stand on one leg for 30 seconds and count backwards.
 Sell the group something from the table in 30 seconds.
@@ -496,7 +496,7 @@ Have you ever secretly stalked someone online? Who (roughly)?
 What’s the most embarrassing message you sent to the wrong person?
 Who did you have a secret crush on when you were younger?
 What’s the cheesiest thing you’ve ever done for someone?
-Who here has the best style – and who has the worst?
+Who here has the best style?
 What’s the last thing you googled about someone?
 Have you ever pretended not to see someone?
 Who here is most likely to end up on reality TV?
@@ -513,13 +513,13 @@ What’s the biggest lie on your social media profile?
 Who in this group would you never give your password to?
 Who did you last secretly envy?
 What’s the craziest thing you’ve done for a crush?
-What would you change about the person on your left?
+What is the person on your left better at than you?
 Which embarrassing photo of you should nobody ever see?`,
 pw:`Let the group write a message in your group chat (nothing mean).
 Show the last photo you took.
 Read out or play your last voice note.
 Let someone read out your last 5 emojis.
-Give everyone here an honest but kind compliment.
+Let the group decide which film role suits you.
 Call someone from your contacts and say “I was just thinking about you”.
 Post a story with a photo the group picks.
 Let someone draw a moustache on you with a washable pen.

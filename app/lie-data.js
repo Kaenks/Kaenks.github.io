@@ -42,19 +42,19 @@ Videospiele, die ich komplett durchgespielt habe
 Dinge, die ich schon mal im Urlaub verloren oder vergessen habe`,
 story:`Was war dein peinlichster Moment in der Schule?
 Hast du schon mal einen Promi getroffen? Wen und wo?
-Was ist das Verrückteste, das du im Urlaub erlebt hast?
+Was ist das Verrückteste, was du im Urlaub erlebt hast?
 Wann hast du zuletzt richtig Ärger bekommen – und wofür?
-Was ist das Teuerste, das du je kaputt gemacht hast?
+Was ist das Teuerste, was du je kaputt gemacht hast?
 Was war dein schlimmstes Date?
 Was hast du schon mal bei einem Wettbewerb gewonnen?
 Woher hast du deine auffälligste Narbe oder Verletzung?
 Was ist dir im Flugzeug oder Zug Peinliches passiert?
 Wovor hattest du als Kind richtig Angst?
-Was ist das Seltsamste, das du je gegessen hast?
+Was ist das Seltsamste, was du je gegessen hast?
 Was war dein allererster Job?
 Wann bist du mal ganz knapp einer Katastrophe entkommen?
 Welche Lüge hast du deinen Eltern mal erzählt?
-Was ist das Mutigste, das du je gemacht hast?
+Was ist das Mutigste, was du je gemacht hast?
 Warst du schon mal im Fernsehen, Radio oder in der Zeitung?
 Was hast du auf einer Party gemacht, das du bereust?
 Was war das verrückteste Haustier in deinem Leben?
@@ -63,7 +63,7 @@ Hast du dir schon mal etwas gebrochen? Wie ist es passiert?
 Was ist der weiteste Ort, an den du je gereist bist?
 Was war das schlimmste Geschenk, das du je bekommen hast?
 Hast du schon mal eine Wette verloren? Was musstest du tun?
-Was ist das Verrückteste, das du für Geld gemacht hast?
+Was ist das Verrückteste, was du für Geld gemacht hast?
 Was ist dir beim Sport Peinliches passiert?
 Was war deine dümmste Idee als Kind?
 Wann hast du dich mal so richtig verlaufen?
@@ -71,15 +71,15 @@ Hattest du schon mal Streit mit einem Tier, zum Beispiel einer Möwe?
 Was hast du dir gekauft und nie benutzt?
 Wer hat dich mal richtig reingelegt?
 Was hast du mal so falsch verstanden, dass es peinlich wurde?
-Was ist das Spontanste, das du je gemacht hast?
+Was ist das Spontanste, was du je gemacht hast?
 Was war dein schlimmster Haarschnitt?
 Was hast du in der Schule mal angestellt?
-Was ist das Lustigste, das dir beim Arzt passiert ist?
+Was ist das Lustigste, was dir beim Arzt passiert ist?
 Welchen Rekord hältst du in deiner Familie?
 Was war dein bestes Schnäppchen?
 Was ist das Erste, was du mit einem Lottogewinn gekauft hast – oder kaufen würdest?
 Welche Berühmtheit hat dir schon mal geantwortet oder deinen Post geliked?
-Was ist das Peinlichste, das deine Eltern je über dich erzählt haben?`},
+Was ist das Peinlichste, was deine Eltern je über dich erzählt haben?`},
 tr:{list:`Gittiğim ülkeler
 Canlı gördüğüm ünlüler
 Kırdığım ya da bozduğum şeyler

@@ -6,26 +6,26 @@ Was war dein peinlichster Moment im letzten Jahr?
 Welche App öffnest du als Erstes am Morgen?
 Was würdest du mit 1 Million Euro als Erstes machen?
 Was ist deine geheime Lieblingsserie?
-Welche Eigenschaft magst du an dir am meisten?
+Welches Lob hörst du am liebsten?
 Was nervt dich an anderen Leuten am meisten?
-Was war das Mutigste, das du je getan hast?
+Was war das Mutigste, was du je getan hast?
 Wer war dein Kindheitsheld?
-Was ist das Verrückteste, das du je gegessen hast?
+Was ist das Verrückteste, was du je gegessen hast?
 Welchen Job würdest du nie im Leben machen?
 Wenn du einen Tag jemand aus dieser Runde sein könntest – wer?
-Was ist deine schlechteste Angewohnheit?
-Welches Geheimnis hast du am längsten für dich behalten?
+Worin bist du hoffnungslos schlecht?
+Was würdest du tun, wenn heute niemand etwas von dir wollte?
 Was würdest du tun, wenn du unsichtbar wärst?
-Wovor hast du richtig Angst?
+Vor welcher Kleinigkeit drückst du dich immer?
 Welcher Song bringt dich immer zum Tanzen?
-Was ist das Netteste, das jemand je für dich getan hat?
+Was ist das Netteste, was jemand je für dich getan hat?
 Welche Lüge erzählst du am häufigsten?
 Wohin würdest du sofort auswandern?
-Wer war dein erster Schwarm?
+Woran merkt man, dass du verknallt bist?
 Welche drei Dinge nimmst du auf eine einsame Insel mit?
-Was ist dein größter Fehlkauf?
+Welches Geschenk hast du sofort geliebt?
 Was würdest du an deinem Leben sofort ändern?
-Was war dein schlimmster Haarschnitt?
+Welches Foto von dir magst du am liebsten und warum?
 Was kannst du richtig gut, aber keiner weiß es?
 Welche Superkraft hättest du gern?
 Wen aus der Runde kennst du am längsten?
@@ -37,10 +37,10 @@ Was würdest du deinem 12-jährigen Ich sagen?
 Wann hast du das letzte Mal richtig geweint?
 Was bereust du am meisten?
 Welche Person würdest du gern einmal treffen?
-Was ist das Kindischste, das du noch machst?
+Worüber lachst du, obwohl es eigentlich nicht lustig ist?
 Worüber kannst du stundenlang reden?
 Was ist dein Plan für die nächsten 5 Jahre?
-Was würdest du tun, wenn du einen Tag unsichtbar wärst?
+Wofür würdest du mitten in der Nacht aufstehen?
 Welcher Satz macht dich sofort wütend?
 Wann warst du das letzte Mal richtig stolz auf dich?
 Was denken Leute oft Falsches über dich?
@@ -48,8 +48,8 @@ Welche Regel würdest du sofort abschaffen?
 Welches Lied beschreibt gerade dein Leben?
 Wer aus dieser Runde kennt dich am besten?
 Was hast du noch nie jemandem hier erzählt?
-Welche Eigenschaft hättest du gern von deinem besten Freund?
-Was war dein bester Zufall?
+Was würdest du dir gern von deinem besten Freund abschauen?
+Was war der schönste Zufall in deinem Leben?
 Worauf könntest du nie verzichten?
 Welcher Geruch erinnert dich an deine Kindheit?
 Womit kann man dich sofort aufheitern?`,
@@ -59,26 +59,26 @@ Geçen yılki en utanç verici anın neydi?
 Sabah ilk hangi uygulamayı açıyorsun?
 1 milyon euron olsa ilk ne yapardın?
 Gizlice izlediğin favori dizin ne?
-Kendinde en çok hangi özelliği seviyorsun?
+En çok hangi övgüyü duymak hoşuna gider?
 Başkalarında seni en çok ne sinirlendirir?
 Yaptığın en cesur şey neydi?
 Çocukluk kahramanın kimdi?
 Yediğin en çılgın şey neydi?
 Hayatta asla yapmayacağın iş hangisi?
 Bir günlüğüne bu gruptan biri olabilsen – kim olurdun?
-En kötü alışkanlığın ne?
-En uzun süre sakladığın sır ne?
+Hangi konuda hiç yeteneğin yok?
+Bugün kimse senden bir şey istemeseydi ne yapardın?
 Görünmez olsaydın ne yapardın?
-Seni en çok ne korkutur?
+Hangi küçük işten hep kaçarsın?
 Hangi şarkı seni her zaman dans ettirir?
 Birinin senin için yaptığı en güzel şey neydi?
 En sık söylediğin yalan ne?
 Hemen hangi ülkeye taşınırdın?
-İlk platonik aşkın kimdi?
+Âşık olduğun nereden anlaşılır?
 Issız bir adaya hangi üç şeyi götürürdün?
-Aldığına en çok pişman olduğun şey ne?
+Hangi hediyeyi görür görmez çok sevdin?
 Hayatında hemen neyi değiştirirdin?
-En kötü saç kesimin neydi?
+En sevdiğin fotoğrafın hangisi ve neden?
 Çok iyi yaptığın ama kimsenin bilmediği şey ne?
 Hangi süper gücün olsun isterdin?
 Bu gruptan en uzun zamandır kimi tanıyorsun?
@@ -90,10 +90,10 @@ Herkesin iğrenç bulduğu ama senin sevdiğin yemek ne?
 En son ne zaman gerçekten ağladın?
 En çok neye pişmansın?
 Bir kez tanışmak istediğin kişi kim?
-Hâlâ yaptığın en çocukça şey ne?
+Aslında komik olmadığı hâlde neye gülersin?
 Saatlerce hangi konuda konuşabilirsin?
 Önümüzdeki 5 yıl için planın ne?
-Bir gün görünmez olsaydın ne yapardın?
+Gecenin bir yarısı ne için kalkarsın?
 Hangi cümle seni anında sinirlendirir?
 En son ne zaman kendinle gerçekten gurur duydun?
 İnsanlar senin hakkında en çok neyi yanlış biliyor?
@@ -112,26 +112,26 @@ What was your most embarrassing moment last year?
 Which app do you open first in the morning?
 What would you do first with a million euros?
 What’s your secret favourite series?
-Which of your own qualities do you like most?
+What kind of praise do you like hearing most?
 What annoys you most about other people?
 What’s the bravest thing you’ve ever done?
 Who was your childhood hero?
 What’s the craziest thing you’ve ever eaten?
 Which job would you never do?
 If you could be someone here for a day – who?
-What’s your worst habit?
-What secret have you kept the longest?
+What are you hopelessly bad at?
+What would you do if nobody needed anything from you today?
 What would you do if you were invisible?
-What are you really scared of?
+Which small task do you always avoid?
 Which song always makes you dance?
 What’s the nicest thing someone ever did for you?
 What lie do you tell most often?
 Where would you move to right away?
-Who was your first crush?
+How can people tell you have a crush?
 Which three things would you take to a desert island?
-What’s your worst purchase?
+What present did you love straight away?
 What would you change about your life right now?
-What was your worst haircut?
+Which photo of yourself do you like best, and why?
 What are you really good at that nobody knows?
 Which superpower would you want?
 Who here have you known the longest?
@@ -143,10 +143,10 @@ What would you tell your 12-year-old self?
 When did you last really cry?
 What do you regret most?
 Who would you love to meet once?
-What’s the most childish thing you still do?
+What makes you laugh even though it isn’t really funny?
 What could you talk about for hours?
 What’s your plan for the next 5 years?
-What would you do if you were invisible for a day?
+What would you get out of bed for in the middle of the night?
 Which sentence makes you angry straight away?
 When were you last really proud of yourself?
 What do people often get wrong about you?

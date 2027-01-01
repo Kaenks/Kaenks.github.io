@@ -76,7 +76,7 @@ Jogginghose geht auch im Restaurant.|Restorana eşofmanla gidilir.|Joggers are f
 Trinkgeld sollte freiwillig bleiben.|Bahşiş isteğe bağlı kalmalı.|Tipping should stay voluntary.
 KI schreibt bessere Nachrichten als Menschen.|Yapay zekâ insanlardan iyi mesaj yazar.|AI writes better messages than people.
 Haustiere brauchen kein eigenes Instagram.|Evcil hayvana ayrı Instagram gerekmez.|Pets don’t need their own Instagram.
-Wer absagt, soll es am Vortag tun.|İptal edecek olan bir gün önceden söylemeli.|If you cancel, do it the day before.
+Wer absagt, soll es spätestens am Vortag tun.|İptal edecek olan bir gün önceden söylemeli.|If you cancel, do it the day before.
 Tattoos mit Partnernamen sind eine schlechte Idee.|Sevgilinin adını dövme yaptırmak kötü fikirdir.|Tattooing your partner’s name is a bad idea.
 Horoskope stimmen erstaunlich oft.|Burçlar şaşırtıcı derecede tutuyor.|Horoscopes are right surprisingly often.
 Man merkt in fünf Minuten, ob jemand passt.|Birinin uyup uymadığı beş dakikada anlaşılır.|You know within five minutes if someone fits.
