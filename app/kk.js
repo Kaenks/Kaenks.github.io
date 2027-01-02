@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.11.1',
+  VERSION:'7.12.0',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -15,7 +15,7 @@ window.KK={
   setPlayers(a){KK.set('kk_players',JSON.stringify((a||[]).slice(0,16)))},
 
   /* ---------- all games (id → page) ---------- */
-  GAMES:{touch:'touch.html',rev:'rev.html',take:'take.html',draw:'draw.html',wolf:'wolf.html',five:'five.html',esc:'escape.html',hotel:'hotel.html',slf:'slf.html',hot:'hot.html',wave:'wave.html',bolt:'blitz.html',guess:'guess.html',emoji:'emoji.html',lie:'lie.html',chain:'chain.html',rather:'rather.html',never:'never.html',who:'who.html',bomb:'bomb.html',imp:'impostor.html',pan:'pantomime.html',tabu:'psst.html',tod:'tod.html'},
+  GAMES:{touch:'touch.html',rev:'rev.html',take:'take.html',draw:'draw.html',wolf:'wolf.html',five:'five.html',esc:'escape.html',hotel:'hotel.html',ward:'ward.html',dolls:'dolls.html',slf:'slf.html',hot:'hot.html',wave:'wave.html',bolt:'blitz.html',guess:'guess.html',emoji:'emoji.html',lie:'lie.html',chain:'chain.html',rather:'rather.html',never:'never.html',who:'who.html',bomb:'bomb.html',imp:'impostor.html',pan:'pantomime.html',tabu:'psst.html',tod:'tod.html'},
 
   /* ---------- custom words (used by Impostor & Wer bin ich?) ---------- */
   custom(){const a=KK.json('kk_custom',[]);return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,200):[]},
@@ -158,7 +158,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 KK.ALIAS={touch:'finger touch tippen reaktion bildschirm auslosen parmak dokun refleks kura tap reflex chooser pick',rev:'rückwärts reverse stimme mikrofon aufnahme nachsprechen ters geri ses kayıt taklit voice backwards record mic',take:'hot take meinung these diskussion fikir iddia tartışma opinion debate',wolf:'werwolf werwölfe mafia vampir köylü kurt adam werewolf dorf gece village',draw:'doodle king malen zeichnen kritzeln montagsmaler çizim çizmek resim drawing draw paint',five:'5 sekunden 5 saniye 5 seconds drei 3'};
 /* game names in every language */
 KK.NAMES={de:{touch:'Last Touch',rev:'Rückwärts',take:'Hot Takes',draw:'Doodle King',wolf:'Werwolf',five:'Schnell, 3!',slf:'Stopp!',hot:'Heißer Stuhl',guess:'Schätz mal!',emoji:'Emoji-Rätsel',lie:'Lügendetektor',chain:'Kategorien-Kette',wave:'Gedankenwelle',bolt:'Wortblitz',rather:'Wer würde eher…?',never:'Ich hab noch nie…',imp:'Impostor',bomb:'Bombe',who:'Wer bin ich?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Wahrheit oder Pflicht'},tr:{touch:'Last Touch',rev:'Tersten',take:'Hot Takes',draw:'Doodle King',wolf:'Vampir Köylü',five:'Çabuk, 3 tane!',slf:'Dur!',hot:'Sıcak Koltuk',guess:'Tahmin et!',emoji:'Emoji Bilmecesi',lie:'Yalan Makinesi',chain:'Kategori Zinciri',wave:'Aynı Dalga',bolt:'Kelime Şimşeği',rather:'Hangimiz…?',never:'Daha önce hiç…',imp:'Impostor',bomb:'Bomba',who:'Ben kimim?',pan:'Quiet Cinema',tabu:'Psst!',tod:'Doğruluk mu cesaret mi'},en:{touch:'Last Touch',rev:'Backwards',take:'Hot Takes',draw:'Doodle King',wolf:'Werewolf',five:'Quick, 3!',slf:'Stop!',hot:'Hot Seat',guess:'Guess it!',emoji:'Emoji Riddles',lie:'Lie Detector',chain:'Category Chain',wave:'Same Wave',bolt:'Word Blitz',rather:'Who’s most likely to…?',never:'Never have I ever',imp:'Impostor',bomb:'Bomb',who:'Who am I?',pan:'Charades',tabu:'Psst!',tod:'Truth or dare'}};
-(()=>{const g=Object.keys(KK.GAMES).find(k=>location.pathname.endsWith('/'+KK.GAMES[k])),n=g&&(KK.NAMES[KK.lang()]||{})[g];if(n&&g!=='esc'&&g!=='hotel')document.title=n})();
+(()=>{const g=Object.keys(KK.GAMES).find(k=>location.pathname.endsWith('/'+KK.GAMES[k])),n=g&&(KK.NAMES[KK.lang()]||{})[g];if(n&&g!=='esc'&&g!=='hotel'&&g!=='ward'&&g!=='dolls')document.title=n})();
 KK.anQueue=(game)=>{try{if(!KK.statsOk())return;const q=KK.json('kk_anq',{}),d=KK.day();q[d]=q[d]||{};q[d][game]=(q[d][game]||0)+1;KK.set('kk_anq',JSON.stringify(q))}catch(e){}};
 /* ---------- tonight's highlights (games, wins, dares, penalties) ---------- */
 KK.night=()=>{const n=KK.json('kk_night',null);if(!n||!Array.isArray(n.ev)||Date.now()-(n.last||0)>8*3600e3)return {start:Date.now(),last:Date.now(),ev:[]};return n};
@@ -438,7 +438,7 @@ KK.sfx=(()=>{const V={touch:['sine',[0,4,7,12],392],rev:['triangle',[12,7,4,0],2
 /* 7.6 — every screen of a game fits on the phone without scrolling (the start page does this itself in kk-setup.js).
    1. compact (.kkc: smaller picture, score list in two columns), 2. shrink the rest of the way, 3. stand still.
    7.10.2: a screen that would need more than that keeps its normal size and scrolls, so the text stays readable. */
-(()=>{if(/(^|\/)(index|lobby|tv|creator|escape|hotel|touch|impressum|datenschutz)?(\.html)?$/.test(location.pathname.split('/').pop()?'/'+location.pathname.split('/').pop():'/index.html'))return;
+(()=>{if(/(^|\/)(index|lobby|tv|creator|escape|hotel|ward|dolls|touch|impressum|datenschutz)?(\.html)?$/.test(location.pathname.split('/').pop()?'/'+location.pathname.split('/').pop():'/index.html'))return;
   const st=document.createElement('style');st.textContent=`
 .kkc .sb,.kkc .board{display:grid!important;grid-template-columns:1fr 1fr;column-gap:0}.kkc .sb li{min-height:42px!important;padding:4px 8px!important;font-size:15px!important;min-width:0;gap:5px!important}
 .kkc .sb li .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px!important;letter-spacing:-.02em}.kkc .sb li .nm small{display:block;font-size:11px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}

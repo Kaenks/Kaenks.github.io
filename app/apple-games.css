@@ -3,9 +3,9 @@
   --rim:inset 0 0 0 .6px rgba(255,255,255,.28),inset 1.2px 1.2px .8px -.6px rgba(255,255,255,.7),inset -1px -1px .8px -.6px rgba(255,255,255,.25)}
 html{background:#0a0a12}
 body{background:none!important}
-html[data-game=escape] body,html[data-game=hotel] body,html[data-game=tv] body{background:#000!important}
+html[data-game=escape] body,html[data-game=hotel] body,html[data-game=ward] body,html[data-game=dolls] body,html[data-game=tv] body{background:#000!important}
 /* 7.1: the night wallpaper of the home screen, tinted with the colour of the game */
-html:not([data-game=escape]):not([data-game=hotel]):not([data-game=tv]) body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(80% 40% at 10% 2%,color-mix(in srgb,var(--acc) 34%,transparent),transparent),radial-gradient(70% 40% at 104% 58%,color-mix(in srgb,var(--w1) 34%,transparent),transparent),radial-gradient(60% 34% at -6% 96%,color-mix(in srgb,var(--w2) 22%,transparent),transparent),#0a0a12}
+html:not([data-game=escape]):not([data-game=hotel]):not([data-game=ward]):not([data-game=dolls]):not([data-game=tv]) body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(80% 40% at 10% 2%,color-mix(in srgb,var(--acc) 34%,transparent),transparent),radial-gradient(70% 40% at 104% 58%,color-mix(in srgb,var(--w1) 34%,transparent),transparent),radial-gradient(60% 34% at -6% 96%,color-mix(in srgb,var(--w2) 22%,transparent),transparent),#0a0a12}
 body,body *:not(textarea):not(code):not(pre){font-family:var(--sf)!important}
 .bg{opacity:.42!important;filter:blur(24px)!important}
 
