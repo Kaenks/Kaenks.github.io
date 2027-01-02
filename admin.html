@@ -54,6 +54,8 @@ input[type=search]{width:100%;font:inherit;font-size:16px;min-height:46px;border
 @media(min-width:760px){#app{padding-top:26px}h1{font-size:30px}.hd{display:flex;align-items:center;gap:14px}.g{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.t{padding:20px}.t.w{grid-column:span 2}.t.f{grid-column:1/-1}.k{grid-template-columns:repeat(4,1fr)}.k b{font-size:34px!important}.seg{width:max-content;margin-bottom:18px}.ch{height:200px}.bs{height:190px}.wide .g{grid-template-columns:repeat(3,minmax(0,1fr))}#p-games .t{grid-column:auto}}
 @media(min-width:1040px){#app{padding-left:104px;padding-bottom:40px}.dock{left:18px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}.dock .on::after{bottom:auto;left:-6px}.dock span{display:block;position:absolute;left:62px;white-space:nowrap;background:var(--bg2);color:var(--txt);font-size:13px;font-weight:600;padding:7px 12px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:var(--sh)}.dock>*:hover span,.dock>*:focus-visible span{opacity:1}.dock>*:hover{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.okb{min-height:36px;margin-top:8px;padding:0 14px;border:0;border-radius:18px;background:#2fae6b;color:#fff;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.edn>summary{min-height:44px;display:flex;align-items:center;font-size:15px;opacity:.75;cursor:pointer;list-style:none}.edn>summary::-webkit-details-marker{display:none}.edn>summary::after{content:"›";margin-left:8px;transition:transform .2s}.edn[open]>summary::after{transform:rotate(90deg)}
 </style>
 </head>
 <body>
@@ -136,6 +138,11 @@ function chart(a,b){const W=600,H=170,mx=Math.max(1,...a,...b),pt=x=>x.map((v,i)
  return `<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Runden pro Tag, höchster Tag ${mx}"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 ${H-6}H${W}M0 ${(H-6)/2+8}H${W}" stroke="#fff" stroke-opacity=".16" vector-effect="non-scaling-stroke"/><path d="${A} L${W} ${H-6} L0 ${H-6}Z" fill="url(#gf)"/><path d="${B}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="${A}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
 function donut(l){const s=l.reduce((a,x)=>a+x[1],0),C=["#5b2500","#fff3dc","#c8321c","#ffd98a","#8a4a12"];let o=0;
  return `<div class="dn"><svg viewBox="0 0 42 42" role="img" aria-label="Herkunft">${l.map((x,i)=>{const p=x[1]/s*100,r=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${C[i%5]}" stroke-width="7" stroke-dasharray="${Math.max(p-1,.5)} ${100-Math.max(p-1,.5)}" stroke-dashoffset="${-o}"/>`;o+=p;return r}).join("")}</svg><div class="lg">${l.map((x,i)=>`<div><i style="background:${C[i%5]}"></i><span>${esc(x[0])}</span>${Math.round(x[1]/s*100)} %</div>`).join("")}</div></div>`}
+/* Erledigte Fehler: v = behoben ab dieser Version, at = bis zu diesem Zeitpunkt gesehen. Tritt ein Fehler danach wieder auf, zählt er wieder als offen. */
+const FIXED=[{m:"el.remove",p:"index.html",v:"7.3.0"},{m:"Attempt to get records from database without an in-progress transaction",p:"index.html",at:Date.UTC(2027,0,2,1,0)}];
+let DONE={};try{DONE=JSON.parse(localStorage.kk_adm_done||"{}")||{}}catch(e){}
+const older=(a,b)=>{const x=String(a||"0").split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)<(y[i]||0);return false};
+const isDone=e=>(DONE[e.k]||0)>=(e.at||0)||FIXED.some(f=>String(e.m).includes(f.m)&&e.p===f.p&&(f.v?older(e.v,f.v):(e.at||0)<=f.at));
 function render(){
  const now=Date.now(),today=dayKey(),wk=weekKey(),U=AN.u||{},D=AN.d||{},G=AN.g||{};
  const h=new Date().getHours(),gr=h<5?"Gute Nacht":h<11?"Guten Morgen":h<18?"Hallo":"Guten Abend";$("hi").textContent=TITLE[page]||gr+(who?", "+who:"");
@@ -166,10 +173,11 @@ function render(){
  const reps=[];Object.entries(REP).forEach(([from,o])=>Object.entries(o||{}).forEach(([to,r])=>reps.push({from,to,...r})));reps.sort((x,y)=>(y.at||0)-(x.at||0));const rc={};reps.forEach(r=>rc[r.to]=(rc[r.to]||0)+1);
  $("repCount").textContent=reps.length||"";
  put("reports",reps.length?reps.slice(0,50).map(r=>`<div class="row"><div class="av" style="background:#ff7a92">!</div><div class="m"><b>${esc(r.n||"?")}${rc[r.to]>1?` · ${rc[r.to]}× gemeldet`:""}</b><small>${esc(WHY[r.w]||r.w||"–")} · von ${esc(r.by||"?")}${r.r?" · Lobby "+esc(r.r):""}</small></div><div class="r">${ago(r.at)}</div></div>`).join(""):`<div class="empty">Keine Meldungen. Alles ruhig.</div>`);
- const em={};Object.entries(U).forEach(([id,a])=>Object.values(a.err||{}).forEach(e=>{if(!e||!e.m)return;const k=e.m+"|"+e.p,o=em[k]||(em[k]={m:e.m,p:e.p,w:e.w,v:e.v,at:0,n:0,ids:new Set(),pl:new Set()});o.n+=+e.n||1;o.ids.add(id);if(a.plat)o.pl.add(PLAT[a.plat]||a.plat);if((e.at||0)>o.at){o.at=e.at;o.v=e.v;o.w=e.w}}));const el=Object.values(em).sort((x,y)=>y.at-x.at);
- $("errCount").textContent=el.length||"";
- put("errors",el.length?el.slice(0,50).map(e=>`<div class="row"><div class="av" style="background:#ffd479">!</div><div class="m"><b style="white-space:normal">${esc(e.m)}</b><small>${esc(e.p)} · ${esc(e.w||"")} · v${esc(e.v||"?")} · ${[...e.pl].map(esc).join(", ")}</small></div><div class="r">${e.n}× · ${e.ids.size} Handy${e.ids.size>1?"s":""}<br>${ago(e.at)}</div></div>`).join(""):`<div class="empty">Keine Fehler. Alles läuft.</div>`);
- const tn=reps.length+el.length;$("techN").textContent=tn;$("techN").classList.toggle("hidden",!tn);
+ const em={};Object.entries(U).forEach(([id,a])=>Object.values(a.err||{}).forEach(e=>{if(!e||!e.m)return;const k=e.m+"|"+e.p,o=em[k]||(em[k]={k,m:e.m,p:e.p,w:e.w,v:e.v,at:0,n:0,ids:new Set(),pl:new Set()});o.n+=+e.n||1;o.ids.add(id);if(a.plat)o.pl.add(PLAT[a.plat]||a.plat);if((e.at||0)>o.at){o.at=e.at;o.v=e.v;o.w=e.w}}));const el=Object.values(em).sort((x,y)=>y.at-x.at);
+ const eo=el.filter(e=>!isDone(e)),ed=el.filter(isDone),erow=(e,d)=>`<div class="row"><div class="av" style="background:${d?"#7be0a8":"#ffd479"}">${d?"✓":"!"}</div><div class="m"><b style="white-space:normal">${esc(e.m)}</b><small>${esc(e.p)} · ${esc(e.w||"")} · v${esc(e.v||"?")} · ${[...e.pl].map(esc).join(", ")}</small></div><div class="r">${e.n}× · ${e.ids.size} Handy${e.ids.size>1?"s":""}<br>${ago(e.at)}${d?"":`<br><button type="button" class="okb" data-k="${esc(e.k)}">Erledigt</button>`}</div></div>`,dOpen=!!document.querySelector("#errors details[open]");
+ $("errCount").textContent=eo.length||"";
+ put("errors",(eo.length?eo.slice(0,50).map(e=>erow(e,0)).join(""):`<div class="empty">Keine offenen Fehler. Alles läuft.</div>`)+(ed.length?`<details class="edn"${dOpen?" open":""}><summary>Erledigt (${ed.length})</summary>${ed.slice(0,50).map(e=>erow(e,1)).join("")}</details>`:""));
+ const tn=reps.length+eo.length;$("techN").textContent=tn;$("techN").classList.toggle("hidden",!tn);
  const q=$("q").value.trim().toLowerCase();$("nameInfo").textContent=`${people.filter(p=>p.name).length} von ${people.length} mit Namen. Namen siehst du, wenn jemand zustimmt oder Freunde nutzt.`;
  const open=new Set([...document.querySelectorAll("#players details[open]")].map(e=>e.dataset.id));
  const rows=people.filter(p=>(!q||(p.name||"Spieler "+p.no).toLowerCase().includes(q))&&(pFilter==="all"||pFilter==="on"&&p.on||pFilter==="named"&&p.name||pFilter==="new"&&p.first>now-7*DAY)).sort((x,y)=>pFilter==="new"?y.first-x.first:(y.on-x.on)||(y.last-x.last));
@@ -179,6 +187,7 @@ const pick=(box,b)=>[...$(box).children].forEach(x=>x.classList.toggle("on",x===
 function go(n){page=n;[...$("dock").children].forEach(x=>x.classList.toggle("on",x.dataset.t===n));Object.keys(TITLE).forEach(x=>$("p-"+x).classList.toggle("hidden",x!==n));scrollTo(0,0);render()}
 $("dock").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.t)};$("allP").onclick=()=>go("players");
 $("segR").onclick=e=>{const b=e.target.closest("button");if(b){pick("segR",b);range=+b.dataset.r;render()}};
+$("errors").onclick=e=>{const b=e.target.closest(".okb");if(!b)return;DONE[b.dataset.k]=Date.now();try{localStorage.kk_adm_done=JSON.stringify(DONE)}catch(x){}render()};
 $("segP").onclick=e=>{const b=e.target.closest("button");if(b){pick("segP",b);pFilter=b.dataset.f;render()}};$("q").oninput=render;
 const theme=t=>{document.documentElement.dataset.th=t;document.querySelector("meta[name=theme-color]").content=t==="light"?"#ece8f1":"#141119"};let TH="dark";try{TH=localStorage.kk_adm_th||"dark"}catch(e){}theme(TH);
 $("th").onclick=()=>{TH=TH==="dark"?"light":"dark";theme(TH);try{localStorage.kk_adm_th=TH}catch(e){}};
