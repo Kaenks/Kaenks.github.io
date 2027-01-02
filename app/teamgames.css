@@ -76,3 +76,7 @@
 /* the end: everything scrolls together, so nothing can get stuck below the edge */
 .stage.fx#over:not(.hide){overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}.fx#over>*{flex:none}
 @media (max-width:345px){#setup.f3 .md7 .mg button span{display:none}}
+.q7t .trs .tr small.low{white-space:normal!important;line-height:1.2!important}
+@media (max-height:740px){.fx.e57 .kp-main{bottom:calc(-1*(env(safe-area-inset-bottom) + 16px));margin-bottom:calc(-1*(env(safe-area-inset-bottom) + 16px))!important}}
+@media (max-width:345px){.stp{gap:4px}.stp span{flex:1 1 auto;font-size:11.5px;letter-spacing:-.02em}.pt7:not(.solo) i:not(.l){display:none}.pt7 span{gap:6px;padding:0 8px;font-size:14px}.pt7.many i:not(.l){display:inline!important}}
+@media (max-height:620px){[data-game=wave] .fx .dialw{max-width:40vh!important}[data-game=wave] .fx .h7{margin-top:4px;font-size:21px!important}}

@@ -4,7 +4,7 @@ window.KK_PAD=(()=>{
 const COL=['#111114','#ff375f','#ff9f0a','#ffd60a','#30d158','#0a84ff','#bf5af2','#8b5a2b','#ffffff'],SZ=[9,20,44];
 if(!document.getElementById('kdCss')){const st=document.createElement('style');st.id='kdCss';st.textContent=`
 .dpad{display:flex;flex-direction:column;align-items:center;width:100%}
-.dcv{position:relative;width:min(100%,440px,calc((var(--H,100svh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--dh,306px) - var(--kb,0px))/1.2));aspect-ratio:5/6;min-width:150px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.dcv{margin-inline:auto;position:relative;width:min(100%,440px,calc((var(--H,100svh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - var(--dh,306px) - var(--kb,0px))/1.2));aspect-ratio:5/6;min-width:150px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .dcv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .dtl{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;width:100%;max-width:440px;margin:12px auto 0}
 .dtl button{min-width:0;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center}

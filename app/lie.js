@@ -58,7 +58,7 @@ function paintRows(done){const q=G.mode==='quick';
     return `<div class="vr${cls}" data-n="${esc(n)}"><span class="nm">${esc(n)} <small style="opacity:.6">· ${G.sc[n]}★</small></span>${done?res:`<div class="opts">${opts}</div>`}</div>`}).join('');
   const all=voters().every(n=>G.votes[n]!=null);if(!done){$('vGo').disabled=!all;$('vGo').title=all?'':N.t('waitAll')}}
 $('vRows').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const n=b.closest('[data-n]').dataset.n;G.votes[n]=b.dataset.v;paintRows();N.tone(820,.05,.06);N.buzz(10)};
-function reveal(){const q=G.mode==='quick',w=who();$('vGo').disabled=true;
+function reveal(){$('vHint').textContent='';const q=G.mode==='quick',w=who();$('vGo').disabled=true;
   /* drum roll */
   for(let k=0;k<10;k++)N.tone(90+k*6,.06,.12,'square',k*.08);
   setTimeout(()=>{const right=voters().filter(n=>q?(G.votes[n]==='t')===G.truth:+G.votes[n]===G.lie),fooled=voters().length-right.length;

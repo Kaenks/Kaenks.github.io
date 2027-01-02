@@ -145,7 +145,7 @@ const H={
       <g font-family="'Marker Felt','Comic Sans MS',cursive" fill="none" stroke="#3a2a22" stroke-width="1.3" font-size="19" font-weight="700" text-anchor="middle"><text x="150" y="84">${esc(t('wall1'))}</text><text x="150" y="112">${esc(t('wall2'))}</text></g>
       <g font-size="38" fill="#5a1418" text-anchor="middle"><text x="100" y="180">${SYM[SOL[0]]}</text><text x="150" y="180">${SYM[SOL[1]]}</text><text x="200" y="180">${SYM[SOL[2]]}</text></g></svg><p>${esc(t('darkP2'))}</p>`);
     if(first){setTimeout(()=>{play('steps',.9);hap([0,550,1100,1650])},1400)}},
-  clock(){play('tick',.5);zoom(t('clockT'),`<div class="shot" style="background-image:url(${imgFor()});background-size:420%;background-position:50% 30.5%;aspect-ratio:3/1"></div><p>${esc(t('clockP'))}</p>`)},
+  clock(){play('tick',.5);zoom(t('clockT'),`<div class="shot" style="background-image:url(${imgFor()});background-size:420%;background-position:50% 30.5%;aspect-ratio:2.4/1"></div><p>${esc(t('clockP'))}</p>`)},
   map(){play('tick',.5);const sx=i=>18+i*30;zoom(t('mapT'),`<svg viewBox="0 0 300 190"><rect width="300" height="190" rx="14" fill="#ece9df"/><rect width="300" height="26" rx="12" fill="#e0102e"/><text x="14" y="18" font-size="13" font-weight="900" fill="#fff" font-family="Inter,system-ui">${esc(SG.line)}</text>
       <line x1="${sx(0)}" y1="104" x2="${sx(8)}" y2="104" stroke="#e0102e" stroke-width="6" stroke-linecap="round"/>
       ${STATIONS.map((s,i)=>`<circle cx="${sx(i)}" cy="104" r="9" fill="#fff" stroke="#1c1c1e" stroke-width="2.5"/><text x="${sx(i)}" y="107.5" text-anchor="middle" font-size="10" font-weight="900" fill="#1c1c1e" font-family="Inter,system-ui">${s[1]}</text>

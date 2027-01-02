@@ -1,6 +1,6 @@
 (()=>{
 const T={
-de:{diffS:'Leicht: ihr seht einen Bereich. Schwer: Punkte gibt’s nur, wenn man höchstens 20 % daneben liegt.',rng:'Irgendwo zwischen {a} und {b}',near:'Punkt nur zwischen {a} und {b}',title:'Schätz mal!',tag:'Keiner weiß es genau – wer liegt am nächsten dran?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',roundsT:'Anzahl Fragen',
+de:{diffS:'Leicht: ihr seht einen Bereich. Schwer: Punkte gibt’s nur, wenn man höchstens 20 % daneben liegt.',rng:'Irgendwo zwischen {a} und {b}',near:'Punkt nur zwischen {a} und {b}',title:'Schätz mal!',tag:'Keiner weiß es genau – wer liegt am nächsten dran?',playersT:'SPIELER',ph:'Name eingeben…',add:'Hinzufügen',dup:'gibt es schon.',optT:'EINSTELLUNGEN',roundsT:'Anzahl Fragen',
 howT:'So geht’s',howB:'Eine Frage erscheint, z. B. „Wie hoch ist der Mount Everest?“. Alle sagen ihre Schätzung laut. Dann wird aufgelöst – wer am nächsten dran war, bekommt einen Punkt. Goldene Karten zählen doppelt.',start:'Spiel starten',errP:'Füge mindestens 2 Spieler hinzu.',
 no:'Frage {n} / {r}',qT:'Schätzfrage',gT:'Goldkarte · doppelte Punkte',fT:'Finale · doppelte Punkte',sayHint:'Jeder sagt laut seine Schätzung.',reveal:'Auflösen',nobody:'Keiner nah dran',end:'Spiel beenden',closest:'Wer war am nächsten dran?',
 overE:'Spiel vorbei',won:'{n} hat das beste Gefühl!',tie:'Gleichstand!',settings:'Einstellungen',again:'Nochmal'},

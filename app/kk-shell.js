@@ -168,7 +168,7 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .arow+.arow::before{content:"";position:absolute;left:86px;right:0;top:0;height:.5px;background:rgba(84,84,88,.6)}
 .arow .ai{flex:none;width:62px;height:62px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 45%,transparent),transparent 72%),var(--s2,#2c2c2e);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
 .arow .ai svg{width:118%;height:118%}
-.arow .at{flex:1;min-width:0}.arow .at b{display:block;font:600 17px/1.25 var(--sf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arow .at{flex:1;min-width:0}.arow .at b{display:block;font:600 17px/1.25 var(--sf);overflow:hidden;text-overflow:ellipsis}
 .arow .at small{display:block;margin-top:2px;font:400 14px/1.3 var(--sf);color:rgba(235,235,245,.6);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .arow .ag{flex:none;min-width:74px;height:32px;padding:0 14px;border-radius:999px;display:grid;place-items:center;font:700 15px var(--sf);color:var(--tint);background:rgba(120,120,128,.24)}
 .aempty{padding:34px 10px;text-align:center;color:rgba(235,235,245,.6);font:400 16px var(--sf)}
@@ -247,7 +247,7 @@ body[data-tab=online] .homeOnly,body[data-tab=friends] .homeOnly,body[data-tab=s
 .kgl .r input[type=text],.kgl .r input[type=date]{flex:1;min-width:0;height:40px;border:0;outline:0;background:none;color:#fff;font:400 17px var(--sf);text-align:end;padding:0;-webkit-appearance:none;appearance:none}
 .kgl .r input[type=date]{color:var(--tint);color-scheme:dark}
 .kgl .r input::placeholder{color:rgba(235,235,245,.3)}
-.kgl .r .at{color:rgba(235,235,245,.45)}
+@supports (field-sizing:content){.kgl .r .at{margin-left:auto}.kgl .r #eUser{field-sizing:content;width:auto!important;min-width:20px;padding-left:0!important}}.kgl .r .at{color:rgba(235,235,245,.45)}
 .kgl button.r{width:100%;border:0;background:none;color:#fff;text-align:start}
 .kgl button.r .ck{margin-left:auto;color:var(--tint);font-weight:700;font-size:18px}
 .kgl .r .sw3{margin-left:auto}

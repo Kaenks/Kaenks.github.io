@@ -21,7 +21,7 @@ body:has(#setup:not(.hide)){background:#000}
 body:has(#setup:not(.hide)) .bg{opacity:.45}
 #setup .big{padding:4px 2px 0}
 #setup .big h1{font:800 34px/1.1 var(--sf)!important;letter-spacing:-.022em}
-#setup .big p{margin:6px 0 0;color:rgba(235,235,245,.6)!important;font:400 17px/1.4 var(--sf)!important}
+#setup .big p{margin:6px 0 0;color:rgba(255,255,255,.92)!important;font:400 17px/1.4 var(--sf)!important}
 .ks-list{margin:24px 0 10px;border-radius:26px;background:var(--s1,#1c1c1e)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 .ks-row{min-height:52px;padding:0 14px 0 16px;gap:14px;font:400 17px var(--sf)!important}
 .ks-row+.ks-row::before{left:62px;height:.5px;background:rgba(84,84,88,.65)}
@@ -99,7 +99,7 @@ html.ko .ks-pl .ed,html.ko .ks-avs .add,html.ko #kkFav{display:none}
 @media (max-width:360px){.ks-pills>*{padding:0 11px;font-size:14px}#setup.f1 .ks-pills{gap:5px}#setup.f1 .ks-pills>*{padding:0 9px!important;font-size:12.5px!important;gap:5px}#setup.f1 .ks-pills svg{width:14px;height:14px}}
 @media (max-width:360px){#setup.ks5 .ks-row{gap:10px;padding:0 12px;font-size:15px}#setup.ks5 .ks-row .v{font-size:14.5px;max-width:52%}#setup.ks5 .ks-row+.ks-row::before{left:50px}}
 /* 7.3: last steps for small phones and for opened settings */
-#setup.f4{padding-top:0!important}#setup.f4 #hm,#setup.f4 .ks-pills{display:none!important}#setup.f5 .ks-avs{display:none}#setup.f5 .ks-pl{padding-bottom:8px}#setup.f6 .big{display:none}#setup.f6 .q7t{margin-top:4px;gap:6px}#setup.f6 .q7t .tr{min-height:40px!important;padding-block:2px!important}#setup.f6 .q7t .tr small{display:none}#setup.f6 .ks-row{min-height:32px!important;font-size:15px}#setup.f6 .dock{padding-block:4px!important}
+#setup.f4{padding-top:0!important}#setup.f4 #hm{display:none!important}#setup.f4 .ks-avs{display:none}#setup.f4 .ks-pl{padding-bottom:8px}#setup.f6 .big>:not(.ks-pills,.p5){display:none}#setup.f6 .big .p5{margin-top:0}#setup.f6 .q7t{margin-top:4px;gap:6px}#setup.f6 .q7t .tr{min-height:40px!important;padding-block:2px!important}#setup.f6 .q7t .tr small{display:none}#setup.f6 .ks-row{min-height:32px!important;font-size:15px}#setup.f6 .dock{padding-block:4px!important}
 /* 7.0: the start page of a game always fits on one screen – it tightens step by step on smaller phones */
 #setup.f1 #hm{width:104px!important;height:104px!important;margin:-14px auto 4px!important}#setup.f1 .big h1{font-size:28px!important}#setup.f1 .big p{font-size:15px!important;margin-top:3px}
 #setup.f1 .ks-pills{flex-wrap:nowrap;gap:6px;margin-top:10px}#setup.f1 .ks-pills>*{padding:0 11px;font-size:14px;white-space:nowrap}#setup.f1 .ks-pl{margin-top:12px;padding:10px 12px}#setup.f1 .ks-avs{margin-top:8px}#setup.f1 .ks-list{margin:10px 0 4px}#setup.f1 .dock{padding-top:10px!important}
@@ -147,7 +147,7 @@ const css=`.ks-list{margin:22px 0 10px;border-radius:26px;overflow:hidden;backgr
 .ks-card h3{margin:0 0 8px;font:800 22px/1.2 Inter,system-ui,sans-serif}.ks-card p{margin:0 0 20px;color:rgba(235,235,245,.75);font-size:16px;line-height:1.4}
 .ks-card .b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ks-card .b button{min-height:54px;border-radius:999px;border:0;font:800 16px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.3)}
-.ks-card .b .stay{background:color-mix(in srgb,var(--acc,#8f6bff) 70%,rgba(255,255,255,.15))}.ks-card .b .go{color:#ff8a9a;background:rgba(255,45,85,.18)}.ks-card .b .go.calm{color:#fff;background:rgba(255,255,255,.14)}.ks-sh .seg.mood{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:0;background:none}.ks-sh .seg.mood button{min-height:56px;border-radius:16px;font-size:16px;background:rgba(118,118,128,.24)}.ks-sh .seg.mood button.on{background:color-mix(in srgb,var(--acc) 55%,#3a3a3c);box-shadow:inset 0 0 0 2px var(--acc)}.ks-sh .seg.mood button.hide{display:none}`;
+.ks-card .b .stay{background:color-mix(in srgb,var(--acc,#8f6bff) 70%,rgba(255,255,255,.15))}.ks-card .b .go{color:#ff8a9a;background:rgba(255,45,85,.18)}.ks-card .b .go.calm{color:#fff;background:rgba(255,255,255,.14)}.ks-sh .seg.mood{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:0;background:none}.ks-sh .seg.mood button{min-height:56px;border-radius:16px;font-size:16px;background:rgba(118,118,128,.24)}.ks-sh .seg.mood button.on{background:color-mix(in srgb,var(--acc) 55%,#3a3a3c);box-shadow:inset 0 0 0 2px var(--acc)}.ks-sh .seg.mood button.hide{display:none}@media (max-width:360px){.ks-card .b button{font-size:14px;padding:0 6px}}.ks-card .b .stay{color:var(--accInk,#fff)}`;
 function swipe(sh,close){let y0=null,dy=0,drag=false,t0=0,x0=0;
   sh.addEventListener('touchstart',e=>{if(sh.scrollTop>2||e.target.closest('input,textarea')){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;drag=false;t0=Date.now()},{passive:true});
   sh.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);if(!drag){if(d>8&&dx<d)drag=true;else{if(d<-4||dx>12)y0=null;return}}dy=Math.max(0,d);if(e.cancelable)e.preventDefault();sh.style.transition='none';sh.style.transform='translateY('+dy+'px)'},{passive:false});
@@ -165,7 +165,7 @@ const minP=()=>{if(GID==='wave'&&document.querySelector('.tcr button.on[data-c="
 function head(S,at,how,pl){const ps=document.createElement('div');ps.className='ks-pills';
   if(how){const s=sheet(t('howS'),[how]),src=how.querySelector('[data-i="howB"]'),ol=document.createElement('ol');ol.className='ks-steps';how.classList.add('ks-howg');how.after(ol);
     /* the rules as short numbered steps */
-    const steps=()=>{const out=[];(src?src.textContent:'').replace(/([.!?…])\s+/g,'$1\n').split('\n').forEach(x=>{if(!x)return;const l=out.length-1;if(l>=0&&(out[l].length<16||/(^|\s)\p{L}\.$/u.test(out[l])))out[l]+=' '+x;else out.push(x)});ol.innerHTML=out.map(x=>`<li><span>${esc(x)}</span></li>`).join('')};const b=document.createElement('button');b.type='button';b.className='ks-how';b.innerHTML=ic('<path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/>')+esc(t('howS'));b.onclick=()=>{steps();s.open()};ps.appendChild(b)}
+    const steps=()=>{const out=[];(src?src.textContent:'').replace(/([.!?…])\s+/g,'$1\n').split('\n').forEach(x=>{if(!x)return;const l=out.length-1;if(l>=0&&(out[l].length<16||/„[^“]*$|(^|[\s(])“[^”]*$/.test(out[l])||/(^|\s)\p{L}\.$/u.test(out[l])))out[l]+=' '+x;else out.push(x)});ol.innerHTML=out.map(x=>`<li><span>${esc(x)}</span></li>`).join('')};const b=document.createElement('button');b.type='button';b.className='ks-how';b.innerHTML=ic('<path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/>')+esc(t('howS'));b.onclick=()=>{steps();s.open()};ps.appendChild(b)}
   if(!window.KS_HEAD&&ONLINE.includes(GID)&&GID!=='slf'&&!(window.KO&&KO.code)){const a=document.createElement('a');a.href='lobby.html?g='+GID;a.innerHTML=ic('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 8v8M21 8v8"/>')+esc(t('online'));ps.appendChild(a)}
   if(KK.tryBtn)KK.tryBtn(ps);
   {const p5=at.querySelector&&at.querySelector('.p5');if(p5)p5.prepend(...ps.children);else if(at===list)list.before(ps);else at.appendChild(ps)}
@@ -233,7 +233,7 @@ function build(){const S=document.getElementById('setup');if(!S||S.dataset.ks||w
   refresh();}
 /* ---------- 5.6: screens while playing – big card on top, buttons down at the thumb, "end game" out of the way ---------- */
 /* a single second button gets the full width */
-const one5=()=>document.querySelectorAll('.stage.s5 .acts').forEach(a=>{const g=[...a.querySelectorAll('button:not(.main):not(.end5)')];if(a.querySelector('.main')&&g.length===1)g[0].classList.add('one5')});
+const one5=()=>document.querySelectorAll('.stage.s5 .acts').forEach(a=>{const g=[...a.querySelectorAll('button:not(.main):not(.end5)')];if(g.length===1)g[0].classList.add('one5')});
 function playUi(){const ko=document.documentElement.classList.contains('ko'),hd=document.querySelector('.hdr .wrap');
   const sts=[...document.querySelectorAll('section.stage')].filter(s=>!['over','result','load'].includes(s.id)&&!s.querySelector('.s5x')&&!s.classList.contains('fx'));
   sts.forEach(s=>{const kids=[...s.children],act=kids.filter(k=>k.matches('.acts,.acts3,.btns,.lr,.row2,.picks')||k.matches('button.pri')).pop();if(!act)return;s.classList.add('s5');
@@ -252,7 +252,7 @@ let allow=false;
 function inGame(){const S=document.getElementById('setup');if(!S)return false;const vis=e=>e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';
   if(vis(S))return false;if(['over','win','result'].some(id=>vis(document.getElementById(id))))return false;return true}
 KK.confirmLeave=(onLeave,onStay,X)=>{X=X||{};const free=()=>KK.hold&&KK.hold('dlg',false);KK.hold&&KK.hold('dlg',true);const stay=()=>{d.remove();free();if(onStay)onStay()};const d=document.createElement('div');d.className='ks-dlg';d.innerHTML=`<div class="ks-card" role="alertdialog" aria-modal="true"><h3>${esc(X.t||t('leaveT'))}</h3><p>${esc(X.b||t('leaveB'))}</p><div class="b"><button class="stay" type="button">${esc(X.no||t('stay'))}</button><button class="go${X.calm?' calm':''}" type="button">${esc(X.go||t('leave'))}</button></div></div>`;
-  if(!document.getElementById('ksCss2')){const st=document.createElement('style');st.id='ksCss2';st.textContent=css;document.head.appendChild(st)}
+  if(!document.getElementById('ksCss2')){const st=document.createElement('style');st.id='ksCss2';st.textContent=css;document.head.prepend(st)}
   document.body.appendChild(d);try{KK.vib()&&navigator.vibrate&&navigator.vibrate(15)}catch(e){}
   d.querySelector('.stay').onclick=stay;d.addEventListener('click',e=>{if(e.target===d)stay()});d.querySelector('.go').onclick=()=>{d.remove();onLeave();free()}};
 KK.leaveNow=()=>{const b=document.getElementById('back')||document.getElementById('cBack');if(!b){KK.home();return}allow=true;try{b.click()}finally{allow=false}};

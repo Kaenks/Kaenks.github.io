@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bombe</title>
 <style>html{background:#0a0a12}html:not(.rdy) body{visibility:hidden;animation:kkR 0s 1.500s forwards}@keyframes kkR{to{visibility:visible}}</style>
-<link rel="stylesheet" href="inter.css?v=7.11.0">
-<link rel="stylesheet" href="fonts.css?v=7.11.0">
-<link rel="stylesheet" href="ui.css?v=7.11.0">
+<link rel="stylesheet" href="inter.css?v=7.11.1">
+<link rel="stylesheet" href="fonts.css?v=7.11.1">
+<link rel="stylesheet" href="ui.css?v=7.11.1">
 <style>
 /* VOICE: pure adrenaline — ticking, glowing, then a bang
    IDEA: a live bomb passed hand to hand under a hot orange spotlight
@@ -85,8 +85,8 @@ h1,h2,.hold,.prompt b,.boom{font-family:Unbounded,"Arial Black",-apple-system,sy
 @keyframes wob{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg) scale(1.012)}}
 .bwrap.hit .bsph{animation:hit .3s cubic-bezier(.2,1.4,.4,1)}
 @keyframes hit{40%{transform:scale(.93)}}
-.spk{position:absolute;width:0;height:0;pointer-events:none}
-.spk i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px #ffb020;animation:fly .55s ease-out forwards}
+.bspk{position:absolute;width:0;height:0;pointer-events:none}
+.bspk i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px #ffb020;animation:fly .55s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y));opacity:0}}
 .bspacer{flex:1;min-height:12px}
 .bbtn{width:100%;max-width:440px;min-height:58px;border:0;border-radius:999px;font:600 19px var(--sf);letter-spacing:-.01em;color:var(--accInk);display:flex;align-items:center;justify-content:center;gap:10px;
@@ -167,17 +167,17 @@ h1,h2,.hold,.prompt b,.boom{font-family:Unbounded,"Arial Black",-apple-system,sy
   <div class="wrow"><button class="bbtn bsec" id="toSetup" data-i="settings"></button><button class="bbtn" id="again" data-i="again"></button></div>
 </section>
 
-<script src="kk.js?v=7.11.0"></script>
-<script src="kk-plus.js?v=7.11.0"></script>
-<script src="pen-data.js?v=7.11.0"></script>
-<script src="kk-pick.js?v=7.11.0"></script>
-<script src="words.js?v=7.11.0"></script>
-<script src="art.js?v=7.11.0"></script>
-<script src="kk-face.js?v=7.11.0"></script>
-<script src="kk-fb.js?v=7.11.0"></script>
-<script src="kk-online.js?v=7.11.0"></script>
-<script src="bomb.js?v=7.11.0"></script>
-<script src="kk-try.js?v=7.11.0"></script>
-<script src="kk-setup.js?v=7.11.0"></script>
+<script src="kk.js?v=7.11.1"></script>
+<script src="kk-plus.js?v=7.11.1"></script>
+<script src="pen-data.js?v=7.11.1"></script>
+<script src="kk-pick.js?v=7.11.1"></script>
+<script src="words.js?v=7.11.1"></script>
+<script src="art.js?v=7.11.1"></script>
+<script src="kk-face.js?v=7.11.1"></script>
+<script src="kk-fb.js?v=7.11.1"></script>
+<script src="kk-online.js?v=7.11.1"></script>
+<script src="bomb.js?v=7.11.1"></script>
+<script src="kk-try.js?v=7.11.1"></script>
+<script src="kk-setup.js?v=7.11.1"></script>
 </body>
 </html>

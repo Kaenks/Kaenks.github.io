@@ -77,8 +77,8 @@ function bombSVG(id){return `<svg viewBox="0 -40 300 340" aria-hidden="true"><de
 <g transform="rotate(38 200 98)"><rect x="176" y="80" width="48" height="34" rx="9" fill="url(#${id}c)"/><rect x="176" y="80" width="48" height="8" rx="4" fill="#7a7590" opacity=".7"/></g>
 <path class="fz0" d="${FUSE_D}" fill="none" stroke="#2a2018" stroke-width="7" stroke-linecap="round"/>
 <path class="fz1" d="${FUSE_D}" fill="none" stroke="#c9a36a" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="5 4"/>
-<g class="spark" opacity="0"><circle r="30" fill="url(#${id}k)"/><circle r="6" fill="#fff"/></g></g></svg><div class="spk"></div>`}
-function Bomb(el,id){el.innerHTML=bombSVG(id);const svg=el.querySelector('svg'),f0=el.querySelector('.fz0'),f1=el.querySelector('.fz1'),sp=el.querySelector('.spark'),gl=el.querySelector('.glowr'),pk=el.querySelector('.spk'),L=f0.getTotalLength();
+<g class="spark" opacity="0"><circle r="30" fill="url(#${id}k)"/><circle r="6" fill="#fff"/></g></g></svg><div class="bspk"></div>`}
+function Bomb(el,id){el.innerHTML=bombSVG(id);const svg=el.querySelector('svg'),f0=el.querySelector('.fz0'),f1=el.querySelector('.fz1'),sp=el.querySelector('.spark'),gl=el.querySelector('.glowr'),pk=el.querySelector('.bspk'),L=f0.getTotalLength();
   let rem=L,lit=false,t0=0,rf=null,pt=0;
   const set=r=>{rem=r;f0.setAttribute('stroke-dasharray',`${r.toFixed(1)} ${L+20}`);f1.setAttribute('stroke-dasharray',dash(r));f1.style.display=r<4?'none':'';
     const P=f0.getPointAtLength(r);sp.setAttribute('transform',`translate(${P.x.toFixed(1)} ${P.y.toFixed(1)})`)};

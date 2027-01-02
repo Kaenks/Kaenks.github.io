@@ -122,7 +122,7 @@ let paintResult=()=>{
   const list=S.players.map(n=>[n,S.scores[n]||0]).sort((a,b)=>b[1]-a[1]);
   $('sb').innerHTML=list.map(([n,s])=>`<li><span class="r">${list.findIndex(x=>x[1]===s)+1}</span><span class="nm">${esc(n)}</span>${R.gain[n]?`<span class="plus">+${R.gain[n]}</span>`:''}<b>${s}</b></li>`).join('');
 }
-{const b=document.createElement('button');b.type='button';b.className='koskip';b.id='scR';b.style.margin='14px auto 6px';b.textContent={de:'Punkte zurücksetzen',tr:'Puanları sıfırla',en:'Reset scores'}[L]||'';$('sb').after(b);b.onclick=()=>{S.scores={};R.gain={};save();paintResult();b.classList.add('hide')};const p0=paintResult;paintResult=()=>{p0();b.classList.toggle('hide',!Object.values(S.scores).some(x=>x>0))};if(window.KO&&KO.code)b.remove()}
+{const b=document.createElement('button');b.type='button';b.className='koskip';b.id='scR';b.style.margin='14px auto 6px';b.style.padding='0 18px';b.textContent={de:'Punkte zurücksetzen',tr:'Puanları sıfırla',en:'Reset scores'}[L]||'';$('sb').after(b);b.onclick=()=>{S.scores={};R.gain={};save();paintResult();b.classList.add('hide')};const p0=paintResult;paintResult=()=>{p0();b.classList.toggle('hide',!Object.values(S.scores).some(x=>x>0))};if(window.KO&&KO.code)b.remove()}
 $('again').onclick=startRound;$('go').onclick=startRound;
 $('toSetup').onclick=()=>{renderSetup();show('setup')};
 $('back').onclick=()=>{clearInterval(timer);if(VIEW==='setup')KK.home();else{renderSetup();show('setup')}};

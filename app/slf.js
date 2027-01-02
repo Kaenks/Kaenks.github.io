@@ -264,7 +264,7 @@ let scK=null;
 function renderScore(x){stopLoops();fxClear();upClear();const k=roundKey(x)+':s',last=x.ri+1>=x.rounds;$('scE').textContent=rnd(x)+' · '+x.letter;
   if(scK!==k){scK=k;const rp=x.rp||{},ids=x.order.slice().sort((a,b)=>((x.tot||{})[b]||0)-((x.tot||{})[a]||0));
     $('scL').innerHTML=ids.map((u,i)=>{const p=rp[u]||[0,0,0,0,0,0],sum=[0,1,2,3,4,5].reduce((s,c)=>s+(+p[c]||0),0);
-      return `<div class="sc lg${u===KO.uid?' me':''}" style="animation-delay:${i*90}ms"><div class="sch"><span class="r">${i+1}</span><span class="n">${esc(nm(u))}${u===KO.uid?' · '+esc(N.t('you')):''}</span><span class="pl">+${sum}</span><span class="tt">${esc(N.t('total',{p:(x.tot||{})[u]||0}))}</span></div>
+      return `<div class="sc lg${u===KO.uid?' me':''}" style="animation-delay:${i*90}ms"><div class="sch"><span class="r">${ids.findIndex(v=>((x.tot||{})[v]||0)===((x.tot||{})[u]||0))+1}</span><span class="n">${esc(nm(u))}${u===KO.uid?' · '+esc(N.t('you')):''}</span><span class="pl">+${sum}</span><span class="tt">${esc(N.t('total',{p:(x.tot||{})[u]||0}))}</span></div>
       <div class="chs">${x.cats.map((id,ci)=>{const pt=+p[ci]||0,w=wordOf(x,u,ci);return `<span class="p${pt}" title="${esc(cName(id))}"><em>${cEmo(id)} ${esc(w||'—')}</em><b>${pt}</b></span>`}).join('')}</div></div>`}).join('');
     N.fanfare()}
   const h=host();$('scNext').textContent=last?N.t('final'):N.t('nextR');$('scNext').classList.toggle('hide',!h);$('scEnd').classList.toggle('hide',!h||last);

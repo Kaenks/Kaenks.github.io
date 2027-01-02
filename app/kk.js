@@ -1,6 +1,6 @@
 /* Känks shared: version, global settings, shared players, stats, achievements, party mode */
 window.KK={
-  VERSION:'7.11.0',
+  VERSION:'7.11.1',
   /* Känks social accounts – change here when the real handles exist */
   SOCIAL:{tiktok:'https://www.tiktok.com/@kaenks.app',instagram:'https://www.instagram.com/kaenks.app',tiktokH:'@kaenks.app',instagramH:'@kaenks.app'},
   profile(){try{return JSON.parse(localStorage.getItem('kk_profile')||'null')}catch(e){return null}},
@@ -65,7 +65,7 @@ window.KK={
   achieved(){return KK.json('kk_ach',{})},
   checkAch(){const s=KK.stats(),have=KK.achieved(),L=KK.lang();let fresh=[];
     KK.ACH.forEach(([id,ic,fn])=>{if(!have[id]&&fn(s)){have[id]=Date.now();fresh.push([id,ic])}});
-    if(fresh.length){KK.set('kk_ach',JSON.stringify(have));fresh.forEach(([id,ic],i)=>setTimeout(()=>KK.toast(`${ic}  ${KK.ACHT[L].unlocked}: ${KK.ACHT[L][id][0]}`),900+i*3100))}
+    if(fresh.length){KK.set('kk_ach',JSON.stringify(have));fresh.forEach(([id,ic],i)=>{const go=n=>n>0&&document.querySelector('.pk-ov,.pn-ov,.toast.show')?setTimeout(go,900,n-1):KK.toast(`${ic}  ${KK.ACHT[L].unlocked}: ${KK.ACHT[L][id][0]}`);setTimeout(go,900+i*3100,40)})}
     return fresh},
 
   /* ---------- toast ---------- */
@@ -448,7 +448,7 @@ KK.sfx=(()=>{const V={touch:['sine',[0,4,7,12],392],rev:['triangle',[12,7,4,0],2
 .kkc .res.glass{padding:12px 18px!important;margin-top:6px!important}.kkc .res.glass #rM{width:84px!important;margin-top:-4px!important}.kkc .res.glass .big2{font-size:32px!important}.kkc .res.glass p{margin-top:4px!important;font-size:15px!important}.kkc .res.glass .w{margin-top:10px!important;padding:8px!important}.kkc .res.glass .w b{font-size:20px!important}
 @media (max-width:340px){.kkc .sb li .r{display:none!important}}
 .kkz .kp-main{position:static!important;background:none!important;padding-bottom:0!important}
-.kkc .nextc{padding-block:12px!important}.kkc #nArt svg,.kkc #nArt img{width:96px!important;height:96px!important}
+.kkz .nx8{margin-bottom:14px}.kkc .nextc{padding-block:12px!important}.kkc #nArt svg,.kkc #nArt img{width:96px!important;height:96px!important}
 .kkc .steps{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center;gap:6px!important}.kkc .steps li{width:auto!important;min-height:36px!important;padding:2px 10px!important;font-size:13px!important}
 .kkc [id$=Art]:not(#nArt){max-width:112px!important}`;document.head.appendChild(st);
   const R=document.documentElement,seen=e=>e.offsetWidth>0&&!e.classList.contains('hide'),MIN=.6;let cur=null,t=0,last=0;
@@ -462,7 +462,7 @@ KK.sfx=(()=>{const V={touch:['sine',[0,4,7,12],392],rev:['triangle',[12,7,4,0],2
     let ok=o<=8;
     if(!ok){/* real end of the content: the minimum height of a screen is no reason to shrink it */
       e.style.setProperty('min-height','0','important');const T=top(),h=e.offsetHeight,z=(H-T-4)/h;e.style.removeProperty('min-height');
-      if(z>=1)ok=true;else if(z>=(e.querySelector('.vr')?.7:MIN)){const k=z;ok=true;e.classList.add('kkz');e.style.transformOrigin='50% 0';e.style.scale=k.toFixed(3);e.style.marginBottom=-Math.ceil(e.offsetHeight*(1-k))+'px'}}
+      if(z>=1)ok=true;else if(z>=(e.querySelector('.vr')?.85:e.querySelector('.awc,.steps li')?.8:MIN)){const k=z;ok=true;e.classList.add('kkz');e.style.transformOrigin='50% 0';e.style.scale=k.toFixed(3);e.style.marginBottom=-Math.ceil(e.offsetHeight*(1-k))+'px'}}
     R.classList.toggle('kknos',ok);if(!ok&&y)scrollTo(0,y)};
   /* right away when the screen changes, otherwise at most five times a second */
   const later=()=>{if(!t)t=setTimeout(fit,Math.max(0,200-(performance.now()-last)))};
